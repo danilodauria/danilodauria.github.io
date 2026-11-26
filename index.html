@@ -2910,10 +2910,31 @@ footer a { color: var(--hero-ink2); }
         aiuto = document.getElementById("ricerca-aiuto"), vuoto = document.getElementById("ricerca-vuoto"),
         x = document.getElementById("ricerca-chiudi");
     if (!btn || !fin || !campo || !esiti) return;
-    var voci = [], opzioni = [], attivo = -1, prima = null;
+    var voci = [], opzioni = [], attivo = -1, prima = null, guide = {};
 
     function piano(s) {
       return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    /* Il testo delle guide non sta nella pagina: si scarica alla prima apertura della ricerca,
+       una volta sola, e da lì in poi resta in memoria (e nella copia offline del service worker). */
+    function caricaGuide() {
+      document.querySelectorAll("a[data-guida]").forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (!href || href in guide) return;
+        guide[href] = "";                      // segnato subito: non si chiede due volte
+        fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+          var doc = html ? new DOMParser().parseFromString(html, "text/html") : null;
+          var corpo = doc ? doc.querySelector("main") : null;
+          if (!corpo) return;
+          corpo.querySelectorAll(".lingue, .piede").forEach(function (el) { el.remove(); });
+          var testo = String(corpo.textContent || "").replace(/\s+/g, " ").trim();
+          if (!testo) return;
+          guide[href] = testo;
+          raccogli();
+          if (!fin.hidden) mostra(trova(campo.value), campo.value.trim());
+        }).catch(function () {});
+      });
     }
 
     function raccogli() {
@@ -2944,6 +2965,15 @@ footer a { color: var(--hero-ink2); }
         if (testa && /\.pdf$/i.test(href)) titolo += " · PDF";
         aggiungi(titolo, etichetta + " " + (scheda ? scheda.textContent : ""), href);
       });
+      Object.keys(guide).forEach(function (href) {
+        var corpo = guide[href];
+        if (!corpo) return;
+        var voce = null;
+        voci.forEach(function (v) { if (v.vai === href) voce = v; });
+        if (voce) voce.testo = (voce.testo + " " + piano(corpo)).slice(0, 4000);
+        else aggiungi(href, corpo, href);
+      });
+      caricaGuide();
     }
 
     function conta(dove, ago) { return dove.split(ago).length - 1; }
