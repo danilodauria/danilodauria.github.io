@@ -230,10 +230,11 @@ def controlla_offline():
         problema("sw.js manca: senza il service worker il sito non funziona più senza rete")
         return
     versione = re.search(r'var VERSIONE = "([^"]+)"', contenuto)
-    if not versione or not re.match(r"^dd-\d{4}-\d{2}-\d{2}[a-z]$", versione.group(1)):
-        problema("sw.js: la versione della copia locale manca o non ha la forma "
-                 "dd-AAAA-MM-GGx, quindi il browser non si accorge che i file sono nuovi "
-                 "e continua a servire la copia vecchia")
+    if not versione or not re.match(r"^dd-[0-9a-f]{8}$", versione.group(1)):
+        problema("sw.js: la versione della copia locale manca o non ha la forma dd-xxxxxxxx, "
+                 "cioè l'impronta della lista BASE: se non la calcola "
+                 "strumenti/versione-offline.py il browser non si accorge che i file sono "
+                 "nuovi e continua a servire la copia vecchia")
     blocco = re.search(r"var BASE = \[(.*?)\];", contenuto, re.S)
     if not blocco:
         problema("sw.js: non trovo la lista BASE dei file da tenere per l'offline")

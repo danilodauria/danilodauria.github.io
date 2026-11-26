@@ -12,7 +12,7 @@ on:
   workflow_dispatch:        # pulsante «Run workflow» nella scheda Actions
   push:
     branches: [main]
-    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json]
+    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js]
 
 permissions:
   contents: write
@@ -38,6 +38,8 @@ jobs:
         run: python3 strumenti/novita.py
       - name: Versioni nelle schede della home
         run: python3 strumenti/versioni-schede.py
+      - name: Versione della copia offline (sw.js)
+        run: python3 strumenti/versione-offline.py
       - name: Testi delle schede (numeri e argomenti nuovi dal README di ogni programma)
         id: vetrine
         run: |
@@ -57,12 +59,12 @@ jobs:
       - name: Salva se qualcosa è cambiato
         if: ${{ vars.PACCHETTO_IN_ARRIVO != '1' }}
         run: |
-          if git diff --quiet -- progetti.json novita.json feed.xml index.html vetrine.json && [ -z "$(git status --porcelain -- vetrine.json)" ]; then
+          if git diff --quiet -- progetti.json novita.json feed.xml index.html vetrine.json sw.js && [ -z "$(git status --porcelain -- vetrine.json)" ]; then
             echo "Nessuna novità."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add progetti.json novita.json feed.xml index.html vetrine.json
+            git add progetti.json novita.json feed.xml index.html vetrine.json sw.js
             git commit -m "Progetti aggiornati in automatico"
             for prova in 1 2 3; do
               git pull --rebase origin main && git push && exit 0
