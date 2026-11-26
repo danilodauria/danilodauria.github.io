@@ -631,16 +631,11 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .accesso button:hover { border-color: var(--oro); color: var(--oro); }
 .accesso button[aria-pressed="true"] { background: var(--oro); color: var(--notte); border-color: var(--oro); }
 
-.btn-cerca { display: inline-flex; width: auto; gap: 6px; padding: 0 10px; }
+.accesso .btn-cerca { display: inline-flex; gap: 6px; }
 .btn-cerca span { font-size: .9rem; }
-.btn-cerca kbd { font: .66rem var(--f-mono); border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; opacity: .7; }
+.btn-cerca kbd { font: .66rem var(--f-mono); border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; opacity: .7; white-space: nowrap; }
 @media (max-width: 1000px) { .btn-cerca span, .btn-cerca kbd { display: none; } }
-.barra nav.menu-sezioni .ms-cerca { display: none; width: 100%; text-align: left; font: 1.05rem var(--f-body); color: var(--hero-ink); padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(253,233,176,.18); background: rgba(253,233,176,.05); cursor: pointer; align-items: center; gap: 8px; }
-.barra nav.menu-sezioni .ms-cerca:hover, .barra nav.menu-sezioni .ms-cerca:focus-visible { border-color: var(--oro); color: var(--oro); }
-@media (max-width: 760px) {
-  .accesso .btn-cerca { display: none; }
-  .barra nav.menu-sezioni .ms-cerca { display: flex; }
-}
+@media (max-width: 760px) { .accesso .btn-cerca { display: none; } }
 .ricerca-finestra { position: fixed; inset: 0; z-index: 40; display: grid; justify-items: center; align-content: start; padding: 8vh 1rem 1rem; overflow-y: auto; background: rgba(20,35,46,.55); }
 .ricerca-finestra[hidden] { display: none; }
 .ricerca-box { width: min(680px, 100%); max-height: min(84vh, 760px); display: flex; flex-direction: column; background: var(--foglio); color: var(--ink); border: 1px solid var(--linea); border-radius: var(--r); box-shadow: 0 24px 60px rgba(20,35,46,.35); padding: 16px 18px 14px; }
@@ -656,7 +651,7 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .ricerca-aiuto, .ricerca-vuoto { margin: 10px 2px 0; color: var(--ink2); font-size: .92rem; }
 .ricerca-esiti { display: grid; gap: 4px; margin-top: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .ricerca-esiti[hidden] { display: none; }
-.ricerca-esiti button { display: block; width: 100%; height: auto; text-align: left; border: 0; border-radius: 9px; background: none; color: var(--ink); padding: 9px 11px; cursor: pointer; }
+.ricerca-esiti button { display: block; width: 100%; height: auto; text-align: left; font: 1rem var(--f-body); border: 0; border-radius: 9px; background: none; color: var(--ink); padding: 9px 11px; cursor: pointer; }
 .ricerca-esiti button:hover, .ricerca-esiti button[aria-selected="true"] { background: var(--morbido); }
 .ricerca-esiti b { display: block; font-weight: 700; }
 .ricerca-esiti mark { background: var(--alba); color: var(--ink); border-radius: 3px; padding: 0 1px; }
@@ -675,9 +670,10 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .menu-sezioni { border-top: 1px solid rgba(253,233,176,.2); max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; }
 .barra nav.menu-sezioni[hidden] { display: none; }
 .menu-sezioni .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-block: 12px 16px; }
-.barra nav.menu-sezioni a:not(.btn-mini) { display: block; color: var(--hero-ink); text-decoration: none; font-size: 1.05rem; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(253,233,176,.18); background: rgba(253,233,176,.05); }
-.barra nav.menu-sezioni a:hover, .barra nav.menu-sezioni a:focus-visible { border-color: var(--oro); color: var(--oro); }
+.barra nav.menu-sezioni a:not(.btn-mini), .barra nav.menu-sezioni .ms-cerca { display: block; color: var(--hero-ink); text-decoration: none; font-size: 1.05rem; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(253,233,176,.18); background: rgba(253,233,176,.05); }
+.barra nav.menu-sezioni a:hover, .barra nav.menu-sezioni a:focus-visible, .barra nav.menu-sezioni .ms-cerca:hover, .barra nav.menu-sezioni .ms-cerca:focus-visible { border-color: var(--oro); color: var(--oro); }
 .barra nav.menu-sezioni a.ms-evidenza { background: var(--oro); color: var(--notte); border-color: var(--oro); font-weight: 700; }
+.barra nav.menu-sezioni .ms-cerca { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: 1.05rem var(--f-body); line-height: 1.62; cursor: pointer; }
 @media (max-width: 760px) { .accesso .solo-telefono { display: inline-grid; } }
 @media (min-width: 761px) { .menu-sezioni { display: none !important; } }
 .accesso .menu-lingue button { display: block; text-align: left; font: 1rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 9px 12px; height: auto; min-width: 0; width: 100%; }
@@ -960,6 +956,8 @@ footer a { color: var(--hero-ink2); }
 .avviso-rete p { flex: 1 1 100%; margin: 0; }
 </style>
 
+<div hidden><svg aria-hidden="true"><symbol id="lente" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol></svg></div>
+
 <header class="barra">
   <div class="wrap">
     <a class="marchio" href="#inizio"><svg viewBox="0 0 240 240" aria-hidden="true"><defs>
@@ -996,7 +994,7 @@ footer a { color: var(--hero-ink2); }
       <a class="btn-mini" href="#contatti">Contatti</a>
     </nav>
     <div class="accesso" role="group" aria-label="Leggibilità">
-      <button type="button" id="btn-cerca" class="btn-cerca" aria-haspopup="dialog" aria-expanded="false" aria-controls="ricerca" title="Cerca nel sito (Ctrl K)" aria-label="Cerca nel sito"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Cerca</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+      <button type="button" id="btn-cerca" class="btn-cerca" aria-haspopup="dialog" aria-expanded="false" aria-controls="ricerca" title="Cerca nel sito (Ctrl K)" aria-label="Cerca nel sito"><svg width="16" height="16" aria-hidden="true"><use href="#lente"></use></svg><span>Cerca</span><kbd aria-hidden="true">Ctrl K</kbd></button>
       <div class="lingua notranslate" translate="no">
         <button type="button" id="btn-lingua" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lingue" title="Lingua · Language · Langue · Idioma · Sprache · Limba" aria-label="Lingua · Language"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5c-2.2-2.3-3.2-4.8-3.2-7.5s1-5.2 3.2-7.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="lingua-sigla">IT</span></button>
         <div class="menu-lingue" id="menu-lingue" hidden>
@@ -1026,19 +1024,19 @@ footer a { color: var(--hero-ink2); }
       <a href="#prenota">Prenota</a>
       <a href="#guide">Guide</a>
       <a href="#contatti" class="ms-evidenza">Contatti</a>
-      <button type="button" class="ms-cerca" id="ms-cerca" aria-haspopup="dialog" aria-controls="ricerca"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Cerca nel sito</button>
+      <button type="button" class="ms-cerca" id="ms-cerca" aria-haspopup="dialog" aria-controls="ricerca"><svg width="16" height="16" aria-hidden="true"><use href="#lente"></use></svg>Cerca nel sito</button>
     </div>
   </nav>
 </header>
 
 <div class="ricerca-finestra" id="ricerca" hidden>
-  <div class="ricerca-box" id="ricerca-box" role="dialog" aria-modal="true" aria-labelledby="ricerca-titolo">
+  <div class="ricerca-box" role="dialog" aria-modal="true" aria-labelledby="ricerca-titolo">
     <div class="ricerca-testa">
       <h2 id="ricerca-titolo">Cerca nel sito</h2>
       <button type="button" id="ricerca-chiudi" title="Chiudi la ricerca (Esc)" aria-label="Chiudi la ricerca"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="ricerca-campo">
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg width="18" height="18" aria-hidden="true"><use href="#lente"></use></svg>
       <input id="ricerca-campo" type="search" placeholder="Sezione, guida, PDF…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ricerca-esiti" aria-autocomplete="list" aria-label="Cerca nel sito">
     </div>
     <p class="ricerca-aiuto" id="ricerca-aiuto">Scrivete una parola: la ricerca guarda le sezioni del sito, le guide e i PDF.</p>
@@ -2629,7 +2627,7 @@ footer a { color: var(--hero-ink2); }
         e.stopPropagation(); var su = ms.hidden; ms.hidden = !su; bm.setAttribute("aria-expanded", String(su));
         if (su) { var l = $("menu-lingue"); if (!l.hidden) { l.hidden = true; $("btn-lingua").setAttribute("aria-expanded", "false"); } ms.querySelector("a").focus(); }
       });
-      ms.addEventListener("click", function (e) { if (e.target.closest("a")) chiudiMenu(false); });
+      ms.addEventListener("click", function (e) { if (e.target.closest("a, button")) chiudiMenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudiMenu(true); });
       document.addEventListener("click", function (e) { if (!e.target.closest("#menu-sezioni") && !e.target.closest("#btn-menu")) chiudiMenu(false); });
       window.addEventListener("resize", function () { if (window.innerWidth > 760) chiudiMenu(false); });
@@ -2915,9 +2913,7 @@ footer a { color: var(--hero-ink2); }
     var voci = [], opzioni = [], attivo = -1, prima = null;
 
     function piano(s) {
-      s = String(s || "").toLowerCase();
-      if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      return s.replace(/\s+/g, " ").trim();
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     }
 
     function raccogli() {
@@ -2950,22 +2946,19 @@ footer a { color: var(--hero-ink2); }
       });
     }
 
-    function conta(dove, ago) {
-      var n = 0, i = dove.indexOf(ago);
-      while (i !== -1) { n++; i = dove.indexOf(ago, i + ago.length); }
-      return n;
-    }
+    function conta(dove, ago) { return dove.split(ago).length - 1; }
 
     function trova(q) {
       var pezzi = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
       if (!pezzi.length) return null;
       var out = [];
       voci.forEach(function (v) {
-        var punti = 0, ok = true;
-        pezzi.forEach(function (w) {
+        var punti = 0;
+        var ok = pezzi.every(function (w) {
           var nelTitolo = conta(v.cerca, w), nelTesto = conta(v.testo, w);
-          if (!nelTitolo && !nelTesto) { ok = false; return; }
+          if (!nelTitolo && !nelTesto) return false;
           punti += nelTitolo * 9 + Math.min(nelTesto, 4) * 2;
+          return true;
         });
         if (ok) out.push({ v: v, punti: punti });
       });
@@ -3027,8 +3020,8 @@ footer a { color: var(--hero-ink2); }
       window.open(voce.vai, "_blank", "noopener");
     }
 
-    function apri() {
-      prima = document.activeElement;
+    function apri(tornaA) {
+      prima = tornaA || document.activeElement;
       raccogli(); campo.value = ""; mostra(null, "");
       fin.hidden = false; btn.setAttribute("aria-expanded", "true");
       try { campo.focus(); } catch (e) {}
@@ -3037,16 +3030,13 @@ footer a { color: var(--hero-ink2); }
     function chiudi(riporta) {
       if (fin.hidden) return;
       fin.hidden = true; btn.setAttribute("aria-expanded", "false");
-      campo.value = ""; mostra(null, "");
+      mostra(null, "");
       if (riporta !== false && prima && prima.focus) { try { prima.focus(); } catch (e) {} }
     }
 
-    btn.addEventListener("click", apri);
-    var voceMenu = document.getElementById("ms-cerca"), menuSez = document.getElementById("menu-sezioni"), btnMenu = document.getElementById("btn-menu");
-    if (voceMenu) voceMenu.addEventListener("click", function () {
-      if (menuSez && !menuSez.hidden) { menuSez.hidden = true; if (btnMenu) btnMenu.setAttribute("aria-expanded", "false"); }
-      apri();
-    });
+    btn.addEventListener("click", function () { apri(); });
+    var voceMenu = document.getElementById("ms-cerca");
+    if (voceMenu) voceMenu.addEventListener("click", function () { apri(document.getElementById("btn-menu")); });
     if (x) x.addEventListener("click", function () { chiudi(); });
     fin.addEventListener("click", function (e) { if (e.target === fin) chiudi(); });
     campo.addEventListener("input", function () { mostra(trova(campo.value), campo.value.trim()); });
