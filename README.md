@@ -6,7 +6,7 @@ La pagina è una sola, `index.html`, e qui dentro c'è tutto quello che le serve
 
 | File | Cosa contiene |
 |---|---|
-| `index.html` | La pagina completa (progetti, libro, servizi, Green-Tech, adesioni dei partner, bandi, domande frequenti, contatti) |
+| `index.html` | La pagina completa (progetti, libro, servizi, Green-Tech, adesioni dei partner, bandi, domande frequenti, contatti) e la ricerca nel sito (pulsante nella barra, oppure Ctrl K): guarda sezioni, guide e PDF, nella lingua scelta |
 | `bandi.json` | L'elenco dei bandi: la pagina lo rilegge a ogni apertura (LED verde) |
 | `offerte.json` | Calendario delle offerte e prodotti da confrontare: le date ricorrenti (Black Friday, saldi, Prime Day…) si ricalcolano da sole ogni anno |
 | `fenice.svg` | Il logo della fenice, usato anche come icona della scheda |

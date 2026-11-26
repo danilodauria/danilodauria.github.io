@@ -630,6 +630,40 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .accesso button { display: inline-grid; place-items: center; font: 700 .85rem var(--f-body); min-width: 40px; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(253,233,176,.35); background: transparent; color: var(--hero-ink); cursor: pointer; }
 .accesso button:hover { border-color: var(--oro); color: var(--oro); }
 .accesso button[aria-pressed="true"] { background: var(--oro); color: var(--notte); border-color: var(--oro); }
+
+.btn-cerca { display: inline-flex; width: auto; gap: 6px; padding: 0 10px; }
+.btn-cerca span { font-size: .9rem; }
+.btn-cerca kbd { font: .66rem var(--f-mono); border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; opacity: .7; }
+@media (max-width: 1000px) { .btn-cerca span, .btn-cerca kbd { display: none; } }
+.barra nav.menu-sezioni .ms-cerca { display: none; width: 100%; text-align: left; font: 1.05rem var(--f-body); color: var(--hero-ink); padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(253,233,176,.18); background: rgba(253,233,176,.05); cursor: pointer; align-items: center; gap: 8px; }
+.barra nav.menu-sezioni .ms-cerca:hover, .barra nav.menu-sezioni .ms-cerca:focus-visible { border-color: var(--oro); color: var(--oro); }
+@media (max-width: 760px) {
+  .accesso .btn-cerca { display: none; }
+  .barra nav.menu-sezioni .ms-cerca { display: flex; }
+}
+.ricerca-finestra { position: fixed; inset: 0; z-index: 40; display: grid; justify-items: center; align-content: start; padding: 8vh 1rem 1rem; overflow-y: auto; background: rgba(20,35,46,.55); }
+.ricerca-finestra[hidden] { display: none; }
+.ricerca-box { width: min(680px, 100%); max-height: min(84vh, 760px); display: flex; flex-direction: column; background: var(--foglio); color: var(--ink); border: 1px solid var(--linea); border-radius: var(--r); box-shadow: 0 24px 60px rgba(20,35,46,.35); padding: 16px 18px 14px; }
+.ricerca-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ricerca-testa h2 { margin: 0; font: 1.15rem var(--f-display); }
+.ricerca-testa button { display: inline-grid; place-items: center; min-width: 40px; height: 40px; border: 0; border-radius: 9px; background: none; color: var(--ink2); cursor: pointer; }
+.ricerca-testa button:hover, .ricerca-testa button:focus-visible { background: var(--morbido); color: var(--ink); }
+.ricerca-campo { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--morbido); }
+.ricerca-campo:focus-within { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(242,179,61,.35); }
+.ricerca-campo svg { flex: none; color: var(--ink2); }
+.ricerca-campo input { flex: 1 1 auto; min-width: 0; border: 0; background: none; color: var(--ink); font: 1rem var(--f-body); }
+.ricerca-campo input:focus { outline: none; }
+.ricerca-aiuto, .ricerca-vuoto { margin: 10px 2px 0; color: var(--ink2); font-size: .92rem; }
+.ricerca-esiti { display: grid; gap: 4px; margin-top: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.ricerca-esiti[hidden] { display: none; }
+.ricerca-esiti button { display: block; width: 100%; height: auto; text-align: left; border: 0; border-radius: 9px; background: none; color: var(--ink); padding: 9px 11px; cursor: pointer; }
+.ricerca-esiti button:hover, .ricerca-esiti button[aria-selected="true"] { background: var(--morbido); }
+.ricerca-esiti b { display: block; font-weight: 700; }
+.ricerca-esiti mark { background: var(--alba); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+.ricerca-esiti small { display: block; color: var(--ink2); font-size: .88rem; margin-top: 2px; }
+:root[data-theme="dark"] .ricerca-esiti mark { background: var(--oro); color: var(--notte); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ricerca-esiti mark { background: var(--oro); color: var(--notte); } }
+
 .marchio { white-space: nowrap; }
 @media (max-width: 760px) { .barra .wrap { gap: 12px; } .accesso { order: 3; } }
 .accesso .solo-telefono { display: none; }
@@ -962,6 +996,7 @@ footer a { color: var(--hero-ink2); }
       <a class="btn-mini" href="#contatti">Contatti</a>
     </nav>
     <div class="accesso" role="group" aria-label="Leggibilità">
+      <button type="button" id="btn-cerca" class="btn-cerca" aria-haspopup="dialog" aria-expanded="false" aria-controls="ricerca" title="Cerca nel sito (Ctrl K)" aria-label="Cerca nel sito"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Cerca</span><kbd aria-hidden="true">Ctrl K</kbd></button>
       <div class="lingua notranslate" translate="no">
         <button type="button" id="btn-lingua" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lingue" title="Lingua · Language · Langue · Idioma · Sprache · Limba" aria-label="Lingua · Language"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5c-2.2-2.3-3.2-4.8-3.2-7.5s1-5.2 3.2-7.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="lingua-sigla">IT</span></button>
         <div class="menu-lingue" id="menu-lingue" hidden>
@@ -991,9 +1026,26 @@ footer a { color: var(--hero-ink2); }
       <a href="#prenota">Prenota</a>
       <a href="#guide">Guide</a>
       <a href="#contatti" class="ms-evidenza">Contatti</a>
+      <button type="button" class="ms-cerca" id="ms-cerca" aria-haspopup="dialog" aria-controls="ricerca"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Cerca nel sito</button>
     </div>
   </nav>
 </header>
+
+<div class="ricerca-finestra" id="ricerca" hidden>
+  <div class="ricerca-box" id="ricerca-box" role="dialog" aria-modal="true" aria-labelledby="ricerca-titolo">
+    <div class="ricerca-testa">
+      <h2 id="ricerca-titolo">Cerca nel sito</h2>
+      <button type="button" id="ricerca-chiudi" title="Chiudi la ricerca (Esc)" aria-label="Chiudi la ricerca"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="ricerca-campo">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="ricerca-campo" type="search" placeholder="Sezione, guida, PDF…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ricerca-esiti" aria-autocomplete="list" aria-label="Cerca nel sito">
+    </div>
+    <p class="ricerca-aiuto" id="ricerca-aiuto">Scrivete una parola: la ricerca guarda le sezioni del sito, le guide e i PDF.</p>
+    <div class="ricerca-esiti" id="ricerca-esiti" role="listbox" aria-label="Risultati della ricerca" hidden></div>
+    <p class="ricerca-vuoto" id="ricerca-vuoto" hidden>Nessun risultato. Provate con un'altra parola.</p>
+  </div>
+</div>
 
 <main id="inizio">
 <div class="hero">
@@ -2852,5 +2904,178 @@ footer a { color: var(--hero-ink2); }
         function () { scrivi("Non riesco a copiare da qui: seleziona il testo e copialo."); });
     } else { scrivi("Non riesco a copiare da qui: seleziona il testo e copialo."); }
   });
+
+  /* ---- Cerca nel sito: pulsante nella barra, finestra con i risultati (Ctrl K) ---- */
+  (function () {
+    var btn = document.getElementById("btn-cerca"), fin = document.getElementById("ricerca"),
+        campo = document.getElementById("ricerca-campo"), esiti = document.getElementById("ricerca-esiti"),
+        aiuto = document.getElementById("ricerca-aiuto"), vuoto = document.getElementById("ricerca-vuoto"),
+        x = document.getElementById("ricerca-chiudi");
+    if (!btn || !fin || !campo || !esiti) return;
+    var voci = [], opzioni = [], attivo = -1, prima = null;
+
+    function piano(s) {
+      s = String(s || "").toLowerCase();
+      if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    function raccogli() {
+      voci = [];
+      var visti = {};
+      function aggiungi(titolo, testo, vai) {
+        titolo = String(titolo || "").replace(/\s+/g, " ").trim();
+        if (titolo.length < 2) return;
+        var k = titolo + "|" + vai;
+        if (visti[k]) return;
+        visti[k] = 1;
+        testo = String(testo || "").replace(/\s+/g, " ").trim();
+        voci.push({ titolo: titolo, testo: piano(testo).slice(0, 4000), pezzo: testo.slice(0, 140), cerca: piano(titolo), vai: vai });
+      }
+      var main = document.querySelector("main") || document.body;
+      main.querySelectorAll("[id]").forEach(function (el) {
+        if (el.closest(".ricerca-finestra")) return;
+        var t = el.querySelector("h1, h2, h3, h4");
+        if (t) aggiungi(t.textContent, el.textContent, "#" + el.id);
+      });
+      main.querySelectorAll("a[data-guida], a[data-guida-pdf], a[href^='pdf/']").forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (!href) return;
+        var scheda = a.closest("article, li, .guida, .corsia, div");
+        var testa = scheda ? scheda.querySelector("h2, h3, h4") : null;
+        var etichetta = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("title") || "";
+        var titolo = testa ? testa.textContent : etichetta;
+        if (testa && /\.pdf$/i.test(href)) titolo += " · PDF";
+        aggiungi(titolo, etichetta + " " + (scheda ? scheda.textContent : ""), href);
+      });
+    }
+
+    function conta(dove, ago) {
+      var n = 0, i = dove.indexOf(ago);
+      while (i !== -1) { n++; i = dove.indexOf(ago, i + ago.length); }
+      return n;
+    }
+
+    function trova(q) {
+      var pezzi = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
+      if (!pezzi.length) return null;
+      var out = [];
+      voci.forEach(function (v) {
+        var punti = 0, ok = true;
+        pezzi.forEach(function (w) {
+          var nelTitolo = conta(v.cerca, w), nelTesto = conta(v.testo, w);
+          if (!nelTitolo && !nelTesto) { ok = false; return; }
+          punti += nelTitolo * 9 + Math.min(nelTesto, 4) * 2;
+        });
+        if (ok) out.push({ v: v, punti: punti });
+      });
+      out.sort(function (a, b) { return b.punti - a.punti; });
+      return out.slice(0, 8);
+    }
+
+    function conEvidenza(b, titolo, q) {
+      var ago = String(q || "").trim(), i = ago ? titolo.toLowerCase().indexOf(ago.toLowerCase()) : -1;
+      if (i === -1) { b.textContent = titolo; return; }
+      b.appendChild(document.createTextNode(titolo.slice(0, i)));
+      var m = document.createElement("mark");
+      m.textContent = titolo.slice(i, i + ago.length);
+      b.appendChild(m);
+      b.appendChild(document.createTextNode(titolo.slice(i + ago.length)));
+    }
+
+    function mostra(lista, q) {
+      esiti.textContent = ""; opzioni = []; attivo = -1;
+      campo.removeAttribute("aria-activedescendant");
+      if (lista === null) { esiti.hidden = true; aiuto.hidden = false; vuoto.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
+      aiuto.hidden = true; esiti.hidden = false; vuoto.hidden = lista.length > 0;
+      campo.setAttribute("aria-expanded", "true");
+      lista.forEach(function (r, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.id = "ricerca-esito-" + i;
+        b.setAttribute("role", "option"); b.setAttribute("aria-selected", "false");
+        var t = document.createElement("b");
+        conEvidenza(t, r.v.titolo, q);
+        b.appendChild(t);
+        if (r.v.pezzo && r.v.pezzo !== r.v.titolo) {
+          var s = document.createElement("small");
+          s.textContent = r.v.pezzo + (r.v.pezzo.length >= 140 ? "…" : "");
+          b.appendChild(s);
+        }
+        b.addEventListener("click", function () { vaiA(r.v); });
+        esiti.appendChild(b); opzioni.push(b);
+      });
+    }
+
+    function attiva(i) {
+      if (!opzioni.length) return;
+      attivo = (i + opzioni.length) % opzioni.length;
+      opzioni.forEach(function (b, j) { b.setAttribute("aria-selected", String(j === attivo)); });
+      campo.setAttribute("aria-activedescendant", opzioni[attivo].id);
+      opzioni[attivo].scrollIntoView({ block: "nearest" });
+    }
+
+    function vaiA(voce) {
+      chiudi(false);
+      if (voce.vai.charAt(0) === "#") {
+        var el = document.getElementById(voce.vai.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          try { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } catch (e) {}
+        }
+        return;
+      }
+      window.open(voce.vai, "_blank", "noopener");
+    }
+
+    function apri() {
+      prima = document.activeElement;
+      raccogli(); campo.value = ""; mostra(null, "");
+      fin.hidden = false; btn.setAttribute("aria-expanded", "true");
+      try { campo.focus(); } catch (e) {}
+    }
+
+    function chiudi(riporta) {
+      if (fin.hidden) return;
+      fin.hidden = true; btn.setAttribute("aria-expanded", "false");
+      campo.value = ""; mostra(null, "");
+      if (riporta !== false && prima && prima.focus) { try { prima.focus(); } catch (e) {} }
+    }
+
+    btn.addEventListener("click", apri);
+    var voceMenu = document.getElementById("ms-cerca"), menuSez = document.getElementById("menu-sezioni"), btnMenu = document.getElementById("btn-menu");
+    if (voceMenu) voceMenu.addEventListener("click", function () {
+      if (menuSez && !menuSez.hidden) { menuSez.hidden = true; if (btnMenu) btnMenu.setAttribute("aria-expanded", "false"); }
+      apri();
+    });
+    if (x) x.addEventListener("click", function () { chiudi(); });
+    fin.addEventListener("click", function (e) { if (e.target === fin) chiudi(); });
+    campo.addEventListener("input", function () { mostra(trova(campo.value), campo.value.trim()); });
+    fin.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); chiudi(); return; }
+      if (e.key === "ArrowDown") { e.preventDefault(); attiva(attivo + 1); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); attiva(attivo - 1); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (attivo >= 0) opzioni[attivo].click(); else if (opzioni.length) opzioni[0].click();
+        return;
+      }
+      if (e.key === "Tab") {
+        var f = fin.querySelectorAll("button, input, a[href]");
+        if (!f.length) return;
+        var primo = f[0], ultimo = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === primo) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primo.focus(); }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (fin.hidden) apri(); else chiudi();
+      }
+    });
+    document.addEventListener("lingua", function () {
+      if (!fin.hidden) { raccogli(); mostra(trova(campo.value), campo.value.trim()); }
+    });
+  })();
 })();
 </script>
