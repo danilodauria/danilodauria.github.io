@@ -256,10 +256,12 @@ def controlla_offline():
             problema("sw.js: la lista offline cita «%s», che nel repository non c'è: "
                      "l'installazione lo salta in silenzio e chi apre il sito senza rete "
                      "non lo trova" % voce)
-    for lettore in ("pdf/pdfjs/pdf.min.mjs", "pdf/pdfjs/pdf.worker.min.mjs"):
-        if lettore not in voci:
-            problema("sw.js: %s non è nella lista offline, quindi pdf/leggi.html senza rete "
-                     "resta senza lettore" % lettore)
+    # Il lettore PDF e le traduzioni non sono precache: arrivano dal gestore fetch
+    # al primo uso e restano salvati nella copia locale. Il gestore deve quindi
+    # salvare i file .mjs e .json (escludere solo .pdf e .mp4).
+    if 'endsWith(".pdf")' not in contenuto or 'endsWith(".mp4")' not in contenuto:
+        problema("sw.js: il gestore fetch deve salvare i file .mjs e .json al primo uso "
+                 "(lettore PDF e traduzioni), escludendo solo .pdf e .mp4")
 
 
 def controlla_collegamenti_esterni(elenco):
