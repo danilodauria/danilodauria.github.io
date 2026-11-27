@@ -9,7 +9,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CHROME = os.environ.get("CHROME") or None
 PAGINE = [("?lang=it", 1280, "light", "Pagina principale (computer, chiaro)"), ("?lang=it", 375, "dark", "Pagina principale (telefono, scuro)"),
           ("?lang=en", 375, "light", "Pagina principale in inglese (telefono)"), ("guide/truffe.html", 375, "light", "Guida «Truffe»"),
-          ("guide/de/backup.html", 1280, "dark", "Guida in tedesco"), ("scheda/", 390, "light", "Scheda intervento"), ("pdf/leggi.html", 390, "light", "Lettore PDF")]
+          ("guide/de/backup.html", 1280, "dark", "Guida in tedesco"), ("scheda/", 390, "light", "Scheda intervento"), ("pdf/leggi.html", 390, "light", "Lettore PDF"),
+          ("accessibilita.html", 375, "dark", "Dichiarazione di accessibilità")]
 TAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
 esito = []
 with sync_playwright() as p:

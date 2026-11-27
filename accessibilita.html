@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibilità del sito · Danilo D'Auria</title>
+<meta name="description" content="Come è fatto il sito perché sia leggibile e usabile da tutti, cosa è stato controllato, quali limiti restano e come segnalare un problema.">
+<link rel="canonical" href="https://danilodauria.github.io/accessibilita.html">
+<link rel="icon" href="fenice.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14232e">
+<link rel="stylesheet" href="fonti/fonti.css">
+<!-- Dichiarazione di accessibilità del sito. Testi © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 · codice MIT. -->
+<style>
+:root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#b0bec9; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+.barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.barra a.marchio { color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; display: flex; align-items: center; gap: 10px; }
+.barra img { width: 34px; height: 34px; }
+.barra .azioni { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.barra .azioni a { font: 700 .9rem inherit; font-family: inherit; padding: 7px 14px; border-radius: 99px; border: 1.5px solid rgba(253,233,176,.45); color: var(--alba); text-decoration: none; }
+.barra .azioni .pieno { background: var(--oro); border-color: var(--oro); color: var(--notte); }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; }
+.label { font: .74rem/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+h1, h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.5rem); margin: 8px 0 14px; }
+h2 { font-size: 1.35rem; margin: 30px 0 8px; }
+.intro { font-size: 1.15rem; color: var(--ink2); }
+p { margin: 0 0 10px; }
+ul { margin: 0 0 10px; padding-left: 22px; }
+li { margin: 6px 0; }
+a { color: var(--brace); }
+.box { margin-top: 30px; padding: 16px 20px; border-radius: 14px; background: var(--verde-morbido); }
+.piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
+</style>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<header class="barra">
+  <a class="marchio" href="./"><img src="icone/icona-192.png" alt="" width="34" height="34" loading="lazy"><span>Danilo D'Auria</span></a>
+  <div class="azioni">
+    <a href="./#guide">Guide gratuite</a>
+    <a class="pieno" href="./">Torna al sito</a>
+  </div>
+</header>
+<main id="contenuto" tabindex="-1">
+  <p class="label">Accessibilità · aggiornata al 27 novembre 2026</p>
+  <h1>Un sito che si legge e si usa, anche senza mouse.</h1>
+  <p class="intro">Questo sito lo uso io per primo, e lo usano persone di ogni età: chi ci vede poco, chi non sente bene, chi naviga solo da tastiera. L'accessibilità non è un extra, è il modo in cui è costruito.</p>
+
+  <h2>A quale livello punta</h2>
+  <p>Il sito è scritto per rispettare le linee guida <b>WCAG 2.1, livello AA</b>. Ogni lunedì un controllo automatico (axe-core, lo stesso motore usato dagli strumenti di verifica) apre la pagina iniziale in italiano e in inglese, una guida in italiano, una in tedesco, la scheda intervento, il lettore PDF e questa pagina, sia in chiaro sia in scuro, su schermo grande e su telefono. Se trova un problema, la settimana dopo me lo ricorda con un avviso.</p>
+
+  <h2>Cosa c'è dentro</h2>
+  <ul>
+    <li><b>Testo vero, non immagini di testo</b>: si può ingrandire fino al 200% senza perdere niente, e la pagina si riordina da sola sullo schermo stretto.</li>
+    <li><b>Colori con contrasto sufficiente</b> fra testo e sfondo, sia in chiaro sia in scuro (il sito segue l'impostazione del telefono o del computer).</li>
+    <li><b>Si usa da tastiera</b>: il primo tasto <b>Tab</b> porta al collegamento «Salta al contenuto», poi si arriva a menu, ricerca, moduli e pulsanti; il fuoco è sempre visibile.</li>
+    <li><b>Ricerca</b> con <b>Ctrl + K</b> (o Cmd + K sul Mac), con i risultati annunciati e navigabili con le frecce.</li>
+    <li><b>Due pulsanti nella barra</b>: «A+» per il testo più grande e quello del contrasto alto, che restano memorizzati.</li>
+    <li><b>Nessun contenuto che lampeggia</b>, nessun video che parte da solo, nessun suono.</li>
+    <li><b>Moduli</b> con etichette collegate ai campi, messaggi d'errore leggibili e nessun dato personale conservato sul sito.</li>
+    <li><b>Niente cookie e niente tracciamento personale</b>: solo statistiche anonime delle visite, senza cookie.</li>
+  </ul>
+
+  <h2>I limiti che conosco</h2>
+  <ul>
+    <li><b>I PDF</b> (profilo, guide, volantino) sono generati da pagine web: il testo si può ingrandire e copiare, ma non sono PDF «etichettati» come chiede lo standard. Per le guide c'è sempre la versione in pagina, che è quella accessibile.</li>
+    <li><b>I video</b> dei progetti stanno su YouTube: il lettore è di terze parti e non posso garantirne l'accessibilità. Il contenuto è comunque raccontato anche a parole nella pagina.</li>
+    <li><b>I siti collegati</b> non sono miei: non posso rispondere del loro modo di funzionare.</li>
+    <li><b>Le lingue</b> sono sei, ma le traduzioni sono fatte a mano: se una frase suona storta, segnalatemela e la correggo.</li>
+  </ul>
+
+  <h2>Se qualcosa non funziona</h2>
+  <p>Scrivete a <a href="mailto:danilodauria.site@gmail.com">danilodauria.site@gmail.com</a> dicendo la pagina e cosa non riuscite a fare (per esempio: «con il testo grande il pulsante esce dallo schermo»). Rispondo il prima possibile: se posso correggo il sito, altrimenti vi mando lo stesso contenuto in un modo che vi sia comodo — una telefonata, un file più semplice, una stampa.</p>
+
+  <p class="box">Questa dichiarazione è scritta da me, non da un'agenzia: descrive quello che il sito fa davvero, controlli compresi. Quando cambia qualcosa di importante, aggiorno la data qui sopra.</p>
+
+  <p class="piede">Danilo D'Auria · Tecnologia Gentile · <a href="./">danilodauria.github.io</a> · testi CC BY-NC-SA 4.0</p>
+</main>
+</html>
