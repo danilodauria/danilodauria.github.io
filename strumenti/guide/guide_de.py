@@ -3,7 +3,7 @@ UI = {"marchio": "Danilo D'Auria · Kostenlose Ratgeber", "sito": "← Website",
       "label": "Kostenloser Ratgeber · Stand November 2026", "torna": "← Zurück zur Website und zu den anderen Ratgebern",
       "firma": "Ratgeber von Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Text unter der Lizenz Creative Commons BY-NC-SA 4.0: Sie dürfen ihn frei drucken und teilen, nicht kommerziell und mit Nennung des Autors.",
-      "titolo": "Kostenlose Ratgeber von Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Kostenlose Ratgeber von Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0"}
+      "titolo": "Kostenlose Ratgeber von Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Kostenlose Ratgeber von Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Zum Inhalt springen"}
 GUIDE = [
  {"id": "backup", "titolo": "Die Datensicherung: Fotos und Dokumente in Sicherheit", "titolo_breve": "Datensicherung: Fotos und Dokumente retten",
   "breve": "Die 3-2-1-Regel und wie Sie die automatische Sicherung unter Windows, Mac, Linux und auf dem Telefon einschalten.",

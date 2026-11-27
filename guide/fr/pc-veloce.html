@@ -11,6 +11,56 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/pc-veloce.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/pc-veloce.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/pc-veloce.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Un ordinateur plus rapide, gratuitement, en un après-midi",
+ "description": "Programmes au démarrage, espace libre, navigateur, nettoyage et quand un SSD vaut la peine.",
+ "inLanguage": "fr",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "1. Moins de programmes au démarrage",
+   "text": "Windows : ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) › Applications de démarrage et désactivez ce qui ne sert pas dès l'allumage. Laissez l'antivirus actif. Mac : Réglages Système › Général › Ouverture."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "2. De l'espace libre sur le disque",
+   "text": "Laissez libre au moins 15 à 20 % du disque. Sous Windows : Paramètres › Système › Stockage › Recommandations de nettoyage. Videz le dossier Téléchargements et la corbeille, et désinstallez les programmes que vous n'utilisez pas."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "3. Un navigateur léger",
+   "text": "Peu d'onglets ouverts, retirez les extensions inutilisées. Un seul navigateur suffit."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "4. Mises à jour et vérification",
+   "text": "Mettez à jour le système et les pilotes et lancez une analyse avec Microsoft Defender, déjà inclus dans Windows. Méfiez-vous des « logiciels pour accélérer le PC » vantés en ligne : souvent ils ralentissent l'ordinateur, ou ce sont des arnaques."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "5. Poussière et chaleur",
+   "text": "La poussière dans les ventilateurs fait chauffer l'ordinateur, qui ralentit pour se protéger. Ordinateur éteint et débranché, soufflez de l'air comprimé par petits coups en maintenant le ventilateur immobile. Si la batterie d'un portable est gonflée, arrêtez de l'utiliser et faites-la remplacer : elle est dangereuse."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Quand cela ne suffit pas",
+   "text": "Disque mécanique : le remplacer par un SSD est le changement qui se sent le plus. 4 Go de mémoire ou moins : si possible, ajouter de la RAM coûte peu. Système trop lourd : un Linux léger redonne vie même aux ordinateurs de dix ou quinze ans."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +69,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +105,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Aller au contenu</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +137,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/pc-veloce.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/pc-veloce.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/pc-veloce.html" lang="fr" hreflang="fr" data-lingua aria-current="true">FR</a> <a href="../../guide/es/pc-veloce.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/pc-veloce.html" lang="de" hreflang="de" data-lingua>DE</a> <a href="../../guide/ro/pc-veloce.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Guide gratuit · mis à jour en novembre 2026</p>
   <h1>Un ordinateur plus rapide, gratuitement, en un après-midi</h1>

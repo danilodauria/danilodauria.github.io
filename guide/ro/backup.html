@@ -11,6 +11,56 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/backup.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/backup.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/backup.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Backupul: fotografii și documente în siguranță",
+ "description": "Regula 3-2-1 și cum activați copia automată pe Windows, Mac, Linux și telefon.",
+ "inLanguage": "ro",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Regula 3-2-1",
+   "text": "3 copii ale datelor: originalul și două copii. 2 suporturi diferite: de exemplu discul calculatorului și un disc extern. 1 copie în afara casei sau online: un serviciu cloud sau un disc ținut de o rudă."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Pe Windows",
+   "text": "Conectați un disc extern. În Panoul de control deschideți Istoric fișiere și apăsați Activare: Windows va copia singur documentele, imaginile, muzica și desktopul, în fiecare oră. Pe Windows 11 există și aplicația Backup Windows, care salvează folderele și setările în contul Microsoft (OneDrive, 5 GB gratuit)."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Pe Mac",
+   "text": "Conectați un disc extern și deschideți Configurări sistem › General › Time Machine › Adaugă disc de backup. Mac-ul face singur copii orare, zilnice și săptămânale."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Pe Linux",
+   "text": "Folosiți aplicația Copii de siguranță (Déjà Dup) sau instrumentul de backup al distribuției: alegeți folderele, discul extern și frecvența."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Pe telefon",
+   "text": "Android: activați backupul în Google Foto și în setările Google (15 GB gratuit, împărțiți cu Gmail și Drive). iPhone și iPad: Configurări › numele dumneavoastră › iCloud › Backup iCloud (5 GB gratuit) sau o copie pe calculator."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Trei obiceiuri care fac diferența",
+   "text": "Deconectați discul extern când copia s-a terminat: un virus nu-l poate atinge. Din când în când încercați să recuperați un fișier: un backup care nu se deschide nu folosește la nimic. Puneți o notificare lunară în calendar."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +69,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +105,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Sari la conținut</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +137,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Tipăriți sau salvați în PDF</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/backup.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/backup.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/backup.html" lang="fr" hreflang="fr" data-lingua>FR</a> <a href="../../guide/es/backup.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/backup.html" lang="de" hreflang="de" data-lingua>DE</a> <a href="../../guide/ro/backup.html" lang="ro" hreflang="ro" data-lingua aria-current="true">RO</a></p>
   <p class="label">Ghid gratuit · actualizat în noiembrie 2026</p>
   <h1>Backupul: fotografii și documente în siguranță</h1>

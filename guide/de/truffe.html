@@ -11,6 +11,44 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/truffe.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/truffe.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/truffe.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Online-Betrug: erkennen und richtig handeln",
+ "description": "Die Warnzeichen, die häufigsten Betrugsmaschen und was Sie sofort tun sollten, wenn Sie darauf hereingefallen sind.",
+ "inLanguage": "de",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Die Warnzeichen",
+   "text": "Zeitdruck: „innerhalb von 24 Stunden“, „Konto gesperrt“, „letzte Mahnung“. Fragen nach Codes: Passwörter, PIN, der per SMS erhaltene Code, Kartendaten. Links in SMS, E-Mails oder WhatsApp, die zu einer Seite führen, auf der Sie Ihre Daten eingeben sollen. Seltsamer Absender oder seltsame Website: Die Adresse ist nicht die offizielle, auch wenn das Logo echt aussieht. Ungewöhnliche Zahlungen: Aufladekarten, Echtzeitüberweisungen, Kryptowährungen, Geschenkkarten. Zu schöne Angebote: leichte Gewinne, Preise, Produkte zum halben Preis."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Die häufigsten Maschen",
+   "text": "Die falsche SMS der Bank oder der Post, die einen verdächtigen Zugriff meldet. Der falsche Paketdienst: ein Paket wartet, eine kleine Zahlung ist fällig. Der falsche Bankmitarbeiter, der anruft, manchmal mit gefälschter echter Nummer, und verlangt, das Geld auf ein „sicheres Konto“ zu überweisen. „Hallo Mama, ich habe eine neue Nummer“ auf WhatsApp, mit einer dringenden Bitte um Geld. Falsche Geldanlagen, beworben mit bekannten Gesichtern. Der falsche Techniker, der verlangt, ein Programm zur Fernsteuerung des Computers zu installieren."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Die goldenen Regeln",
+   "text": "Bank, Post und Polizei werden Sie nie nach Codes oder Passwörtern fragen oder auffordern, Geld zu überweisen. Im Zweifel auflegen und selbst die offizielle Nummer anrufen: die auf der Rückseite der Karte oder auf der Website, von Hand eingetippt. Installieren Sie keine Programme, weil ein Anrufer Sie darum bittet. Schalten Sie Benachrichtigungen für Kartenumsätze ein. Bevor Sie in Eile zahlen, sprechen Sie mit einer Vertrauensperson."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Wenn Sie hereingefallen sind",
+   "text": "Sperren Sie sofort Karte oder Konto über die offizielle Nummer der Bank. Ändern Sie Ihre Passwörter, zuerst das der E-Mail, und schalten Sie die Zwei-Faktor-Authentifizierung ein. Wenn Sie ein Fernsteuerungsprogramm installiert haben, schalten Sie den Computer aus und lassen Sie ihn prüfen. Erstatten Sie Anzeige bei der Polizei (in Italien bei der Polizia Postale, auch online unter commissariatodips.it). Bewahren Sie SMS, E-Mails und Belege auf: Sie dienen als Beweis."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +57,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +93,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Zum Inhalt springen</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +125,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Drucken oder als PDF speichern</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/truffe.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/truffe.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/truffe.html" lang="fr" hreflang="fr" data-lingua>FR</a> <a href="../../guide/es/truffe.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/truffe.html" lang="de" hreflang="de" data-lingua aria-current="true">DE</a> <a href="../../guide/ro/truffe.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Kostenloser Ratgeber · Stand November 2026</p>
   <h1>Online-Betrug: erkennen und richtig handeln</h1>

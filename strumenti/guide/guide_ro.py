@@ -3,7 +3,7 @@ UI = {"marchio": "Danilo D'Auria · Ghiduri gratuite", "sito": "← Site", "stam
       "label": "Ghid gratuit · actualizat în noiembrie 2026", "torna": "← Înapoi la site și la celelalte ghiduri",
       "firma": "Ghid de Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Text cu licență Creative Commons BY-NC-SA 4.0: îl puteți tipări și distribui liber, fără scop comercial, menționând autorul.",
-      "titolo": "Ghiduri gratuite de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Ghiduri gratuite de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0"}
+      "titolo": "Ghiduri gratuite de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Ghiduri gratuite de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Sari la conținut"}
 GUIDE = [
  {"id": "backup", "titolo": "Backupul: fotografii și documente în siguranță",
   "breve": "Regula 3-2-1 și cum activați copia automată pe Windows, Mac, Linux și telefon.",

@@ -3,7 +3,7 @@ UI = {"marchio": "Danilo D'Auria · Free guides", "sito": "← Website", "stampa
       "label": "Free guide · updated November 2026", "torna": "← Back to the website and the other guides",
       "firma": "Guide by Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Text licensed under Creative Commons BY-NC-SA 4.0: you may print and share it freely, not for profit, crediting the author.",
-      "titolo": "Free guides by Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Free guides by Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0"}
+      "titolo": "Free guides by Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Free guides by Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Skip to content"}
 GUIDE = [
  {"id": "backup", "titolo": "Backups: keep your photos and documents safe",
   "breve": "The 3-2-1 rule and how to turn on automatic backup on Windows, Mac, Linux and your phone.",

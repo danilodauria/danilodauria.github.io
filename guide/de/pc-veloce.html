@@ -11,6 +11,56 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/pc-veloce.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/pc-veloce.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/pc-veloce.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Ein schnellerer Computer, kostenlos, an einem Nachmittag",
+ "description": "Autostart-Programme, freier Speicher, Browser, Reinigung und wann sich eine SSD lohnt.",
+ "inLanguage": "de",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "1. Weniger Programme beim Start",
+   "text": "Windows: Öffnen Sie den Task-Manager (Strg + Umschalt + Esc) › Autostart-Apps und deaktivieren Sie, was nicht gleich beim Start nötig ist. Den Virenschutz lassen Sie aktiv. Mac: Systemeinstellungen › Allgemein › Anmeldeobjekte."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "2. Freier Speicher auf der Festplatte",
+   "text": "Lassen Sie mindestens 15–20 % der Festplatte frei. Unter Windows: Einstellungen › System › Speicher › Bereinigungsempfehlungen. Leeren Sie den Download-Ordner und den Papierkorb und deinstallieren Sie Programme, die Sie nicht nutzen."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "3. Ein leichter Browser",
+   "text": "Wenige offene Tabs, weg mit ungenutzten Erweiterungen. Ein Browser genügt."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "4. Updates und eine Prüfung",
+   "text": "Aktualisieren Sie System und Treiber und machen Sie einen Scan mit Microsoft Defender, der in Windows bereits enthalten ist. Misstrauen Sie „Programmen zum Beschleunigen des PCs“ aus der Werbung: Oft machen sie den Computer langsamer oder sind Betrug."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "5. Staub und Wärme",
+   "text": "Staub in den Lüftern lässt den Computer heiß werden, und er bremst sich zum Schutz selbst aus. Bei ausgeschaltetem, ausgestecktem Computer Druckluft in kurzen Stößen hineinblasen und dabei den Lüfter festhalten. Ist der Akku eines Laptops aufgebläht, benutzen Sie ihn nicht mehr und lassen Sie ihn tauschen: Er ist gefährlich."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Wenn es nicht reicht",
+   "text": "Mechanische Festplatte: Sie durch eine SSD zu ersetzen, ist die Änderung, die man am meisten spürt. 4 GB Arbeitsspeicher oder weniger: Wenn möglich, kostet mehr RAM wenig. Zu schweres System: Ein leichtes Linux erweckt sogar zehn oder fünfzehn Jahre alte Computer wieder zum Leben."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +69,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +105,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Zum Inhalt springen</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +137,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Drucken oder als PDF speichern</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/pc-veloce.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/pc-veloce.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/pc-veloce.html" lang="fr" hreflang="fr" data-lingua>FR</a> <a href="../../guide/es/pc-veloce.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/pc-veloce.html" lang="de" hreflang="de" data-lingua aria-current="true">DE</a> <a href="../../guide/ro/pc-veloce.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Kostenloser Ratgeber · Stand November 2026</p>
   <h1>Ein schnellerer Computer, kostenlos, an einem Nachmittag</h1>

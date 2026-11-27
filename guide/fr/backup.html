@@ -11,6 +11,56 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/backup.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/backup.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/backup.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "La sauvegarde : photos et documents en sécurité",
+ "description": "La règle du 3-2-1 et comment activer la sauvegarde automatique sur Windows, Mac, Linux et téléphone.",
+ "inLanguage": "fr",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "La règle du 3-2-1",
+   "text": "3 copies de vos données : l'original et deux copies. 2 supports différents : par exemple le disque de l'ordinateur et un disque externe. 1 copie hors de la maison ou en ligne : un service cloud, ou un disque gardé par un proche."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Sous Windows",
+   "text": "Branchez un disque externe. Dans le Panneau de configuration, ouvrez Historique des fichiers et appuyez sur Activer : Windows copiera tout seul documents, images, musique et bureau, toutes les heures. Windows 11 propose aussi l'application Sauvegarde Windows, qui enregistre dossiers et paramètres sur le compte Microsoft (OneDrive, 5 Go gratuits)."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Sur Mac",
+   "text": "Branchez un disque externe et ouvrez Réglages Système › Général › Time Machine › Ajouter un disque de sauvegarde. Le Mac fait tout seul des copies horaires, quotidiennes et hebdomadaires."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Sous Linux",
+   "text": "Utilisez l'application Sauvegardes (Déjà Dup) ou l'outil de sauvegarde de votre distribution : choisissez les dossiers à sauvegarder, le disque externe et la fréquence."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Sur le téléphone",
+   "text": "Android : activez la sauvegarde dans Google Photos et dans les paramètres Google (15 Go gratuits, partagés avec Gmail et Drive). iPhone et iPad : Réglages › votre nom › iCloud › Sauvegarde iCloud (5 Go gratuits), ou une copie sur l'ordinateur."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Trois habitudes qui font la différence",
+   "text": "Débranchez le disque externe quand la copie est terminée : un virus ne peut pas l'atteindre. De temps en temps, essayez de récupérer un fichier : une sauvegarde qui ne s'ouvre pas ne sert à rien. Mettez un rappel mensuel dans votre agenda."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +69,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +105,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Aller au contenu</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +137,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/backup.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/backup.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/backup.html" lang="fr" hreflang="fr" data-lingua aria-current="true">FR</a> <a href="../../guide/es/backup.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/backup.html" lang="de" hreflang="de" data-lingua>DE</a> <a href="../../guide/ro/backup.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Guide gratuit · mis à jour en novembre 2026</p>
   <h1>La sauvegarde : photos et documents en sécurité</h1>

@@ -3,7 +3,7 @@ UI = {"marchio": "Danilo D'Auria · Guides gratuits", "sito": "← Site", "stamp
       "label": "Guide gratuit · mis à jour en novembre 2026", "torna": "← Retour au site et aux autres guides",
       "firma": "Guide de Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Texte sous licence Creative Commons BY-NC-SA 4.0 : vous pouvez l'imprimer et le partager librement, sans but lucratif, en citant l'auteur.",
-      "titolo": "Guides gratuits de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guides gratuits de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0"}
+      "titolo": "Guides gratuits de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guides gratuits de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Aller au contenu"}
 GUIDE = [
  {"id": "backup", "titolo": "La sauvegarde : photos et documents en sécurité",
   "breve": "La règle du 3-2-1 et comment activer la sauvegarde automatique sur Windows, Mac, Linux et téléphone.",

@@ -1,7 +1,7 @@
 """Crea le guide gratuite (guide/*.html) dai testi qui sotto. Le versioni PDF le fa strumenti/pdf/guide-pdf.py.
 Per correggere una guida: modificate il testo qui e rilanciate  python3 strumenti/guide/crea-guide.py
 Autore: Danilo D'Auria · testi CC BY-NC-SA 4.0 · codice MIT."""
-import html, json, os
+import html, json, os, re
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
 OUT = os.path.join(REPO, "guide")
@@ -144,6 +144,8 @@ CSS = """
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -187,11 +189,32 @@ def corpo(blocchi):
             out.append("<p>%s</p>" % b)
     return "".join(out)
 
+TAG = re.compile(r"<[^>]+>")
+
+def spoglio(blocchi):
+    """Il testo dei paragrafi senza i tag: serve ai dati strutturati per Google."""
+    pezzi = []
+    for b in blocchi:
+        if isinstance(b, tuple) and b[0] == "lista":
+            pezzi += [TAG.sub("", x) for x in b[1]]
+        else:
+            pezzi.append(TAG.sub("", b))
+    return re.sub(r"\s+", " ", html.unescape(" ".join(pezzi))).strip()
+
+def dati_guida(g, lingua):
+    """HowTo per Google: i passi sono le sezioni della guida, con il loro testo."""
+    return {"@context": "https://schema.org", "@type": "HowTo", "name": html.unescape(g["titolo"]),
+            "description": html.unescape(g["breve"]), "inLanguage": lingua,
+            "author": {"@type": "Person", "name": "Danilo D'Auria", "url": "https://danilodauria.github.io/"},
+            "step": [{"@type": "HowToStep", "position": n + 1, "name": html.unescape(t), "text": spoglio(bl)}
+                     for n, (t, bl) in enumerate(g["sezioni"])]}
+
 UI_IT = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",
          "label": "Guida gratuita · aggiornata a " + AGGIORNATA, "torna": "← Torna al sito e alle altre guide",
          "firma": "Guida di Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
          "licenza": "Testo con licenza Creative Commons BY-NC-SA 4.0: potete stamparla e condividerla liberamente, senza scopo di lucro, citando l'autore.",
-         "titolo": "Guide gratuite di Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guide gratuite di Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0"}
+         "titolo": "Guide gratuite di Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guide gratuite di Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0",
+         "salta": "Salta al contenuto"}
 import importlib.util
 def carica(l):
     spec = importlib.util.spec_from_file_location("guide_" + l, os.path.join(QUI, "guide_%s.py" % l))
@@ -227,6 +250,7 @@ for l, (UI, elenco) in LINGUE.items():
         sez = "".join("<h2>%s</h2>%s" % (E(t), corpo(bl)) for t, bl in g["sezioni"])
         lingue = " ".join('<a href="%s%s" lang="%s" hreflang="%s" data-lingua%s>%s</a>' % (su, percorso(x, g["id"]), x, x, ' aria-current="true"' if x == l else "", NOMI[x]) for x in LINGUE)
         alt = "\n".join('<link rel="alternate" hreflang="%s" href="https://danilodauria.github.io/%s">' % (x, percorso(x, g["id"])) for x in LINGUE)
+        LD = json.dumps(dati_guida(g, l), ensure_ascii=False, indent=1).replace("</", "<\\/")
         pagina = f"""<!doctype html>
 <html lang="{l}">
 <meta charset="utf-8">
@@ -235,12 +259,14 @@ for l, (UI, elenco) in LINGUE.items():
 <meta name="description" content="{E(g['breve'])}">
 <link rel="canonical" href="https://danilodauria.github.io/{percorso(l, g['id'])}">
 {alt}
+<script type="application/ld+json">{LD}</script>
 <link rel="icon" href="{su}fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="{su}manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
 <link rel="stylesheet" href="{su}fonti/fonti.css">
 <style>{CSS}</style>
 <body>
+<a class="salta" href="#contenuto">{E(UI['salta'])}</a>
 <header class="barra">
   <a class="marchio" href="{su}">{FENICE}<span>{E(UI['marchio'])}</span></a>
   <div class="azioni">
@@ -248,7 +274,7 @@ for l, (UI, elenco) in LINGUE.items():
     <button type="button" class="pieno" onclick="window.print()">{E(UI['stampa'])}</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue">{lingue}</p>
   <p class="label">{E(UI['label'])}</p>
   <h1>{E(g['titolo'])}</h1>

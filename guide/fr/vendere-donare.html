@@ -11,6 +11,44 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/vendere-donare.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/vendere-donare.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/vendere-donare.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Avant de vendre, donner ou jeter un ordinateur ou un téléphone",
+ "description": "Copier les données, se déconnecter des comptes, tout effacer en sécurité et où l'apporter.",
+ "inLanguage": "fr",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "1. Copiez les données",
+   "text": "Faites une sauvegarde complète et vérifiez qu'elle s'ouvre (il y a un guide dédié). Sur WhatsApp, sauvegardez aussi les discussions."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "2. Déconnectez-vous des comptes",
+   "text": "Mac, iPhone et iPad : désactivez « Localiser » et déconnectez-vous du compte Apple. Sinon le verrouillage d'activation reste actif et le nouveau propriétaire ne peut pas l'utiliser. Android : supprimez le compte Google avant la réinitialisation, sinon le téléphone demandera votre mot de passe à celui qui le reçoit. Windows : déconnectez-vous du compte Microsoft et retirez l'appareil de la liste sur account.microsoft.com/devices. Retirez la carte SIM et la carte mémoire."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "3. Effacez tout en sécurité",
+   "text": "Windows 10 et 11 : Paramètres › Système › Récupération › Réinitialiser ce PC › Supprimer tout, et dans les paramètres supplémentaires activez le nettoyage du lecteur. Mac récents : Réglages Système › Général › Transférer ou réinitialiser › Effacer contenu et réglages. iPhone et iPad : Réglages › Général › Transférer ou réinitialiser › Effacer contenu et réglages. Android : Paramètres › Système › Options de réinitialisation › Effacer toutes les données (le chemin varie un peu selon la marque). Si le disque est cassé ou les données très sensibles, la solution sûre est de le détruire physiquement."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "4. Où l'apporter",
+   "text": "Donnez-le : écoles, associations et centres pour seniors peuvent l'utiliser encore des années. Je peux le régénérer avant. La déchetterie de votre commune : la reprise des déchets électroniques est gratuite. « Un pour un » : le magasin reprend gratuitement l'ancien appareil quand vous en achetez un équivalent. « Un pour zéro » : en Italie, les magasins d'électronique d'au moins 400 m² de surface de vente reprennent gratuitement les petits appareils de moins de 25 cm, comme les téléphones et les chargeurs, même sans achat. Jamais avec les ordures ménagères : il contient des matériaux précieux et des substances polluantes."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +57,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +93,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Aller au contenu</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +125,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/vendere-donare.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/vendere-donare.html" lang="en" hreflang="en" data-lingua>EN</a> <a href="../../guide/fr/vendere-donare.html" lang="fr" hreflang="fr" data-lingua aria-current="true">FR</a> <a href="../../guide/es/vendere-donare.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/vendere-donare.html" lang="de" hreflang="de" data-lingua>DE</a> <a href="../../guide/ro/vendere-donare.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Guide gratuit · mis à jour en novembre 2026</p>
   <h1>Avant de vendre, donner ou jeter un ordinateur ou un téléphone</h1>

@@ -11,6 +11,44 @@
 <link rel="alternate" hreflang="es" href="https://danilodauria.github.io/guide/es/truffe.html">
 <link rel="alternate" hreflang="de" href="https://danilodauria.github.io/guide/de/truffe.html">
 <link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/guide/ro/truffe.html">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Online scams: how to recognise them and what to do",
+ "description": "Warning signs, the most common scams and what to do straight away if you've fallen for one.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Danilo D'Auria",
+  "url": "https://danilodauria.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Warning signs",
+   "text": "Urgency: \"within 24 hours\", \"account blocked\", \"final notice\". Requests for codes: passwords, PINs, the code you received by text message, card details. Links in texts, emails or WhatsApp leading to a page where you enter your details. Strange sender or website: the address isn't the official one, even if the logo looks right. Unusual payments: top-ups, instant transfers, cryptocurrency, gift cards. Offers too good to be true: easy money, prizes, products at half price."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "The most common scams",
+   "text": "A fake text from the bank or the post office reporting a suspicious login. The fake courier: a parcel on hold and a small payment to make. A fake bank employee who calls, sometimes from the real number spoofed, and asks you to move your money to a \"safe account\". \"Hi Mum, I've changed my number\" on WhatsApp, with an urgent request for money. Fake investments advertised with famous faces. The fake technician who asks you to install a program to control the computer remotely."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "The golden rules",
+   "text": "Banks, the post office and the police will never ask you for codes, passwords or to move money. If in doubt, hang up and call the official number yourself: the one on the back of your card or on the website, typed by hand. Don't install programs because a caller asks you to. Turn on notifications for card transactions. Before paying in a hurry, talk to someone you trust."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "If you've fallen for it",
+   "text": "Block your card or account straight away by calling the bank's official number. Change your passwords, starting with your email, and turn on two-step verification. If you installed a remote-control program, turn the computer off and have it checked. Report it to the police (in Italy, the Polizia Postale, also online at commissariatodips.it). Keep texts, emails and receipts: they are evidence."
+  }
+ ]
+}</script>
 <link rel="icon" href="../../fenice.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#14232e">
@@ -19,6 +57,8 @@
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#a7b5c0; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
 * { box-sizing: border-box; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 9; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
 .barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .barra a.marchio { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; }
@@ -53,6 +93,7 @@ a { color: var(--brace); }
 }
 </style>
 <body>
+<a class="salta" href="#contenuto">Skip to content</a>
 <header class="barra">
   <a class="marchio" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="FeniceOS">
   <!-- Logo di FeniceOS: la fenice che rinasce davanti al sole dell'alba. © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 -->
@@ -84,7 +125,7 @@ a { color: var(--brace); }
     <button type="button" class="pieno" onclick="window.print()">Print or save as PDF</button>
   </div>
 </header>
-<main>
+<main id="contenuto" tabindex="-1">
   <p class="lingue"><a href="../../guide/truffe.html" lang="it" hreflang="it" data-lingua>IT</a> <a href="../../guide/en/truffe.html" lang="en" hreflang="en" data-lingua aria-current="true">EN</a> <a href="../../guide/fr/truffe.html" lang="fr" hreflang="fr" data-lingua>FR</a> <a href="../../guide/es/truffe.html" lang="es" hreflang="es" data-lingua>ES</a> <a href="../../guide/de/truffe.html" lang="de" hreflang="de" data-lingua>DE</a> <a href="../../guide/ro/truffe.html" lang="ro" hreflang="ro" data-lingua>RO</a></p>
   <p class="label">Free guide · updated November 2026</p>
   <h1>Online scams: how to recognise them and what to do</h1>
