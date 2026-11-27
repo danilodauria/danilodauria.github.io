@@ -138,6 +138,13 @@ if os.path.exists(f_trad):
     if tot:
         da_fare.append("Frasi del sito ancora da tradurre: " + ", ".join("%s %d" % (k.upper(), n) for k, n in sorted(tot.items())) +
                        ". Chiedete a Claude di completare le traduzioni (finché mancano, quelle frasi restano in italiano).")
+        # L'elenco, non solo il numero: così l'avviso dice quali frasi mancano e in quali lingue.
+        per_frase = {}
+        for lingua, frasi in sorted(mancanti.items()):
+            for frase in frasi:
+                per_frase.setdefault(frase, []).append(lingua.upper())
+        for frase, lingue in sorted(per_frase.items()):
+            da_fare.append("Da tradurre in %s: «%s»" % ("/".join(lingue), frase))
 
 # ---- accessibilità (la prepara strumenti/accessibilita/controlla.py con axe-core, se è stato eseguito prima)
 f_acc = os.path.join(REPO, "accessibilita.json")

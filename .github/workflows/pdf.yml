@@ -8,7 +8,7 @@ name: Aggiorna il PDF
 on:
   push:
     branches: [main]
-    paths-ignore: ["pdf/**", "progetti.json", "novita.json", "feed.xml", "index.html"]
+    paths-ignore: ["pdf/**", "progetti.json", "novita.json", "feed.xml", "index.html", "i18n/**"]
   workflow_run:
     workflows: ["Aggiorna i progetti"]
     types: [completed]

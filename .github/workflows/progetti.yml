@@ -12,7 +12,7 @@ on:
   workflow_dispatch:        # pulsante «Run workflow» nella scheda Actions
   push:
     branches: [main]
-    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, "vetrine/**"]
+    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, "vetrine/**", "i18n/**"]
 
 permissions:
   contents: write
