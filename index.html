@@ -2947,7 +2947,7 @@ footer a { color: var(--hero-ink2); }
         if (visti[k]) return;
         visti[k] = 1;
         testo = String(testo || "").replace(/\s+/g, " ").trim();
-        voci.push({ titolo: titolo, testo: piano(testo).slice(0, 4000), pezzo: testo.slice(0, 140), cerca: piano(titolo), vai: vai });
+        voci.push({ titolo: titolo, testo: piano(testo).slice(0, 4000), originale: testo.slice(0, 4000), pezzo: testo.slice(0, 140), cerca: piano(titolo), vai: vai });
       }
       var main = document.querySelector("main") || document.body;
       main.querySelectorAll("[id]").forEach(function (el) {
@@ -2970,8 +2970,10 @@ footer a { color: var(--hero-ink2); }
         if (!corpo) return;
         var voce = null;
         voci.forEach(function (v) { if (v.vai === href) voce = v; });
-        if (voce) voce.testo = (voce.testo + " " + piano(corpo)).slice(0, 4000);
-        else aggiungi(href, corpo, href);
+        if (voce) {
+          voce.testo = (voce.testo + " " + piano(corpo)).slice(0, 4000);
+          voce.originale = (voce.originale + " " + corpo).slice(0, 4000);
+        } else aggiungi(href, corpo, href);
       });
       caricaGuide();
     }
@@ -3006,6 +3008,22 @@ footer a { color: var(--hero-ink2); }
       b.appendChild(document.createTextNode(titolo.slice(i + ago.length)));
     }
 
+    /* Il pezzo sotto il titolo: il testo attorno alla parola cercata, non l'inizio della scheda.
+       Vale anche per il corpo delle guide, che si aggiunge a voce.testo e voce.originale. */
+    function estratto(v, q) {
+      var orig = v.originale || "",
+          parole = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
+      var pos = -1, lunga = 0;
+      parole.forEach(function (w) {
+        var p = v.testo.indexOf(w);
+        if (p !== -1 && (!lunga || w.length > lunga)) { pos = p; lunga = w.length; }
+      });
+      if (pos === -1) return (v.pezzo || "") + (v.pezzo && v.pezzo.length >= 140 ? "…" : "");
+      var inizio = Math.max(0, pos - 60), fine = Math.min(orig.length, pos + lunga + 80);
+      var pezzo = orig.slice(inizio, fine).trim();
+      return (inizio > 0 ? "…" : "") + pezzo + (fine < orig.length ? "…" : "");
+    }
+
     function mostra(lista, q) {
       esiti.textContent = ""; opzioni = []; attivo = -1;
       campo.removeAttribute("aria-activedescendant");
@@ -3019,9 +3037,10 @@ footer a { color: var(--hero-ink2); }
         var t = document.createElement("b");
         conEvidenza(t, r.v.titolo, q);
         b.appendChild(t);
-        if (r.v.pezzo && r.v.pezzo !== r.v.titolo) {
+        var pezzo = estratto(r.v, q);
+        if (pezzo && pezzo !== r.v.titolo) {
           var s = document.createElement("small");
-          s.textContent = r.v.pezzo + (r.v.pezzo.length >= 140 ? "…" : "");
+          s.textContent = pezzo;
           b.appendChild(s);
         }
         b.addEventListener("click", function () { vaiA(r.v); });
