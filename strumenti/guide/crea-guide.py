@@ -203,10 +203,10 @@ def spoglio(blocchi):
 
 def dati_guida(g, lingua):
     """HowTo per Google: i passi sono le sezioni della guida, con il loro testo."""
-    return {"@context": "https://schema.org", "@type": "HowTo", "name": html.unescape(g["titolo"]),
-            "description": html.unescape(g["breve"]), "inLanguage": lingua,
+    return {"@context": "https://schema.org", "@type": "HowTo", "name": g["titolo"],
+            "description": g["breve"], "inLanguage": lingua,
             "author": {"@type": "Person", "name": "Danilo D'Auria", "url": "https://danilodauria.github.io/"},
-            "step": [{"@type": "HowToStep", "position": n + 1, "name": html.unescape(t), "text": spoglio(bl)}
+            "step": [{"@type": "HowToStep", "position": n + 1, "name": t, "text": spoglio(bl)}
                      for n, (t, bl) in enumerate(g["sezioni"])]}
 
 UI_IT = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",

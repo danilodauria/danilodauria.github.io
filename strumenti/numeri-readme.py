@@ -63,35 +63,6 @@ def file_tracciati():
     return quante
 
 
-def copia_offline():
-    """Quante voci ha la lista BASE di sw.js e quanti byte sono davvero (una volta sola)."""
-    try:
-        with open(os.path.join(REPO, "sw.js"), encoding="utf-8") as f:
-            contenuto = f.read()
-    except OSError:
-        return 0, 0
-    blocco = re.search(r"var BASE = \[(.*?)\];", contenuto, re.S)
-    if not blocco:
-        return 0, 0
-    voci = re.findall(r'"([^"]*)"', blocco.group(1))
-    visti, totale = set(), 0
-    for voce in voci:
-        pulita = voce.split("?")[0].split("#")[0]
-        if pulita in ("", ".", "./", "index.html"):
-            percorso = os.path.join(REPO, "index.html")
-            chiave = "index.html"
-        elif pulita.endswith("/"):
-            percorso, chiave = os.path.join(REPO, pulita + "index.html"), pulita + "index.html"
-        else:
-            percorso, chiave = os.path.join(REPO, pulita), pulita
-        if chiave in visti:
-            continue
-        visti.add(chiave)
-        if os.path.isfile(percorso):
-            totale += os.path.getsize(percorso)
-    return len(visti), totale
-
-
 def kb(byte):
     if byte >= 1000000:
         return ("%.2f" % (byte / 1000000.0)).replace(".", ",") + " MB"
@@ -124,8 +95,8 @@ def numeri():
         peso = 0
     righe.append(("Peso di `index.html`", kb(peso)))
 
-    voci, byte = copia_offline()
-    righe.append(("Copia offline (`sw.js`)", "%d voci, %s" % (voci, kb(byte))))
+    # Il peso della copia offline lo misura `controlla-pagine.py`, dove serve davvero
+    # (il tetto): qui non si ripete lo stesso conteggio in due posti.
 
     righe.append(("Script in `strumenti/`", str(conta_file("strumenti", ".py"))))
     righe.append(("Robot di GitHub Actions", str(conta_file(".github/workflows", ".yml"))))

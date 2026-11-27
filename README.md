@@ -15,8 +15,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 5, in 6 lingue |
 | Frasi del sito | 1030, tradotte per lingua: 1030 · 1030 · 1030 · 1030 · 1030 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 313 KB |
-| Copia offline (`sw.js`) | 36 voci, 1,01 MB |
+| Peso di `index.html` | 314 KB |
 | Script in `strumenti/` | 25 |
 | Robot di GitHub Actions | 5 |
 | File nel repository | 176 |

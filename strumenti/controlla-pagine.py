@@ -375,7 +375,7 @@ def controlla_firme(radice):
                 continue
             percorso = os.path.join(cartella, nome)
             with open(percorso, encoding="utf-8", errors="replace") as f:
-                if FIRMA not in f.read(6000):
+                if FIRMA not in f.read():
                     senza.append(relativo(percorso, radice))
     robot = os.path.join(radice, ".github", "workflows")
     if os.path.isdir(robot):
@@ -440,8 +440,9 @@ def controlla(radice=None):
         problemi.append("File sopra il tetto di peso: %d" % len(pesanti))
         problemi += pesanti[:DETTAGLI_MAX]
     else:
-        info.append("Peso entro i limiti: pagine sotto %d KB, copia offline %d byte in %d voci (tetto %d)."
-                    % (PAGINA_MAX // 1000, byte_offline, voci_offline or 0, PRECACHE_MAX))
+        copia = (", copia offline %d byte in %d voci (tetto %d)" % (byte_offline, voci_offline, PRECACHE_MAX)
+                 if voci_offline else "")
+        info.append("Peso entro i limiti: ogni pagina sotto %d KB%s." % (PAGINA_MAX // 1000, copia))
 
     firma = controlla_firme(radice)
     if firma:
