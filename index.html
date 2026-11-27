@@ -954,9 +954,16 @@ footer a { color: var(--hero-ink2); }
 .avviso-rete { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; width: min(560px, calc(100% - 32px)); background: var(--foglio); color: var(--ink); border: 2px solid var(--fuoco); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .avviso-rete[hidden] { display: none; }
 .avviso-rete p { flex: 1 1 100%; margin: 0; }
+/* Primo tasto Tab: si salta al contenuto, senza attraversare tutto il menu. */
+.salta-contenuto { position: absolute; left: -9999px; top: 0; z-index: 999; padding: 10px 16px; background: var(--oro); color: var(--notte); font-weight: 700; border-radius: 0 0 12px 0; }
+.salta-contenuto:focus { left: 0; outline: 3px solid var(--notte); outline-offset: 2px; }
+.ricerca-vuoto .suggerimento { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); font: 700 .9rem inherit; font-family: inherit; cursor: pointer; }
+.ricerca-vuoto .suggerimento:hover, .ricerca-vuoto .suggerimento:focus-visible { border-color: var(--brace); }
 </style>
 
 <div hidden><svg aria-hidden="true"><symbol id="lente" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol></svg></div>
+
+<a class="salta-contenuto" href="#inizio">Salta al contenuto</a>
 
 <header class="barra">
   <div class="wrap">
@@ -1045,7 +1052,7 @@ footer a { color: var(--hero-ink2); }
   </div>
 </div>
 
-<main id="inizio">
+<main id="inizio" tabindex="-1">
 <div class="hero">
   <div class="wrap">
     <div>
@@ -1821,7 +1828,7 @@ footer a { color: var(--hero-ink2); }
 <footer>
   <div class="wrap">
     <span>© 2026 Danilo D'Auria · testi CC BY-NC-SA 4.0 · logo FeniceOS © Danilo D'Auria · Questo sito non usa cookie e non raccoglie dati personali: solo statistiche anonime delle visite con GoatCounter.</span>
-    <span><a href="https://github.com/danilodauria" target="_blank" rel="noopener">github.com/danilodauria</a></span>
+    <span><a href="accessibilita.html">Dichiarazione di accessibilità</a> · <a href="https://github.com/danilodauria" target="_blank" rel="noopener">github.com/danilodauria</a></span>
   </div>
 </footer>
 
@@ -3024,12 +3031,72 @@ footer a { color: var(--hero-ink2); }
       return (inizio > 0 ? "…" : "") + pezzo + (fine < orig.length ? "…" : "");
     }
 
+    /* Quando non si trova niente: le voci più vicine alla parola scritta, invece del solo
+       «Nessun risultato». Si confrontano parole intere a una o due lettere di distanza
+       («bitwardn» trova «Bitwarden»), non lettere sparse: «zzzqqq» non trova niente. */
+    function distanza(a, b) {
+      var prec = [], cur, i, j;
+      for (j = 0; j <= b.length; j++) prec[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        cur = [i];
+        for (j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prec[j] + 1, cur[j - 1] + 1, prec[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        }
+        prec = cur;
+      }
+      return prec[b.length];
+    }
+
+    function vicina(parola, parole) {
+      var tetto = parola.length > 5 ? 2 : 1;
+      for (var i = 0; i < parole.length; i++) {
+        var p = parole[i];
+        if (!p) continue;
+        if (p === parola) return true;
+        if (Math.abs(p.length - parola.length) <= tetto && distanza(parola, p) <= tetto) return true;
+      }
+      return false;
+    }
+
+    function simili(q) {
+      var parole = piano(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }), out = [];
+      if (!parole.length) return out;
+      voci.forEach(function (v) {
+        if (!v.parole) v.parole = v.testo.split(/[^a-z0-9]+/).filter(Boolean);
+        if (!v.titoloParole) v.titoloParole = v.cerca.split(/[^a-z0-9]+/).filter(Boolean);
+        var punti = 0, nelTitolo = false;
+        parole.forEach(function (w) {
+          if (vicina(w, v.titoloParole)) { punti += 30; nelTitolo = true; }
+          else if (vicina(w, v.parole)) punti += 6;
+        });
+        if (punti >= 6) out.push({ v: v, punti: punti, titolo: nelTitolo ? 1 : 0 });
+      });
+      out.sort(function (a, b) { return (b.titolo - a.titolo) || (b.punti - a.punti); });
+      return out.slice(0, 3);
+    }
+
     function mostra(lista, q) {
       esiti.textContent = ""; opzioni = []; attivo = -1;
       campo.removeAttribute("aria-activedescendant");
       if (lista === null) { esiti.hidden = true; aiuto.hidden = false; vuoto.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
-      aiuto.hidden = true; esiti.hidden = false; vuoto.hidden = lista.length > 0;
+      aiuto.hidden = true;
       campo.setAttribute("aria-expanded", "true");
+      vuoto.textContent = "";
+      if (!lista.length) {
+        var proposte = simili(q);
+        esiti.hidden = true; vuoto.hidden = false;
+        if (!proposte.length) { vuoto.textContent = "Nessun risultato. Provate con un'altra parola."; return; }
+        vuoto.appendChild(document.createTextNode("Forse cercavi: "));
+        proposte.forEach(function (r) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "suggerimento";
+          b.textContent = r.v.titolo;
+          b.addEventListener("click", function () { vaiA(r.v); });
+          vuoto.appendChild(b);
+        });
+        return;
+      }
+      esiti.hidden = false; vuoto.hidden = true;
       lista.forEach(function (r, i) {
         var b = document.createElement("button");
         b.type = "button"; b.id = "ricerca-esito-" + i;

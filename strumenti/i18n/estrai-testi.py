@@ -25,6 +25,7 @@ EXTRA = [
  "State usando un telefono o un tablet: fate il test dal computer da controllare, oppure rispondete a memoria.",
  "Per {n0} o più computer vi faccio un prezzo dedicato: chiedetemelo.", "Aggiornato in tempo reale da GitHub.", "Elenco dei progetti al {d0}.", "Per il Turbo Mac il ricambio dipende dal modello e lo concordiamo prima.",
  "{n0} anno", "{n0} anni", "Controllo la connessione…",
+ "Forse cercavi:",   # compare solo quando la ricerca non trova niente
 ]
 
 with sync_playwright() as p:
