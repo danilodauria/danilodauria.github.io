@@ -1,3 +1,4 @@
+# Autore: Danilo D'Auria · licenza MIT.
 # Come si ferma: scheda Actions › «Controllo settimanale» › menu «…» › Disable workflow (Enable lo riaccende).
 # Dal file: commentare il blocco `on:` qui sotto. Un'esecuzione già partita va avanti: si annulla con «Cancel run».
 
@@ -35,16 +36,18 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
           timeout 420 python strumenti/i18n/estrai-testi.py http://127.0.0.1:8765/ || echo "Estrazione delle frasi non riuscita"
-      - name: Salva le frasi nuove
+      - name: Numeri del README
+        run: python3 strumenti/numeri-readme.py
+      - name: Salva le frasi nuove e i numeri
         if: ${{ vars.PACCHETTO_IN_ARRIVO != '1' }}
         run: |
-          if git diff --quiet -- i18n/it.json i18n/mancanti.json && [ -z "$(git status --porcelain -- i18n/it.json i18n/mancanti.json)" ]; then
-            echo "Nessuna frase nuova."
+          if git diff --quiet -- i18n/it.json i18n/mancanti.json README.md && [ -z "$(git status --porcelain -- i18n/it.json i18n/mancanti.json README.md)" ]; then
+            echo "Nessuna frase nuova e numeri già giusti."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add i18n/it.json i18n/mancanti.json
-            git commit -m "Frasi del sito aggiornate in automatico"
+            git add i18n/it.json i18n/mancanti.json README.md
+            git commit -m "Frasi e numeri del sito aggiornati in automatico"
             for prova in 1 2 3; do
               git pull --rebase origin main && git push && exit 0
               sleep 10

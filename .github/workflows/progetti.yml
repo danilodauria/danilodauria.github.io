@@ -1,3 +1,4 @@
+# Autore: Danilo D'Auria · licenza MIT.
 # Come si ferma: scheda Actions › «Aggiorna i progetti» › menu «…» › Disable workflow (Enable lo riaccende).
 # Dal file: commentare il blocco `on:` qui sotto. Un'esecuzione già partita va avanti: si annulla con «Cancel run».
 
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:        # pulsante «Run workflow» nella scheda Actions
   push:
     branches: [main]
-    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, "vetrine/**", "i18n/**"]
+    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, README.md, "vetrine/**", "i18n/**"]
 
 permissions:
   contents: write

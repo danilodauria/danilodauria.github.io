@@ -1,3 +1,4 @@
+# Autore: Danilo D'Auria · licenza MIT.
 # Come si ferma: scheda Actions › «Aggiorna il PDF» › menu «…» › Disable workflow (Enable lo riaccende).
 # Dal file: commentare il blocco `on:` qui sotto. Un'esecuzione già partita va avanti: si annulla con «Cancel run».
 
@@ -8,7 +9,7 @@ name: Aggiorna il PDF
 on:
   push:
     branches: [main]
-    paths-ignore: ["pdf/**", "progetti.json", "novita.json", "feed.xml", "index.html", "i18n/**"]
+    paths-ignore: ["pdf/**", "progetti.json", "novita.json", "feed.xml", "index.html", "README.md", "i18n/**"]
   workflow_run:
     workflows: ["Aggiorna i progetti"]
     types: [completed]

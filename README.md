@@ -4,9 +4,29 @@ Sito di presentazione di **Danilo D'Auria** — Tecnologia Gentile.
 
 La pagina è una sola, `index.html`, e qui dentro c'è tutto quello che le serve: caratteri, traduzioni, dati, PDF. La tabella dice a cosa serve ogni file, così si trova subito quello da toccare.
 
+## I numeri di oggi
+
+Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo settimanale li riallinea: questa tabella non invecchia da sola. Un giro a vuoto non cambia niente.
+
+<!--NUMERI-->
+| Cosa | Quanti |
+|---|---|
+| Pagine HTML | 36 |
+| Guide gratuite | 5, in 6 lingue |
+| Frasi del sito | 1030, tradotte per lingua: 1030 · 1030 · 1030 · 1030 · 1030 |
+| Progetti pubblici | 8 |
+| Peso di `index.html` | 312 KB |
+| Copia offline (`sw.js`) | 36 voci, 1,01 MB |
+| Script in `strumenti/` | 25 |
+| Robot di GitHub Actions | 5 |
+| File nel repository | 173 |
+<!--/NUMERI-->
+
 | File | Cosa contiene |
 |---|---|
 | `index.html` | La pagina completa (progetti, libro, servizi, Green-Tech, adesioni dei partner, bandi, domande frequenti, contatti) e la ricerca nel sito (pulsante nella barra, oppure Ctrl K): guarda sezioni, PDF e il testo dentro le guide (che scarica alla prima apertura, nella lingua scelta) |
+| `404.html` | La pagina che GitHub Pages mostra quando un indirizzo non esiste: spiega cos'è successo e riporta a casa, alle guide o all'email. Non compare nel sitemap e chiede ai motori di non elencarla |
+| `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema. È collegata dal piede della pagina iniziale ed è nel sitemap |
 | `bandi.json` | L'elenco dei bandi: la pagina lo rilegge a ogni apertura (LED verde) |
 | `offerte.json` | Calendario delle offerte e prodotti da confrontare: le date ricorrenti (Black Friday, saldi, Prime Day…) si ricalcolano da sole ogni anno |
 | `fenice.svg` | Il logo della fenice, usato anche come icona della scheda |
@@ -14,8 +34,9 @@ La pagina è una sola, `index.html`, e qui dentro c'è tutto quello che le serve
 | `progetti.json` | I progetti e le loro versioni: lo aggiorna da solo ogni ora GitHub Actions (vale la versione più alta tra Release, etichette e package.json); in più la pagina, quando c'è linea, guarda subito su GitHub se è uscita una versione più nuova |
 | `strumenti/aggiorna-progetti.py` | Lo script che legge i repository di danilodauria su GitHub. Prima di scrivere controlla che ogni progetto compaia una volta sola: il quiz vecchio non deve tornare |
 | `strumenti/versioni-schede.py` | Riallinea a `progetti.json` le versioni scritte dentro `index.html`: il badge di ogni scheda e la copia di riserva dell'elenco (`PROGETTI_SALVATI`), che si vede subito e anche senza rete. Lo lancia il robot dopo `aggiorna-progetti.py`, così non restano versioni vecchie |
+| `strumenti/numeri-readme.py` | Rilegge il repository e riscrive la tabella «I numeri di oggi» qui sotto (pagine, guide, frasi per lingua, progetti, pesi, file): lo lancia il controllo settimanale, e se non è cambiato niente non tocca il file |
 | `strumenti/versione-offline.py` | Calcola da sé la `VERSIONE` di `sw.js` dall'elenco dei file da tenere per l'offline: è l'impronta dell'elenco, quindi cambia quando cambia l'elenco e solo allora. Prima andava alzata a mano e ci si dimenticava. Lo lancia il robot subito dopo `versioni-schede.py` |
-| `strumenti/controlla-pagine.py` | Controlla link e file locali, file JSON, lunghezza dei titoli, caratteri presi da Google (devono restare in `fonti/`) e indirizzi del sitemap: a mano (`python3 strumenti/controlla-pagine.py`), dal robot settimanale, oppure sulle pagine davvero online con `--pubblicato`, che apre sitemap, pagine, fogli di stile e caratteri del sito e segnala quello che non risponde 200 |
+| `strumenti/controlla-pagine.py` | Controlla link e file locali, file JSON, lunghezza dei titoli, caratteri presi da Google (devono restare in `fonti/`) e indirizzi del sitemap: a mano (`python3 strumenti/controlla-pagine.py`), dal robot settimanale, oppure sulle pagine davvero online con `--pubblicato`, che apre sitemap, pagine, fogli di stile e caratteri del sito e segnala quello che non risponde 200. Tiene anche il **tetto al peso** (ogni pagina sotto 400 KB, la copia offline sotto 2 MB: se qualcuno rimette immagini dentro la pagina, il controllo diventa rosso) e verifica che ogni script di `strumenti/` e ogni robot porti la **firma dell'autore** |
 | `strumenti/sicurezza.py` | Il controllo di sicurezza: segreti finiti per sbaglio nel repository, permessi dei robot, azioni di GitHub fissate a un'impronta, indirizzi che da un file dati potrebbero diventare comandi, versione del lettore PDF, lista offline del service worker, file privati che GitHub Pages servirebbe lo stesso. Con `--pubblicato` guarda anche il sito vero; esce rosso se c'è qualcosa da sistemare |
 | `.github/workflows/progetti.yml` | L'aggiornamento automatico (ogni ora, e con il pulsante «Run workflow» nella scheda Actions) |
 | `pdf/leggi.html` | Il lettore dei PDF per i telefoni: si apre in una nuova scheda (usa PDF.js 4.10.38, licenza Apache 2.0, in `pdf/pdfjs/`; la versione sta in `pdf/pdfjs/versione.txt`). Dopo un caricamento riuscito salva il documento nella copia locale del service worker, così senza rete mostra le pagine invece dell'avviso |
@@ -49,17 +70,17 @@ Tre robot di GitHub Actions si occupano del sito da soli. Ognuno scrive **solo i
 |---|---|---|---|
 | **Aggiorna i progetti** (`.github/workflows/progetti.yml`) | ogni ora (al minuto 17), con il pulsante «Run workflow» della scheda Actions, e a ogni modifica del sito su `main` | legge i repository pubblici di danilodauria e le versioni, aggiorna le Novità e il feed, riallinea le versioni dentro `index.html` (badge delle schede e copia di riserva `PROGETTI_SALVATI`) | `progetti.json`, `novita.json`, `feed.xml`, `index.html`, la `VERSIONE` in `sw.js` — e solo se qualcosa è davvero cambiato |
 | **Aggiorna il PDF** (`.github/workflows/pdf.yml`) | dopo ogni modifica del sito su `main`, dopo ogni esecuzione del robot dei progetti, e ogni giorno alle 05:47 UTC | rifà profilo, guide, volantino e biglietti da visita con i caratteri di `fonti/`, poi conta le pagine dei documenti | `pdf/` — e solo se i contenuti sono cambiati; il pulsante manuale ha l'opzione per rifare tutto comunque |
-| **Controllo settimanale** (`.github/workflows/controllo.yml`) | ogni lunedì alle 06:23 UTC, oppure a mano | cerca le frasi ancora da tradurre, controlla l'accessibilità con axe-core, poi link e file locali, bandi in scadenza, prezzi da rivedere e il sito davvero online | `i18n/it.json` e `i18n/mancanti.json` quando cambiano; scrive nella scheda «Issues» con l'elenco delle frasi da tradurre |
+| **Controllo settimanale** (`.github/workflows/controllo.yml`) | ogni lunedì alle 06:23 UTC, oppure a mano | cerca le frasi ancora da tradurre, controlla l'accessibilità con axe-core, poi link e file locali, bandi in scadenza, prezzi da rivedere e il sito davvero online | `i18n/it.json`, `i18n/mancanti.json` e i numeri del `README.md` quando cambiano; scrive nella scheda «Issues» con l'elenco delle frasi da tradurre |
 
 C'è anche un quarto controllo, che non scrive niente e per questo non sta nella tabella dei tre robot: `.github/workflows/sicurezza.yml` esegue `strumenti/sicurezza.py` a ogni push che tocca la pagina, le schede, i JSON, il service worker o i robot, e ogni lunedì alle 06:13 UTC. Cerca segreti finiti per sbaglio, permessi troppo larghi, azioni di GitHub fissate a un'etichetta invece che a un'impronta del commit, indirizzi che da un file dati potrebbero diventare `javascript:`, il lettore PDF da aggiornare, la lista offline del service worker (sw.js) e file privati che GitHub Pages servirebbe lo stesso. Se trova qualcosa l'esecuzione diventa rossa e GitHub manda un'email; a mano si lancia con `python3 strumenti/sicurezza.py --pubblicato`.
 
 Come si tengono separati: il robot dei progetti non riparte quando cambiano i suoi quattro file, e quello dei PDF non riparte quando cambia `pdf/` o quando cambia solo una versione in `index.html`. Per questo un commit di un robot non ne risveglia un altro.
 
-**Cosa scrivono e cosa non toccano.** Il robot dei progetti scrive solo `progetti.json`, `novita.json`, `feed.xml`, i numeri di versione dentro `index.html` e la `VERSIONE` dentro `sw.js`; quello dei PDF scrive solo `pdf/`; il controllo settimanale scrive solo `i18n/it.json` e `i18n/mancanti.json` quando cambiano, e apre un avviso nella scheda Issues — e i tre che scrivono lo fanno solo quando il contenuto è davvero cambiato. Non toccano mai testi, grafici, guide, `fonti/` né il resto dei file: se qualcosa non torna si fermano rossi, non correggono da soli.
+**Cosa scrivono e cosa non toccano.** Il robot dei progetti scrive solo `progetti.json`, `novita.json`, `feed.xml`, i numeri di versione dentro `index.html` e la `VERSIONE` dentro `sw.js`; quello dei PDF scrive solo `pdf/`; il controllo settimanale scrive solo `i18n/it.json`, `i18n/mancanti.json` e `README.md` (la tabella dei numeri) quando cambiano, e apre un avviso nella scheda Issues — e i tre che scrivono lo fanno solo quando il contenuto è davvero cambiato. Non toccano mai testi, grafici, guide, `fonti/` né il resto dei file: se qualcosa non torna si fermano rossi, non correggono da soli.
 
 **Il quiz una volta sola.** «Il Grande Quiz dell'Informatica» esiste in due repository: quello buono (`grande-quiz`) e una copia vecchia (`Quiz-Interattivo-Terminale-Fenice-OS`), che è lo stesso programma. La copia sta nell'elenco `ESCLUSI` dentro `strumenti/aggiorna-progetti.py`, e prima di scrivere `progetti.json` il robot controlla cinque cose: che nessun nome escluso sia ricomparso, che i quiz elencati siano uno solo, e che due progetti non portino allo stesso indirizzo, non abbiano lo stesso titolo e non abbiano la stessa descrizione (spazi e maiuscole non contano, e i campi vuoti sono esclusi dal confronto). Se una di queste non torna non scrive niente e l'esecuzione diventa rossa nella scheda Actions: il doppione si vede subito, invece di finire online.
 
-**Chi può spostare `main`.** Tutti e tre i robot scrivono sul ramo: «Aggiorna i progetti» (commit su `progetti.json`, `novita.json`, `feed.xml`, `index.html`, `vetrine/` e `sw.js`), «Aggiorna il PDF» (commit su `pdf/`) e «Controllo settimanale» (commit su `i18n/it.json` e `i18n/mancanti.json`, solo quando le frasi cambiano). I tre che scrivono riprovano tre volte, con `git pull --rebase` fra un tentativo e l'altro, quindi il peggio che può capitare al tuo push è di essere rifiutato con `fetch first`: non si perde niente, si riprova. Se mentre spedisci un pacchetto non vuoi che pubblichino, metti la variabile `PACCHETTO_IN_ARRIVO` a `1` (Settings › Secrets and variables › Actions › Variables) prima del push e riportala a `0` appena hai finito: i robot lavorano lo stesso, ma saltano il passo che salva, e nel log compare un avviso che lo dice. Non dimenticare lo `0`: finché è a `1` il sito non si aggiorna da solo.
+**Chi può spostare `main`.** Tutti e tre i robot scrivono sul ramo: «Aggiorna i progetti» (commit su `progetti.json`, `novita.json`, `feed.xml`, `index.html`, `vetrine/` e `sw.js`), «Aggiorna il PDF» (commit su `pdf/`) e «Controllo settimanale» (commit su `i18n/it.json`, `i18n/mancanti.json` e `README.md`, solo quando cambiano). I tre che scrivono riprovano tre volte, con `git pull --rebase` fra un tentativo e l'altro, quindi il peggio che può capitare al tuo push è di essere rifiutato con `fetch first`: non si perde niente, si riprova. Se mentre spedisci un pacchetto non vuoi che pubblichino, metti la variabile `PACCHETTO_IN_ARRIVO` a `1` (Settings › Secrets and variables › Actions › Variables) prima del push e riportala a `0` appena hai finito: i robot lavorano lo stesso, ma saltano il passo che salva, e nel log compare un avviso che lo dice. Non dimenticare lo `0`: finché è a `1` il sito non si aggiorna da solo.
 
 Il controllo settimanale non tocca il repository: se trova qualcosa apre un avviso nella scheda Issues con l'etichetta `controllo` (e GitHub manda un'email), lo aggiorna alla settimana dopo, e lo chiude da solo quando è tutto a posto. Il sito online lo guarda con qualche minuto di pazienza, riprovando, per non scambiare per guasto un ritardo di GitHub Pages; il resoconto comincia con una riga che dice a colpo d'occhio se il sito online è allineato a quello preparato qui.
 
@@ -69,7 +90,7 @@ Le ore sono UTC: in inverno in Italia sono un'ora più tardi (06:17, 06:47, 07:2
 
 A volte il lavoro viene preparato in un ambiente che non ha il token di GitHub: i commit restano lì e non possono uscire. In quel caso si porta tutto online con un **pacchetto** (`git bundle`), un file unico che contiene solo i commit nuovi.
 
-1. Scarica il pacchetto `aggiornamenti.bundle` dal pannello della chat e mettilo dove ti è comodo.
+1. Scarica il pacchetto `aggiornamenti.bundle` dal pannello della chat e mettilo dove ti è comodo. Accanto trovi la **copia di riserva** dell'ultima versione funzionante, con data e versione nel nome: `backup-sito-AAAA-MM-GG-vN.zip` (N = numero di commit dal punto di partenza). Il `.zip` serve a ripartire da lì se qualcosa va storto; il `.bundle` è quello che porta online i commit nuovi.
 2. Nella copia del repository sul tuo computer, con il **percorso assoluto** del pacchetto:
 
    ```bash

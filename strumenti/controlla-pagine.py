@@ -31,6 +31,11 @@ import xml.etree.ElementTree as ET
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITO = "https://danilodauria.github.io"
 TITOLO_MAX = 70          # oltre questa lunghezza Google taglia il titolo nei risultati
+# Tetto al peso: una pagina che porta dentro immagini o dati in base64 lievita in fretta,
+# e chi ha un telefono lento o una linea debole la aspetta. Meglio accorgersene qui.
+PAGINA_MAX = 400000      # byte di una pagina HTML
+PRECACHE_MAX = 2000000   # byte della copia offline (lista BASE di sw.js)
+FIRMA = "Danilo D'Auria"  # ogni script e ogni robot porta il nome dell'autore
 SALTA = {".git", "node_modules"}
 SCHEMI = ("#", "//", "http://", "https://", "mailto:", "tel:", "sms:", "data:", "javascript:", "blob:")
 DETTAGLI_MAX = 10        # quanti esempi elencare per ogni tipo di problema
@@ -319,6 +324,71 @@ def controlla_pubblicato(indirizzo=None):
     return problemi, attenzione, info
 
 
+def byte_della_copia_offline(radice):
+    """Quanti byte pesa la lista BASE di sw.js, contando una volta sola i file ripetuti."""
+    percorso_sw = os.path.join(radice, "sw.js")
+    if not os.path.isfile(percorso_sw):
+        return None, 0
+    with open(percorso_sw, encoding="utf-8", errors="replace") as f:
+        contenuto = f.read()
+    blocco = re.search(r"var BASE = \[(.*?)\];", contenuto, re.S)
+    if not blocco:
+        return None, 0
+    visti, totale = set(), 0
+    for voce in re.findall(r'"([^"]*)"', blocco.group(1)):
+        pulita = voce.split("?")[0].split("#")[0]
+        if pulita in ("", ".", "./", "index.html"):
+            file_locale, chiave = os.path.join(radice, "index.html"), "index.html"
+        elif pulita.endswith("/"):
+            file_locale, chiave = os.path.join(radice, pulita + "index.html"), pulita + "index.html"
+        else:
+            file_locale, chiave = os.path.join(radice, pulita), pulita
+        if chiave in visti:
+            continue
+        visti.add(chiave)
+        if os.path.isfile(file_locale):
+            totale += os.path.getsize(file_locale)
+    return len(visti), totale
+
+
+def controlla_peso(radice, pagine):
+    """Pagine e copia offline oltre il tetto."""
+    pesanti = []
+    for pagina in pagine:
+        peso = os.path.getsize(pagina)
+        if peso > PAGINA_MAX:
+            pesanti.append("%s: %d byte (tetto %d)" % (relativo(pagina, radice), peso, PAGINA_MAX))
+    voci, byte = byte_della_copia_offline(radice)
+    if voci is not None and byte > PRECACHE_MAX:
+        pesanti.append("copia offline: %d byte in %d voci (tetto %d)" % (byte, voci, PRECACHE_MAX))
+    return pesanti, voci, byte
+
+
+def controlla_firme(radice):
+    """Ogni script in strumenti/ e ogni robot porta il nome dell'autore: è la firma del lavoro."""
+    senza = []
+    base = os.path.join(radice, "strumenti")
+    for cartella, sottocartelle, nomi in os.walk(base):
+        sottocartelle[:] = [s for s in sottocartelle if s not in SALTA]
+        for nome in sorted(nomi):
+            if not nome.endswith(".py"):
+                continue
+            percorso = os.path.join(cartella, nome)
+            with open(percorso, encoding="utf-8", errors="replace") as f:
+                if FIRMA not in f.read(6000):
+                    senza.append(relativo(percorso, radice))
+    robot = os.path.join(radice, ".github", "workflows")
+    if os.path.isdir(robot):
+        for nome in sorted(os.listdir(robot)):
+            if not nome.endswith((".yml", ".yaml")):
+                continue
+            percorso = os.path.join(robot, nome)
+            with open(percorso, encoding="utf-8", errors="replace") as f:
+                if FIRMA not in f.read():
+                    senza.append(relativo(percorso, radice))
+    return senza
+
+
 def controlla(radice=None):
     """Controlla tutto e restituisce tre elenchi di righe pronte: (problemi, attenzione, info)."""
     radice = os.path.abspath(radice or RADICE)
@@ -364,6 +434,21 @@ def controlla(radice=None):
         attenzione += lunghi[:DETTAGLI_MAX]
     else:
         info.append("Titoli entro %d caratteri: tutti." % TITOLO_MAX)
+
+    pesanti, voci_offline, byte_offline = controlla_peso(radice, pagine)
+    if pesanti:
+        problemi.append("File sopra il tetto di peso: %d" % len(pesanti))
+        problemi += pesanti[:DETTAGLI_MAX]
+    else:
+        info.append("Peso entro i limiti: pagine sotto %d KB, copia offline %d byte in %d voci (tetto %d)."
+                    % (PAGINA_MAX // 1000, byte_offline, voci_offline or 0, PRECACHE_MAX))
+
+    firma = controlla_firme(radice)
+    if firma:
+        problemi.append("File senza la firma dell'autore (%s): %d" % (FIRMA, len(firma)))
+        problemi += firma[:DETTAGLI_MAX]
+    else:
+        info.append("Firma dell'autore: presente in tutti gli script e in tutti i robot.")
 
     info.insert(0, "Pagine controllate: %d." % len(pagine))
     return problemi, attenzione, info

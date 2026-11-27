@@ -1,3 +1,4 @@
+# Autore: Danilo D'Auria · licenza MIT.
 # Come si ferma: scheda Actions › «Controllo di sicurezza» › menu «…» › Disable workflow (Enable lo riaccende).
 # Dal file: commentare il blocco `on:` qui sotto. Un'esecuzione già partita va avanti: si annulla con «Cancel run».
 
