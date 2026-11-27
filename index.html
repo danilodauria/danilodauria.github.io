@@ -870,6 +870,10 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .mat .mat-link { margin-top: 8px; font-weight: 700; }
 .kit-link { margin-top: 10px; font-weight: 700; }
 .prenota { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+/* Prenotazione online: compare solo se in prenota.json c'è un indirizzo (link_prenotazione). */
+.pren-online { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--linea); border-radius: 14px; background: var(--foglio); }
+.pren-online[hidden] { display: none; }
+.pren-online .calc-nota { margin: 0; max-width: 46ch; }
 .pren-campi { display: grid; gap: 16px; background: var(--foglio); border: 1px solid var(--linea); border-radius: var(--r); padding: 20px; }
 .pren-campi label { display: grid; gap: 5px; font-size: .86rem; color: var(--ink2); font-weight: 700; }
 .pren-campi select, .pren-campi input, .pren-campi textarea { font: 1rem var(--f-body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--linea); border-radius: 9px; padding: 9px 10px; width: 100%; min-width: 0; }
@@ -1776,6 +1780,10 @@ footer a { color: var(--hero-ink2); }
       <p class="label">Prenotazione</p>
       <h2>Prenotate il check-up gratuito.</h2>
       <p class="lead">Scegliete i giorni e la fascia oraria che preferite: vi rispondo per confermare. Il check-up è gratuito e senza impegno.</p>
+      <div class="pren-online" id="pr-online" hidden>
+        <a class="btn pieno" id="pr-online-link" href="#" target="_blank" rel="noopener">Scegliete giorno e ora</a>
+        <span class="calc-nota">Il calendario si apre in una nuova scheda, sul sito del servizio di prenotazione: i dati che scrivete lì sono trattati secondo la sua informativa.</span>
+      </div>
     </div>
     <div class="prenota">
       <div class="pren-campi">
@@ -2748,6 +2756,12 @@ footer a { color: var(--hero-ink2); }
   ["pr-cosa", "pr-nome", "pr-zona", "pr-note"].forEach(function (id) { $(id).addEventListener("input", riepPren); $(id).addEventListener("change", riepPren); });
   $("pr-invia").addEventListener("click", function () { conta("prenotazione-email"); });
   $("pr-copia").addEventListener("click", function () { copiaTesto(testoPren, $("pr-esito")); conta("prenotazione-copiata"); });
+  /* Prenotazione online vera: il pulsante compare solo se prenota.json ha un indirizzo https. */
+  function prenotazioneOnline(link) {
+    var blocco = $("pr-online"), a = $("pr-online-link");
+    if (!blocco || !a || !/^https:\/\/\S+$/i.test(link || "")) return;
+    a.href = link; blocco.hidden = false;
+  }
   function prenotaDa(cosa, note) {
     $("pr-cosa").value = cosa; $("pr-note").value = note; riepPren();
     $("prenota").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2758,6 +2772,7 @@ footer a { color: var(--hero-ink2); }
       if (!j) return; ["giorni_settimana", "preavviso", "quanti", "fasce", "dove", "chiusure"].forEach(function (k) { if (j[k]) PREN[k] = j[k]; });
       if (PREN.dove.every(function (x) { return x[0] !== scelte.dove; })) scelte.dove = PREN.dove[0][0];
       disegnaPren();
+      prenotazioneOnline(j.link_prenotazione);
     }).catch(function () {});
   } catch (e) {}
 

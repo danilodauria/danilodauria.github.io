@@ -13,9 +13,9 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 |---|---|
 | Pagine HTML | 36 |
 | Guide gratuite | 5, in 6 lingue |
-| Frasi del sito | 1030, tradotte per lingua: 1030 · 1030 · 1030 · 1030 · 1030 |
+| Frasi del sito | 1032, tradotte per lingua: 1032 · 1032 · 1032 · 1032 · 1032 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 314 KB |
+| Peso di `index.html` | 315 KB |
 | Script in `strumenti/` | 25 |
 | Robot di GitHub Actions | 5 |
 | File nel repository | 176 |
@@ -44,7 +44,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `pdf/Danilo_DAuria_volantino.pdf`, `pdf/Danilo_DAuria_biglietti.pdf` | Volantino A4 con linguette e biglietti da visita (10 per foglio): li rifà da solo il robot dei PDF (`strumenti/stampa/stampa.py`) con i prezzi del sito |
 | `pdf/Kit_bandi_Danilo_DAuria.docx` / `.pdf` | Il kit per i bandi: scheda di progetto da adattare e lettera di adesione (`strumenti/kit/kit-bandi.py`) |
 | `pdf/info.json` | Il numero di pagine dei PDF: il sito lo legge e lo mostra sempre giusto |
-| `prenota.json` | I giorni e le fasce orarie proposti per prenotare il check-up: si cambia qui, senza toccare la pagina. La richiesta parte dall'email del cliente |
+| `prenota.json` | I giorni e le fasce orarie proposti per prenotare il check-up: si cambia qui, senza toccare la pagina. La richiesta parte dall'email del cliente. Se si compila `link_prenotazione` con l'indirizzo https della pagina di prenotazione (per esempio Cal.com), sopra il modulo compare il pulsante «Scegliete giorno e ora»; lasciandolo vuoto resta soltanto la richiesta per email |
 | `lezioni.json` | I prezzi delle **lezioni individuali** (a domicilio, pacchetto da 5, online, persona in più, km compresi): si cambiano i numeri qui e il sito li mostra da solo, anche il prezzo all'ora del pacchetto. Valori iniziali dalla media italiana (20–30 € l'ora) |
 | `novita.json`, `feed.xml` | Le novità del sito e il feed (Atom): nuove versioni e nuovi progetti si aggiungono da sole ogni ora (`strumenti/novita.py`), con una sola voce per progetto all'ultima versione; le voci con `"a_mano": true` si scrivono a mano |
 | `vetrine.json`, `strumenti/vetrine.py`, `vetrine/` | Le schede dei programmi nella home si aggiornano da sole: i **numeri** (schede, domande, capitoli…) seguono la tabella dei contenuti del README di ogni programma; se nel README compare una **sezione nuova**, la scheda riceve una riga «Novità della x.y.z» (una sola per scheda: la nuova sostituisce la vecchia, e dopo 90 giorni sparisce); quando esce una **versione nuova** la fotografia della scheda si rifà dalla pagina del programma e si salva in `vetrine/<nome>.jpg` (così la pagina non porta dentro mezzo megabyte di immagini in base64). `vetrine.json` ricorda sezioni viste e versione fotografata |
