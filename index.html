@@ -957,7 +957,7 @@ footer a { color: var(--hero-ink2); }
 /* Primo tasto Tab: si salta al contenuto, senza attraversare tutto il menu. */
 .salta-contenuto { position: absolute; left: -9999px; top: 0; z-index: 999; padding: 10px 16px; background: var(--oro); color: var(--notte); font-weight: 700; border-radius: 0 0 12px 0; }
 .salta-contenuto:focus { left: 0; outline: 3px solid var(--notte); outline-offset: 2px; }
-.ricerca-vuoto .suggerimento { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); font: 700 .9rem inherit; font-family: inherit; cursor: pointer; }
+.ricerca-vuoto .suggerimento { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .ricerca-vuoto .suggerimento:hover, .ricerca-vuoto .suggerimento:focus-visible { border-color: var(--brace); }
 </style>
 
@@ -1048,7 +1048,7 @@ footer a { color: var(--hero-ink2); }
     </div>
     <p class="ricerca-aiuto" id="ricerca-aiuto">Scrivete una parola: la ricerca guarda le sezioni del sito, le guide e i PDF.</p>
     <div class="ricerca-esiti" id="ricerca-esiti" role="listbox" aria-label="Risultati della ricerca" hidden></div>
-    <p class="ricerca-vuoto" id="ricerca-vuoto" hidden>Nessun risultato. Provate con un'altra parola.</p>
+    <p class="ricerca-vuoto" id="ricerca-vuoto" aria-live="polite" hidden>Nessun risultato. Provate con un'altra parola.</p>
   </div>
 </div>
 
@@ -2917,7 +2917,8 @@ footer a { color: var(--hero-ink2); }
         aiuto = document.getElementById("ricerca-aiuto"), vuoto = document.getElementById("ricerca-vuoto"),
         x = document.getElementById("ricerca-chiudi");
     if (!btn || !fin || !campo || !esiti) return;
-    var voci = [], opzioni = [], attivo = -1, prima = null, guide = {};
+    var voci = [], opzioni = [], attivo = -1, prima = null, guide = {},
+        testoVuoto = vuoto ? vuoto.firstChild : null;   // il nodo della pagina: se cambia lingua, cambia con lei
 
     function piano(s) {
       return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
@@ -3034,7 +3035,8 @@ footer a { color: var(--hero-ink2); }
     /* Quando non si trova niente: le voci più vicine alla parola scritta, invece del solo
        «Nessun risultato». Si confrontano parole intere a una o due lettere di distanza
        («bitwardn» trova «Bitwarden»), non lettere sparse: «zzzqqq» non trova niente. */
-    function distanza(a, b) {
+    function distanza(a, b, tetto) {
+      if (Math.abs(a.length - b.length) > tetto) return tetto + 1;
       var prec = [], cur, i, j;
       for (j = 0; j <= b.length; j++) prec[j] = j;
       for (i = 1; i <= a.length; i++) {
@@ -3053,7 +3055,7 @@ footer a { color: var(--hero-ink2); }
         var p = parole[i];
         if (!p) continue;
         if (p === parola) return true;
-        if (Math.abs(p.length - parola.length) <= tetto && distanza(parola, p) <= tetto) return true;
+        if (distanza(parola, p, tetto) <= tetto) return true;
       }
       return false;
     }
@@ -3080,12 +3082,12 @@ footer a { color: var(--hero-ink2); }
       campo.removeAttribute("aria-activedescendant");
       if (lista === null) { esiti.hidden = true; aiuto.hidden = false; vuoto.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
       aiuto.hidden = true;
-      campo.setAttribute("aria-expanded", "true");
       vuoto.textContent = "";
       if (!lista.length) {
         var proposte = simili(q);
         esiti.hidden = true; vuoto.hidden = false;
-        if (!proposte.length) { vuoto.textContent = "Nessun risultato. Provate con un'altra parola."; return; }
+        campo.setAttribute("aria-expanded", "false");   // la lista è vuota: niente da annunciare come elenco
+        if (!proposte.length) { if (testoVuoto) vuoto.appendChild(testoVuoto); return; }
         vuoto.appendChild(document.createTextNode("Forse cercavi: "));
         proposte.forEach(function (r) {
           var b = document.createElement("button");
@@ -3097,6 +3099,7 @@ footer a { color: var(--hero-ink2); }
         return;
       }
       esiti.hidden = false; vuoto.hidden = true;
+      campo.setAttribute("aria-expanded", "true");
       lista.forEach(function (r, i) {
         var b = document.createElement("button");
         b.type = "button"; b.id = "ricerca-esito-" + i;
