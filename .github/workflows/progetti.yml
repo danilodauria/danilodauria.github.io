@@ -12,7 +12,7 @@ on:
   workflow_dispatch:        # pulsante «Run workflow» nella scheda Actions
   push:
     branches: [main]
-    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js]
+    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, "vetrine/**"]
 
 permissions:
   contents: write
@@ -59,12 +59,12 @@ jobs:
       - name: Salva se qualcosa è cambiato
         if: ${{ vars.PACCHETTO_IN_ARRIVO != '1' }}
         run: |
-          if git diff --quiet -- progetti.json novita.json feed.xml index.html vetrine.json sw.js && [ -z "$(git status --porcelain -- vetrine.json)" ]; then
+          if git diff --quiet -- progetti.json novita.json feed.xml index.html vetrine.json sw.js vetrine && [ -z "$(git status --porcelain -- vetrine.json vetrine)" ]; then
             echo "Nessuna novità."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add progetti.json novita.json feed.xml index.html vetrine.json sw.js
+            git add progetti.json novita.json feed.xml index.html vetrine.json sw.js vetrine
             git commit -m "Progetti aggiornati in automatico"
             for prova in 1 2 3; do
               git pull --rebase origin main && git push && exit 0

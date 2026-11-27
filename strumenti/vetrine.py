@@ -10,14 +10,15 @@ Per ogni scheda della home con data-repo="…":
    riga «Novità della 1.3.38: …». C'è al massimo una riga di novità per scheda: la nuova sostituisce
    la vecchia, e dopo 90 giorni sparisce da sola. Così la scheda non si allunga mai.
 3. IMMAGINE. Quando cambia la versione, rifà la fotografia della pagina del programma (1280×800,
-   ridotta a 960×600) e la mette nella scheda; aggiorna anche il numero di versione nel testo
-   alternativo. Le fotografie richiedono Playwright: il primo passaggio scrive in .scatti-da-fare
-   quali servono, il workflow installa Playwright solo se serve e rilancia con --scatti.
+   ridotta a 960×600), la salva in `vetrine/<nome>.jpg` e mette quel file nella scheda; aggiorna
+   anche il numero di versione nel testo alternativo. Le fotografie richiedono Playwright: il primo
+   passaggio scrive in .scatti-da-fare quali servono, il workflow installa Playwright solo se serve
+   e rilancia con --scatti.
 
 Lo stato (sezioni viste, versione fotografata) sta in vetrine.json.
 Uso: python3 strumenti/vetrine.py [--scatti] [--tutti-gli-scatti] [--readme-da CARTELLA]
 Autore: Danilo D'Auria - MIT."""
-import base64, datetime, html, io, json, os, re, sys, time, urllib.request
+import datetime, html, io, json, os, re, sys, time, urllib.request
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(QUI)
@@ -239,12 +240,15 @@ def fotografa(s, nomi, progetti, stato, resoconto):
             if len(buf.getvalue()) < 20 * 1024 or len(im.resize((48, 30)).getcolors(48 * 30) or []) < 40:
                 resoconto.append("%s: fotografia scartata, la pagina sembra vuota: resta quella di prima" % nome)
                 continue                      # una pagina bianca o di errore non sostituisce la foto buona
-            b64 = base64.b64encode(buf.getvalue()).decode()
+            cartella = os.path.join(REPO, "vetrine")
+            os.makedirs(cartella, exist_ok=True)
+            with open(os.path.join(cartella, nome + ".jpg"), "wb") as f:
+                f.write(buf.getvalue())
             versione = progetti[nome].get("versione") or ""
 
             def cambia(m):
-                art = re.sub(r'(<figure class="scatto"><img src="data:image/)\w+;base64,[^"]+"',
-                             lambda x: x.group(1) + 'jpeg;base64,' + b64 + '"', m.group(0), count=1)
+                art = re.sub(r'(<figure class="scatto"><img src=")[^"]+"',
+                             lambda x: x.group(1) + 'vetrine/' + nome + '.jpg"', m.group(0), count=1)
                 if versione:
                     art = re.sub(r'(alt="[^"]*?versione )\d+(?:\.\d+)+', lambda x: x.group(1) + versione, art, count=1)
                 return art
