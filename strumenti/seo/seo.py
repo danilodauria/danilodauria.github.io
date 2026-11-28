@@ -76,9 +76,10 @@ for g in elenco:
 for extra in ["pdf/Danilo_DAuria_Tecnologia_Gentile.pdf", "pdf/Kit_bandi_Danilo_DAuria.pdf", "pdf/Danilo_DAuria_volantino.pdf"]:
     if os.path.exists(os.path.join(REPO, extra)):
         urls.append(f"  <url>\n    <loc>{SITO}{extra}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
-# La dichiarazione di accessibilità è una pagina sola, in italiano: nessun alternate.
-if os.path.exists(os.path.join(REPO, "accessibilita.html")):
-    urls.append(f"  <url>\n    <loc>{SITO}accessibilita.html</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
+# La dichiarazione di accessibilità e l'informativa privacy sono pagine sole, in italiano: nessun alternate.
+for sola in ["accessibilita.html", "privacy.html"]:
+    if os.path.exists(os.path.join(REPO, sola)):
+        urls.append(f"  <url>\n    <loc>{SITO}{sola}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
 mappa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
          + "\n".join(urls) + "\n</urlset>\n")
 fm = os.path.join(REPO, "sitemap.xml")
