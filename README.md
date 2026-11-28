@@ -16,9 +16,9 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
 | Peso di `index.html` | 146 KB |
-| Script in `strumenti/` | 27 |
+| Script in `strumenti/` | 28 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 194 |
+| File nel repository | 231 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
@@ -57,6 +57,8 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `strumenti/notizie.py`, `.github/workflows/notizie.yml` | Ogni mattina ricontrolla **bandi** e **calendario delle offerte**: data di controllo sempre di oggi, scadenze lette dalle fonti quando mancano, **avvisi nuovi** presi dalle fonti ufficiali (entrano come «Segnalato» con il link; dopo 45 giorni escono se nessuno li completa), bandi chiusi da più di 120 giorni spostati in `bandi-archivio.json`, eventi delle offerte già finiti tolti. Aggiorna anche le copie di riserva dentro `index.html`. `fonti-viste.json` ricorda gli avvisi già visti |
 | Sito «in casa» | Aperto dal GitHub di casa (`http://localhost:8080` o dall'indirizzo del PC in rete), la pagina tiene in casa i collegamenti: quelli a `danilodauria.github.io` diventano pagine locali, quelli a `github.com/danilodauria` vanno al GitHub di casa (porta 3000). I collegamenti ad altri siti, se manca Internet, mostrano un avviso con «Copia l'indirizzo» invece di una pagina d'errore. Su GitHub Pages non cambia niente |
 | `sitemap.xml`, `robots.txt` | Per Google: l'elenco delle pagine in tutte le lingue. I dati strutturati nella pagina (persona, servizi con prezzi, libro, domande frequenti) li scrive `strumenti/seo/seo.py` rileggendo la pagina stessa |
+| `anteprime/` | L'immagine che WhatsApp, Facebook, LinkedIn e X mostrano quando si condivide una guida: una per guida e per lingua (36 JPEG da 1200×630, circa 65 KB l'uno). Le disegna `strumenti/social/anteprime.py`, che ha i colori, i font e la fenice del sito |
+| `strumenti/social/anteprime.py` | Rigenera le anteprime dopo aver cambiato un titolo o una descrizione: `--html` scrive le carte in `anteprime/_carte/`, `--rendi` le fotografa in JPEG con Chromium e Playwright (come i PDF) |
 | `strumenti/seo/verifica.py` | Registra i codici di verifica di Google Search Console e Bing Webmaster Tools: scrive il meta tag in `index.html` e il file che chiedono (`google….html`, `BingSiteAuth.xml`). `--stato` dice se i codici ci sono, dove sta la sitemap e se `robots.txt` la indica |
 | `i18n/` | Il sito in inglese, francese, spagnolo, tedesco e rumeno. Le traduzioni si scrivono a mano in `i18n/fonti/<lingua>.tsv`, poi `python3 strumenti/i18n/componi.py`. Le frasi nuove ancora da tradurre restano in italiano e le segnala il controllo settimanale |
 | `casi.json` | I casi reali «prima e dopo», solo con il consenso del cliente: si preparano con la scheda intervento |

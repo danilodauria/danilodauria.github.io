@@ -8,6 +8,7 @@ OUT = os.path.join(REPO, "guide")
 os.makedirs(OUT, exist_ok=True)
 E = html.escape
 AGGIORNATA = "novembre 2026"
+AGGIORNATA_ISO = "2026-11-28"
 
 # Ogni guida: id, titolo, sottotitolo per la scheda, introduzione, sezioni [(titolo, [paragrafi o ("lista", [...])])], box finale
 GUIDE = [
@@ -255,13 +256,72 @@ def spoglio(blocchi):
             pezzi.append(TAG.sub("", b))
     return re.sub(r"\s+", " ", html.unescape(" ".join(pezzi))).strip()
 
+SITO = "https://danilodauria.github.io/"
+# La data in cui ogni guida è nata, presa dalla storia del repository: serve ad Article.
+DATE = {"backup": "2026-11-05", "truffe": "2026-11-05", "vendere-donare": "2026-11-05",
+        "password": "2026-11-05", "pc-veloce": "2026-11-05", "spid-cie-io-pec": "2026-11-28"}
+LOCALE = {"it": "it_IT", "en": "en_US", "fr": "fr_FR", "es": "es_ES", "de": "de_DE", "ro": "ro_RO"}
+
+
+def anteprima(lingua, gid):
+    """L'immagine che i social mostrano quando si condivide questa pagina."""
+    return SITO + "anteprime/%s-%s.jpg" % (gid, lingua)
+
+
+def testata_social(lingua, g, titolo_pagina):
+    """Le righe che decidono come appare il collegamento in WhatsApp, Facebook, LinkedIn e X."""
+    url = SITO + percorso(lingua, g["id"])
+    immagine = anteprima(lingua, g["id"])
+    titolo = E(titolo_pagina)
+    titoletto = E(g["titolo"])
+    descrizione = E(g["breve"])
+    return "\n".join([
+        '<meta property="og:type" content="article">',
+        '<meta property="og:site_name" content="Danilo D&#x27;Auria">',
+        '<meta property="og:locale" content="%s">' % LOCALE.get(lingua, "it_IT"),
+        '<meta property="og:title" content="%s">' % titoletto,
+        '<meta property="og:description" content="%s">' % descrizione,
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:image" content="%s">' % immagine,
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:alt" content="%s">' % titoletto,
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % titolo,
+        '<meta name="twitter:description" content="%s">' % descrizione,
+        '<meta name="twitter:image" content="%s">' % immagine,
+    ])
+
+
 def dati_guida(g, lingua):
-    """HowTo per Google: i passi sono le sezioni della guida, con il loro testo."""
-    return {"@context": "https://schema.org", "@type": "HowTo", "name": g["titolo"],
-            "description": g["breve"], "inLanguage": lingua,
-            "author": {"@type": "Person", "name": "Danilo D'Auria", "url": "https://danilodauria.github.io/"},
-            "step": [{"@type": "HowToStep", "position": n + 1, "name": t, "text": spoglio(bl)}
-                     for n, (t, bl) in enumerate(g["sezioni"])]}
+    """I dati strutturati della guida: HowTo (i passi sono le sezioni), Article e BreadcrumbList."""
+    url = SITO + percorso(lingua, g["id"])
+    data = DATE.get(g["id"], AGGIORNATA_ISO)
+    autore = {"@type": "Person", "name": "Danilo D'Auria", "url": SITO}
+    howto = {"@type": "HowTo", "name": g["titolo"],
+             "description": g["breve"], "inLanguage": lingua,
+             "image": anteprima(lingua, g["id"]),
+             "author": autore,
+             "step": [{"@type": "HowToStep", "position": n + 1, "name": t, "text": spoglio(bl)}
+                      for n, (t, bl) in enumerate(g["sezioni"])]}
+    articolo = {"@type": "Article",
+                "headline": g["titolo"],
+                "name": g.get("titolo_breve") or g["titolo"],
+                "description": g["breve"],
+                "image": [anteprima(lingua, g["id"])],
+                "inLanguage": lingua,
+                "datePublished": data,
+                "dateModified": data,
+                "author": autore,
+                "publisher": {"@type": "Organization", "name": "Danilo D'Auria", "url": SITO},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                "isPartOf": {"@type": "WebSite", "name": "Danilo D'Auria", "url": SITO}}
+    briciole = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Danilo D'Auria", "item": SITO},
+        {"@type": "ListItem", "position": 2, "name": "Guide gratuite", "item": SITO + "index.html#guide"},
+        {"@type": "ListItem", "position": 3, "name": g["titolo"], "item": url}]}
+    return {"@context": "https://schema.org", "@graph": [howto, articolo, briciole]}
 
 UI_IT = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",
          "label": "Guida gratuita · aggiornata a " + AGGIORNATA, "torna": "← Torna al sito e alle altre guide",
@@ -311,6 +371,7 @@ for l, (UI, elenco) in LINGUE.items():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(g.get('titolo_breve') or g['titolo'])} · {E(UI.get('marca_titolo') or UI['titolo'])}</title>
 <meta name="description" content="{E(g['breve'])}">
+{testata_social(l, g, g.get('titolo_breve') or g['titolo'])}
 <link rel="canonical" href="https://danilodauria.github.io/{percorso(l, g['id'])}">
 {alt}
 <script type="application/ld+json">{LD}</script>
