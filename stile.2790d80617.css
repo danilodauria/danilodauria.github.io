@@ -628,3 +628,9 @@ footer a { color: var(--hero-ink2); }
 .salta-contenuto:focus { left: 0; outline: 3px solid var(--notte); outline-offset: 2px; }
 .ricerca-vuoto .suggerimento { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .ricerca-vuoto .suggerimento:hover, .ricerca-vuoto .suggerimento:focus-visible { border-color: var(--brace); }
+
+/* La trascrizione del video: si apre a richiesta, si legge senza codice e resta nel testo della pagina. */
+.trascrizione { border-top: 1px solid var(--linea); padding-top: 12px; font-size: .95rem; }
+.trascrizione summary { cursor: pointer; font-weight: 700; color: var(--brace); }
+.trascrizione p { margin: 8px 0 0; color: var(--ink2); }
+.trascrizione .tempo { font-family: var(--f-mono); font-size: .8rem; color: var(--ink2); margin-right: 4px; }

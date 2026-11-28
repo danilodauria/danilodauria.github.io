@@ -15,10 +15,10 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 5, in 6 lingue |
 | Frasi del sito | 1033, tradotte per lingua: 1033 · 1033 · 1033 · 1033 · 1033 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 142 KB |
+| Peso di `index.html` | 145 KB |
 | Script in `strumenti/` | 26 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 180 |
+| File nel repository | 181 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
@@ -29,6 +29,8 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `404.html` | La pagina che GitHub Pages mostra quando un indirizzo non esiste: spiega cos'è successo e riporta a casa, alle guide o all'email. Non compare nel sitemap e chiede ai motori di non elencarla |
 | `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema. È collegata dal piede della pagina iniziale ed è nel sitemap |
 | `privacy.html` | L'informativa privacy: chi è il titolare, cosa il sito non fa, i dati della prenotazione su Cal.com, le statistiche senza cookie con GoatCounter, gli altri fornitori (GitHub, Gmail), i cookie, per quanto tempo restano i dati e i diritti. È collegata dal piede della pagina iniziale e dalla dichiarazione di accessibilità, ed è nel sitemap |
+| `video/seconda-vita-digitale.mp4` | Il video «Seconda vita digitale» (2 minuti e mezzo, 720×1280): la pagina lo scarica solo quando lo aprite (`preload="none"`) e mostra il poster `seconda-vita-digitale.jpg` |
+| `video/seconda-vita-digitale.vtt` | I sottotitoli in italiano del video (57 didascalie, righe entro 42 caratteri): li carica il lettore del browser, che li mostra con il pulsante «CC»; sotto il video c'è la trascrizione completa, scritta nella pagina |
 | `bandi.json` | L'elenco dei bandi: la pagina lo rilegge a ogni apertura (LED verde) |
 | `offerte.json` | Calendario delle offerte e prodotti da confrontare: le date ricorrenti (Black Friday, saldi, Prime Day…) si ricalcolano da sole ogni anno |
 | `fenice.svg` | Il logo della fenice, usato anche come icona della scheda |
