@@ -15,15 +15,16 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 5, in 6 lingue |
 | Frasi del sito | 1033, tradotte per lingua: 1033 · 1033 · 1033 · 1033 · 1033 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 315 KB |
+| Peso di `index.html` | 199 KB |
 | Script in `strumenti/` | 25 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 177 |
+| File nel repository | 178 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
 |---|---|
 | `index.html` | La pagina completa (progetti, libro, servizi, Green-Tech, adesioni dei partner, bandi, domande frequenti, contatti) e la ricerca nel sito (pulsante nella barra, oppure Ctrl K): guarda sezioni, PDF e il testo dentro le guide (che scarica alla prima apertura, nella lingua scelta) |
+| `script.<impronta>.js` | Il codice della pagina (ricerca, lingue, test del computer, calcolatrici, prenotazione e moduli), tenuto fuori da `index.html`: il nome porta l'impronta del contenuto, così il browser può tenerlo in cache per sempre e il service worker lo prevede nella copia offline. Se cambia il codice, il file prende un nome nuovo (l'impronta è del contenuto); nella pagina i caratteri di sopra la piega hanno il `preload` |
 | `404.html` | La pagina che GitHub Pages mostra quando un indirizzo non esiste: spiega cos'è successo e riporta a casa, alle guide o all'email. Non compare nel sitemap e chiede ai motori di non elencarla |
 | `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema. È collegata dal piede della pagina iniziale ed è nel sitemap |
 | `privacy.html` | L'informativa privacy: chi è il titolare, cosa il sito non fa, i dati della prenotazione su Cal.com, le statistiche senza cookie con GoatCounter, gli altri fornitori (GitHub, Gmail), i cookie, per quanto tempo restano i dati e i diritti. È collegata dal piede della pagina iniziale e dalla dichiarazione di accessibilità, ed è nel sitemap |
