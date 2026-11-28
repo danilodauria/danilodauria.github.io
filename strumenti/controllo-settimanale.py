@@ -3,7 +3,7 @@ Il resoconto ha due parti separate: quello che c'è nei file del repository e qu
 Scrive il resoconto in controllo.md e dice (variabile PROBLEMI) se c'è qualcosa da fare. Lo esegue GitHub Actions (controllo.yml),
 che apre o aggiorna un avviso nella scheda «Issues» del repository: GitHub vi manda anche un'email.
 Uso locale: python3 strumenti/controllo-settimanale.py [CARTELLA_REPO]. Autore: Danilo D'Auria · MIT."""
-import datetime as dt, json, os, re, sys, urllib.request, urllib.error
+import datetime as dt, importlib.util, json, os, re, sys, urllib.request, urllib.error
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OGGI = dt.date.today()
@@ -173,6 +173,19 @@ try:
     info += p_info
 except Exception as e:
     info.append("Controllo delle pagine non riuscito: %s" % e)
+
+# ---- link esterni, guide comprese: un link morto deve arrivare qui, non restare online
+# Li controlla strumenti/link-esterni.py, con l'elenco dei siti che bloccano i robot:
+#   python3 strumenti/link-esterni.py
+try:
+    specifica = importlib.util.spec_from_file_location("link_esterni", os.path.join(REPO, "strumenti", "link-esterni.py"))
+    modulo_link = importlib.util.module_from_spec(specifica)
+    specifica.loader.exec_module(modulo_link)
+    e_da_fare, e_info = modulo_link.controlla(REPO)
+    da_fare += e_da_fare
+    info += e_info
+except Exception as e:
+    info.append("Controllo dei link esterni non riuscito: %s" % e)
 
 # ---- il sito davvero online: quello che vede chi arriva (con la pazienza di controllo_del_sito)
 # Nel resoconto ha una sezione sua, separata dai problemi dei file: gli avvisi contano come
