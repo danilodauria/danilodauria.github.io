@@ -12,9 +12,14 @@ s = open(f, encoding="utf-8").read()
 def testo(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
 
-# listino: righe di LISTINO nello script della pagina
+# listino: righe di LISTINO nello script della pagina. Dalla versione 20 il codice sta fuori
+# da index.html (script.<impronta>.js), quindi si cerca anche lì: altrimenti il sitemap non si rifà.
+codice = s
+for nome in sorted(os.listdir(REPO)):
+    if nome.startswith("script.") and nome.endswith(".js"):
+        codice += open(os.path.join(REPO, nome), encoding="utf-8").read()
 listino = []
-for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', s):
+for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', codice):
     for titolo, prezzo, da in re.findall(r'\["\w+", "([^"]+)", (\d+)(, true)?\]', pacc):
         listino.append((nome, titolo, int(prezzo), bool(da)))
 assert listino, "listino non trovato"

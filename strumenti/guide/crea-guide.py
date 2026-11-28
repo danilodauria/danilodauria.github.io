@@ -135,6 +135,60 @@ GUIDE = [
      "<b>Sistema troppo pesante</b>: un Linux leggero ridà vita anche ai computer di dieci o quindici anni."])]),
   ],
   "box": "Volete sapere cosa conviene fare con il vostro computer? Fate il test di un minuto sul sito: vi dico la strada e il costo."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC e firma digitale, spiegati con calma",
+  "breve": "Cosa sono, a cosa servono, quanto costano e come si usano, senza gergo: la guida per chi ha più di sessant'anni.",
+  "intro": "Cinque nomi che spaventano, per una cosa sola: dimostrare chi siete online, ricevere gli avvisi ufficiali e firmare un documento senza fare la fila allo sportello. La buona notizia è che la carta d'identità che avete in tasca basta per quasi tutto.",
+  "sezioni": [
+   ("Chi fa cosa, in due minuti", [("lista", [
+     "<b>CIE</b> (carta d'identità elettronica): è il documento che vi dà il Comune. Serve per viaggiare e, con il PIN, per entrare nei siti della pubblica amministrazione con l'app <b>CieID</b>.",
+     "<b>SPID</b>: un'altra chiave per gli stessi siti: nome utente, password e un codice sul telefono. Convive con la CIE: a novembre 2026 non c'è nessuna data di spegnimento, e le convenzioni con i gestori sono state rinnovate fino al 2027.",
+     "<b>IO</b>: l'app dei servizi pubblici sul telefono: avvisi, pagamenti e documenti, comprese patente e tessera sanitaria.",
+     "<b>PEC</b>: un'email con valore legale, come una raccomandata con ricevuta di ritorno.",
+     "<b>Firma digitale</b>: la firma su un PDF che vale come quella a penna.",
+     "Se avete già SPID, tenetelo. Se non lo avete, <b>la CIE basta</b> per entrare quasi ovunque: è gratuita e ce l'avete già."])]),
+   ("La CIE: la carta che avete in tasca", [
+     "La carta d'identità elettronica si chiede al Comune, oppure online se dovete rinnovare una CIE che avete già. Costa una ventina di euro, con piccole differenze da Comune a Comune, e arriva a casa in pochi giorni oppure la ritirate allo sportello.",
+     "Dura dieci anni. Chi ha più di 70 anni e riceve la carta dal 30 luglio 2026 ha un documento che non scade più; il certificato digitale per i servizi online, però, ha comunque una sua scadenza e va rinnovato.",
+     ("lista", [
+       "Con la carta arrivano <b>PIN</b> (otto cifre) e <b>PUK</b>, in due momenti diversi: una parte la ritirate allo sportello, il resto arriva con la carta. Teneteli come le chiavi di casa.",
+       "Per usarla sul telefono serve l'app <b>CieID</b>: si attiva mettendo la carta sul retro del telefono, vicino alla fotocamera, e digitando il PIN.",
+       "Il PIN si blocca dopo tre errori e si sblocca con il PUK. Se perdete tutti e due, si rifà la procedura in Comune.",
+       "Per i servizi che chiedono la sicurezza massima, la carta va appoggiata al telefono ogni volta: è una seccatura, ma è la garanzia che siete voi."])]),
+   ("SPID: quando serve e quanto costa", [("lista", [
+     "Serve un documento, la tessera sanitaria, un cellulare e un indirizzo email. Si fa online, in videochiamata oppure in un ufficio (Poste, Aruba, InfoCert, Namirial e altri).",
+     "Da gennaio 2026 alcuni gestori fanno pagare un canone: Poste Italiane, per esempio, 6 euro all'anno dal secondo anno. La CIE, invece, resta gratuita.",
+     "Prima di digitare password, controllate l'indirizzo nella barra del browser: i siti pubblici finiscono con <b>.gov.it</b> o sono quelli ufficiali dell'ente.",
+     "Nessuno — banca, INPS, Comune, gestore SPID — deve chiedervi la password, il PIN o i codici che arrivano via SMS."])]),
+   ("L'app IO: avvisi, pagamenti e documenti", [
+     "IO è l'app dello Stato per il telefono: dentro ci sono i messaggi degli enti (una multa, una scadenza, un rimborso), i pagamenti con pagoPA e i documenti digitali.",
+     ("lista", [
+       "Si entra con SPID o con la CIE: scegliete quella che avete.",
+       "<b>Documenti su IO</b>: patente e tessera sanitaria valgono come gli originali quando le mostrate, per esempio a un controllo.",
+       "I pagamenti si fanno con la carta o con il conto, e la ricevuta resta dentro l'app.",
+       "Se la usate poco va bene lo stesso: serve quando arriva un avviso, non tutti i giorni.",
+       "IO si scarica solo da App Store e Google Play, e l'icona è blu con la scritta «IO»: le altre sono false."])]),
+   ("La PEC: l'email che vale come una raccomandata", [
+     "Una PEC è un indirizzo email speciale: quando scrivete a un altro indirizzo PEC ricevete una ricevuta di consegna, e il messaggio ha lo stesso valore di una raccomandata con ricevuta di ritorno. Il «domicilio digitale» è la PEC che communicate allo Stato per ricevere gli atti ufficiali: si registra su INAD, il sito dell'AgID.",
+     ("lista", [
+       "Esistono caselle <b>gratuite in ricezione</b>: per esempio SpidMail di Namirial, che si attiva con SPID, e SuperPEC, che fa pagare solo gli invii, circa due euro l'uno.",
+       "Le caselle complete costano poco: Aruba, per esempio, 5 euro più IVA il primo anno e 9,90 euro più IVA dal secondo.",
+       "La PEC si legge dal sito del fornitore o dalla sua app: è una casella separata dalla vostra email normale.",
+       "Serve per disdire un contratto, scrivere a un ente o ricevere comunicazioni ufficiali. Per scrivere agli amici basta l'email di sempre."])]),
+   ("Firma digitale: firmare un PDF dal tavolo di casa", [
+     "Sono due strumenti diversi, spesso confusi. La <b>firma elettronica avanzata</b> si fa con la CIE e l'app <b>CieSign</b> (serve un telefono con NFC) oppure con il Software CIE e un lettore di carte: è gratuita e basta per la maggior parte delle istanze e dei contratti con la pubblica amministrazione.",
+     "La <b>firma digitale</b> vera e propria, cioè la firma elettronica qualificata, serve per gli atti più delicati, come la compravendita di una casa. Si compra da un gestore (Aruba, InfoCert, Namirial, Poste), in genere fra i 40 e gli 80 euro ogni tre anni, e si usa con un'app o con una chiavetta.",
+     ("lista", [
+       "Per attivare CieSign servono PIN e PUK della carta.",
+       "Dal 21 maggio 2026 anche l'app IO può firmare con la CIE: chiede il PIN e la carta appoggiata al telefono.",
+       "Un PDF firmato non si può modificare senza che la firma lo segnali: è questo il suo valore."])]),
+   ("Le truffe che usano questi nomi", [("lista", [
+     "SMS o email che annunciano «SPID in scadenza», «CIE da rinnovare» o «PEC piena» e chiedono di cliccare: sono falsi. Gli avvisi veri arrivano dal sito o dall'app ufficiale.",
+     "Chi telefona proponendo di «attivare SPID al telefono» e chiede codici sta tentando una truffa.",
+     "Non condividete lo schermo del telefono con chi chiama: mentre condividete, vede i codici che digitate.",
+     "Nel dubbio chiudete tutto e chiamate il numero ufficiale, oppure passate da me."])]),
+  ],
+  "box": "Non dovete fare tutto insieme: per la maggior parte delle pratiche basta la CIE che avete in tasca. Se volete, la attiviamo insieme in mezz'ora e vi lascio scritto cosa abbiamo fatto."},
 ]
 
 FENICE = open(os.path.join(REPO, "fenice.svg"), encoding="utf-8").read()

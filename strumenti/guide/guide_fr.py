@@ -129,4 +129,58 @@ GUIDE = [
      "<b>Système trop lourd</b> : un Linux léger redonne vie même aux ordinateurs de dix ou quinze ans."])]),
   ],
   "box": "Vous voulez savoir ce qu'il vaut la peine de faire avec votre ordinateur ? Faites le test d'une minute sur le site : je vous indique la voie et le coût."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC et signature électronique, expliqués calmement",
+  "breve": "Ce que c'est, à quoi ça sert, combien ça coûte et comment s'en servir, sans jargon : le guide pour les plus de soixante ans.",
+  "intro": "Cinq noms qui font peur, pour une seule chose : prouver qui vous êtes en ligne, recevoir les avis officiels et signer un document sans faire la queue au guichet. La bonne nouvelle, c'est que la carte d'identité dans votre poche suffit pour presque tout.",
+  "sezioni": [
+   ("Qui fait quoi, en deux minutes", [("lista", [
+     "<b>CIE</b> (carte d'identité électronique) : c'est le document que vous délivre la mairie. Elle sert à voyager et, avec le PIN, à entrer sur les sites de l'administration publique avec l'application <b>CieID</b>.",
+     "<b>SPID</b> : une autre clé pour les mêmes sites : nom d'utilisateur, mot de passe et un code sur le téléphone. Il cohabite avec la CIE : en novembre 2026 il n'y a aucune date d'extinction, et les conventions avec les opérateurs ont été renouvelées jusqu'en 2027.",
+     "<b>IO</b> : l'application des services publics sur le téléphone : avis, paiements et documents, y compris le permis de conduire et la carte sanitaire.",
+     "<b>PEC</b> : un email à valeur légale, comme une lettre recommandée avec accusé de réception.",
+     "<b>Signature électronique</b> : la signature sur un PDF qui vaut celle à la main.",
+     "Si vous avez déjà SPID, gardez-le. Si vous ne l'avez pas, <b>la CIE suffit</b> pour entrer presque partout : elle est gratuite et vous l'avez déjà."])]),
+   ("La CIE : la carte dans votre poche", [
+     "La carte d'identité électronique se demande à la mairie, ou en ligne si vous devez renouveler une CIE que vous avez déjà. Elle coûte une vingtaine d'euros, avec de petites différences d'une mairie à l'autre, et elle arrive chez vous en quelques jours ou vous la retirez au guichet.",
+     "Elle dure dix ans. Les personnes de plus de 70 ans qui reçoivent la carte à partir du 30 juillet 2026 ont un document qui n'expire plus ; le certificat numérique pour les services en ligne, lui, a toujours sa propre échéance et doit être renouvelé.",
+     ("lista", [
+       "Avec la carte arrivent le <b>PIN</b> (huit chiffres) et le <b>PUK</b>, en deux moments différents : une partie vous est remise au guichet, le reste arrive avec la carte. Gardez-les comme vos clés de maison.",
+       "Pour l'utiliser sur le téléphone il faut l'application <b>CieID</b> : on l'active en posant la carte au dos du téléphone, près de l'appareil photo, et en tapant le PIN.",
+       "Le PIN se bloque après trois erreurs et se débloque avec le PUK. Si vous perdez les deux, la procédure se refait à la mairie.",
+       "Pour les services qui demandent la sécurité maximale, il faut poser la carte sur le téléphone à chaque fois : c'est pénible, mais c'est la preuve que c'est bien vous."])]),
+   ("SPID : quand il faut et combien il coûte", [("lista", [
+     "Il faut un document, la carte sanitaire, un téléphone portable et une adresse email. Cela se fait en ligne, en visioconférence ou dans un bureau (la poste, Aruba, InfoCert, Namirial et d'autres).",
+     "Depuis janvier 2026 certains opérateurs font payer un abonnement : Poste Italiane, par exemple, 6 euros par an à partir de la deuxième année. La CIE, elle, reste gratuite.",
+     "Avant de taper un mot de passe, vérifiez l'adresse dans la barre du navigateur : les sites publics italiens finissent par <b>.gov.it</b> ou sont ceux officiels de l'organisme.",
+     "Personne — banque, caisse de retraite, mairie, opérateur SPID — ne doit vous demander votre mot de passe, votre PIN ou les codes qui arrivent par SMS."])]),
+   ("L'application IO : avis, paiements et documents", [
+     "IO est l'application de l'État italien pour le téléphone : on y trouve les messages des organismes publics (une amende, une échéance, un remboursement), les paiements avec pagoPA et les documents numériques.",
+     ("lista", [
+       "On entre avec SPID ou avec la CIE : choisissez celle que vous avez.",
+       "<b>Documents sur IO</b> : le permis de conduire et la carte sanitaire valent comme les originaux quand vous les montrez, par exemple lors d'un contrôle.",
+       "Les paiements se font avec la carte ou depuis le compte, et le reçu reste dans l'application.",
+       "Si vous l'utilisez peu, ce n'est pas grave : elle sert quand un avis arrive, pas tous les jours.",
+       "IO se télécharge uniquement sur l'App Store et Google Play, et son icône est bleue avec l'inscription «IO» : les autres sont fausses."])]),
+   ("La PEC : l'email qui vaut une recommandée", [
+     "Une PEC est une adresse email spéciale : quand vous écrivez à une autre adresse PEC vous recevez un accusé de réception, et le message a la même valeur qu'une lettre recommandée avec accusé de réception. Le « domicile numérique » est la PEC que vous communiquez à l'État pour recevoir les actes officiels : il s'enregistre sur INAD, le site de l'AgID.",
+     ("lista", [
+       "Il existe des boîtes <b>gratuites en réception</b> : par exemple SpidMail de Namirial, qui s'active avec SPID, et SuperPEC, qui ne fait payer que les envois, environ deux euros chacun.",
+       "Les boîtes complètes coûtent peu : Aruba, par exemple, 5 euros plus TVA la première année et 9,90 euros plus TVA à partir de la deuxième.",
+       "La PEC se lit sur le site de l'opérateur ou dans son application : c'est une boîte séparée de votre email habituel.",
+       "Elle sert à résilier un contrat, écrire à un organisme ou recevoir des communications officielles. Pour écrire à vos proches, votre email habituel suffit."])]),
+   ("Signature électronique : signer un PDF depuis votre table de cuisine", [
+     "Ce sont deux outils différents, souvent confondus. La <b>signature électronique avancée</b> se fait avec la CIE et l'application <b>CieSign</b> (il faut un téléphone avec NFC) ou avec le Logiciel CIE et un lecteur de cartes : elle est gratuite et suffit pour la plupart des demandes et des contrats avec l'administration publique.",
+     "La <b>signature électronique</b> proprement dite, c'est-à-dire la signature électronique qualifiée, sert pour les actes les plus délicats, comme l'achat ou la vente d'une maison. On l'achète chez un opérateur (Aruba, InfoCert, Namirial, la poste), en général entre 40 et 80 euros tous les trois ans, et on l'utilise avec une application ou une clé USB.",
+     ("lista", [
+       "Pour activer CieSign il faut le PIN et le PUK de la carte.",
+       "Depuis le 21 mai 2026, l'application IO peut aussi signer avec la CIE : elle demande le PIN et la carte posée sur le téléphone.",
+       "Un PDF signé ne peut plus être modifié sans que la signature le signale : c'est là sa valeur."])]),
+   ("Les arnaques qui utilisent ces noms", [("lista", [
+     "Des SMS ou des emails qui annoncent « SPID expiré », « CIE à renouveler » ou « PEC pleine » et demandent de cliquer : ils sont faux. Les vrais avis arrivent du site ou de l'application officielle.",
+     "Celui qui téléphone en proposant d'« activer SPID au téléphone » et demande des codes essaie de vous arnaquer.",
+     "Ne partagez pas l'écran de votre téléphone avec un inconnu au téléphone : pendant le partage, il voit les codes que vous tapez.",
+     "Dans le doute, fermez tout et appelez le numéro officiel, ou passez me voir."])]),
+  ],
+  "box": "Vous n'avez pas à tout faire en même temps : pour la plupart des démarches, la CIE dans votre poche suffit. Si vous voulez, nous l'activons ensemble en une demi-heure et je vous laisse un mot écrit sur ce que nous avons fait."},
 ]

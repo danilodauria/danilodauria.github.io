@@ -129,4 +129,58 @@ GUIDE = [
      "<b>System too heavy</b>: a light Linux brings even ten- or fifteen-year-old computers back to life."])]),
   ],
   "box": "Want to know what's worth doing with your computer? Take the one-minute test on the website: I'll tell you the path and the cost."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC and digital signature, explained calmly",
+  "breve": "What they are, what they are for, what they cost and how to use them, without jargon: the guide for people over sixty.",
+  "intro": "Five names that sound scary, for one single thing: proving who you are online, receiving official notices and signing a document without queueing at a counter. The good news is that the identity card in your pocket is enough for almost everything.",
+  "sezioni": [
+   ("Who does what, in two minutes", [("lista", [
+     "<b>CIE</b> (electronic identity card): the document your town hall gives you. You need it to travel and, with the PIN, to log in to public administration websites with the <b>CieID</b> app.",
+     "<b>SPID</b>: another key for the same websites: username, password and a code on your phone. It lives alongside the CIE: as of November 2026 there is no shutdown date, and the agreements with providers have been renewed until 2027.",
+     "<b>IO</b>: the public services app on your phone: notices, payments and documents, including your driving licence and health card.",
+     "<b>PEC</b>: an email with legal value, like registered mail with a return receipt.",
+     "<b>Digital signature</b>: the signature on a PDF that counts like the one in ink.",
+     "If you already have SPID, keep it. If you don't, <b>the CIE is enough</b> to get in almost everywhere: it is free and you already have it."])]),
+   ("The CIE: the card in your pocket", [
+     "You apply for the electronic identity card at your town hall, or online if you are renewing a CIE you already have. It costs around twenty euros, with small differences from one town hall to another, and it arrives at home within a few days or you collect it at the counter.",
+     "It lasts ten years. Anyone over 70 who receives the card from 30 July 2026 gets a document that no longer expires; the digital certificate for online services, however, still has its own expiry date and must be renewed.",
+     ("lista", [
+       "The card comes with a <b>PIN</b> (eight digits) and a <b>PUK</b>, at two different moments: part is handed to you at the counter, the rest arrives with the card. Keep them like your house keys.",
+       "To use it on your phone you need the <b>CieID</b> app: you activate it by holding the card against the back of the phone, near the camera, and typing the PIN.",
+       "The PIN locks after three mistakes and is unlocked with the PUK. If you lose both, the procedure is repeated at the town hall.",
+       "For services that require maximum security, the card must be held against the phone every time: it is a nuisance, but it is the guarantee that it is really you."])]),
+   ("SPID: when you need it and what it costs", [("lista", [
+     "You need a document, your health card, a mobile phone and an email address. It is done online, by video call or at an office (the post office, Aruba, InfoCert, Namirial and others).",
+     "Since January 2026 some providers charge a fee: Poste Italiane, for example, 6 euros a year from the second year. The CIE, on the other hand, stays free.",
+     "Before typing a password, check the address in the browser bar: Italian public websites end in <b>.gov.it</b> or are the official ones of the body concerned.",
+     "Nobody — bank, pension office, town hall, SPID provider — should ever ask you for your password, your PIN or the codes that arrive by text message."])]),
+   ("The IO app: notices, payments and documents", [
+     "IO is the Italian State's app for your phone: inside are messages from public bodies (a fine, a deadline, a refund), payments with pagoPA and digital documents.",
+     ("lista", [
+       "You sign in with SPID or with the CIE: use whichever you have.",
+       "<b>Documents on IO</b>: your driving licence and health card count as the originals when you show them, for example at a check.",
+       "Payments are made with a card or from your account, and the receipt stays in the app.",
+       "If you use it rarely that is fine: it is there for when a notice arrives, not every day.",
+       "IO can only be downloaded from the App Store and Google Play, and its icon is blue with the word «IO»: any other is fake."])]),
+   ("PEC: the email that counts as registered mail", [
+     "A PEC is a special email address: when you write to another PEC address you get a delivery receipt, and the message has the same value as registered mail with a return receipt. The «digital domicile» is the PEC you give to the State to receive official documents: you register it on INAD, the AgID website.",
+     ("lista", [
+       "There are mailboxes that are <b>free to receive on</b>: for example SpidMail by Namirial, which you activate with SPID, and SuperPEC, which only charges for sending, around two euros each.",
+       "Full mailboxes cost little: Aruba, for example, 5 euros plus VAT the first year and 9.90 euros plus VAT from the second.",
+       "You read PEC on the provider's website or in its app: it is a separate mailbox from your normal email.",
+       "It is for cancelling a contract, writing to a public body or receiving official communications. To write to friends, your usual email is enough."])]),
+   ("Digital signature: signing a PDF from your kitchen table", [
+     "They are two different tools, often confused. The <b>advanced electronic signature</b> is done with the CIE and the <b>CieSign</b> app (you need a phone with NFC) or with the CIE Software and a card reader: it is free and is enough for most applications and contracts with public administration.",
+     "The <b>digital signature</b> proper, that is the qualified electronic signature, is for the most delicate acts, such as buying or selling a house. You buy it from a provider (Aruba, InfoCert, Namirial, the post office), usually between 40 and 80 euros every three years, and use it with an app or a USB token.",
+     ("lista", [
+       "To activate CieSign you need the card's PIN and PUK.",
+       "Since 21 May 2026 the IO app can also sign with the CIE: it asks for the PIN and the card held against the phone.",
+       "A signed PDF cannot be changed without the signature showing it: that is its value."])]),
+   ("The scams that use these names", [("lista", [
+     "Texts or emails announcing «SPID expiring», «CIE to renew» or «PEC full» and asking you to click: they are fake. Real notices come from the official website or app.",
+     "Anyone who phones offering to «activate SPID over the phone» and asks for codes is trying to scam you.",
+     "Do not share your phone screen with a caller: while you share, they see the codes you type.",
+     "If in doubt, close everything and call the official number, or come to me."])]),
+  ],
+  "box": "You don't have to do everything at once: for most paperwork the CIE in your pocket is enough. If you like, we activate it together in half an hour and I'll leave you a written note of what we did."},
 ]

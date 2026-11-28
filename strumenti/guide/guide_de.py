@@ -129,4 +129,58 @@ GUIDE = [
      "<b>Zu schweres System</b>: Ein leichtes Linux erweckt sogar zehn oder fünfzehn Jahre alte Computer wieder zum Leben."])]),
   ],
   "box": "Möchten Sie wissen, was sich bei Ihrem Computer lohnt? Machen Sie den Ein-Minuten-Test auf der Website: Ich nenne Ihnen den Weg und die Kosten."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC und digitale Unterschrift, ruhig erklärt",
+  "breve": "Was das ist, wofür es gut ist, was es kostet und wie man es benutzt, ohne Fachchinesisch: der Ratgeber für Menschen über sechzig.",
+  "intro": "Fünf Namen, die Angst machen, für eine einzige Sache: online zeigen, wer man ist, amtliche Bescheide empfangen und ein Dokument unterschreiben, ohne am Schalter anzustehen. Die gute Nachricht: Der Personalausweis in Ihrer Tasche reicht für fast alles.",
+  "sezioni": [
+   ("Wer was macht, in zwei Minuten", [("lista", [
+     "<b>CIE</b> (elektronischer Personalausweis): das Dokument, das Ihnen die Gemeinde ausstellt. Sie brauchen ihn zum Reisen und, mit der PIN, um sich mit der App <b>CieID</b> bei den Websites der öffentlichen Verwaltung anzumelden.",
+     "<b>SPID</b>: ein weiterer Schlüssel für dieselben Websites: Benutzername, Passwort und ein Code auf dem Handy. Er lebt neben der CIE: Im November 2026 gibt es kein Abschaltdatum, und die Vereinbarungen mit den Anbietern wurden bis 2027 verlängert.",
+     "<b>IO</b>: die App der öffentlichen Dienste auf dem Handy: Bescheide, Zahlungen und Dokumente, darunter Führerschein und Gesundheitskarte.",
+     "<b>PEC</b>: eine E-Mail mit rechtlicher Wirkung, wie ein Einschreiben mit Rückschein.",
+     "<b>Digitale Unterschrift</b>: die Unterschrift auf einem PDF, die so viel gilt wie die mit dem Stift.",
+     "Wenn Sie SPID schon haben, behalten Sie es. Wenn nicht, <b>reicht die CIE</b>, um fast überall hineinzukommen: Sie ist kostenlos und Sie haben sie schon."])]),
+   ("Die CIE: das Dokument in Ihrer Tasche", [
+     "Den elektronischen Personalausweis beantragen Sie bei Ihrer Gemeinde oder online, wenn Sie eine CIE verlängern, die Sie schon haben. Er kostet etwa zwanzig Euro, mit kleinen Unterschieden von Gemeinde zu Gemeinde, und kommt nach wenigen Tagen nach Hause oder wird am Schalter abgeholt.",
+     "Er gilt zehn Jahre. Wer über 70 ist und den Ausweis ab dem 30. Juli 2026 erhält, bekommt ein Dokument, das nicht mehr abläuft; das digitale Zertifikat für die Online-Dienste hat jedoch weiterhin seine eigene Frist und muss erneuert werden.",
+     ("lista", [
+       "Zum Ausweis gehören <b>PIN</b> (acht Ziffern) und <b>PUK</b>, zu zwei verschiedenen Zeitpunkten: einen Teil bekommen Sie am Schalter, den Rest mit dem Ausweis. Bewahren Sie beides auf wie Ihre Haustürschlüssel.",
+       "Für das Handy brauchen Sie die App <b>CieID</b>: Sie aktivieren sie, indem Sie den Ausweis an die Rückseite des Handys nahe der Kamera halten und die PIN eingeben.",
+       "Die PIN sperrt nach drei Fehlversuchen und wird mit dem PUK entsperrt. Wenn Sie beide verlieren, wird das Verfahren bei der Gemeinde wiederholt.",
+       "Bei Diensten mit höchster Sicherheitsstufe muss der Ausweis jedes Mal an das Handy gehalten werden: Das ist lästig, aber die Garantie, dass Sie es sind."])]),
+   ("SPID: wann man es braucht und was es kostet", [("lista", [
+     "Sie brauchen einen Ausweis, die Gesundheitskarte, ein Handy und eine E-Mail-Adresse. Es geht online, per Videoanruf oder in einem Büro (Post, Aruba, InfoCert, Namirial und andere).",
+     "Seit Januar 2026 verlangen einige Anbieter eine Gebühr: Poste Italiane zum Beispiel 6 Euro im Jahr ab dem zweiten Jahr. Die CIE bleibt dagegen kostenlos.",
+     "Bevor Sie ein Passwort eingeben, prüfen Sie die Adresse in der Adressleiste: Italienische Behörden-Websites enden auf <b>.gov.it</b> oder sind die offiziellen der jeweiligen Stelle.",
+     "Niemand — weder Bank noch Rentenamt, Gemeinde oder SPID-Anbieter — darf Sie nach Ihrem Passwort, Ihrer PIN oder den Codes per SMS fragen."])]),
+   ("Die App IO: Bescheide, Zahlungen und Dokumente", [
+     "IO ist die App des italienischen Staates für das Handy: Darin sind Nachrichten von Behörden (ein Bußgeld, eine Frist, eine Rückerstattung), Zahlungen mit pagoPA und digitale Dokumente.",
+     ("lista", [
+       "Sie melden sich mit SPID oder mit der CIE an: Nehmen Sie, was Sie haben.",
+       "<b>Dokumente auf IO</b>: Führerschein und Gesundheitskarte gelten wie die Originale, wenn Sie sie zeigen, zum Beispiel bei einer Kontrolle.",
+       "Zahlungen erfolgen mit Karte oder vom Konto, und die Quittung bleibt in der App.",
+       "Wenn Sie sie selten nutzen, ist das in Ordnung: Sie ist für den Fall eines Bescheids da, nicht jeden Tag.",
+       "IO gibt es nur im App Store und bei Google Play, das Symbol ist blau mit der Aufschrift «IO»: Alle anderen sind falsch."])]),
+   ("PEC: die E-Mail, die wie ein Einschreiben gilt", [
+     "Eine PEC ist eine besondere E-Mail-Adresse: Wenn Sie an eine andere PEC-Adresse schreiben, erhalten Sie eine Empfangsbestätigung, und die Nachricht hat denselben Wert wie ein Einschreiben mit Rückschein. Das «digitale Domizil» ist die PEC, die Sie dem Staat mitteilen, um amtliche Dokumente zu erhalten: Sie wird bei INAD registriert, der Website der AgID.",
+     ("lista", [
+       "Es gibt Postfächer, die <b>im Empfang kostenlos</b> sind: zum Beispiel SpidMail von Namirial, das man mit SPID aktiviert, und SuperPEC, das nur das Senden berechnet, etwa zwei Euro pro Nachricht.",
+       "Vollwertige Postfächer kosten wenig: Aruba zum Beispiel 5 Euro plus Mehrwertsteuer im ersten Jahr und 9,90 Euro plus Mehrwertsteuer ab dem zweiten.",
+       "Die PEC liest man auf der Website des Anbieters oder in seiner App: Es ist ein eigenes Postfach, getrennt von Ihrer normalen E-Mail.",
+       "Sie dient dazu, einen Vertrag zu kündigen, eine Behörde anzuschreiben oder amtliche Mitteilungen zu erhalten. Für Nachrichten an Freunde genügt Ihre gewohnte E-Mail."])]),
+   ("Digitale Unterschrift: ein PDF am Küchentisch unterschreiben", [
+     "Es sind zwei verschiedene Werkzeuge, die oft verwechselt werden. Die <b>fortgeschrittene elektronische Signatur</b> erfolgt mit der CIE und der App <b>CieSign</b> (dafür braucht man ein Handy mit NFC) oder mit der CIE-Software und einem Kartenleser: Sie ist kostenlos und reicht für die meisten Anträge und Verträge mit der öffentlichen Verwaltung.",
+     "Die eigentliche <b>digitale Unterschrift</b>, also die qualifizierte elektronische Signatur, braucht man für besonders heikle Rechtsgeschäfte, etwa den Kauf oder Verkauf eines Hauses. Man kauft sie bei einem Anbieter (Aruba, InfoCert, Namirial, Post), in der Regel 40 bis 80 Euro alle drei Jahre, und nutzt sie mit einer App oder einem USB-Stick.",
+     ("lista", [
+       "Für CieSign brauchen Sie PIN und PUK des Ausweises.",
+       "Seit dem 21. Mai 2026 kann auch die App IO mit der CIE unterschreiben: Sie verlangt die PIN und den Ausweis am Handy.",
+       "Ein unterschriebenes PDF lässt sich nicht ändern, ohne dass die Signatur es anzeigt: Darin liegt ihr Wert."])]),
+   ("Betrug mit diesen Namen", [("lista", [
+     "SMS oder E-Mails, die «SPID läuft ab», «CIE erneuern» oder «PEC voll» melden und zum Klicken auffordern: Sie sind falsch. Echte Hinweise kommen von der offiziellen Website oder App.",
+     "Wer anruft und anbietet, «SPID am Telefon zu aktivieren», und nach Codes fragt, will Sie betrügen.",
+     "Teilen Sie den Bildschirm Ihres Handys nicht mit einem Anrufer: Während Sie teilen, sieht er die Codes, die Sie eingeben.",
+     "Im Zweifel alles schließen und die offizielle Nummer anrufen oder zu mir kommen."])]),
+  ],
+  "box": "Sie müssen nicht alles auf einmal machen: Für die meisten Angelegenheiten reicht die CIE in Ihrer Tasche. Wenn Sie möchten, aktivieren wir sie gemeinsam in einer halben Stunde, und ich schreibe Ihnen auf, was wir gemacht haben."},
 ]

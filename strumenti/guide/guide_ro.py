@@ -129,4 +129,58 @@ GUIDE = [
      "<b>Sistem prea greoi</b>: un Linux ușor readuce la viață chiar și calculatoare de zece sau cincisprezece ani."])]),
   ],
   "box": "Vreți să aflați ce merită făcut cu calculatorul dumneavoastră? Faceți testul de un minut pe site: vă spun varianta potrivită și costul."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC și semnătura digitală, explicate pe îndelete",
+  "breve": "Ce sunt, la ce folosesc, cât costă și cum se folosesc, fără termeni complicați: ghidul pentru cei care au peste șaizeci de ani.",
+  "intro": "Cinci nume care sperie, pentru un singur lucru: să dovediți cine sunteți online, să primiți avizele oficiale și să semnați un document fără să stați la coadă la ghișeu. Vestea bună este că buletinul electronic pe care îl aveți în buzunar este suficient pentru aproape tot.",
+  "sezioni": [
+   ("Cine face ce, în două minute", [("lista", [
+     "<b>CIE</b> (cartea de identitate electronică): actul pe care vi-l dă primăria. Vă trebuie pentru călătorii și, cu PIN-ul, pentru a intra pe site-urile administrației publice cu aplicația <b>CieID</b>.",
+     "<b>SPID</b>: o altă cheie pentru aceleași site-uri: nume de utilizator, parolă și un cod pe telefon. Conviețuiește cu CIE: în noiembrie 2026 nu există nicio dată de oprire, iar convențiile cu furnizorii au fost prelungite până în 2027.",
+     "<b>IO</b>: aplicația serviciilor publice pe telefon: avize, plăți și documente, inclusiv permisul de conducere și cardul sanitar.",
+     "<b>PEC</b>: un e-mail cu valoare legală, ca o scrisoare recomandată cu confirmare de primire.",
+     "<b>Semnătura digitală</b>: semnătura pe un PDF care valorează cât cea scrisă de mână.",
+     "Dacă aveți deja SPID, păstrați-l. Dacă nu aveți, <b>CIE este suficientă</b> pentru a intra aproape peste tot: este gratuită și o aveți deja."])]),
+   ("CIE: actul din buzunar", [
+     "Cartea de identitate electronică se cere la primărie, sau online dacă trebuie să reînnoiți o CIE pe care o aveți deja. Costă în jur de douăzeci de euro, cu mici diferențe de la o primărie la alta, și ajunge acasă în câteva zile sau o ridicați de la ghișeu.",
+     "Este valabilă zece ani. Cine are peste 70 de ani și primește actul începând cu 30 iulie 2026 are un document care nu mai expiră; certificatul digital pentru serviciile online, însă, are propria valabilitate și trebuie reînnoit.",
+     ("lista", [
+       "Odată cu actul primiți <b>PIN</b>-ul (opt cifre) și <b>PUK</b>-ul, în două momente diferite: o parte vi se înmânează la ghișeu, restul vine cu actul. Păstrați-le ca pe cheile de la casă.",
+       "Pentru a-l folosi pe telefon vă trebuie aplicația <b>CieID</b>: se activează punând actul pe spatele telefonului, lângă cameră, și tastând PIN-ul.",
+       "PIN-ul se blochează după trei greșeli și se deblochează cu PUK. Dacă le pierdeți pe amândouă, procedura se repetă la primărie.",
+       "Pentru serviciile care cer securitate maximă, actul trebuie pus pe telefon de fiecare dată: este incomod, dar este garanția că sunteți dumneavoastră."])]),
+   ("SPID: când vă trebuie și cât costă", [("lista", [
+     "Vă trebuie un act, cardul sanitar, un telefon mobil și o adresă de e-mail. Se face online, prin apel video sau la un birou (poșta, Aruba, InfoCert, Namirial și altele).",
+     "Din ianuarie 2026 unii furnizori cer un abonament: Poste Italiane, de exemplu, 6 euro pe an din al doilea an. CIE, în schimb, rămâne gratuită.",
+     "Înainte de a tasta o parolă, uitați-vă la adresa din bara browserului: site-urile publice italiene se termină cu <b>.gov.it</b> sau sunt cele oficiale ale instituției.",
+     "Nimeni — nici banca, nici INPS, nici primăria, nici furnizorul SPID — nu trebuie să vă ceară parola, PIN-ul sau codurile primite prin SMS."])]),
+   ("Aplicația IO: avize, plăți și documente", [
+     "IO este aplicația statului italian pentru telefon: înăuntru sunt mesajele instituțiilor (o amendă, un termen, o rambursare), plățile cu pagoPA și documentele digitale.",
+     ("lista", [
+       "Se intră cu SPID sau cu CIE: folosiți-o pe cea pe care o aveți.",
+       "<b>Documente în IO</b>: permisul de conducere și cardul sanitar valorează ca originalele când le arătați, de exemplu la un control.",
+       "Plățile se fac cu cardul sau din cont, iar chitanța rămâne în aplicație.",
+       "Dacă o folosiți rar nu este o problemă: servește când vine un aviz, nu în fiecare zi.",
+       "IO se descarcă doar din App Store și Google Play, iar pictograma este albastră cu scrisul «IO»: celelalte sunt false."])]),
+   ("PEC: e-mailul care valorează ca o recomandată", [
+     "O PEC este o adresă de e-mail specială: când scrieți către o altă adresă PEC primiți o confirmare de livrare, iar mesajul are aceeași valoare ca o scrisoare recomandată cu confirmare de primire. «Domiciliul digital» este PEC-ul pe care îl comunicați statului pentru a primi actele oficiale: se înregistrează pe INAD, site-ul AgID.",
+     ("lista", [
+       "Există cutii <b>gratuite la primire</b>: de exemplu SpidMail de la Namirial, care se activează cu SPID, și SuperPEC, care taxează doar trimiterile, cam doi euro fiecare.",
+       "Cutiile complete costă puțin: Aruba, de exemplu, 5 euro plus TVA primul an și 9,90 euro plus TVA din al doilea.",
+       "PEC-ul se citește pe site-ul furnizorului sau în aplicația lui: este o cutie separată de e-mailul obișnuit.",
+       "Servește la rezilierea unui contract, la scrierea către o instituție sau la primirea comunicărilor oficiale. Pentru prieteni este suficient e-mailul obișnuit."])]),
+   ("Semnătura digitală: semnați un PDF de la masa din bucătărie", [
+     "Sunt două instrumente diferite, adesea confundate. <b>Semnătura electronică avansată</b> se face cu CIE și aplicația <b>CieSign</b> (vă trebuie un telefon cu NFC) sau cu Software CIE și un cititor de carduri: este gratuită și este suficientă pentru majoritatea cererilor și contractelor cu administrația publică.",
+     "<b>Semnătura digitală</b> propriu-zisă, adică semnătura electronică calificată, servește pentru actele cele mai delicate, ca vânzarea-cumpărarea unei case. Se cumpără de la un furnizor (Aruba, InfoCert, Namirial, poșta), de obicei între 40 și 80 de euro la trei ani, și se folosește cu o aplicație sau cu un stick USB.",
+     ("lista", [
+       "Pentru a activa CieSign vă trebuie PIN-ul și PUK-ul actului.",
+       "Din 21 mai 2026 și aplicația IO poate semna cu CIE: cere PIN-ul și actul pus pe telefon.",
+       "Un PDF semnat nu mai poate fi modificat fără ca semnătura să arate acest lucru: aceasta este valoarea lui."])]),
+   ("Înșelătoriile care folosesc aceste nume", [("lista", [
+     "SMS-uri sau e-mailuri care anunță «SPID expirat», «CIE de reînnoit» sau «PEC plin» și vă cer să faceți clic: sunt false. Avizele adevărate vin de pe site-ul sau din aplicația oficială.",
+     "Cine vă sună propunând să «activeze SPID la telefon» și cere coduri încearcă să vă înșele.",
+     "Nu partajați ecranul telefonului cu cine vă sună: în timp ce îl partajați, vede codurile pe care le tastați.",
+     "La îndoială, închideți tot și sunați la numărul oficial, sau treceți pe la mine."])]),
+  ],
+  "box": "Nu trebuie să faceți totul deodată: pentru majoritatea actelor este suficientă CIE din buzunar. Dacă vreți, o activăm împreună într-o jumătate de oră și vă las scris ce am făcut."},
 ]

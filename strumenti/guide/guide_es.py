@@ -129,4 +129,58 @@ GUIDE = [
      "<b>Sistema demasiado pesado</b>: un Linux ligero devuelve la vida incluso a ordenadores de diez o quince años."])]),
   ],
   "box": "¿Quiere saber qué conviene hacer con su ordenador? Haga la prueba de un minuto en la web: le digo el camino y el coste."},
+
+ {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC y firma digital, explicados con calma",
+  "breve": "Qué son, para qué sirven, cuánto cuestan y cómo se usan, sin jerga: la guía para quienes tienen más de sesenta años.",
+  "intro": "Cinco nombres que asustan, para una sola cosa: demostrar quién es usted en línea, recibir los avisos oficiales y firmar un documento sin hacer cola en la ventanilla. La buena noticia es que el documento de identidad que lleva en el bolsillo basta para casi todo.",
+  "sezioni": [
+   ("Quién hace qué, en dos minutos", [("lista", [
+     "<b>CIE</b> (documento de identidad electrónico): es el documento que le da el ayuntamiento. Sirve para viajar y, con el PIN, para entrar en los sitios de la administración pública con la aplicación <b>CieID</b>.",
+     "<b>SPID</b>: otra llave para los mismos sitios: nombre de usuario, contraseña y un código en el teléfono. Convive con la CIE: en noviembre de 2026 no hay ninguna fecha de apagado, y los convenios con los proveedores se han renovado hasta 2027.",
+     "<b>IO</b>: la aplicación de los servicios públicos en el teléfono: avisos, pagos y documentos, incluidos el carné de conducir y la tarjeta sanitaria.",
+     "<b>PEC</b>: un correo electrónico con valor legal, como una carta certificada con acuse de recibo.",
+     "<b>Firma digital</b>: la firma en un PDF que vale como la de puño y letra.",
+     "Si ya tiene SPID, consérvelo. Si no lo tiene, <b>la CIE basta</b> para entrar en casi todas partes: es gratuita y ya la tiene."])]),
+   ("La CIE: el documento que lleva en el bolsillo", [
+     "El documento de identidad electrónico se pide en el ayuntamiento, o en línea si debe renovar una CIE que ya tiene. Cuesta unos veinte euros, con pequeñas diferencias de un ayuntamiento a otro, y llega a casa en pocos días o se recoge en la ventanilla.",
+     "Dura diez años. Quien tiene más de 70 años y recibe el documento a partir del 30 de julio de 2026 tiene un documento que ya no caduca; el certificado digital para los servicios en línea, en cambio, tiene su propia caducidad y hay que renovarlo.",
+     ("lista", [
+       "Con el documento llegan el <b>PIN</b> (ocho cifras) y el <b>PUK</b>, en dos momentos distintos: una parte se entrega en la ventanilla, el resto llega con el documento. Guárdelos como las llaves de casa.",
+       "Para usarlo en el teléfono hace falta la aplicación <b>CieID</b>: se activa apoyando el documento en la parte de atrás del teléfono, cerca de la cámara, y escribiendo el PIN.",
+       "El PIN se bloquea después de tres errores y se desbloquea con el PUK. Si pierde los dos, se repite el trámite en el ayuntamiento.",
+       "Para los servicios que piden la máxima seguridad, hay que apoyar el documento en el teléfono cada vez: es una molestia, pero es la garantía de que es usted."])]),
+   ("SPID: cuándo hace falta y cuánto cuesta", [("lista", [
+     "Hace falta un documento, la tarjeta sanitaria, un teléfono móvil y una dirección de correo. Se hace en línea, por videollamada o en una oficina (Correos, Aruba, InfoCert, Namirial y otros).",
+     "Desde enero de 2026 algunos proveedores cobran una cuota: Poste Italiane, por ejemplo, 6 euros al año a partir del segundo año. La CIE, en cambio, sigue siendo gratuita.",
+     "Antes de escribir una contraseña, mire la dirección en la barra del navegador: los sitios públicos italianos terminan en <b>.gov.it</b> o son los oficiales del organismo.",
+     "Nadie — ni el banco, ni el INPS, ni el ayuntamiento, ni el proveedor de SPID — debe pedirle la contraseña, el PIN ni los códigos que llegan por SMS."])]),
+   ("La aplicación IO: avisos, pagos y documentos", [
+     "IO es la aplicación del Estado italiano para el teléfono: dentro están los mensajes de los organismos públicos (una multa, un plazo, un reembolso), los pagos con pagoPA y los documentos digitales.",
+     ("lista", [
+       "Se entra con SPID o con la CIE: use la que tenga.",
+       "<b>Documentos en IO</b>: el carné de conducir y la tarjeta sanitaria valen como los originales cuando los muestra, por ejemplo en un control.",
+       "Los pagos se hacen con la tarjeta o desde la cuenta, y el recibo queda en la aplicación.",
+       "Si la usa poco, no pasa nada: sirve cuando llega un aviso, no todos los días.",
+       "IO solo se descarga en App Store y Google Play, y su icono es azul con la palabra «IO»: los demás son falsos."])]),
+   ("La PEC: el correo que vale como una carta certificada", [
+     "Una PEC es una dirección de correo especial: cuando escribe a otra dirección PEC recibe un acuse de entrega, y el mensaje tiene el mismo valor que una carta certificada con acuse de recibo. El «domicilio digital» es la PEC que se comunica al Estado para recibir los actos oficiales: se registra en INAD, el sitio de la AgID.",
+     ("lista", [
+       "Existen buzones <b>gratuitos para recibir</b>: por ejemplo SpidMail de Namirial, que se activa con SPID, y SuperPEC, que solo cobra los envíos, unos dos euros cada uno.",
+       "Los buzones completos cuestan poco: Aruba, por ejemplo, 5 euros más IVA el primer año y 9,90 euros más IVA desde el segundo.",
+       "La PEC se lee en el sitio del proveedor o en su aplicación: es un buzón separado de su correo habitual.",
+       "Sirve para cancelar un contrato, escribir a un organismo o recibir comunicaciones oficiales. Para escribir a los amigos basta el correo de siempre."])]),
+   ("Firma digital: firmar un PDF desde la mesa de casa", [
+     "Son dos herramientas distintas, a menudo confundidas. La <b>firma electrónica avanzada</b> se hace con la CIE y la aplicación <b>CieSign</b> (hace falta un teléfono con NFC) o con el Software CIE y un lector de tarjetas: es gratuita y basta para la mayoría de las solicitudes y de los contratos con la administración pública.",
+     "La <b>firma digital</b> propiamente dicha, es decir la firma electrónica cualificada, sirve para los actos más delicados, como la compraventa de una casa. Se compra a un proveedor (Aruba, InfoCert, Namirial, Correos), normalmente entre 40 y 80 euros cada tres años, y se usa con una aplicación o con una llave USB.",
+     ("lista", [
+       "Para activar CieSign hacen falta el PIN y el PUK del documento.",
+       "Desde el 21 de mayo de 2026 también la aplicación IO puede firmar con la CIE: pide el PIN y el documento apoyado en el teléfono.",
+       "Un PDF firmado no se puede modificar sin que la firma lo indique: ese es su valor."])]),
+   ("Las estafas que usan estos nombres", [("lista", [
+     "SMS o correos que anuncian «SPID caducado», «CIE que renovar» o «PEC llena» y piden hacer clic: son falsos. Los avisos verdaderos llegan del sitio o de la aplicación oficial.",
+     "Quien llama proponiendo «activar SPID por teléfono» y pide códigos está intentando estafarle.",
+     "No comparta la pantalla del teléfono con quien llama: mientras la comparte, ve los códigos que escribe.",
+     "En la duda, cierre todo y llame al número oficial, o pase por mi casa."])]),
+  ],
+  "box": "No tiene que hacerlo todo a la vez: para la mayoría de los trámites basta la CIE que lleva en el bolsillo. Si quiere, la activamos juntos en media hora y le dejo por escrito lo que hemos hecho."},
 ]
