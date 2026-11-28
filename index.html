@@ -1961,11 +1961,11 @@ footer a { color: var(--hero-ink2); }
      Deve restare uguale a ESCLUSI in strumenti/aggiorna-progetti.py. */
   var ESCLUSI = { "danilodauria.github.io": 1, "Quiz-Interattivo-Terminale-Fenice-OS": 1 };
   function dataIt(iso) { return iso ? data(iso) : ""; }
-  function disegnaProgetti(elenco, quando) {
+  function disegnaProgetti(dati) {
     var vetrina = {};
     document.querySelectorAll("[data-repo]").forEach(function (a) { vetrina[a.getAttribute("data-repo")] = a; });
     var altri = [];
-    elenco.forEach(function (pr) {
+    dati.progetti.forEach(function (pr) {
       var card = vetrina[pr.nome];
       if (card) {
         var v = card.querySelector(".versione");
@@ -1984,20 +1984,17 @@ footer a { color: var(--hero-ink2); }
         '<a href="' + esc(indirizzo(pr.github)) + '" target="_blank" rel="noopener">GitHub</a></div></article>';
     }).join("");
     $("lab-vuoto").hidden = altri.length > 0;
-    $("lab-stato").textContent = "Elenco dei progetti al " + dataIt(quando) + ".";
+    $("lab-stato").textContent = dati.aggiornato ? "Elenco dei progetti al " + data(dati.aggiornato) + "." : "";
   }
   function leggi(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   /* Le versioni arrivano solo da progetti.json, che il robot riscrive ogni ora: la pagina non interroga
      l'API di GitHub mentre la si guarda. Senza linea restano i dati salvati dentro la pagina. */
   function caricaProgetti() {
-    disegnaProgetti(PROGETTI_SALVATI.progetti, PROGETTI_SALVATI.aggiornato);
-    /* 1) elenco con le versioni, riscritto ogni ora dall'azione su GitHub */
+    disegnaProgetti(PROGETTI_SALVATI);
+    /* L'elenco con le versioni lo riscrive ogni ora l'azione su GitHub. */
     leggi("https://raw.githubusercontent.com/" + UTENTE + "/" + UTENTE + ".github.io/main/progetti.json")
       .catch(function () { return leggi("progetti.json"); })
-      .then(function (j) {
-        if (!j || !j.progetti) throw 0;
-        disegnaProgetti(j.progetti, j.aggiornato);
-      })
+      .then(function (j) { if (j && j.progetti) disegnaProgetti(j); })
       .catch(function () { /* resta l'elenco gia' mostrato */ });
   }
   caricaProgetti();
