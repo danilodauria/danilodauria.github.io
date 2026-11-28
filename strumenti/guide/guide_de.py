@@ -130,7 +130,7 @@ GUIDE = [
   ],
   "box": "Möchten Sie wissen, was sich bei Ihrem Computer lohnt? Machen Sie den Ein-Minuten-Test auf der Website: Ich nenne Ihnen den Weg und die Kosten."},
 
- {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC und digitale Unterschrift, ruhig erklärt",
+ {"id": "spid-cie-io-pec", "titolo_breve": "SPID, CIE, IO, PEC und Unterschrift", "titolo": "SPID, CIE, IO, PEC und digitale Unterschrift, ruhig erklärt",
   "breve": "Was das ist, wofür es gut ist, was es kostet und wie man es benutzt, ohne Fachchinesisch: der Ratgeber für Menschen über sechzig.",
   "intro": "Fünf Namen, die Angst machen, für eine einzige Sache: online zeigen, wer man ist, amtliche Bescheide empfangen und ein Dokument unterschreiben, ohne am Schalter anzustehen. Die gute Nachricht: Der Personalausweis in Ihrer Tasche reicht für fast alles.",
   "sezioni": [

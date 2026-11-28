@@ -11,14 +11,14 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 <!--NUMERI-->
 | Cosa | Quanti |
 |---|---|
-| Pagine HTML | 37 |
-| Guide gratuite | 5, in 6 lingue |
-| Frasi del sito | 1033, tradotte per lingua: 1033 · 1033 · 1033 · 1033 · 1033 |
+| Pagine HTML | 43 |
+| Guide gratuite | 6, in 6 lingue |
+| Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 145 KB |
+| Peso di `index.html` | 146 KB |
 | Script in `strumenti/` | 26 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 181 |
+| File nel repository | 193 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
@@ -46,7 +46,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `.github/workflows/progetti.yml` | L'aggiornamento automatico (ogni ora, e con il pulsante «Run workflow» nella scheda Actions) |
 | `pdf/leggi.html` | Il lettore dei PDF per i telefoni: si apre in una nuova scheda (usa PDF.js 4.10.38, licenza Apache 2.0, in `pdf/pdfjs/`; la versione sta in `pdf/pdfjs/versione.txt`). Dopo un caricamento riuscito salva il documento nella copia locale del service worker, così senza rete mostra le pagine invece dell'avviso |
 | `pdf/` | Il profilo in PDF, per lo schermo e da stampare: lo rifà da solo GitHub Actions (`.github/workflows/pdf.yml`) quando cambia il sito, quando cambiano i progetti e ogni giorno per i bandi |
-| `guide/` | Le guide gratuite (backup, truffe, vendere o donare un dispositivo, password, PC più veloce) in sei lingue: italiano in `guide/`, le altre in `guide/en/`, `guide/fr/`… Si scrivono in `strumenti/guide/crea-guide.py` (traduzioni in `strumenti/guide/guide_<lingua>.py`); i PDF li fa il robot in `pdf/guide/` |
+| `guide/` | Le guide gratuite (backup, truffe, vendere o donare un dispositivo, password, PC più veloce, SPID/CIE/IO/PEC e firma digitale) in sei lingue: italiano in `guide/`, le altre in `guide/en/`, `guide/fr/`… Si scrivono in `strumenti/guide/crea-guide.py` (traduzioni in `strumenti/guide/guide_<lingua>.py`); i PDF li fa il robot in `pdf/guide/` |
 | `pdf/Danilo_DAuria_volantino.pdf`, `pdf/Danilo_DAuria_biglietti.pdf` | Volantino A4 con linguette e biglietti da visita (10 per foglio): li rifà da solo il robot dei PDF (`strumenti/stampa/stampa.py`) con i prezzi del sito |
 | `pdf/Kit_bandi_Danilo_DAuria.docx` / `.pdf` | Il kit per i bandi: scheda di progetto da adattare e lettera di adesione (`strumenti/kit/kit-bandi.py`) |
 | `pdf/info.json` | Il numero di pagine dei PDF: il sito lo legge e lo mostra sempre giusto |

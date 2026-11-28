@@ -130,7 +130,7 @@ GUIDE = [
   ],
   "box": "Vous voulez savoir ce qu'il vaut la peine de faire avec votre ordinateur ? Faites le test d'une minute sur le site : je vous indique la voie et le coût."},
 
- {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC et signature électronique, expliqués calmement",
+ {"id": "spid-cie-io-pec", "titolo_breve": "SPID, CIE, IO, PEC et signature", "titolo": "SPID, CIE, IO, PEC et signature électronique, expliqués calmement",
   "breve": "Ce que c'est, à quoi ça sert, combien ça coûte et comment s'en servir, sans jargon : le guide pour les plus de soixante ans.",
   "intro": "Cinq noms qui font peur, pour une seule chose : prouver qui vous êtes en ligne, recevoir les avis officiels et signer un document sans faire la queue au guichet. La bonne nouvelle, c'est que la carte d'identité dans votre poche suffit pour presque tout.",
   "sezioni": [

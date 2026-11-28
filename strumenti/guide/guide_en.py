@@ -130,7 +130,7 @@ GUIDE = [
   ],
   "box": "Want to know what's worth doing with your computer? Take the one-minute test on the website: I'll tell you the path and the cost."},
 
- {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC and digital signature, explained calmly",
+ {"id": "spid-cie-io-pec", "titolo_breve": "SPID, CIE, IO, PEC and digital signature", "titolo": "SPID, CIE, IO, PEC and digital signature, explained calmly",
   "breve": "What they are, what they are for, what they cost and how to use them, without jargon: the guide for people over sixty.",
   "intro": "Five names that sound scary, for one single thing: proving who you are online, receiving official notices and signing a document without queueing at a counter. The good news is that the identity card in your pocket is enough for almost everything.",
   "sezioni": [

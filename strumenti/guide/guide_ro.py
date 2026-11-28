@@ -130,7 +130,7 @@ GUIDE = [
   ],
   "box": "Vreți să aflați ce merită făcut cu calculatorul dumneavoastră? Faceți testul de un minut pe site: vă spun varianta potrivită și costul."},
 
- {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC și semnătura digitală, explicate pe îndelete",
+ {"id": "spid-cie-io-pec", "titolo_breve": "SPID, CIE, IO, PEC și semnătura", "titolo": "SPID, CIE, IO, PEC și semnătura digitală, explicate pe îndelete",
   "breve": "Ce sunt, la ce folosesc, cât costă și cum se folosesc, fără termeni complicați: ghidul pentru cei care au peste șaizeci de ani.",
   "intro": "Cinci nume care sperie, pentru un singur lucru: să dovediți cine sunteți online, să primiți avizele oficiale și să semnați un document fără să stați la coadă la ghișeu. Vestea bună este că buletinul electronic pe care îl aveți în buzunar este suficient pentru aproape tot.",
   "sezioni": [

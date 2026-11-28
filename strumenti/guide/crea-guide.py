@@ -136,7 +136,7 @@ GUIDE = [
   ],
   "box": "Volete sapere cosa conviene fare con il vostro computer? Fate il test di un minuto sul sito: vi dico la strada e il costo."},
 
- {"id": "spid-cie-io-pec", "titolo": "SPID, CIE, IO, PEC e firma digitale, spiegati con calma",
+ {"id": "spid-cie-io-pec", "titolo_breve": "SPID, CIE, IO, PEC e firma digitale", "titolo": "SPID, CIE, IO, PEC e firma digitale, spiegati con calma",
   "breve": "Cosa sono, a cosa servono, quanto costano e come si usano, senza gergo: la guida per chi ha più di sessant'anni.",
   "intro": "Cinque nomi che spaventano, per una cosa sola: dimostrare chi siete online, ricevere gli avvisi ufficiali e firmare un documento senza fare la fila allo sportello. La buona notizia è che la carta d'identità che avete in tasca basta per quasi tutto.",
   "sezioni": [
