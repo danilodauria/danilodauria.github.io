@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-11-27",
-  "controllato": "2026-11-27",
+  "aggiornato": "2026-11-28",
+  "controllato": "2026-11-28",
   "progetti": [
     {
       "nome": "tutor-digitale",
@@ -66,7 +66,7 @@
       "github": "https://github.com/danilodauria/feniceos",
       "linguaggio": "Shell",
       "creato": "2026-10-13",
-      "aggiornato": "2026-11-26"
+      "aggiornato": "2026-11-28"
     },
     {
       "nome": "grande-quiz",
