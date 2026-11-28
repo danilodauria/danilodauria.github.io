@@ -15,16 +15,17 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 5, in 6 lingue |
 | Frasi del sito | 1033, tradotte per lingua: 1033 · 1033 · 1033 · 1033 · 1033 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 199 KB |
+| Peso di `index.html` | 142 KB |
 | Script in `strumenti/` | 26 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 179 |
+| File nel repository | 180 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
 |---|---|
 | `index.html` | La pagina completa (progetti, libro, servizi, Green-Tech, adesioni dei partner, bandi, domande frequenti, contatti) e la ricerca nel sito (pulsante nella barra, oppure Ctrl K): guarda sezioni, PDF e il testo dentro le guide (che scarica alla prima apertura, nella lingua scelta) |
 | `script.<impronta>.js` | Il codice della pagina (ricerca, lingue, test del computer, calcolatrici, prenotazione e moduli), tenuto fuori da `index.html`: il nome porta l'impronta del contenuto, così il browser può tenerlo in cache per sempre e il service worker lo prevede nella copia offline. Se cambia il codice, il file prende un nome nuovo (l'impronta è del contenuto); nella pagina i caratteri di sopra la piega hanno il `preload` |
+| `stile.<impronta>.css` | Il foglio di stile della pagina (layout, colori, schede), tenuto fuori da `index.html` con lo stesso schema dello script: il nome porta l'impronta del contenuto, così il browser può tenerlo in cache per sempre e il service worker lo prevede nella copia offline; i caratteri restano in `fonti/fonti.css`. Se cambia lo stile, il file prende un nome nuovo |
 | `404.html` | La pagina che GitHub Pages mostra quando un indirizzo non esiste: spiega cos'è successo e riporta a casa, alle guide o all'email. Non compare nel sitemap e chiede ai motori di non elencarla |
 | `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema. È collegata dal piede della pagina iniziale ed è nel sitemap |
 | `privacy.html` | L'informativa privacy: chi è il titolare, cosa il sito non fa, i dati della prenotazione su Cal.com, le statistiche senza cookie con GoatCounter, gli altri fornitori (GitHub, Gmail), i cookie, per quanto tempo restano i dati e i diritti. È collegata dal piede della pagina iniziale e dalla dichiarazione di accessibilità, ed è nel sitemap |
@@ -144,7 +145,7 @@ Il push che ha portato online i caratteri ospitati è arrivato la sera dell'8 no
 | Titoli più lunghi di 70 caratteri | 30 | **0** |
 | Voci «Da sistemare» in `controlla-pagine.py --pubblicato` | 11 | **0** |
 
-Il controllo del sito pubblicato, rifatto appena GitHub Pages ha servito la versione nuova, chiude con «Tutto a posto»: nessun riferimento a Google in 36 pagine e 1 foglio di stile, titoli tutti entro il limite, 12 file di caratteri raggiungibili.
+Il controllo del sito pubblicato, rifatto appena GitHub Pages ha servito la versione nuova, chiude con «Tutto a posto»: nessun riferimento a Google in 37 pagine e 3 fogli di stile, titoli tutti entro il limite, 12 file di caratteri raggiungibili.
 
 Per aggiornare solo i bandi o le offerte basta modificare `bandi.json` o `offerte.json`: la pagina non va toccata.
 
