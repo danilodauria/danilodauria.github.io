@@ -794,6 +794,11 @@
       carica(l, function (ok) {
         lingua = ok ? l : "it"; applica();
         if (salva) { try { localStorage.setItem("dd-lingua", lingua); } catch (e) {} conta("lingua-" + lingua); }
+        /* la lingua resta nell'indirizzo: /en/ è la pagina che porta i meta e la carta di quella lingua */
+        if (ok) { try {
+          if (/^\/(index\.html)?$/.test(location.pathname))
+            history.replaceState(null, "", (lingua === "it" ? "/" : "/" + lingua + "/") + location.hash);
+        } catch (e) {} }
       });
     }
     (function () {

@@ -11,14 +11,14 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 <!--NUMERI-->
 | Cosa | Quanti |
 |---|---|
-| Pagine HTML | 43 |
+| Pagine HTML | 48 |
 | Guide gratuite | 6, in 6 lingue |
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 146 KB |
-| Script in `strumenti/` | 29 |
+| Peso di `index.html` | 147 KB |
+| Script in `strumenti/` | 30 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 231 |
+| File nel repository | 244 |
 <!--/NUMERI-->
 
 | File | Cosa contiene |
@@ -58,7 +58,8 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `strumenti/notizie.py`, `.github/workflows/notizie.yml` | Ogni mattina ricontrolla **bandi** e **calendario delle offerte**: data di controllo sempre di oggi, scadenze lette dalle fonti quando mancano, **avvisi nuovi** presi dalle fonti ufficiali (entrano come «Segnalato» con il link; dopo 45 giorni escono se nessuno li completa), bandi chiusi da più di 120 giorni spostati in `bandi-archivio.json`, eventi delle offerte già finiti tolti. Aggiorna anche le copie di riserva dentro `index.html`. `fonti-viste.json` ricorda gli avvisi già visti |
 | Sito «in casa» | Aperto dal GitHub di casa (`http://localhost:8080` o dall'indirizzo del PC in rete), la pagina tiene in casa i collegamenti: quelli a `danilodauria.github.io` diventano pagine locali, quelli a `github.com/danilodauria` vanno al GitHub di casa (porta 3000). I collegamenti ad altri siti, se manca Internet, mostrano un avviso con «Copia l'indirizzo» invece di una pagina d'errore. Su GitHub Pages non cambia niente |
 | `sitemap.xml`, `robots.txt` | Per Google: l'elenco delle pagine in tutte le lingue. I dati strutturati nella pagina (persona, servizi con prezzi, libro, domande frequenti) li scrive `strumenti/seo/seo.py` rileggendo la pagina stessa |
-| `anteprime/` | L'immagine che WhatsApp, Facebook, LinkedIn e X mostrano quando si condivide una guida: una per guida e per lingua (36 JPEG da 1200×630, circa 65 KB l'uno). Le disegna `strumenti/social/anteprime.py`, che ha i colori, i font e la fenice del sito, e prende titolo e presentazione dalle guide stesse: rigenerarle basta dopo aver cambiato un testo |
+| `anteprime/` | L'immagine che WhatsApp, Facebook, LinkedIn e X mostrano quando si condivide una guida: una per guida e per lingua (36 JPEG da 1200×630, circa 65 KB l'uno). Le disegna `strumenti/social/anteprime.py`, che ha i colori, i font e la fenice del sito, e prende titolo e presentazione dalle guide stesse: rigenerarle basta dopo aver cambiato un testo. Ci sono anche le **sei carte della home** (`home-it.jpg` … `home-ro.jpg`) e il fondo su cui sono scritte (`home-sfondo.png`: la sfumatura e la fenice della carta storica, con le scritte cancellate) |
+| `en/`, `fr/`, `es/`, `de/`, `ro/` | Le porte delle altre lingue: dieci righe l'una, con i meta e i dati per i social di quella lingua, che rimandano subito al sito tradotto (`/?lang=xx`). Servono perché GitHub Pages serve un solo `index.html` per `/?lang=en` e `/?lang=de` — la lingua la applica il JavaScript, che i robot dei social non eseguono. Le scrive `strumenti/social/anteprima-home.py`, insieme alle sei carte; sono `noindex`, non stanno nella sitemap |
 | `strumenti/social/anteprime.py` | Rigenera le anteprime dopo aver cambiato un titolo o una descrizione: `--html` scrive le carte in `anteprime/_carte/`, `--rendi` le fotografa in JPEG con Chromium e Playwright (come i PDF). Il nome del file viene da `dati.anteprima`, la stessa funzione che scrive `og:image` nella pagina |
 | `strumenti/seo/verifica.py` | Registra i codici di verifica di Google Search Console e Bing Webmaster Tools: scrive il meta tag in `index.html` e il file che chiedono (`google….html`, `BingSiteAuth.xml`). `--stato` dice se i codici ci sono, dove sta la sitemap e se `robots.txt` la indica |
 | `i18n/` | Il sito in inglese, francese, spagnolo, tedesco e rumeno. Le traduzioni si scrivono a mano in `i18n/fonti/<lingua>.tsv`, poi `python3 strumenti/i18n/componi.py`. Le frasi nuove ancora da tradurre restano in italiano e le segnala il controllo settimanale |
@@ -68,7 +69,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `manifest.webmanifest`, `sw.js`, `icone/` | Il sito installabile come app, che funziona anche senza Internet |
 | `.github/workflows/controllo.yml` | Il controllo di ogni lunedì: link delle fonti e **link esterni delle pagine, guide comprese** (con l'elenco dei siti che bloccano i robot), bandi in scadenza, prezzi da rivedere, traduzioni mancanti, accessibilità (WCAG 2.1 AA con axe-core, `strumenti/accessibilita/controlla.py`) e il sito davvero online (`--pubblicato`, riprovando con calma per non prendere per guasto un ritardo di GitHub Pages). Se c'è qualcosa da fare apre un avviso nella scheda «Issues» (e GitHub manda un'email) |
 | `.github/workflows/sicurezza.yml` | Il controllo di sicurezza a ogni push che tocca pagina, schede, JSON o robot, e ogni lunedì alle 06:13 UTC: non scrive niente, se trova qualcosa l'esecuzione diventa rossa e GitHub manda un'email |
-| `anteprima.jpg` | L'immagine che compare quando si condivide il link del sito su WhatsApp e social: la fenice, 1200×630, JPEG da 84 KB (era un PNG da 205 KB, stessa composizione) |
+| `strumenti/social/anteprima-home.py` | Le sei carte della home (`anteprime/home-<lingua>.jpg`, 1200×630, 69–72 KB) e le cinque porte `/en/`…: i testi vengono da `i18n/<lingua>.json`, quindi si rigenera dopo aver cambiato una traduzione. `--html` scrive i fogli in `anteprime/_home/`, `--rendi` li fotografa con Chromium |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## I tre robot

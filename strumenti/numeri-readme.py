@@ -17,7 +17,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(REPO, "README.md")
 LINGUE = ["en", "fr", "es", "de", "ro"]
-SALTA = {".git", "node_modules", "__pycache__"}
+SALTA = {".git", "node_modules", "__pycache__", "_carte", "_home"}   # _carte e _home: fogli di lavoro delle anteprime, in .gitignore
 INIZIO, FINE = "<!--NUMERI-->", "<!--/NUMERI-->"
 
 

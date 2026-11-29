@@ -2,14 +2,14 @@
    - pagine e dati del sito: prima la rete (sempre aggiornati), se manca Internet la copia salvata;
    - tutto il resto (GitHub, comparatori…): solo rete.
    Autore: Danilo D'Auria · licenza MIT */
-var VERSIONE = "dd-632f34e0";
+var VERSIONE = "dd-3bc37151";
 var BASE = [
   "./", "index.html", "fenice.svg", "manifest.webmanifest", "bandi.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
   "icone/icona-192.png", "icone/icona-512.png", "icone/apple-touch-icon.png",
   "fonti/fonti.css", "fonti/atkinson-400.woff2", "fonti/atkinson-400-ext.woff2", "fonti/atkinson-700.woff2", "fonti/atkinson-700-ext.woff2", "fonti/atkinson-400i.woff2", "fonti/atkinson-400i-ext.woff2",
   "fonti/youngserif-400.woff2", "fonti/youngserif-400-ext.woff2", "fonti/jetbrains-400.woff2", "fonti/jetbrains-400-ext.woff2", "fonti/jetbrains-600.woff2", "fonti/jetbrains-600-ext.woff2",
   "guide/backup.html", "guide/truffe.html", "guide/vendere-donare.html", "guide/password.html", "guide/pc-veloce.html", "guide/spid-cie-io-pec.html",
-  "scheda/", "pdf/leggi.html", "vista.html", "torna.js", "stile.2790d80617.css", "script.baee44c1c5.js"
+  "scheda/", "pdf/leggi.html", "vista.html", "torna.js", "stile.2790d80617.css", "script.120a6f3286.js"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSIONE).then(function (c) {
