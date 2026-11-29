@@ -1,12 +1,14 @@
 """Crea le guide gratuite (guide/*.html) dai testi qui sotto. Le versioni PDF le fa strumenti/pdf/guide-pdf.py.
 Per correggere una guida: modificate il testo qui e rilanciate  python3 strumenti/guide/crea-guide.py
 Autore: Danilo D'Auria · testi CC BY-NC-SA 4.0 · codice MIT."""
-import html, json, os, re
+import html, json, os, re, sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
 OUT = os.path.join(REPO, "guide")
 os.makedirs(OUT, exist_ok=True)
 E = html.escape
+sys.path.insert(0, QUI)   # per trovare dati.py anche lanciando lo script da un'altra cartella
+from dati import SITO, LOCALE, DATE, CODICI, percorso, anteprima, carica
 AGGIORNATA = "novembre 2026"
 AGGIORNATA_ISO = "2026-11-28"
 
@@ -256,16 +258,8 @@ def spoglio(blocchi):
             pezzi.append(TAG.sub("", b))
     return re.sub(r"\s+", " ", html.unescape(" ".join(pezzi))).strip()
 
-SITO = "https://danilodauria.github.io/"
-# La data in cui ogni guida è nata, presa dalla storia del repository: serve ad Article.
-DATE = {"backup": "2026-11-05", "truffe": "2026-11-05", "vendere-donare": "2026-11-05",
-        "password": "2026-11-05", "pc-veloce": "2026-11-05", "spid-cie-io-pec": "2026-11-28"}
-LOCALE = {"it": "it_IT", "en": "en_US", "fr": "fr_FR", "es": "es_ES", "de": "de_DE", "ro": "ro_RO"}
-
-
-def anteprima(lingua, gid):
-    """L'immagine che i social mostrano quando si condivide questa pagina."""
-    return SITO + "anteprime/%s-%s.jpg" % (gid, lingua)
+# Indirizzo del sito, lingue, date, percorsi e nomi delle anteprime stanno in dati.py,
+# insieme allo script che disegna le carte: così pagina e immagine non possono divergere.
 
 
 def testata_social(lingua, g, titolo_pagina):
@@ -278,7 +272,7 @@ def testata_social(lingua, g, titolo_pagina):
     return "\n".join([
         '<meta property="og:type" content="article">',
         '<meta property="og:site_name" content="Danilo D&#x27;Auria">',
-        '<meta property="og:locale" content="%s">' % LOCALE.get(lingua, "it_IT"),
+        '<meta property="og:locale" content="%s">' % LOCALE[lingua],
         '<meta property="og:title" content="%s">' % titoletto,
         '<meta property="og:description" content="%s">' % descrizione,
         '<meta property="og:url" content="%s">' % url,
@@ -323,23 +317,17 @@ def dati_guida(g, lingua):
         {"@type": "ListItem", "position": 3, "name": g["titolo"], "item": url}]}
     return {"@context": "https://schema.org", "@graph": [howto, articolo, briciole]}
 
-UI_IT = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",
+UI = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",
          "label": "Guida gratuita · aggiornata a " + AGGIORNATA, "torna": "← Torna al sito e alle altre guide",
          "firma": "Guida di Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
          "licenza": "Testo con licenza Creative Commons BY-NC-SA 4.0: potete stamparla e condividerla liberamente, senza scopo di lucro, citando l'autore.",
          "titolo": "Guide gratuite di Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guide gratuite di Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0",
          "salta": "Salta al contenuto"}
-import importlib.util
-def carica(l):
-    spec = importlib.util.spec_from_file_location("guide_" + l, os.path.join(QUI, "guide_%s.py" % l))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.UI, m.GUIDE
-LINGUE = {"it": (UI_IT, GUIDE)}
-for l in ["en", "fr", "es", "de", "ro"]:
-    LINGUE[l] = carica(l)
-NOMI = {"it": "IT", "en": "EN", "fr": "FR", "es": "ES", "de": "DE", "ro": "RO"}
-
-def percorso(l, gid):
-    return ("guide/%s.html" % gid) if l == "it" else ("guide/%s/%s.html" % (l, gid))
+# I testi delle sei lingue, con la stessa forma: (interfaccia, guide).
+LINGUE = {"it": (UI, GUIDE)}
+for _lingua in CODICI:
+    if _lingua != "it":
+        LINGUE[_lingua] = carica(_lingua)
 
 SCRIPT_TEL = """<script>
 /* sul telefono e sul tablet ogni collegamento si apre in una nuova scheda */
@@ -354,18 +342,14 @@ SCRIPT_TEL = """<script>
 })();
 </script>"""
 
-conta = 0
-for l, (UI, elenco) in LINGUE.items():
+def pagina(l, g, UI):
+    """L'HTML di una guida in una lingua: testi, meta per i social e dati strutturati."""
     su = "../" if l == "it" else "../../"
-    if l != "it": os.makedirs(os.path.join(OUT, l), exist_ok=True)
-    ids = [g["id"] for g in elenco]
-    assert ids == [g["id"] for g in GUIDE], l
-    for g in elenco:
-        sez = "".join("<h2>%s</h2>%s" % (E(t), corpo(bl)) for t, bl in g["sezioni"])
-        lingue = " ".join('<a href="%s%s" lang="%s" hreflang="%s" data-lingua%s>%s</a>' % (su, percorso(x, g["id"]), x, x, ' aria-current="true"' if x == l else "", NOMI[x]) for x in LINGUE)
-        alt = "\n".join('<link rel="alternate" hreflang="%s" href="https://danilodauria.github.io/%s">' % (x, percorso(x, g["id"])) for x in LINGUE)
-        LD = json.dumps(dati_guida(g, l), ensure_ascii=False, indent=1).replace("</", "<\\/")
-        pagina = f"""<!doctype html>
+    sez = "".join("<h2>%s</h2>%s" % (E(t), corpo(bl)) for t, bl in g["sezioni"])
+    lingue = " ".join('<a href="%s%s" lang="%s" hreflang="%s" data-lingua%s>%s</a>' % (su, percorso(x, g["id"]), x, x, ' aria-current="true"' if x == l else "", x.upper()) for x in LINGUE)
+    alt = "\n".join('<link rel="alternate" hreflang="%s" href="https://danilodauria.github.io/%s">' % (x, percorso(x, g["id"])) for x in LINGUE)
+    LD = json.dumps(dati_guida(g, l), ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return f"""<!doctype html>
 <html lang="{l}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -403,10 +387,27 @@ for l, (UI, elenco) in LINGUE.items():
 </body>
 </html>
 """
-        dest = os.path.join(OUT, g["id"] + ".html") if l == "it" else os.path.join(OUT, l, g["id"] + ".html")
-        open(dest, "w", encoding="utf-8").write(pagina); conta += 1
 
-json.dump([{"id": g["id"], "titolo": g["titolo"], "breve": g["breve"], "lingue": list(LINGUE)} for g in GUIDE],
-          open(os.path.join(OUT, "elenco.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-json.dump({l: UI["piede_pdf"] for l, (UI, _) in LINGUE.items()}, open(os.path.join(OUT, "piedi.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("guide create:", conta)
+
+def crea():
+    """Scrive le pagine di tutte le lingue, guide/elenco.json e guide/piedi.json."""
+    conta = 0
+    for l, (UI, elenco) in LINGUE.items():
+        if l != "it":
+            os.makedirs(os.path.join(OUT, l), exist_ok=True)
+        # Ogni lingua deve avere le stesse guide, nello stesso ordine: se una traduzione
+        # ne salta una, qui si ferma invece di scrivere mezzo sito.
+        assert [g["id"] for g in elenco] == [g["id"] for g in GUIDE], l
+        for g in elenco:
+            dest = os.path.join(OUT, g["id"] + ".html") if l == "it" else os.path.join(OUT, l, g["id"] + ".html")
+            open(dest, "w", encoding="utf-8").write(pagina(l, g, UI))
+            conta += 1
+
+    json.dump([{"id": g["id"], "titolo": g["titolo"], "breve": g["breve"], "lingue": list(LINGUE)} for g in GUIDE],
+              open(os.path.join(OUT, "elenco.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({l: UI["piede_pdf"] for l, (UI, _) in LINGUE.items()}, open(os.path.join(OUT, "piedi.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return conta
+
+
+if __name__ == "__main__":
+    print("guide create:", crea())

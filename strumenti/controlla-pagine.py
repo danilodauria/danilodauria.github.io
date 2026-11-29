@@ -36,7 +36,9 @@ TITOLO_MAX = 70          # oltre questa lunghezza Google taglia il titolo nei ri
 PAGINA_MAX = 400000      # byte di una pagina HTML
 PRECACHE_MAX = 2000000   # byte della copia offline (lista BASE di sw.js)
 FIRMA = "Danilo D'Auria"  # ogni script e ogni robot porta il nome dell'autore
-SALTA = {".git", "node_modules"}
+# Cartelle che non fanno parte del sito: `_carte` sono i fogli di lavoro delle anteprime social,
+# in .gitignore, e non vengono mai pubblicati.
+SALTA = {".git", "node_modules", "_carte"}
 SCHEMI = ("#", "//", "http://", "https://", "mailto:", "tel:", "sms:", "data:", "javascript:", "blob:")
 DETTAGLI_MAX = 10        # quanti esempi elencare per ogni tipo di problema
 # I caratteri stanno tutti in fonti/ (self-hosted): se ricompare uno di questi domini,
@@ -126,6 +128,32 @@ def controlla_titoli(radice, pagine):
         if len(titolo) > TITOLO_MAX:
             lunghi.append("%s (%d caratteri): %s" % (relativo(pagina, radice), len(titolo), titolo))
     return lunghi, senza
+
+
+def controlla_anteprime(radice, pagine):
+    """Ogni pagina che si condivide deve citare un'anteprima che esiste, e ogni anteprima una pagina.
+
+    Le anteprime si citano in un meta, non in un href: il controllo dei link non le vede, e un
+    JPEG rinominato o scordato non darebbe nessun errore fino a quando qualcuno non condivide
+    il link. Restituisce (mancanti, orfane, doppie, quante_citate).
+    """
+    cartella = os.path.join(radice, "anteprime")
+    mancanti, citate = [], {}
+    for pagina, testo in testi(pagine):
+        for trovato in re.finditer(r'<meta\s+property="og:image"\s+content="([^"]+)"', testo):
+            voce = html.unescape(trovato.group(1)).strip()
+            rel = voce.replace(SITO, "", 1).lstrip("/")
+            if not rel.startswith("anteprime/"):
+                continue
+            citate[rel] = citate.get(rel, 0) + 1
+            if not os.path.isfile(os.path.join(radice, rel)):
+                mancanti.append("%s -> %s" % (relativo(pagina, radice), voce))
+    orfane = []
+    if os.path.isdir(cartella):
+        orfane = ["anteprime/%s (nessuna pagina la cita)" % nome for nome in sorted(os.listdir(cartella))
+                  if nome.lower().endswith(".jpg") and "anteprime/" + nome not in citate]
+    doppie = ["%s (citata da %d pagine)" % (rel, quante) for rel, quante in sorted(citate.items()) if quante > 1]
+    return mancanti, orfane, doppie, len(citate)
 
 
 def fogli_di_stile(radice):
@@ -434,6 +462,17 @@ def controlla(radice=None):
         attenzione += lunghi[:DETTAGLI_MAX]
     else:
         info.append("Titoli entro %d caratteri: tutti." % TITOLO_MAX)
+
+    mancanti_ant, orfane, doppie, quante_ant = controlla_anteprime(radice, pagine)
+    for quale, righe in (("Anteprime social citate dai meta ma non presenti", mancanti_ant),
+                         ("Anteprime social senza la pagina che le cita", orfane),
+                         ("Anteprime social citate da più pagine", doppie)):
+        if righe:
+            problemi.append("%s: %d" % (quale, len(righe)))
+            problemi += righe[:DETTAGLI_MAX]
+    if not (mancanti_ant or orfane or doppie) and quante_ant:
+        info.append("Anteprime social: %d immagini, tutte presenti e ognuna citata dalla sua pagina."
+                    % quante_ant)
 
     pesanti, voci_offline, byte_offline = controlla_peso(radice, pagine)
     if pesanti:

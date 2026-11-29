@@ -6,27 +6,30 @@ WhatsApp, Facebook, LinkedIn e X pescano il primo riquadro utile e spesso non c'
 script disegna la carta con i colori e i font del sito (notte, fuoco, oro, fenice), il titolo
 della guida e la sua riga di presentazione, nella lingua della pagina.
 
-Le carte sono immagini vere (PNG), non SVG: i social l'SVG non lo usano. Per questo servono un
-Chromium e Playwright, gli stessi che stampano i PDF delle guide.
+Il testo non viene riscritto qui: si legge dalle guide (dati.carica) e il nome del file viene
+da dati.anteprima, la stessa funzione che scrive `og:image` nella pagina. Cambiate un titolo e
+le due cose cambiano insieme.
+
+Le carte sono immagini vere (JPEG), non SVG: i social l'SVG non lo usano. Per renderle servono
+un Chromium e Playwright, gli stessi che stampano i PDF delle guide.
 
 Uso:
-    python3 strumenti/social/anteprime.py            # scrive gli HTML e, se c'è Playwright, i PNG
+    python3 strumenti/social/anteprime.py            # scrive gli HTML e, se c'è Playwright, i JPEG
     python3 strumenti/social/anteprime.py --html     # solo gli HTML (per guardarli nel browser)
-    python3 strumenti/social/anteprime.py --rendi    # solo i PNG, dagli HTML già scritti
+    python3 strumenti/social/anteprime.py --rendi    # solo i JPEG, dagli HTML già scritti
 
 Autore: Danilo D'Auria - MIT.
 """
 import html
-import json
 import os
-import re
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
 OUT = os.path.join(REPO, "anteprime")
 CARTE = os.path.join(OUT, "_carte")
-SITO = "https://danilodauria.github.io/"
+sys.path.insert(0, os.path.join(REPO, "strumenti", "guide"))   # per dati.py
+from dati import CODICI, carica   # noqa: E402
 
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.
 OCCHIELLO = {
@@ -37,29 +40,6 @@ OCCHIELLO = {
     "de": "Kostenlose Anleitung",
     "ro": "Ghid gratuit",
 }
-
-
-def pagina(lingua, ident):
-    """Il percorso della pagina della guida dentro il sito."""
-    return "guide/" + ("" if lingua == "it" else lingua + "/") + ident + ".html"
-
-
-def leggi(percorso):
-    with open(percorso, encoding="utf-8") as f:
-        return f.read()
-
-
-def testo(blocco):
-    """Toglie i tag e riporta le entità HTML alla lettera giusta."""
-    return html.unescape(re.sub(r"<[^>]+>", "", blocco)).replace("\n", " ").strip()
-
-
-def guida(lingua, ident):
-    s = leggi(os.path.join(REPO, pagina(lingua, ident)))
-    titolo = testo(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))
-    descrizione = html.unescape(
-        re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
-    return titolo, descrizione
 
 
 def misura_titolo(titolo):
@@ -134,7 +114,7 @@ def carta(lingua, titolo, descrizione):
   <div class="carta">
     <img class="fenice" src="../../fenice.svg" alt="">
     <div class="testo">
-      <p class="occhiello">{html.escape(OCCHIELLO.get(lingua, OCCHIELLO["it"]))} <span>· Tecnologia Gentile</span></p>
+      <p class="occhiello">{html.escape(OCCHIELLO[lingua])} <span>· Tecnologia Gentile</span></p>
       <h1>{html.escape(titolo)}</h1>
       <p class="riga">{html.escape(descrizione)}</p>
     </div>
@@ -145,23 +125,23 @@ def carta(lingua, titolo, descrizione):
 """
 
 
-def elenco():
-    """Le guide e le lingue in cui esistono, lette da elenco.json."""
-    voci = json.load(open(os.path.join(REPO, "guide", "elenco.json"), encoding="utf-8"))
-    for g in voci:
-        for lingua in g.get("lingue", ["it"]):
-            if os.path.exists(os.path.join(REPO, pagina(lingua, g["id"]))):
-                yield lingua, g["id"]
+def carte():
+    """Ogni guida nella lingua in cui esiste: (lingua, dati della guida).
+
+    Titolo e presentazione sono gli stessi che finiscono nell'<h1>, nella descrizione e nei
+    meta della pagina, perché vengono dallo stesso dizionario.
+    """
+    for lingua in CODICI:
+        for g in carica(lingua)[1]:
+            yield lingua, g
 
 
 def scrivi_html():
     os.makedirs(CARTE, exist_ok=True)
     quante = 0
-    for lingua, ident in elenco():
-        titolo, descrizione = guida(lingua, ident)
-        percorso = os.path.join(CARTE, "%s-%s.html" % (ident, lingua))
-        with open(percorso, "w", encoding="utf-8") as f:
-            f.write(carta(lingua, titolo, descrizione))
+    for lingua, g in carte():
+        with open(os.path.join(CARTE, "%s-%s.html" % (g["id"], lingua)), "w", encoding="utf-8") as f:
+            f.write(carta(lingua, g["titolo"], g["breve"]))
         quante += 1
     print("carte pronte: %d HTML in anteprime/_carte/" % quante)
 
@@ -170,18 +150,18 @@ def rendi():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("Playwright non c'è: gli HTML sono pronti, i PNG no.")
+        print("Playwright non c'è: gli HTML sono pronti, i JPEG no.")
         return 1
     os.makedirs(OUT, exist_ok=True)
     quante, byte = 0, 0
     with sync_playwright() as p:
         navigatore = p.chromium.launch()
         pagina_web = navigatore.new_page(viewport={"width": 1200, "height": 630})
-        for lingua, ident in elenco():
-            sorgente = "file://" + os.path.join(CARTE, "%s-%s.html" % (ident, lingua))
+        for lingua, g in carte():
+            sorgente = "file://" + os.path.join(CARTE, "%s-%s.html" % (g["id"], lingua))
             pagina_web.goto(sorgente)
             pagina_web.evaluate("() => document.fonts.ready")
-            uscita = os.path.join(OUT, "%s-%s.jpg" % (ident, lingua))
+            uscita = os.path.join(OUT, "%s-%s.jpg" % (g["id"], lingua))
             # JPEG e non PNG: la carta è quasi tutta sfumatura e testo, e il PNG pesava sei volte tanto.
             pagina_web.locator(".carta").screenshot(path=uscita, type="jpeg", quality=80)
             byte += os.path.getsize(uscita)
