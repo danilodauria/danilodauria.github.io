@@ -46,7 +46,7 @@ grafo = [
      "knowsLanguage": LINGUE, "sameAs": ["https://github.com/danilodauria"],
      "knowsAbout": ["Rigenerazione di computer", "Linux", "FeniceOS", "Inclusione digitale", "Informatica sostenibile", "Formazione digitale per anziani"]},
     {"@type": "ProfessionalService", "@id": SITO + "#servizi", "name": "Danilo D'Auria · Tecnologia Gentile", "url": SITO,
-     "founder": {"@id": SITO + "#danilo"}, "image": SITO + "anteprima.png", "areaServed": {"@type": "Country", "name": "Italia"},
+     "founder": {"@id": SITO + "#danilo"}, "image": SITO + "anteprima.jpg", "areaServed": {"@type": "Country", "name": "Italia"},
      "description": "Rigenerazione di computer con Linux, Windows e Mac, configurazione di iPhone e iPad, corsi e assistenza. Check-up sempre gratuito.",
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Listino della rigenerazione", "itemListElement": offerte}},
     {"@type": "Book", "@id": SITO + "#libro", "name": "Tecnologia Gentile: Informatica Sostenibile", "author": {"@id": SITO + "#danilo"}, "inLanguage": "it"},

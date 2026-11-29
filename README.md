@@ -68,7 +68,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `manifest.webmanifest`, `sw.js`, `icone/` | Il sito installabile come app, che funziona anche senza Internet |
 | `.github/workflows/controllo.yml` | Il controllo di ogni lunedì: link delle fonti e **link esterni delle pagine, guide comprese** (con l'elenco dei siti che bloccano i robot), bandi in scadenza, prezzi da rivedere, traduzioni mancanti, accessibilità (WCAG 2.1 AA con axe-core, `strumenti/accessibilita/controlla.py`) e il sito davvero online (`--pubblicato`, riprovando con calma per non prendere per guasto un ritardo di GitHub Pages). Se c'è qualcosa da fare apre un avviso nella scheda «Issues» (e GitHub manda un'email) |
 | `.github/workflows/sicurezza.yml` | Il controllo di sicurezza a ogni push che tocca pagina, schede, JSON o robot, e ogni lunedì alle 06:13 UTC: non scrive niente, se trova qualcosa l'esecuzione diventa rossa e GitHub manda un'email |
-| `anteprima.png` | L'immagine che compare quando si condivide il link su WhatsApp e social |
+| `anteprima.jpg` | L'immagine che compare quando si condivide il link del sito su WhatsApp e social: la fenice, 1200×630, JPEG da 84 KB (era un PNG da 205 KB, stessa composizione) |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## I tre robot

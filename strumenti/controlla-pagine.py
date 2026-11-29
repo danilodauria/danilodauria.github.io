@@ -142,9 +142,9 @@ def controlla_anteprime(radice, pagine):
     for pagina, testo in testi(pagine):
         for trovato in re.finditer(r'<meta\s+property="og:image"\s+content="([^"]+)"', testo):
             voce = html.unescape(trovato.group(1)).strip()
-            rel = voce.replace(SITO, "", 1).lstrip("/")
-            if not rel.startswith("anteprime/"):
-                continue
+            if not voce.startswith(SITO):
+                continue                       # immagine ospitata altrove: non è roba nostra
+            rel = urllib.parse.unquote(voce[len(SITO):].lstrip("/"))
             citate[rel] = citate.get(rel, 0) + 1
             if not os.path.isfile(os.path.join(radice, rel)):
                 mancanti.append("%s -> %s" % (relativo(pagina, radice), voce))
@@ -464,15 +464,15 @@ def controlla(radice=None):
         info.append("Titoli entro %d caratteri: tutti." % TITOLO_MAX)
 
     mancanti_ant, orfane, doppie, quante_ant = controlla_anteprime(radice, pagine)
-    for quale, righe in (("Anteprime social citate dai meta ma non presenti", mancanti_ant),
+    for quale, righe in (("Immagini social citate dai meta ma non presenti", mancanti_ant),
                          ("Anteprime social senza la pagina che le cita", orfane),
                          ("Anteprime social citate da più pagine", doppie)):
         if righe:
             problemi.append("%s: %d" % (quale, len(righe)))
             problemi += righe[:DETTAGLI_MAX]
     if not (mancanti_ant or orfane or doppie) and quante_ant:
-        info.append("Anteprime social: %d immagini, tutte presenti e ognuna citata dalla sua pagina."
-                    % quante_ant)
+        info.append("Immagini social citate nei meta: %d, tutte presenti; nessuna carta di anteprime/ "
+                    "senza la sua pagina." % quante_ant)
 
     pesanti, voci_offline, byte_offline = controlla_peso(radice, pagine)
     if pesanti:
