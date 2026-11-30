@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Anteprime social delle guide: una carta 1200×630 per ogni guida e ogni lingua.
+"""Anteprime social: una carta 1200×630 per ogni guida e ogni lingua, più le due pagine
+indicizzabili che non siano la home (informativa privacy e dichiarazione di accessibilità).
 
 Le guide non hanno una figura propria da mostrare quando qualcuno ne condivide il link:
 WhatsApp, Facebook, LinkedIn e X pescano il primo riquadro utile e spesso non c'è. Questo
@@ -31,6 +32,18 @@ CARTE = os.path.join(OUT, "_carte")
 sys.path.insert(0, os.path.join(REPO, "strumenti", "guide"))   # per dati.py
 from dati import CODICI, carica   # noqa: E402
 
+# Le due pagine sole che possono essere condivise: file, lingua, titolo, descrizione e
+# occhiello. Il nome del file è lo stesso che finisce in og:image nella pagina, così non
+# possono divergere (lo controlla strumenti/controlla-pagine.py).
+PAGINE = [
+    ("privacy-it", "it", "Che dati tratta questo sito, e cosa non fa.",
+     "Niente cookie e nessuna profilazione: solo i dati che affidate voi, le statistiche senza cookie e i fornitori, con il loro ruolo.",
+     "Il sito"),
+    ("accessibilita-it", "it", "Un sito che si legge e si usa, anche senza mouse.",
+     "Testo grande, alto contrasto, lettura ad alta voce, tastiera: cosa è stato controllato, quali limiti restano e come segnalare un problema.",
+     "Accessibilità"),
+]
+
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.
 OCCHIELLO = {
     "it": "Guida gratuita",
@@ -56,7 +69,7 @@ def misura_titolo(titolo):
     return 46, 1.16
 
 
-def carta(lingua, titolo, descrizione):
+def carta(lingua, titolo, descrizione, occhiello=None):
     px, interlinea = misura_titolo(titolo)
     return f"""<!doctype html>
 <html lang="{lingua}">
@@ -114,7 +127,7 @@ def carta(lingua, titolo, descrizione):
   <div class="carta">
     <img class="fenice" src="../../fenice.svg" alt="">
     <div class="testo">
-      <p class="occhiello">{html.escape(OCCHIELLO[lingua])} <span>· Tecnologia Gentile</span></p>
+      <p class="occhiello">{html.escape(occhiello or OCCHIELLO[lingua])} <span>· Tecnologia Gentile</span></p>
       <h1>{html.escape(titolo)}</h1>
       <p class="riga">{html.escape(descrizione)}</p>
     </div>
@@ -126,22 +139,26 @@ def carta(lingua, titolo, descrizione):
 
 
 def carte():
-    """Ogni guida nella lingua in cui esiste: (lingua, dati della guida).
+    """Ogni carta da disegnare: le guide in tutte le lingue, poi le due pagine sole.
 
     Titolo e presentazione sono gli stessi che finiscono nell'<h1>, nella descrizione e nei
     meta della pagina, perché vengono dallo stesso dizionario.
     """
     for lingua in CODICI:
         for g in carica(lingua)[1]:
-            yield lingua, g
+            yield {"file": "%s-%s" % (g["id"], lingua), "lingua": lingua, "titolo": g["titolo"],
+                   "descrizione": g["breve"], "occhiello": OCCHIELLO[lingua]}
+    for file, lingua, titolo, descrizione, occhiello in PAGINE:
+        yield {"file": file, "lingua": lingua, "titolo": titolo,
+               "descrizione": descrizione, "occhiello": occhiello}
 
 
 def scrivi_html():
     os.makedirs(CARTE, exist_ok=True)
     quante = 0
-    for lingua, g in carte():
-        with open(os.path.join(CARTE, "%s-%s.html" % (g["id"], lingua)), "w", encoding="utf-8") as f:
-            f.write(carta(lingua, g["titolo"], g["breve"]))
+    for c in carte():
+        with open(os.path.join(CARTE, c["file"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(carta(c["lingua"], c["titolo"], c["descrizione"], c["occhiello"]))
         quante += 1
     print("carte pronte: %d HTML in anteprime/_carte/" % quante)
 
@@ -157,11 +174,11 @@ def rendi():
     with sync_playwright() as p:
         navigatore = p.chromium.launch()
         pagina_web = navigatore.new_page(viewport={"width": 1200, "height": 630})
-        for lingua, g in carte():
-            sorgente = "file://" + os.path.join(CARTE, "%s-%s.html" % (g["id"], lingua))
+        for c in carte():
+            sorgente = "file://" + os.path.join(CARTE, c["file"] + ".html")
             pagina_web.goto(sorgente)
             pagina_web.evaluate("() => document.fonts.ready")
-            uscita = os.path.join(OUT, "%s-%s.jpg" % (g["id"], lingua))
+            uscita = os.path.join(OUT, c["file"] + ".jpg")
             # JPEG e non PNG: la carta è quasi tutta sfumatura e testo, e il PNG pesava sei volte tanto.
             pagina_web.locator(".carta").screenshot(path=uscita, type="jpeg", quality=80)
             byte += os.path.getsize(uscita)

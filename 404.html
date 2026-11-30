@@ -3,12 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pagina non trovata · Danilo D'Auria</title>
+<meta name="description" content="Questo indirizzo non esiste: da qui potete aprire una delle sei guide gratuite, prenotare il check-up o scrivermi per farmi correggere il collegamento.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14232e">
 <link rel="icon" href="/fenice.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonti/fonti.css">
 <!-- Questa pagina la serve GitHub Pages quando un indirizzo non esiste.
-     Testi e grafica © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 · codice MIT. -->
+     Niente canonical: non ha un indirizzo suo (è la risposta a un indirizzo sbagliato) e con
+     noindex non deve entrare nell'indice. Testi e grafica © 2026 Danilo D'Auria,
+     CC BY-NC-SA 4.0 · codice MIT. -->
 <style>
 :root { --notte:#14232e; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#b0bec9; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; color-scheme: dark; } }
@@ -25,11 +28,17 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65
 main { max-width: 640px; margin: 0 auto; padding: 56px 16px 64px; }
 .label { font: .74rem/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin: 0 0 8px; }
 h1 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.3rem); line-height: 1.15; margin: 0 0 14px; }
+h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.18rem; line-height: 1.25; margin: 34px 0 6px; }
 .intro { font-size: 1.1rem; color: var(--ink2); }
 ul { padding-left: 22px; }
 li { margin: 8px 0; }
 a { color: var(--brace); }
-.fuori { margin-top: 28px; padding: 14px 18px; border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.guide { list-style: none; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 520px) { .guide { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
+.guide li { margin: 0; }
+.guide a { display: block; padding: 10px 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--foglio); text-decoration: none; font-weight: 700; font-size: .97rem; line-height: 1.35; }
+.guide a:hover, .guide a:focus-visible { border-color: var(--brace); }
+.fuori { margin-top: 30px; padding: 14px 18px; border-radius: 14px; background: var(--morbido); font-size: .95rem; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 </style>
 <a class="salta" href="#contenuto">Salta al contenuto</a>
@@ -43,13 +52,26 @@ a { color: var(--brace); }
 <main id="contenuto" tabindex="-1">
   <p class="label">Errore 404</p>
   <h1>Questa pagina non c'è, o si è spostata.</h1>
-  <p class="intro">L'indirizzo che avete aperto non porta a niente. Può succedere per un collegamento vecchio, per una maiuscola sbagliata o per una pagina che ho rinominato.</p>
-  <ul>
-    <li><a href="/">La pagina iniziale</a>, con i servizi, i progetti e i contatti.</li>
-    <li><a href="/#guide">Le guide gratuite</a>: backup, truffe, password, PC più veloce.</li>
-    <li><a href="mailto:danilodauria.site@gmail.com">Scrivetemi</a> l'indirizzo che non funziona: lo sistemo.</li>
+  <p class="intro">L'indirizzo che avete aperto non porta a niente: può succedere per un collegamento vecchio, per una maiuscola sbagliata o per una pagina che ho rinominato. Da qui però non siete in un vicolo cieco.</p>
+
+  <h2>Le sei guide gratuite</h2>
+  <ul class="guide">
+    <li><a href="/guide/backup.html">Il backup: foto e documenti al sicuro</a></li>
+    <li><a href="/guide/truffe.html">Truffe online: come riconoscerle e cosa fare</a></li>
+    <li><a href="/guide/vendere-donare.html">Prima di vendere, regalare o buttare un computer o un telefono</a></li>
+    <li><a href="/guide/password.html">Password e accessi sicuri, senza impazzire</a></li>
+    <li><a href="/guide/pc-veloce.html">Un computer più veloce, gratis, in un pomeriggio</a></li>
+    <li><a href="/guide/spid-cie-io-pec.html">SPID, CIE, IO, PEC e firma digitale, spiegati con calma</a></li>
   </ul>
-  <p class="fuori" lang="en">This page doesn't exist. Go back to <a href="/">the home page</a>; the site is also available in English.</p>
-  <p class="piede">Danilo D'Auria · Tecnologia Gentile · <a href="/accessibilita.html">Dichiarazione di accessibilità</a></p>
+
+  <h2>Se cercavate me</h2>
+  <ul>
+    <li><a href="/#prenota">Prenotate il check-up gratuito</a>: scegliete i giorni e la fascia oraria, vi rispondo per confermare. È gratuito e senza impegno.</li>
+    <li><a href="mailto:danilodauria.site@gmail.com?subject=Indirizzo%20che%20non%20funziona">Scrivetemi per email</a> l'indirizzo che non funziona: lo sistemo.</li>
+    <li>Servizi, prezzi e tutti i contatti sono nella <a href="/#contatti">pagina iniziale</a>.</li>
+  </ul>
+
+  <p class="fuori" lang="en">This page doesn't exist. You can <a href="/guide/backup.html">read the free guides</a>, <a href="/#prenota">book a free check-up</a> or <a href="mailto:danilodauria.site@gmail.com">write to me</a>; the site is also available in English from <a href="/">the home page</a>.</p>
+  <p class="piede">Danilo D'Auria · Tecnologia Gentile · <a href="/accessibilita.html">Dichiarazione di accessibilità</a> · <a href="/privacy.html">Informativa privacy</a></p>
 </main>
 </html>
