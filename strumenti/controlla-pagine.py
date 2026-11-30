@@ -256,18 +256,13 @@ def indirizzi_del_sitemap(base, cache):
     return (indirizzi or [base + "/"]), []
 
 
-def esempi(voci, massimo=None):
-    """Le prime voci per il resoconto e quante restano fuori: il conteggio resta quello vero.
+def esempi(voci, massimo=DETTAGLI_MAX):
+    """Le prime voci e quante restano fuori, per chi deve mostrarne solo alcune.
 
-    Serve dove un elenco puo' essere lungo (le pagine mai pubblicate): si tagliano solo gli
-    esempi mostrati, mai il numero, altrimenti il resoconto direbbe «10» anche quando le
-    pagine mancanti sono di piu'.
+    Si tagliano gli esempi, mai il numero: le pagine mai pubblicate si contano tutte e
+    se ne mostrano alcune, altrimenti il resoconto direbbe «10» anche quando sono di piu'.
     """
-    massimo = DETTAGLI_MAX if massimo is None else massimo
-    voci = list(voci)
-    if len(voci) <= massimo:
-        return ", ".join(voci), 0
-    return ", ".join(voci[:massimo]), len(voci) - massimo
+    return list(voci)[:massimo], max(0, len(voci) - massimo)
 
 
 def indirizzi_del_repository(radice=None):
@@ -294,8 +289,8 @@ def controlla_mai_pubblicate(base, indirizzi_online, cache):
     Il controllo del sito pubblicato legge il sitemap online: una pagina che non e' mai stata
     pubblicata non compare li', quindi non veniva controllata e non finiva mai nel resoconto.
     Qui si parte dal sitemap del repository e si chiede al sito vero, uno per uno, gli indirizzi
-    che quello online non elenca. Restituisce (assenti, info): l'elenco degli indirizzi che il
-    sito non serve, senza l'intestazione, cosi' chi lo usa puo' metterli tra le cose da fare.
+    che quello online non elenca. Restituisce (assenti, info): tutti gli indirizzi che il sito
+    non serve, senza l'intestazione, cosi' chi li usa puo' contarli e metterli tra le cose da fare.
     """
     locali = indirizzi_del_repository()
     if not locali:
@@ -319,7 +314,7 @@ def controlla_mai_pubblicate(base, indirizzi_online, cache):
         info.append("Pagine che rispondono online ma non sono nel sitemap online: %d (%s). "
                     "Il sitemap pubblicato e' indietro."
                     % (len(non_elencate), ", ".join(non_elencate[:DETTAGLI_MAX])))
-    return assenti, info      # tutte, non solo gli esempi: il numero deve essere quello vero
+    return assenti, info
 
 
 # Dentro i fogli di stile: url("atkinson-400.woff2") puo' stare con o senza virgolette.
@@ -584,12 +579,6 @@ def main():
             elif argomento.startswith("--indirizzo="):
                 indirizzo = argomento.split("=", 1)[1]
         problemi, attenzione, info, mancanti = controlla_pubblicato(indirizzo)
-        if mancanti:
-            problemi = (["Pagine preparate qui che il sito online non serve: %d "
-                         "(mai pubblicate, o pubblicazione non arrivata)" % len(mancanti)]
-                        + mancanti[:DETTAGLI_MAX] + problemi)
-            if len(mancanti) > DETTAGLI_MAX:
-                problemi.insert(1 + DETTAGLI_MAX, "… e altre %d pagine." % (len(mancanti) - DETTAGLI_MAX))
         testata = "Controllo del sito pubblicato su %s" % indirizzo.rstrip("/")
     else:
         cartelle = [a for a in argomenti if not a.startswith("--")]
@@ -601,7 +590,17 @@ def main():
     if "--json" in argomenti:
         print(json.dumps({"problemi": problemi, "attenzione": attenzione, "info": info,
                           "mancanti": mancanti}, ensure_ascii=False))
-        return 1 if problemi else 0
+        return 1 if (problemi or mancanti) else 0
+
+    # A schermo le pagine mancanti sono un problema come gli altri, con il numero vero e
+    # qualche esempio; nel JSON restano nella loro voce, senza doppioni.
+    if mancanti:
+        prime, resto = esempi(mancanti)
+        problemi = (["Pagine preparate qui che il sito online non serve: %d "
+                     "(mai pubblicate, o pubblicazione non arrivata)" % len(mancanti)]
+                    + prime + problemi)
+        if resto:
+            problemi.insert(1 + len(prime), "… e altre %d pagine." % resto)
 
     print(testata + "\n")
     for riga in info:

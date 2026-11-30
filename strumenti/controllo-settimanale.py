@@ -15,7 +15,7 @@ def leggi(nome): return json.load(open(os.path.join(REPO, nome), encoding="utf-8
 da_fare, attenzione, info = [], [], []
 # Le righe del sito online stanno a parte: nel resoconto hanno una sezione loro, così non si
 # confondono con quello che c'e' (o manca) nei file del repository.
-pubblicato, pubblicato_avvisi = [], 0
+pubblicato, pubblicato_avvisi, o_mancanti = [], 0, []
 
 
 def controllo_del_sito(modulo, pausa=40, tentativi=3):
@@ -27,8 +27,8 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
     Quello che si vede online nasce da una pubblicazione, quindi i suoi problemi diventano
     avvisi da tenere d'occhio. La differenza tra il sitemap del repository e le pagine che il
     sito serve davvero, invece, e' una cosa da fare (pubblicare), e torna a chi scrive il
-    resoconto in `mancanti`. Restituisce (problemi, attenzione, info, stato, mancanti), dove
-    lo stato e' "allineato", "da guardare" o "non controllato".
+    resoconto in `mancanti`. Restituisce (avvisi, info, stato, mancanti), dove lo stato e'
+    "allineato", "da guardare" o "non controllato".
     """
     import time
     for tentativo in range(1, tentativi + 1):
@@ -38,14 +38,14 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
                 time.sleep(pausa)
                 continue
             causa = "risposta %d" % stato if stato else errore
-            return [], [], ["Sito pubblicato: non ha risposto (%s). Se il sito si apre, era un "
-                            "disservizio passeggero di GitHub." % causa], "non controllato", []
+            return [], ["Sito pubblicato: non ha risposto (%s). Se il sito si apre, era un "
+                        "disservizio passeggero di GitHub." % causa], "non controllato", []
         try:
             problemi, _, resoconto, mancanti = modulo.controlla_pubblicato(modulo.SITO)
         except Exception as errore:
-            return [], [], ["Sito pubblicato: non si e' potuto controllare (%s)." % errore], "non controllato", []
+            return [], ["Sito pubblicato: non si e' potuto controllare (%s)." % errore], "non controllato", []
         if not problemi and not mancanti:
-            return [], [], ["Sito pubblicato: " + riga for riga in resoconto], "allineato", []
+            return [], ["Sito pubblicato: " + riga for riga in resoconto], "allineato", []
         if tentativo == tentativi:
             avvisi = []
             if problemi:
@@ -56,11 +56,10 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
                 avvisi.append("Sito pubblicato: se avete appena pubblicato, GitHub Pages puo' impiegare qualche "
                               "minuto. Altrimenti la pubblicazione non e' arrivata. In dubbio, rilanciate il controllo.")
             # Le pagine mai pubblicate non si ripetono qui: il resoconto le mette una volta
-            # sola, nel blocco «Da fare per pubblicare». In «Sito pubblicato» resta la riga
-            # di riepilogo aggiunta piu' sotto.
-            return [], avvisi, [], "da guardare", mancanti
+            # sola, nel blocco «Da fare per pubblicare».
+            return avvisi, [], "da guardare", mancanti
         time.sleep(pausa)
-    return [], [], [], "non controllato", []
+    return [], [], "non controllato", []
 
 # ---- elenco dei siti che bloccano i robot: uno solo per tutto il controllo
 # strumenti/link-esterni.py tiene l'elenco ESCLUSI (oggi Amazon e account.microsoft.com) con il
@@ -223,17 +222,15 @@ else:
         info.append("Controllo dei link esterni non riuscito: %s" % e)
 
 # ---- il sito davvero online: quello che vede chi arriva (con la pazienza di controllo_del_sito)
-# Nel resoconto ha una sezione sua, separata dai problemi dei file: gli avvisi contano come
-# "problemi=si" (aprono l'avviso), ma non si mescolano con le cose da fare nel repository.
+# Gli avvisi sulle pagine online restano nella sezione «Sito pubblicato»; le pagine che il
+# sito non serve affatto finiscono invece tra le cose da fare (pubblicare), che e' l'unica
+# azione possibile. In entrambi i casi contano come "problemi=si".
 sito_online = "non controllato"
 if modulo:
-    o_problemi, o_attenzione, o_info, sito_online, o_mancanti = controllo_del_sito(modulo)
+    o_attenzione, o_info, sito_online, o_mancanti = controllo_del_sito(modulo)
     pubblicato_avvisi = len(o_attenzione)
     pubblicato += ["**Da guardare:** " + riga.replace("Sito pubblicato: ", "") for riga in o_attenzione]
     pubblicato += [riga.replace("Sito pubblicato: ", "") for riga in o_info]
-    if o_mancanti:
-        pubblicato.append("Pagine preparate qui che il sito online non serve: %d "
-                          "(sono tra le cose da fare per pubblicare)." % len(o_mancanti))
 
 # ---- resoconto
 # La differenza tra il sitemap del repository e il sito vero non e' un problema dei file: e'
@@ -244,9 +241,8 @@ pubblicazione = []
 if o_mancanti:
     percorsi = [riga.split(" -> ")[0] for riga in o_mancanti]
     # Il numero e' quello vero di tutte le pagine; si tagliano solo gli esempi mostrati.
-    elenco, resto = modulo.esempi(percorsi, 10)
-    if resto:
-        elenco += " … e altre %d pagine" % resto
+    prime, resto = modulo.esempi(percorsi)
+    elenco = ", ".join(prime) + (" … e altre %d pagine" % resto if resto else "")
     pubblicazione.append("Pubblicate con `pubblica.cmd` le %d pagine preparate qui che il sito online non "
                          "serve (mai pubblicate, o pubblicazione non arrivata): %s. Se avete appena pubblicato, "
                          "GitHub Pages puo' impiegare qualche minuto: rilanciate il controllo."
@@ -262,14 +258,14 @@ def blocco_pubblicato(voci):
 # Prima riga: a colpo d'occhio, se il sito che risponde e' quello preparato qui.
 RIGHE_STATO = {
     "allineato": "**Sito online: allineato** - quello che risponde e' la versione preparata qui.",
-    "da guardare": "**Sito online: diverso da quello preparato** - i dettagli sono nelle sezioni «Da fare per pubblicare» e «Sito pubblicato»; "
-                   "se avete appena pubblicato, puo' essere un ritardo di GitHub Pages.",
+    "da guardare": "**Sito online: diverso da quello preparato** - le pagine mancanti sono in «Da fare per pubblicare», "
+                   "gli altri dettagli in «Sito pubblicato»; se avete appena pubblicato, puo' essere un ritardo di GitHub Pages.",
     "non controllato": "**Sito online: non controllato** - il sito non ha risposto, oppure il controllo non e' partito.",
 }
 corpo = "Controllo automatico del %s.\n\n" % d_it(OGGI)
 corpo += RIGHE_STATO.get(sito_online, RIGHE_STATO["non controllato"]) + "\n\n"
-corpo += ("Due parti separate: **nei file** (quello che c'e' nel repository) e **sito pubblicato** "
-          "(quello che risponde davvero online).\n\n")
+corpo += ("Il resoconto distingue **nei file** (quello che c'e' nel repository), **da pubblicare** "
+          "(la differenza con il sito vero) e **sito pubblicato** (quello che risponde davvero online).\n\n")
 corpo += (blocco("Da fare nei file", da_fare) + blocco("Da fare per pubblicare", pubblicazione)
           + blocco_pubblicato(pubblicato)
           + blocco("Da tenere d'occhio nei file", attenzione) + blocco("Per informazione", info))
