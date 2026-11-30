@@ -593,7 +593,10 @@ def main():
         return 1 if (problemi or mancanti) else 0
 
     # A schermo le pagine mancanti sono un problema come gli altri, con il numero vero e
-    # qualche esempio; nel JSON restano nella loro voce, senza doppioni.
+    # qualche esempio; nel JSON restano nella loro voce, senza doppioni. Il totale conta le
+    # cose vere (ogni pagina mancante e ogni altro problema), non le righe con cui le si
+    # impagina: intestazione ed «… e altre N pagine» non sono cose da sistemare.
+    cose = len(problemi)
     if mancanti:
         prime, resto = esempi(mancanti)
         problemi = (["Pagine preparate qui che il sito online non serve: %d "
@@ -601,6 +604,7 @@ def main():
                     + prime + problemi)
         if resto:
             problemi.insert(1 + len(prime), "… e altre %d pagine." % resto)
+        cose += len(mancanti)
 
     print(testata + "\n")
     for riga in info:
@@ -613,7 +617,7 @@ def main():
         print("\nDa sistemare:")
         for riga in problemi:
             print("  - %s" % riga)
-        print("\n%d cose da sistemare." % len(problemi))
+        print("\n%d cose da sistemare." % cose)
         return 1
     print("\nTutto a posto." if not attenzione else "\nNiente da sistemare.")
     return 0
