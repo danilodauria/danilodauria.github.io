@@ -56,7 +56,7 @@ GUIDE = [
      "Blocați imediat cardul sau contul sunând la numărul oficial al băncii.",
      "Schimbați parolele, începând cu cea a e-mailului, și activați verificarea în doi pași.",
      "Dacă ați instalat un program de control de la distanță, opriți calculatorul și duceți-l la verificat.",
-     "Faceți plângere la poliție (în Italia, la Polizia Postale, și online pe commissariatodips.it).",
+     "Faceți plângere la poliție (în Italia, la Polizia Postale, și online pe <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>).",
      "Păstrați SMS-urile, e-mailurile și chitanțele: sunt dovezi."])]),
   ],
   "box": "Nu trebuie să vă fie rușine: înșelătoriile sunt făcute de profesioniști și pot păcăli pe oricine. A vorbi despre ele îi ajută și pe alții să nu cadă în capcană."},
@@ -69,7 +69,7 @@ GUIDE = [
    ("2. Ieșiți din conturi", [("lista", [
      "<b>Mac, iPhone și iPad</b>: dezactivați „Găsire” și ieșiți din contul Apple. Altfel Blocarea activării rămâne activă și noul proprietar nu-l poate folosi.",
      "<b>Android</b>: eliminați contul Google înainte de resetare, altfel telefonul îi va cere noului proprietar parola dumneavoastră.",
-     "<b>Windows</b>: ieșiți din contul Microsoft și scoateți dispozitivul din lista de pe account.microsoft.com/devices.",
+     "<b>Windows</b>: ieșiți din contul Microsoft și scoateți dispozitivul din lista de pe <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Scoateți cartela SIM și cardul de memorie."])]),
    ("3. Ștergeți totul în siguranță", [("lista", [
      "<b>Windows 10 și 11</b>: Setări › Sistem › Recuperare › Resetați acest PC › Eliminați tot și, în setările suplimentare, activați curățarea unității.",

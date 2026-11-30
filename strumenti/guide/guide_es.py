@@ -56,7 +56,7 @@ GUIDE = [
      "Bloquee enseguida la tarjeta o la cuenta llamando al número oficial del banco.",
      "Cambie las contraseñas, empezando por la del correo, y active la verificación en dos pasos.",
      "Si instaló un programa de control a distancia, apague el ordenador y hágalo revisar.",
-     "Denúncielo a la policía (en Italia, la Polizia Postale, también en línea en commissariatodips.it).",
+     "Denúncielo a la policía (en Italia, la Polizia Postale, también en línea en <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>).",
      "Guarde SMS, correos y recibos: sirven como prueba."])]),
   ],
   "box": "No hay por qué avergonzarse: las estafas las hacen profesionales y afectan a todos. Hablar de ello ayuda también a los demás a no caer."},
@@ -69,7 +69,7 @@ GUIDE = [
    ("2. Cierre las cuentas", [("lista", [
      "<b>Mac, iPhone e iPad</b>: desactive «Buscar» y cierre la sesión de la cuenta de Apple. Si no, el Bloqueo de activación sigue activo y el nuevo dueño no puede usarlo.",
      "<b>Android</b>: quite la cuenta de Google antes del restablecimiento; si no, el teléfono pedirá su contraseña a quien lo reciba.",
-     "<b>Windows</b>: cierre la sesión de la cuenta Microsoft y quite el dispositivo de la lista en account.microsoft.com/devices.",
+     "<b>Windows</b>: cierre la sesión de la cuenta Microsoft y quite el dispositivo de la lista en <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Saque la tarjeta SIM y la tarjeta de memoria."])]),
    ("3. Bórrelo todo de forma segura", [("lista", [
      "<b>Windows 10 y 11</b>: Configuración › Sistema › Recuperación › Restablecer este equipo › Quitar todo, y en la configuración adicional active la limpieza de la unidad.",

@@ -56,7 +56,7 @@ GUIDE = [
      "Bloquez tout de suite la carte ou le compte en appelant le numéro officiel de la banque.",
      "Changez vos mots de passe, en commençant par l'e-mail, et activez la validation en deux étapes.",
      "Si vous avez installé un programme de contrôle à distance, éteignez l'ordinateur et faites-le vérifier.",
-     "Portez plainte auprès de la police (en Italie, la Polizia Postale, aussi en ligne sur commissariatodips.it).",
+     "Portez plainte auprès de la police (en Italie, la Polizia Postale, aussi en ligne sur <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>).",
      "Conservez SMS, e-mails et reçus : ce sont des preuves."])]),
   ],
   "box": "Inutile d'avoir honte : les arnaques sont faites par des professionnels et touchent tout le monde. En parler aide aussi les autres à ne pas tomber dans le piège."},
@@ -69,7 +69,7 @@ GUIDE = [
    ("2. Déconnectez-vous des comptes", [("lista", [
      "<b>Mac, iPhone et iPad</b> : désactivez « Localiser » et déconnectez-vous du compte Apple. Sinon le verrouillage d'activation reste actif et le nouveau propriétaire ne peut pas l'utiliser.",
      "<b>Android</b> : supprimez le compte Google avant la réinitialisation, sinon le téléphone demandera votre mot de passe à celui qui le reçoit.",
-     "<b>Windows</b> : déconnectez-vous du compte Microsoft et retirez l'appareil de la liste sur account.microsoft.com/devices.",
+     "<b>Windows</b> : déconnectez-vous du compte Microsoft et retirez l'appareil de la liste sur <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Retirez la carte SIM et la carte mémoire."])]),
    ("3. Effacez tout en sécurité", [("lista", [
      "<b>Windows 10 et 11</b> : Paramètres › Système › Récupération › Réinitialiser ce PC › Supprimer tout, et dans les paramètres supplémentaires activez le nettoyage du lecteur.",

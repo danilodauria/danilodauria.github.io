@@ -56,7 +56,7 @@ GUIDE = [
      "Block your card or account straight away by calling the bank's official number.",
      "Change your passwords, starting with your email, and turn on two-step verification.",
      "If you installed a remote-control program, turn the computer off and have it checked.",
-     "Report it to the police (in Italy, the Polizia Postale, also online at commissariatodips.it).",
+     "Report it to the police (in Italy, the Polizia Postale, also online at <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>).",
      "Keep texts, emails and receipts: they are evidence."])]),
   ],
   "box": "There's no need to feel ashamed: scams are made by professionals and can catch anyone. Talking about them helps others not to fall for them."},
@@ -69,7 +69,7 @@ GUIDE = [
    ("2. Sign out of your accounts", [("lista", [
      "<b>Mac, iPhone and iPad</b>: turn off \"Find My\" and sign out of your Apple Account. Otherwise Activation Lock stays on and the new owner can't use it.",
      "<b>Android</b>: remove your Google account before the reset, otherwise the phone will ask the new owner for your password.",
-     "<b>Windows</b>: sign out of your Microsoft account and remove the device from the list at account.microsoft.com/devices.",
+     "<b>Windows</b>: sign out of your Microsoft account and remove the device from the list at <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Remove the SIM card and the memory card."])]),
    ("3. Wipe everything safely", [("lista", [
      "<b>Windows 10 and 11</b>: Settings › System › Recovery › Reset this PC › Remove everything, and in the additional settings turn on drive cleaning.",

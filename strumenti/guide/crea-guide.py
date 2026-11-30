@@ -65,7 +65,7 @@ GUIDE = [
      "Bloccate subito la carta o il conto chiamando il numero ufficiale della banca.",
      "Cambiate le password, iniziando dall'email, e attivate la verifica in due passaggi.",
      "Se avete installato un programma per il controllo a distanza, spegnete il computer e fatelo controllare.",
-     "Denunciate alla Polizia Postale, anche online su commissariatodips.it.",
+     "Denunciate alla Polizia Postale, anche online su <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>.",
      "Conservate SMS, email e ricevute: servono come prove."])]),
   ],
   "box": "Vergognarsi non serve: le truffe sono fatte da professionisti e colpiscono tutti. Parlarne aiuta anche gli altri a non cascarci."},
@@ -78,7 +78,7 @@ GUIDE = [
    ("2. Uscite dagli account", [("lista", [
      "<b>Mac, iPhone e iPad</b>: disattivate «Trova il mio» e uscite dall'account Apple. Altrimenti resta il Blocco attivazione e il nuovo proprietario non può usarlo.",
      "<b>Android</b>: togliete l'account Google prima del ripristino, altrimenti il telefono chiederà la vostra password a chi lo riceve.",
-     "<b>Windows</b>: uscite dall'account Microsoft e togliete il dispositivo dall'elenco su account.microsoft.com/devices.",
+     "<b>Windows</b>: uscite dall'account Microsoft e togliete il dispositivo dall'elenco su <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Togliete la SIM e la scheda di memoria."])]),
    ("3. Cancellate tutto in modo sicuro", [("lista", [
      "<b>Windows 10 e 11</b>: Impostazioni › Sistema › Ripristino › Reimposta il PC › Rimuovi tutto, e nelle impostazioni aggiuntive attivate la pulizia dell'unità.",

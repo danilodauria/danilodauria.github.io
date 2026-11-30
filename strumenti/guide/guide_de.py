@@ -56,7 +56,7 @@ GUIDE = [
      "Sperren Sie sofort Karte oder Konto über die offizielle Nummer der Bank.",
      "Ändern Sie Ihre Passwörter, zuerst das der E-Mail, und schalten Sie die Zwei-Faktor-Authentifizierung ein.",
      "Wenn Sie ein Fernsteuerungsprogramm installiert haben, schalten Sie den Computer aus und lassen Sie ihn prüfen.",
-     "Erstatten Sie Anzeige bei der Polizei (in Italien bei der Polizia Postale, auch online unter commissariatodips.it).",
+     "Erstatten Sie Anzeige bei der Polizei (in Italien bei der Polizia Postale, auch online unter <a href=\"https://commissariatodips.it\" target=\"_blank\" rel=\"noopener\">commissariatodips.it</a>).",
      "Bewahren Sie SMS, E-Mails und Belege auf: Sie dienen als Beweis."])]),
   ],
   "box": "Schämen müssen Sie sich nicht: Betrug wird von Profis gemacht und trifft alle. Darüber zu sprechen hilft auch anderen, nicht hereinzufallen."},
@@ -69,7 +69,7 @@ GUIDE = [
    ("2. Von den Konten abmelden", [("lista", [
      "<b>Mac, iPhone und iPad</b>: Schalten Sie „Wo ist?“ aus und melden Sie sich vom Apple Account ab. Sonst bleibt die Aktivierungssperre aktiv und der neue Besitzer kann das Gerät nicht nutzen.",
      "<b>Android</b>: Entfernen Sie das Google-Konto vor dem Zurücksetzen, sonst fragt das Telefon den neuen Besitzer nach Ihrem Passwort.",
-     "<b>Windows</b>: Melden Sie sich vom Microsoft-Konto ab und entfernen Sie das Gerät aus der Liste unter account.microsoft.com/devices.",
+     "<b>Windows</b>: Melden Sie sich vom Microsoft-Konto ab und entfernen Sie das Gerät aus der Liste unter <a href=\"https://account.microsoft.com/devices\" target=\"_blank\" rel=\"noopener\">account.microsoft.com/devices</a>.",
      "Nehmen Sie SIM-Karte und Speicherkarte heraus."])]),
    ("3. Alles sicher löschen", [("lista", [
      "<b>Windows 10 und 11</b>: Einstellungen › System › Wiederherstellung › PC zurücksetzen › Alles entfernen, und in den zusätzlichen Einstellungen das Bereinigen des Laufwerks einschalten.",
