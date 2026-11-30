@@ -246,18 +246,6 @@ def corpo(blocchi):
             out.append("<p>%s</p>" % b)
     return "".join(out)
 
-TAG = re.compile(r"<[^>]+>")
-
-def spoglio(blocchi):
-    """Il testo dei paragrafi senza i tag: serve ai dati strutturati per Google."""
-    pezzi = []
-    for b in blocchi:
-        if isinstance(b, tuple) and b[0] == "lista":
-            pezzi += [TAG.sub("", x) for x in b[1]]
-        else:
-            pezzi.append(TAG.sub("", b))
-    return re.sub(r"\s+", " ", html.unescape(" ".join(pezzi))).strip()
-
 # Indirizzo del sito, lingue, date, percorsi e nomi delle anteprime stanno in dati.py,
 # insieme allo script che disegna le carte: così pagina e immagine non possono divergere.
 
@@ -289,16 +277,15 @@ def testata_social(lingua, g, titolo_pagina):
 
 
 def dati_guida(g, lingua):
-    """I dati strutturati della guida: HowTo (i passi sono le sezioni), Article e BreadcrumbList."""
+    """I dati strutturati della guida: Article e BreadcrumbList.
+
+    HowTo non c'è più: Google l'ha ritirato dai risultati il 13 settembre 2023, quindi il
+    blocco non veniva letto da nessuno e pesava su ogni pagina. I passi restano nel testo,
+    dove servono a chi legge.
+    """
     url = SITO + percorso(lingua, g["id"])
     data = DATE.get(g["id"], AGGIORNATA_ISO)
     autore = {"@type": "Person", "name": "Danilo D'Auria", "url": SITO}
-    howto = {"@type": "HowTo", "name": g["titolo"],
-             "description": g["breve"], "inLanguage": lingua,
-             "image": anteprima(lingua, g["id"]),
-             "author": autore,
-             "step": [{"@type": "HowToStep", "position": n + 1, "name": t, "text": spoglio(bl)}
-                      for n, (t, bl) in enumerate(g["sezioni"])]}
     articolo = {"@type": "Article",
                 "headline": g["titolo"],
                 "name": g.get("titolo_breve") or g["titolo"],
@@ -315,7 +302,7 @@ def dati_guida(g, lingua):
         {"@type": "ListItem", "position": 1, "name": "Danilo D'Auria", "item": SITO},
         {"@type": "ListItem", "position": 2, "name": "Guide gratuite", "item": SITO + "index.html#guide"},
         {"@type": "ListItem", "position": 3, "name": g["titolo"], "item": url}]}
-    return {"@context": "https://schema.org", "@graph": [howto, articolo, briciole]}
+    return {"@context": "https://schema.org", "@graph": [articolo, briciole]}
 
 UI = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa": "Stampa o salva in PDF",
          "label": "Guida gratuita · aggiornata a " + AGGIORNATA, "torna": "← Torna al sito e alle altre guide",

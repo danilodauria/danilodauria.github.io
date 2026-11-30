@@ -1,6 +1,9 @@
 """Dati per Google: dati strutturati (JSON-LD) presi dalla pagina stessa, sitemap.xml e robots.txt.
-Uso: python3 strumenti/seo/seo.py [index.html]   · Rilegge listino, domande frequenti e guide, così restano sempre allineati.
-Autore: Danilo D'Auria - MIT."""
+Uso: python3 strumenti/seo/seo.py [index.html]   · Rilegge listino e guide, così restano sempre allineati.
+Autore: Danilo D'Auria - MIT.
+
+Le domande frequenti restano nella pagina, visibili a chi legge, ma senza FAQPage: Google
+ha ritirato quel tipo di dati dai risultati il 7 maggio 2026, quindi non aggiungeva niente."""
 import html, json, os, re, sys, datetime
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
@@ -8,9 +11,6 @@ SITO = "https://danilodauria.github.io/"
 LINGUE = ["it", "en", "fr", "es", "de", "ro"]
 f = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "index.html")
 s = open(f, encoding="utf-8").read()
-
-def testo(h):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
 
 # listino: righe di LISTINO nello script della pagina. Dalla versione 20 il codice sta fuori
 # da index.html (script.<impronta>.js), quindi si cerca anche lì: altrimenti il sitemap non si rifà.
@@ -33,12 +33,6 @@ for nome, titolo, prezzo, da in listino:
         o["price"] = prezzo
     offerte.append(o)
 
-faq = []
-m = re.search(r'<section class="blocco" id="domande">(.*?)</section>', s, re.S)
-for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", m.group(1), re.S):
-    faq.append({"@type": "Question", "name": testo(q), "acceptedAnswer": {"@type": "Answer", "text": testo(a)}})
-assert faq, "domande non trovate"
-
 descr = re.search(r'<meta name="description" content="([^"]+)"', s).group(1)
 grafo = [
     {"@type": "Person", "@id": SITO + "#danilo", "name": "Danilo D'Auria", "url": SITO,
@@ -51,7 +45,6 @@ grafo = [
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Listino della rigenerazione", "itemListElement": offerte}},
     {"@type": "Book", "@id": SITO + "#libro", "name": "Tecnologia Gentile: Informatica Sostenibile", "author": {"@id": SITO + "#danilo"}, "inLanguage": "it"},
     {"@type": "WebSite", "@id": SITO + "#sito", "url": SITO, "name": "Danilo D'Auria", "inLanguage": LINGUE, "publisher": {"@id": SITO + "#danilo"}},
-    {"@type": "FAQPage", "@id": SITO + "#domande", "mainEntity": faq},
 ]
 blocco = ('<!--DATI-STRUTTURATI-->\n<script type="application/ld+json">\n'
           + json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False, indent=1).replace("</", "<\\/")
@@ -96,4 +89,4 @@ open(os.path.join(REPO, "robots.txt"), "w", encoding="utf-8").write(
     "# Su GitHub Pages tutto ciò che sta nel repository è raggiungibile da chi conosce l'indirizzo,\n"
     "# quindi qui dentro non va mai messo niente di privato.\n"
     "# Danilo D'Auria · danilodauria.github.io\nUser-agent: *\nAllow: /\nDisallow: /scheda/\nDisallow: /vista.html\nDisallow: /strumenti/\n\nSitemap: " + SITO + "sitemap.xml\n")
-print(f"SEO: {len(offerte)} offerte, {len(faq)} domande, {len(urls)} indirizzi nella sitemap")
+print(f"SEO: {len(offerte)} offerte, {len(urls)} indirizzi nella sitemap")
