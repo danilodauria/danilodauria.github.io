@@ -256,6 +256,20 @@ def indirizzi_del_sitemap(base, cache):
     return (indirizzi or [base + "/"]), []
 
 
+def esempi(voci, massimo=None):
+    """Le prime voci per il resoconto e quante restano fuori: il conteggio resta quello vero.
+
+    Serve dove un elenco puo' essere lungo (le pagine mai pubblicate): si tagliano solo gli
+    esempi mostrati, mai il numero, altrimenti il resoconto direbbe «10» anche quando le
+    pagine mancanti sono di piu'.
+    """
+    massimo = DETTAGLI_MAX if massimo is None else massimo
+    voci = list(voci)
+    if len(voci) <= massimo:
+        return ", ".join(voci), 0
+    return ", ".join(voci[:massimo]), len(voci) - massimo
+
+
 def indirizzi_del_repository(radice=None):
     """Gli indirizzi del sitemap del repository: quello che il sito dovrebbe pubblicare."""
     percorso = os.path.join(radice or RADICE, "sitemap.xml")
@@ -305,7 +319,7 @@ def controlla_mai_pubblicate(base, indirizzi_online, cache):
         info.append("Pagine che rispondono online ma non sono nel sitemap online: %d (%s). "
                     "Il sitemap pubblicato e' indietro."
                     % (len(non_elencate), ", ".join(non_elencate[:DETTAGLI_MAX])))
-    return assenti[:DETTAGLI_MAX], info
+    return assenti, info      # tutte, non solo gli esempi: il numero deve essere quello vero
 
 
 # Dentro i fogli di stile: url("atkinson-400.woff2") puo' stare con o senza virgolette.
@@ -573,7 +587,9 @@ def main():
         if mancanti:
             problemi = (["Pagine preparate qui che il sito online non serve: %d "
                          "(mai pubblicate, o pubblicazione non arrivata)" % len(mancanti)]
-                        + mancanti + problemi)
+                        + mancanti[:DETTAGLI_MAX] + problemi)
+            if len(mancanti) > DETTAGLI_MAX:
+                problemi.insert(1 + DETTAGLI_MAX, "… e altre %d pagine." % (len(mancanti) - DETTAGLI_MAX))
         testata = "Controllo del sito pubblicato su %s" % indirizzo.rstrip("/")
     else:
         cartelle = [a for a in argomenti if not a.startswith("--")]

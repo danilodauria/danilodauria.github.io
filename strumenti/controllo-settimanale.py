@@ -243,10 +243,14 @@ if modulo:
 pubblicazione = []
 if o_mancanti:
     percorsi = [riga.split(" -> ")[0] for riga in o_mancanti]
+    # Il numero e' quello vero di tutte le pagine; si tagliano solo gli esempi mostrati.
+    elenco, resto = modulo.esempi(percorsi, 10)
+    if resto:
+        elenco += " … e altre %d pagine" % resto
     pubblicazione.append("Pubblicate con `pubblica.cmd` le %d pagine preparate qui che il sito online non "
                          "serve (mai pubblicate, o pubblicazione non arrivata): %s. Se avete appena pubblicato, "
                          "GitHub Pages puo' impiegare qualche minuto: rilanciate il controllo."
-                         % (len(o_mancanti), ", ".join(percorsi)))
+                         % (len(o_mancanti), elenco))
 
 def blocco(titolo, voci): return ("### %s\n\n" % titolo + "\n".join("- [ ] " + v if titolo.startswith("Da fare") else "- " + v for v in voci) + "\n\n") if voci else ""
 def blocco_pubblicato(voci):
