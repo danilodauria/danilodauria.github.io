@@ -71,6 +71,10 @@ except Exception as e:
 
 # ---- link delle fonti
 def prova(url, tentativi=2):
+    if modulo_link is not None:
+        # Lo stesso doppio tentativo dei link delle pagine (prima da robot, poi da browser):
+        # un sito che risponde solo ai browser non va dichiarato morto, e un suo 404 e' vero.
+        return modulo_link.prova(url)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (controllo settimanale del sito danilodauria.github.io)"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:

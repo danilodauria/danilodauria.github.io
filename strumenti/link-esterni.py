@@ -11,9 +11,13 @@ Polizia Postale, anche online su commissariatodips.it»): e' un link lo stesso, 
 legge lo ricopia a mano, quindi si controlla anche quello. Gli altri indirizzi scritti nel
 testo non si guardano: fuori dalle guide una parola che somiglia a un dominio non e' un link.
 
-Qualche sito rifiuta per principio le richieste automatiche: per quelli c'e' ESCLUSI, con
-il motivo scritto accanto. Non e' un modo per ignorarli: sono pochi, si aprono a mano
-quando si cambia il link, e il resoconto dice ogni settimana quali restano fuori.
+Prima di dichiarare morto un link si riprova con l'intestazione di un browser vero: certi
+siti (account.microsoft.com) chiudono la connessione ai robot ma rispondono normalmente nel
+browser, e con un browser un percorso inventato da' 404. Senza il secondo tentativo quel 404
+restava nascosto. Qualche sito rifiuta anche il browser (Amazon risponde 503): per quelli
+c'e' ESCLUSI, con il motivo scritto accanto. Non e' un modo per ignorarli: sono pochi, si
+aprono a mano quando si cambia il link, e il resoconto dice ogni settimana quali restano
+fuori, in quante pagine e con quale indirizzo.
 
 A mano:  python3 strumenti/link-esterni.py [CARTELLA_REPO]
 Autore: Danilo D'Auria · licenza MIT.
@@ -30,13 +34,14 @@ import urllib.request
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALTA = {".git", "node_modules"}
 UA = "Mozilla/5.0 (compatible; controllo settimanale del sito danilodauria.github.io)"
+# Il secondo tentativo, quando il primo non basta: l'intestazione di un browser vero.
+UA_BROWSER = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 PROPRIO = "danilodauria.github.io"
-# Siti che rispondono alle richieste automatiche con un rifiuto, non con la pagina:
-# il link puo' essere vivo lo stesso, quindi si controlla a mano. Il motivo sta nel resoconto.
+# Siti che rifiutano anche le richieste di un browser (non solo quelle dei robot): il link
+# puo' essere vivo lo stesso, quindi si controlla a mano. Il motivo sta nel resoconto.
 ESCLUSI = {
     "www.amazon.it": "Amazon risponde 503 alle richieste automatiche",
-    "account.microsoft.com": "Microsoft risponde solo ai browser: alle richieste automatiche "
-                             "la connessione si chiude senza risposta",
 }
 # Stati che vogliono dire «non mi faccio guardare», non «sono morto».
 BLOCCA = (401, 403, 405, 429, 503)
@@ -113,21 +118,23 @@ def dominio(indirizzo):
     return urllib.parse.urlsplit(indirizzo).netloc.lower()
 
 
-def prova(indirizzo, tentativi=2, attesa=8):
-    """Lo stato HTTP, con un secondo tentativo se la rete singhiozza."""
+def sonda(indirizzo, agente, tentativi=2, attesa=8):
+    """Lo stato HTTP con quell'intestazione, con un secondo tentativo se la rete singhiozza."""
     ultimo = "nessuna risposta"
     for tentativo in range(1, tentativi + 1):
         for metodo in ("HEAD", "GET"):
             richiesta = urllib.request.Request(
                 indirizzo, method=metodo,
-                headers={"User-Agent": UA, "Accept": "text/html,application/pdf,*/*"})
+                headers={"User-Agent": agente, "Accept": "text/html,application/pdf,*/*"})
             try:
                 with urllib.request.urlopen(richiesta, timeout=10) as risposta:
                     return risposta.status
             except urllib.error.HTTPError as errore:
                 ultimo = errore.code
-                # Tanti siti non rispondono al HEAD: si riprova con il GET, senza allarmarsi.
-                if metodo == "HEAD" and errore.code in (400, 403, 405, 501):
+                # Il HEAD non e' affidabile: account.microsoft.com risponde 404 al HEAD e 200
+                # al GET (che poi porta al login). Ogni errore del HEAD si riprova col GET,
+                # cosi' un 404 vero e' quello del GET.
+                if metodo == "HEAD":
                     continue
                 return errore.code
             except Exception as errore:
@@ -135,6 +142,32 @@ def prova(indirizzo, tentativi=2, attesa=8):
         if tentativo < tentativi:
             time.sleep(attesa)
     return ultimo
+
+
+def prova(indirizzo):
+    """Lo stato HTTP: prima da robot, poi, se non basta, da browser vero.
+
+    account.microsoft.com chiude la connessione ai robot e risponde a un browser: senza il
+    secondo tentativo il link finiva tra gli esclusi e un suo 404 vero restava invisibile.
+    Il risultato del browser vince quando arriva; altrimenti resta quello del primo tentativo.
+    """
+    stato = sonda(indirizzo, UA)
+    if isinstance(stato, int) and stato < 400:
+        return stato
+    stato_browser = sonda(indirizzo, UA_BROWSER)
+    if isinstance(stato_browser, int):
+        return stato_browser
+    return stato
+
+
+def elenco_breve(voci, singolare, plurale, massimo=3):
+    """Le prime voci e, se sono di piu', quante ne restano: un elenco tagliato lo deve dire."""
+    voci = sorted(set(voci))
+    if len(voci) <= massimo:
+        return ", ".join(voci)
+    resto = len(voci) - massimo
+    return "%s … e %s %s" % (", ".join(voci[:massimo]), "un'altra" if resto == 1 else "altre %d" % resto,
+                             singolare if resto == 1 else plurale)
 
 
 def controlla(radice=None):
@@ -145,10 +178,12 @@ def controlla(radice=None):
     esclusi_visti, sconosciuti = {}, {}
     for indirizzo in sorted(indirizzi):
         dove = indirizzi[indirizzo]
-        elenco = ", ".join(sorted(set(dove))[:3]) + ("…" if len(set(dove)) > 3 else "")
+        elenco = elenco_breve(dove, "pagina", "pagine")
         host = dominio(indirizzo)
         if host in ESCLUSI:
-            esclusi_visti.setdefault(host, set()).update(dove)
+            pagine_host, indirizzi_host = esclusi_visti.setdefault(host, (set(), set()))
+            pagine_host.update(dove)
+            indirizzi_host.add(indirizzo)
             continue
         stato = prova(indirizzo)
         # Un indirizzo scritto nel testo e' un link lo stesso: il resoconto lo dice, cosi'
@@ -163,12 +198,13 @@ def controlla(radice=None):
         else:
             da_fare.append("%s in %s: non risponde (%s). Va sostituito o tolto: %s"
                            % (nome, elenco, stato, indirizzo))
-    for host, dove in sorted(esclusi_visti.items()):
-        info.append("Link esterno non controllato in %s: %s. Apritelo a mano quando cambiate quel link."
-                    % (", ".join(sorted(dove)[:3]), ESCLUSI[host]))
+    for host, (dove, indirizzi_host) in sorted(esclusi_visti.items()):
+        info.append("Link esterno non controllato in %s: %s. Apritelo a mano quando cambiate quel link: %s"
+                    % (elenco_breve(dove, "pagina", "pagine"), ESCLUSI[host],
+                       elenco_breve(indirizzi_host, "indirizzo", "indirizzi")))
     for host, dove in sorted(sconosciuti.items()):
         info.append("Il sito %s non si lascia controllare in automatico: i link che portano lì (%s) "
-                    "vanno aperti a mano." % (host, ", ".join(sorted(dove)[:3])))
+                    "vanno aperti a mano." % (host, elenco_breve(dove, "pagina", "pagine")))
     quante_pagine = len({p for v in indirizzi.values() for p in v})
     quanti_esclusi = len(esclusi_visti)
     solo_testo = ""
