@@ -56,6 +56,10 @@
   src: url("atkinson-700-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+/* I caratteri decorativi (titoli e mono) servono alla stampa e ai PDF, non allo schermo:
+   lo schermo usa Georgia e il mono di sistema, così la prima visita da telefono non
+   scarica 91 KB di caratteri. Atkinson Hyperlegible resta per il testo, anche a schermo. */
+@media print {
 /* JetBrains Mono normal 400 latin */
 @font-face {
   font-family: 'JetBrains Mono';
@@ -109,4 +113,5 @@
   font-display: swap;
   src: url("youngserif-400-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 }
