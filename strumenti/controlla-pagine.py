@@ -280,7 +280,8 @@ def controlla_mai_pubblicate(base, indirizzi_online, cache):
     Il controllo del sito pubblicato legge il sitemap online: una pagina che non e' mai stata
     pubblicata non compare li', quindi non veniva controllata e non finiva mai nel resoconto.
     Qui si parte dal sitemap del repository e si chiede al sito vero, uno per uno, gli indirizzi
-    che quello online non elenca. Restituisce (problemi, info) come il resto del controllo.
+    che quello online non elenca. Restituisce (assenti, info): l'elenco degli indirizzi che il
+    sito non serve, senza l'intestazione, cosi' chi lo usa puo' metterli tra le cose da fare.
     """
     locali = indirizzi_del_repository()
     if not locali:
@@ -299,16 +300,12 @@ def controlla_mai_pubblicate(base, indirizzi_online, cache):
             non_elencate.append(corto)     # c'e', ma il sitemap online e' indietro
         else:
             assenti.append("%s -> %s" % (corto, "risposta %d" % stato if stato else errore))
-    problemi, info = [], []
-    if assenti:
-        problemi.append("Pagine preparate qui che il sito online non serve: %d "
-                        "(mai pubblicate, o pubblicazione non arrivata)" % len(assenti))
-        problemi += assenti[:DETTAGLI_MAX]
+    info = []
     if non_elencate:
         info.append("Pagine che rispondono online ma non sono nel sitemap online: %d (%s). "
                     "Il sitemap pubblicato e' indietro."
                     % (len(non_elencate), ", ".join(non_elencate[:DETTAGLI_MAX])))
-    return problemi, info
+    return assenti[:DETTAGLI_MAX], info
 
 
 # Dentro i fogli di stile: url("atkinson-400.woff2") puo' stare con o senza virgolette.
@@ -318,11 +315,14 @@ URL_IN_CSS = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""")
 def controlla_pubblicato(indirizzo=None):
     """Gli stessi controlli, ma sulle pagine vere: quelle che vede chi visita il sito.
 
-    Restituisce (problemi, attenzione, info) come `controlla`, cosi' l'uscita e' la stessa.
+    Restituisce (problemi, attenzione, info, mancanti) come `controlla`, piu' in fondo la
+    differenza tra il sitemap del repository e quello che il sito serve davvero: sono le
+    pagine mai pubblicate, che il robot settimanale mette tra le cose da fare.
     """
     base = (indirizzo or SITO).rstrip("/")
     cache = {}
     problemi, attenzione, info = [], [], []
+    mancanti = []
 
     indirizzi, problemi_sitemap = indirizzi_del_sitemap(base, cache)
     problemi += problemi_sitemap
@@ -390,8 +390,7 @@ def controlla_pubblicato(indirizzo=None):
     # online non si e' potuto leggere, il controllo delle pagine lo dice gia' e non ha senso
     # chiedere al sito tutti gli altri indirizzi uno per uno.
     if not problemi_sitemap:
-        p_mai, i_mai = controlla_mai_pubblicate(base, indirizzi, cache)
-        problemi += p_mai
+        mancanti, i_mai = controlla_mai_pubblicate(base, indirizzi, cache)
         info += i_mai
 
     if rotti:
@@ -416,7 +415,7 @@ def controlla_pubblicato(indirizzo=None):
     info.insert(0, "Indirizzi controllati: %d, di cui pagine HTML: %d (%s)."
                 % (len(indirizzi), pagine_lette, base))
     info.append("File di caratteri raggiungibili: %d." % len(caratteri))
-    return problemi, attenzione, info
+    return problemi, attenzione, info, mancanti
 
 
 def byte_della_copia_offline(radice):
@@ -570,16 +569,22 @@ def main():
                 indirizzo = argomenti[posizione + 1]
             elif argomento.startswith("--indirizzo="):
                 indirizzo = argomento.split("=", 1)[1]
-        problemi, attenzione, info = controlla_pubblicato(indirizzo)
+        problemi, attenzione, info, mancanti = controlla_pubblicato(indirizzo)
+        if mancanti:
+            problemi = (["Pagine preparate qui che il sito online non serve: %d "
+                         "(mai pubblicate, o pubblicazione non arrivata)" % len(mancanti)]
+                        + mancanti + problemi)
         testata = "Controllo del sito pubblicato su %s" % indirizzo.rstrip("/")
     else:
         cartelle = [a for a in argomenti if not a.startswith("--")]
         radice = os.path.abspath(cartelle[0]) if cartelle else RADICE
         problemi, attenzione, info = controlla(radice)
+        mancanti = []
         testata = "Controllo delle pagine di %s" % radice
 
     if "--json" in argomenti:
-        print(json.dumps({"problemi": problemi, "attenzione": attenzione, "info": info}, ensure_ascii=False))
+        print(json.dumps({"problemi": problemi, "attenzione": attenzione, "info": info,
+                          "mancanti": mancanti}, ensure_ascii=False))
         return 1 if problemi else 0
 
     print(testata + "\n")
