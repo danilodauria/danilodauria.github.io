@@ -336,8 +336,119 @@
 <meta name="theme-color" content="#14232e">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Danilo D'Auria">
-<link rel="stylesheet" href="fonti/fonti.css">
 <style>
+/* I caratteri del sito, serviti da qui: nessuna richiesta a Google.
+   Young Serif, Atkinson Hyperlegible e JetBrains Mono sono sotto SIL Open Font License 1.1.
+   Sottoinsiemi latino e latino-esteso (bastano per italiano, inglese, francese, spagnolo, tedesco e romeno).
+   Generato dai file ufficiali di Google Fonts; per rifarli, riscaricare i .woff2 e aggiornare gli url() qui sotto. */
+/* Atkinson Hyperlegible italic 400 latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/atkinson-400i.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Atkinson Hyperlegible italic 400 latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/atkinson-400i-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Atkinson Hyperlegible normal 400 latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/atkinson-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Atkinson Hyperlegible normal 400 latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/atkinson-400-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Atkinson Hyperlegible normal 700 latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonti/atkinson-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Atkinson Hyperlegible normal 700 latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonti/atkinson-700-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* JetBrains Mono normal 400 latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/jetbrains-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* JetBrains Mono normal 400 latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/jetbrains-400-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* JetBrains Mono normal 600 latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonti/jetbrains-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* JetBrains Mono normal 600 latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonti/jetbrains-600-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Young Serif normal 400 latin */
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/youngserif-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Young Serif normal 400 latin-ext */
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonti/youngserif-400-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 /* Layout: una notte che diventa alba (la fenice) apre il dossier; sotto, fogli di vademecum su carta calda,
    colonna di lettura a 68ch con schede-progetto a griglia. Palette dal marchio FeniceOS. */
 :root {
@@ -348,7 +459,7 @@
   --led-verde: #2fbf6a; --led-giallo: #e6b80c; --led-arancio: #e8702a; --urgente: #b42318; --urgente-morbido: #fde7e4;
   --f-display: "Young Serif", "Iowan Old Style", Georgia, serif;
   --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --r: 14px;
   color-scheme: light;
 }
@@ -1417,11 +1528,27 @@ footer a { color: var(--hero-ink2); }
 <section class="blocco" id="video">
   <div class="wrap video-blocco">
     <figure class="video-cornice">
-      <video controls playsinline preload="none" poster="video/seconda-vita-digitale.jpg" width="720" height="1280" aria-describedby="video-nota">
+      <video controls playsinline preload="none" data-poster="video/seconda-vita-digitale.webp" width="720" height="1280" aria-describedby="video-nota">
         <source src="video/seconda-vita-digitale.mp4" type="video/mp4">
         Il vostro browser non riesce a mostrare il video: <a href="video/seconda-vita-digitale.mp4">scaricatelo qui</a>.
       </video>
     </figure>
+    <script>
+    /* Il fotogramma di copertina del video si chiede solo quando la sezione si avvicina:
+       cosi' non ruba banda a font e immagini della prima schermata. */
+    (function () {
+      var v = document.querySelector("video[data-poster]"); if (!v) return;
+      var metti = function () {
+        var u = v.getAttribute("data-poster"); if (!u) return;
+        v.removeAttribute("data-poster"); v.setAttribute("poster", u);
+      };
+      if (!("IntersectionObserver" in window)) { metti(); return; }
+      var io = new IntersectionObserver(function (voci) {
+        for (var i = 0; i < voci.length; i++) { if (voci[i].isIntersecting) { io.disconnect(); metti(); return; } }
+      }, { rootMargin: "1200px 0px" });
+      io.observe(v);
+    })();
+    </script>
     <div class="video-testo">
       <p class="label">Video · 2 minuti e mezzo</p>
       <h2>Seconda vita digitale</h2>
@@ -2366,7 +2493,18 @@ footer a { color: var(--hero-ink2); }
 
   /* ---- Sito installabile come app, che funziona anche senza Internet ---- */
   var sitoVero = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  if (sitoVero && "serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+  if (sitoVero && "serviceWorker" in navigator) { try {
+    navigator.serviceWorker.register("sw.js").then(function () {
+      navigator.serviceWorker.ready.then(function (reg) {
+        /* La copia offline si prepara dopo il caricamento, quando la pagina ha gia' tutto: cosi' non si rubano banda e tempo alla prima schermata. */
+        var chiedi = function () { if (reg.active) reg.active.postMessage({ tipo: "precache" }); };
+        var quando = function () {
+          if ("requestIdleCallback" in window) { requestIdleCallback(chiedi, { timeout: 3000 }); } else { setTimeout(chiedi, 1500); }
+        };
+        if (document.readyState === "complete") { quando(); } else { window.addEventListener("load", quando); }
+      });
+    }).catch(function () {});
+  } catch (e) {} }
   var richiestaInstalla = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); richiestaInstalla = e; $("installa").hidden = false; });
   $("installa").addEventListener("click", function () {
