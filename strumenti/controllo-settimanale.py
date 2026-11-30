@@ -1,4 +1,4 @@
-"""Controllo settimanale del sito: link delle fonti, link interni e file locali, bandi in scadenza, date da rivedere, traduzioni mancanti, accessibilità, casi reali, sito pubblicato.
+"""Controllo settimanale del sito: link delle fonti, link interni e file locali, bandi in scadenza, date da rivedere, traduzioni mancanti, accessibilità, casi reali, sito pubblicato (comprese le pagine che il sito online non serve).
 Il resoconto ha due parti separate: quello che c'è nei file del repository e quello che risponde davvero il sito online.
 Scrive il resoconto in controllo.md e dice (variabile PROBLEMI) se c'è qualcosa da fare. Lo esegue GitHub Actions (controllo.yml),
 che apre o aggiorna un avviso nella scheda «Issues» del repository: GitHub vi manda anche un'email.
@@ -46,7 +46,9 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
             return [], [], ["Sito pubblicato: " + riga for riga in resoconto], "allineato"
         if tentativo == tentativi:
             avvisi = ["Sito pubblicato: il sito che risponde non e' ancora quello preparato qui."]
-            avvisi += ["Sito pubblicato: " + riga for riga in problemi[:8]]
+            avvisi += ["Sito pubblicato: " + riga for riga in problemi[:12]]
+            if len(problemi) > 12:
+                avvisi.append("Sito pubblicato: ... e altre %d voci." % (len(problemi) - 12))
             avvisi.append("Sito pubblicato: se avete appena pubblicato, GitHub Pages puo' impiegare qualche "
                           "minuto. Altrimenti la pubblicazione non e' arrivata. In dubbio, rilanciate il controllo.")
             return [], avvisi, [], "da guardare"

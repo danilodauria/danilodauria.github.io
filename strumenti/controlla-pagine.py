@@ -13,8 +13,11 @@ Solo l'esito:       python3 strumenti/controlla-pagine.py --json     (lo usa il 
 
 Con --pubblicato non guarda i file del computer ma il sito vero: legge sitemap.xml, apre
 ogni pagina e ogni file che cita (fogli di stile e caratteri compresi) e segnala quello che
-non risponde 200, i caratteri ancora presi da Google e i titoli troppo lunghi. Serve a
-sapere se quello che e' online e' davvero la versione che si e' preparata.
+non risponde 200, i caratteri ancora presi da Google e i titoli troppo lunghi. Poi parte dal
+sitemap del repository e chiede al sito vero anche gli indirizzi che quello online non elenca:
+una pagina mai pubblicata non compare in nessun sitemap online, e senza questo confronto non
+arriverebbe mai nel resoconto (e' il caso della guida SPID, che online rispondeva 404). Serve
+a sapere se quello che e' online e' davvero la versione che si e' preparata.
 
 Autore: Danilo D'Auria - licenza MIT.
 """
@@ -253,6 +256,61 @@ def indirizzi_del_sitemap(base, cache):
     return (indirizzi or [base + "/"]), []
 
 
+def indirizzi_del_repository(radice=None):
+    """Gli indirizzi del sitemap del repository: quello che il sito dovrebbe pubblicare."""
+    percorso = os.path.join(radice or RADICE, "sitemap.xml")
+    if not os.path.isfile(percorso):
+        return []
+    try:
+        albero = ET.parse(percorso).getroot()
+    except Exception:
+        return []
+    fuori = []
+    for elemento in albero.iter():
+        if elemento.tag.endswith("loc") and elemento.text:
+            voce = elemento.text.strip()
+            if voce and voce not in fuori:
+                fuori.append(voce)
+    return fuori
+
+
+def controlla_mai_pubblicate(base, indirizzi_online, cache):
+    """Gli indirizzi preparati qui che il sito online non serve affatto.
+
+    Il controllo del sito pubblicato legge il sitemap online: una pagina che non e' mai stata
+    pubblicata non compare li', quindi non veniva controllata e non finiva mai nel resoconto.
+    Qui si parte dal sitemap del repository e si chiede al sito vero, uno per uno, gli indirizzi
+    che quello online non elenca. Restituisce (problemi, info) come il resto del controllo.
+    """
+    locali = indirizzi_del_repository()
+    if not locali:
+        return [], []
+    online = set(indirizzi_online)
+    assenti, non_elencate = [], []
+    for voce in locali:
+        # Il sitemap nomina sempre l'indirizzo pubblico: per provare un'altra copia
+        # (un server locale, un'anteprima) si cambia la testa, come per il sitemap online.
+        indirizzo = base + voce[len(SITO):] if base != SITO and voce.startswith(SITO) else voce
+        if not stesso_sito(indirizzo, base) or indirizzo in online:
+            continue                       # gia' controllata nel giro sulle pagine online
+        stato, _, _, errore = scarica(indirizzo, cache)
+        corto = indirizzo.replace(base, "") or "/"
+        if stato == 200:
+            non_elencate.append(corto)     # c'e', ma il sitemap online e' indietro
+        else:
+            assenti.append("%s -> %s" % (corto, "risposta %d" % stato if stato else errore))
+    problemi, info = [], []
+    if assenti:
+        problemi.append("Pagine preparate qui che il sito online non serve: %d "
+                        "(mai pubblicate, o pubblicazione non arrivata)" % len(assenti))
+        problemi += assenti[:DETTAGLI_MAX]
+    if non_elencate:
+        info.append("Pagine che rispondono online ma non sono nel sitemap online: %d (%s). "
+                    "Il sitemap pubblicato e' indietro."
+                    % (len(non_elencate), ", ".join(non_elencate[:DETTAGLI_MAX])))
+    return problemi, info
+
+
 # Dentro i fogli di stile: url("atkinson-400.woff2") puo' stare con o senza virgolette.
 URL_IN_CSS = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""")
 
@@ -326,6 +384,15 @@ def controlla_pubblicato(indirizzo=None):
                                                     "risposta %d" % stato_f if stato_f else errore_f))
                 else:
                     caratteri.add(file_carattere)
+
+    # Il sitemap online elenca solo quello che e' gia' stato pubblicato: il confronto con
+    # quello del repository trova le pagine che online mancano del tutto. Se il sitemap
+    # online non si e' potuto leggere, il controllo delle pagine lo dice gia' e non ha senso
+    # chiedere al sito tutti gli altri indirizzi uno per uno.
+    if not problemi_sitemap:
+        p_mai, i_mai = controlla_mai_pubblicate(base, indirizzi, cache)
+        problemi += p_mai
+        info += i_mai
 
     if rotti:
         problemi.append("Pagine o file che non rispondono 200: %d" % len(rotti))
