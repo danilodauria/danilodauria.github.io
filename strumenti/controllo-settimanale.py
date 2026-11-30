@@ -3,7 +3,7 @@ Il resoconto ha due parti separate: quello che c'è nei file del repository e qu
 Scrive il resoconto in controllo.md e dice (variabile PROBLEMI) se c'è qualcosa da fare. Lo esegue GitHub Actions (controllo.yml),
 che apre o aggiorna un avviso nella scheda «Issues» del repository: GitHub vi manda anche un'email.
 Uso locale: python3 strumenti/controllo-settimanale.py [CARTELLA_REPO]. Autore: Danilo D'Auria · MIT."""
-import datetime as dt, importlib.util, json, os, re, sys, urllib.request, urllib.error
+import datetime as dt, importlib.util, json, os, re, sys, urllib.parse, urllib.request, urllib.error
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OGGI = dt.date.today()
@@ -53,6 +53,20 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
         time.sleep(pausa)
     return [], [], [], "non controllato"
 
+# ---- elenco dei siti che bloccano i robot: uno solo per tutto il controllo
+# strumenti/link-esterni.py tiene l'elenco ESCLUSI (oggi Amazon e account.microsoft.com) con il
+# motivo accanto. Si carica qui una volta sola e serve sia alle fonti di bandi e offerte, sia ai
+# link delle pagine: cosi' i due elenchi non possono divergere, e un sito che chiude le richieste
+# automatiche non finisce tra le cose da fare ne' qui ne' la'.
+modulo_link, link_errore, ESCLUSI = None, None, {}
+try:
+    specifica = importlib.util.spec_from_file_location("link_esterni", os.path.join(REPO, "strumenti", "link-esterni.py"))
+    modulo_link = importlib.util.module_from_spec(specifica)
+    specifica.loader.exec_module(modulo_link)
+    ESCLUSI = modulo_link.ESCLUSI
+except Exception as e:
+    link_errore = e
+
 # ---- link delle fonti
 def prova(url, tentativi=2):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (controllo settimanale del sito danilodauria.github.io)"})
@@ -75,6 +89,13 @@ visti = set()
 for nome, url in link:
     if url in visti: continue
     visti.add(url)
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if host in ESCLUSI:
+        # Il rifiuto di questi siti non dice niente sulla salute del link: si dice che non e'
+        # stato controllato, con il motivo e l'indirizzo da aprire a mano.
+        info.append("%s: fonte non controllata, %s. Se il link cambia, apritela a mano: %s"
+                    % (nome, ESCLUSI[host], url))
+        continue
     st = prova(url)
     if isinstance(st, int) and st < 400: continue
     if st in (401, 403, 405, 429, 503):
@@ -177,15 +198,16 @@ except Exception as e:
 # ---- link esterni, guide comprese: un link morto deve arrivare qui, non restare online
 # Li controlla strumenti/link-esterni.py, con l'elenco dei siti che bloccano i robot:
 #   python3 strumenti/link-esterni.py
-try:
-    specifica = importlib.util.spec_from_file_location("link_esterni", os.path.join(REPO, "strumenti", "link-esterni.py"))
-    modulo_link = importlib.util.module_from_spec(specifica)
-    specifica.loader.exec_module(modulo_link)
-    e_da_fare, e_info = modulo_link.controlla(REPO)
-    da_fare += e_da_fare
-    info += e_info
-except Exception as e:
-    info.append("Controllo dei link esterni non riuscito: %s" % e)
+# (il modulo e' gia' caricato in cima, insieme all'elenco ESCLUSI: non si ricarica)
+if modulo_link is None:
+    info.append("Controllo dei link esterni non riuscito: %s" % link_errore)
+else:
+    try:
+        e_da_fare, e_info = modulo_link.controlla(REPO)
+        da_fare += e_da_fare
+        info += e_info
+    except Exception as e:
+        info.append("Controllo dei link esterni non riuscito: %s" % e)
 
 # ---- il sito davvero online: quello che vede chi arriva (con la pazienza di controllo_del_sito)
 # Nel resoconto ha una sezione sua, separata dai problemi dei file: gli avvisi contano come
