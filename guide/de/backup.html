@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Ein Computer lässt sich reparieren oder neu kaufen, Familienfotos und Dokumente nicht. Die Datensicherung ist eine Sicherheitskopie: Beim ersten Mal dauert sie eine halbe Stunde, danach arbeitet sie von selbst.</p>
   <h2>Die 3-2-1-Regel</h2><ul><li><b>3 Kopien</b> Ihrer Daten: das Original und zwei Kopien.</li><li><b>2 verschiedene Datenträger</b>: zum Beispiel die Festplatte des Computers und eine externe Festplatte.</li><li><b>1 Kopie außer Haus</b> oder online: ein Cloud-Dienst oder eine Festplatte bei Verwandten.</li></ul><h2>Unter Windows</h2><p>Schließen Sie eine externe Festplatte an. Öffnen Sie in der Systemsteuerung den <b>Dateiversionsverlauf</b> und drücken Sie <b>Einschalten</b>: Windows kopiert Dokumente, Bilder, Musik und Desktop stündlich von selbst.</p><p>Unter Windows 11 gibt es außerdem die App <b>Windows-Sicherung</b>, die Ordner und Einstellungen im Microsoft-Konto speichert (OneDrive, 5 GB kostenlos).</p><h2>Am Mac</h2><p>Schließen Sie eine externe Festplatte an und öffnen Sie <b>Systemeinstellungen › Allgemein › Time Machine › Backup-Volume hinzufügen</b>. Der Mac erstellt von selbst stündliche, tägliche und wöchentliche Kopien.</p><h2>Unter Linux</h2><p>Nutzen Sie die App <b>Datensicherungen</b> (Déjà Dup) oder das Sicherungsprogramm Ihrer Distribution: Wählen Sie die Ordner, die externe Festplatte und die Häufigkeit.</p><h2>Auf dem Telefon</h2><ul><li><b>Android</b>: Schalten Sie die Sicherung in Google Fotos und in den Google-Einstellungen ein (15 GB kostenlos, geteilt mit Gmail und Drive).</li><li><b>iPhone und iPad</b>: Einstellungen › Ihr Name › iCloud › iCloud-Backup (5 GB kostenlos) oder eine Kopie auf dem Computer.</li></ul><h2>Drei Gewohnheiten, die den Unterschied machen</h2><ul><li>Trennen Sie die externe Festplatte, wenn die Kopie fertig ist: Ein Virus kann sie dann nicht erreichen.</li><li>Versuchen Sie ab und zu, eine Datei wiederherzustellen: Eine Sicherung, die sich nicht öffnen lässt, nützt nichts.</li><li>Tragen Sie sich eine monatliche Erinnerung in den Kalender ein.</li></ul>
   <p class="box">Der richtige Zeitpunkt für eine Datensicherung ist, bevor etwas passiert. Wenn Sie möchten, richte ich sie gemeinsam mit Ihnen ein.</p>
+  <p class="invito">Wenn dieser Leitfaden geholfen hat: Der Check-up ist kostenlos und unverbindlich. <a href="../../#prenota">Buchen Sie den kostenlosen Check-up</a> · <a href="../../pdf/guide/de/backup.pdf" target="_blank" rel="noopener">Diesen Leitfaden als PDF laden</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Zurück zur Website und zu den anderen Ratgebern</a><br>Ratgeber von Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Text unter der Lizenz Creative Commons BY-NC-SA 4.0: Sie dürfen ihn frei drucken und teilen, nicht kommerziell und mit Nennung des Autors.</p>
 </main>
 <script src="../../torna.js"></script>

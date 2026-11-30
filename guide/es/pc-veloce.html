@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Antes de pensar en un ordenador nuevo, pruebe estos pasos: a menudo bastan.</p>
   <h2>1. Menos programas al inicio</h2><ul><li><b>Windows</b>: abra el Administrador de tareas (Ctrl + Mayús + Esc) › Aplicaciones de arranque y desactive lo que no hace falta nada más encender. Deje activo el antivirus.</li><li><b>Mac</b>: Ajustes del Sistema › General › Ítems de inicio.</li></ul><h2>2. Espacio libre en el disco</h2><p>Deje libre al menos el 15–20 % del disco. En Windows: Configuración › Sistema › Almacenamiento › Recomendaciones de limpieza. Vacíe la carpeta Descargas y la papelera, y desinstale los programas que no usa.</p><h2>3. Un navegador ligero</h2><p>Pocas pestañas abiertas, fuera las extensiones que no usa. Un solo navegador basta.</p><h2>4. Actualizaciones y una revisión</h2><p>Actualice el sistema y los controladores y haga un análisis con Microsoft Defender, ya incluido en Windows.</p><p>Desconfíe de los «programas para acelerar el PC» anunciados en Internet: a menudo ralentizan el ordenador, o son estafas.</p><h2>5. Polvo y calor</h2><p>El polvo en los ventiladores calienta el ordenador, que se ralentiza para protegerse. Con el ordenador apagado y desenchufado, sople aire comprimido a golpes cortos sujetando el ventilador.</p><p>Si la batería de un portátil está hinchada, deje de usarlo y hágala sustituir: es peligrosa.</p><h2>Cuando no basta</h2><ul><li><b>Disco mecánico</b>: sustituirlo por un SSD es el cambio que más se nota.</li><li><b>4 GB de memoria o menos</b>: si se puede, añadir RAM cuesta poco.</li><li><b>Sistema demasiado pesado</b>: un Linux ligero devuelve la vida incluso a ordenadores de diez o quince años.</li></ul>
   <p class="box">¿Quiere saber qué conviene hacer con su ordenador? Haga la prueba de un minuto en la web: le digo el camino y el coste.</p>
+  <p class="invito">Si esta guía le ha servido, la revisión es gratuita y sin compromiso. <a href="../../#prenota">Reserve la revisión gratuita</a> · <a href="../../pdf/guide/es/pc-veloce.pdf" target="_blank" rel="noopener">Descargue la guía en PDF</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Volver al sitio y a las demás guías</a><br>Guía de Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Texto con licencia Creative Commons BY-NC-SA 4.0: puede imprimirla y compartirla libremente, sin ánimo de lucro, citando al autor.</p>
 </main>
 <script src="../../torna.js"></script>

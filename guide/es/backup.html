@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Un ordenador se puede reparar o volver a comprar; las fotos de familia y los documentos no. La copia de seguridad es un duplicado: la primera vez lleva media hora, luego trabaja sola.</p>
   <h2>La regla del 3-2-1</h2><ul><li><b>3 copias</b> de sus datos: el original y dos copias.</li><li><b>2 soportes distintos</b>: por ejemplo el disco del ordenador y un disco externo.</li><li><b>1 copia fuera de casa</b> o en línea: un servicio en la nube, o un disco que guarde un familiar.</li></ul><h2>En Windows</h2><p>Conecte un disco externo. En el Panel de control abra <b>Historial de archivos</b> y pulse <b>Activar</b>: Windows copiará solo documentos, imágenes, música y escritorio, cada hora.</p><p>En Windows 11 también está la aplicación <b>Copia de seguridad de Windows</b>, que guarda carpetas y ajustes en la cuenta Microsoft (OneDrive, 5 GB gratis).</p><h2>En Mac</h2><p>Conecte un disco externo y abra <b>Ajustes del Sistema › General › Time Machine › Añadir disco de copia de seguridad</b>. El Mac hace solo copias cada hora, cada día y cada semana.</p><h2>En Linux</h2><p>Use la aplicación <b>Copias de seguridad</b> (Déjà Dup) o la herramienta de copia de su distribución: elija las carpetas, el disco externo y la frecuencia.</p><h2>En el teléfono</h2><ul><li><b>Android</b>: active la copia en Google Fotos y en los ajustes de Google (15 GB gratis, compartidos con Gmail y Drive).</li><li><b>iPhone e iPad</b>: Ajustes › su nombre › iCloud › Copia en iCloud (5 GB gratis), o una copia en el ordenador.</li></ul><h2>Tres costumbres que marcan la diferencia</h2><ul><li>Desconecte el disco externo cuando termine la copia: un virus no puede alcanzarlo.</li><li>De vez en cuando intente recuperar un archivo: una copia que no se abre no sirve.</li><li>Ponga un recordatorio mensual en el calendario.</li></ul>
   <p class="box">El momento justo para hacer la copia es antes de que pase algo. Si quiere, la configuro yo con usted.</p>
+  <p class="invito">Si esta guía le ha servido, la revisión es gratuita y sin compromiso. <a href="../../#prenota">Reserve la revisión gratuita</a> · <a href="../../pdf/guide/es/backup.pdf" target="_blank" rel="noopener">Descargue la guía en PDF</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Volver al sitio y a las demás guías</a><br>Guía de Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Texto con licencia Creative Commons BY-NC-SA 4.0: puede imprimirla y compartirla libremente, sin ánimo de lucro, citando al autor.</p>
 </main>
 <script src="../../torna.js"></script>

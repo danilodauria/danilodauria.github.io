@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Înainte să vă gândiți la un calculator nou, încercați acești pași: adesea sunt suficienți.</p>
   <h2>1. Mai puține programe la pornire</h2><ul><li><b>Windows</b>: deschideți Managerul de activități (Ctrl + Shift + Esc) › Aplicații de pornire și dezactivați ce nu e necesar imediat după pornire. Lăsați antivirusul activ.</li><li><b>Mac</b>: Configurări sistem › General › Elemente de autentificare.</li></ul><h2>2. Spațiu liber pe disc</h2><p>Lăsați liber cel puțin 15–20% din disc. Pe Windows: Setări › Sistem › Stocare › Recomandări de curățare. Goliți folderul Descărcări și coșul de reciclare și dezinstalați programele pe care nu le folosiți.</p><h2>3. Un browser ușor</h2><p>Puține file deschise, fără extensiile nefolosite. Un singur browser este suficient.</p><h2>4. Actualizări și o verificare</h2><p>Actualizați sistemul și driverele și faceți o scanare cu Microsoft Defender, inclus deja în Windows.</p><p>Feriți-vă de „programele care accelerează PC-ul” din reclame: adesea încetinesc calculatorul sau sunt înșelătorii.</p><h2>5. Praf și căldură</h2><p>Praful din ventilatoare încălzește calculatorul, care încetinește ca să se protejeze. Cu calculatorul oprit și scos din priză, suflați aer comprimat în jeturi scurte, ținând ventilatorul nemișcat.</p><p>Dacă bateria unui laptop este umflată, nu-l mai folosiți și înlocuiți-o: este periculoasă.</p><h2>Când nu e suficient</h2><ul><li><b>Disc mecanic</b>: înlocuirea lui cu un SSD este schimbarea care se simte cel mai mult.</li><li><b>4 GB de memorie sau mai puțin</b>: dacă se poate, adăugarea de RAM costă puțin.</li><li><b>Sistem prea greoi</b>: un Linux ușor readuce la viață chiar și calculatoare de zece sau cincisprezece ani.</li></ul>
   <p class="box">Vreți să aflați ce merită făcut cu calculatorul dumneavoastră? Faceți testul de un minut pe site: vă spun varianta potrivită și costul.</p>
+  <p class="invito">Dacă acest ghid v-a fost de folos, verificarea este gratuită și fără obligații. <a href="../../#prenota">Programați verificarea gratuită</a> · <a href="../../pdf/guide/ro/pc-veloce.pdf" target="_blank" rel="noopener">Descărcați acest ghid în PDF</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Înapoi la site și la celelalte ghiduri</a><br>Ghid de Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Text cu licență Creative Commons BY-NC-SA 4.0: îl puteți tipări și distribui liber, fără scop comercial, menționând autorul.</p>
 </main>
 <script src="../../torna.js"></script>

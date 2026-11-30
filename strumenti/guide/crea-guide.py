@@ -223,6 +223,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -233,6 +235,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 """
@@ -308,6 +311,8 @@ UI = {"marchio": "Danilo D'Auria · Guide gratuite", "sito": "← Sito", "stampa
          "label": "Guida gratuita · aggiornata a " + AGGIORNATA, "torna": "← Torna al sito e alle altre guide",
          "firma": "Guida di Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
          "licenza": "Testo con licenza Creative Commons BY-NC-SA 4.0: potete stamparla e condividerla liberamente, senza scopo di lucro, citando l'autore.",
+         "invito": "Se vi è stata utile, il primo check-up è gratuito e senza impegno.",
+         "prenota": "Prenotate il check-up", "pdf": "Scaricate la guida in PDF",
          "titolo": "Guide gratuite di Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guide gratuite di Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0",
          "salta": "Salta al contenuto"}
 # I testi delle sei lingue, con la stessa forma: (interfaccia, guide).
@@ -332,6 +337,7 @@ SCRIPT_TEL = """<script>
 def pagina(l, g, UI):
     """L'HTML di una guida in una lingua: testi, meta per i social e dati strutturati."""
     su = "../" if l == "it" else "../../"
+    pdf = su + "pdf/guide/" + ("" if l == "it" else l + "/") + g["id"] + ".pdf"
     sez = "".join("<h2>%s</h2>%s" % (E(t), corpo(bl)) for t, bl in g["sezioni"])
     lingue = " ".join('<a href="%s%s" lang="%s" hreflang="%s" data-lingua%s>%s</a>' % (su, percorso(x, g["id"]), x, x, ' aria-current="true"' if x == l else "", x.upper()) for x in LINGUE)
     alt = "\n".join('<link rel="alternate" hreflang="%s" href="https://danilodauria.github.io/%s">' % (x, percorso(x, g["id"])) for x in LINGUE)
@@ -367,6 +373,7 @@ def pagina(l, g, UI):
   <p class="intro">{E(g['intro'])}</p>
   {sez}
   <p class="box">{E(g['box'])}</p>
+  <p class="invito">{E(UI['invito'])} <a href="{su}#prenota">{E(UI['prenota'])}</a> · <a href="{pdf}" target="_blank" rel="noopener">{E(UI['pdf'])}</a></p>
   <p class="piede"><a href="{su}#guide" data-torna>{E(UI['torna'])}</a><br>{E(UI['firma'])}<br>{E(UI['licenza'])}</p>
 </main>
 <script src="{su}torna.js"></script>

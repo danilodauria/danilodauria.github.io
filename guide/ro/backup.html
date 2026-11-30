@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Un calculator se poate repara sau cumpăra din nou; fotografiile de familie și documentele, nu. Backupul este o copie de siguranță: prima dată durează o jumătate de oră, apoi lucrează singur.</p>
   <h2>Regula 3-2-1</h2><ul><li><b>3 copii</b> ale datelor: originalul și două copii.</li><li><b>2 suporturi diferite</b>: de exemplu discul calculatorului și un disc extern.</li><li><b>1 copie în afara casei</b> sau online: un serviciu cloud sau un disc ținut de o rudă.</li></ul><h2>Pe Windows</h2><p>Conectați un disc extern. În Panoul de control deschideți <b>Istoric fișiere</b> și apăsați <b>Activare</b>: Windows va copia singur documentele, imaginile, muzica și desktopul, în fiecare oră.</p><p>Pe Windows 11 există și aplicația <b>Backup Windows</b>, care salvează folderele și setările în contul Microsoft (OneDrive, 5 GB gratuit).</p><h2>Pe Mac</h2><p>Conectați un disc extern și deschideți <b>Configurări sistem › General › Time Machine › Adaugă disc de backup</b>. Mac-ul face singur copii orare, zilnice și săptămânale.</p><h2>Pe Linux</h2><p>Folosiți aplicația <b>Copii de siguranță</b> (Déjà Dup) sau instrumentul de backup al distribuției: alegeți folderele, discul extern și frecvența.</p><h2>Pe telefon</h2><ul><li><b>Android</b>: activați backupul în Google Foto și în setările Google (15 GB gratuit, împărțiți cu Gmail și Drive).</li><li><b>iPhone și iPad</b>: Configurări › numele dumneavoastră › iCloud › Backup iCloud (5 GB gratuit) sau o copie pe calculator.</li></ul><h2>Trei obiceiuri care fac diferența</h2><ul><li>Deconectați discul extern când copia s-a terminat: un virus nu-l poate atinge.</li><li>Din când în când încercați să recuperați un fișier: un backup care nu se deschide nu folosește la nimic.</li><li>Puneți o notificare lunară în calendar.</li></ul>
   <p class="box">Momentul potrivit pentru backup este înainte să se întâmple ceva. Dacă doriți, îl configurez eu împreună cu dumneavoastră.</p>
+  <p class="invito">Dacă acest ghid v-a fost de folos, verificarea este gratuită și fără obligații. <a href="../../#prenota">Programați verificarea gratuită</a> · <a href="../../pdf/guide/ro/backup.pdf" target="_blank" rel="noopener">Descărcați acest ghid în PDF</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Înapoi la site și la celelalte ghiduri</a><br>Ghid de Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Text cu licență Creative Commons BY-NC-SA 4.0: îl puteți tipări și distribui liber, fără scop comercial, menționând autorul.</p>
 </main>
 <script src="../../torna.js"></script>

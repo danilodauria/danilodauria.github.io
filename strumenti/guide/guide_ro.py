@@ -3,6 +3,8 @@ UI = {"marchio": "Danilo D'Auria · Ghiduri gratuite", "sito": "← Site", "stam
       "label": "Ghid gratuit · actualizat în noiembrie 2026", "torna": "← Înapoi la site și la celelalte ghiduri",
       "firma": "Ghid de Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Text cu licență Creative Commons BY-NC-SA 4.0: îl puteți tipări și distribui liber, fără scop comercial, menționând autorul.",
+      "invito": "Dacă acest ghid v-a fost de folos, verificarea este gratuită și fără obligații.",
+      "prenota": "Programați verificarea gratuită", "pdf": "Descărcați acest ghid în PDF",
       "titolo": "Ghiduri gratuite de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Ghiduri gratuite de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Sari la conținut"}
 GUIDE = [
  {"id": "backup", "titolo": "Backupul: fotografii și documente în siguranță",

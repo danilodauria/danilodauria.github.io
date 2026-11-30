@@ -3,6 +3,8 @@ UI = {"marchio": "Danilo D'Auria · Guides gratuits", "sito": "← Site", "stamp
       "label": "Guide gratuit · mis à jour en novembre 2026", "torna": "← Retour au site et aux autres guides",
       "firma": "Guide de Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Texte sous licence Creative Commons BY-NC-SA 4.0 : vous pouvez l'imprimer et le partager librement, sans but lucratif, en citant l'auteur.",
+      "invito": "Si ce guide vous a été utile, le bilan est gratuit et sans engagement.",
+      "prenota": "Réservez votre bilan gratuit", "pdf": "Téléchargez ce guide en PDF",
       "titolo": "Guides gratuits de Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Guides gratuits de Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Aller au contenu"}
 GUIDE = [
  {"id": "backup", "titolo": "La sauvegarde : photos et documents en sécurité",

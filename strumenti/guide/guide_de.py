@@ -3,6 +3,8 @@ UI = {"marchio": "Danilo D'Auria · Kostenlose Ratgeber", "sito": "← Website",
       "label": "Kostenloser Ratgeber · Stand November 2026", "torna": "← Zurück zur Website und zu den anderen Ratgebern",
       "firma": "Ratgeber von Danilo D'Auria · danilodauria.github.io · danilodauria.site@gmail.com",
       "licenza": "Text unter der Lizenz Creative Commons BY-NC-SA 4.0: Sie dürfen ihn frei drucken und teilen, nicht kommerziell und mit Nennung des Autors.",
+      "invito": "Wenn dieser Leitfaden geholfen hat: Der Check-up ist kostenlos und unverbindlich.",
+      "prenota": "Buchen Sie den kostenlosen Check-up", "pdf": "Diesen Leitfaden als PDF laden",
       "titolo": "Kostenlose Ratgeber von Danilo D'Auria", "marca_titolo": "Danilo D'Auria", "piede_pdf": "Kostenlose Ratgeber von Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", "salta": "Zum Inhalt springen"}
 GUIDE = [
  {"id": "backup", "titolo": "Die Datensicherung: Fotos und Dokumente in Sicherheit", "titolo_breve": "Datensicherung: Fotos und Dokumente retten",

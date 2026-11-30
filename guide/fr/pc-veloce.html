@@ -115,6 +115,8 @@ li { margin: 6px 0; }
 .lingue { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lingue a { font: 700 .8rem "JetBrains Mono", ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--linea); color: var(--ink2); text-decoration: none; }
 .lingue a[aria-current="true"] { background: var(--notte); color: #fde9b0; border-color: var(--notte); }
+.invito { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--morbido); font-size: .95rem; }
+.invito a { font-weight: 700; }
 .piede { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
 a { color: var(--brace); }
 @media print {
@@ -125,6 +127,7 @@ a { color: var(--brace); }
   .barra .azioni, .lingue { display: none; }
   main { padding: 6mm 0 0; max-width: none; }
   h2 { break-after: avoid; } li, .box { break-inside: avoid; }
+  .invito { display: none; }
   .piede a[data-torna], .piede a[data-torna] + br { display: none; }
 }
 </style>
@@ -168,6 +171,7 @@ a { color: var(--brace); }
   <p class="intro">Avant de penser à un ordinateur neuf, essayez ces étapes : souvent, elles suffisent.</p>
   <h2>1. Moins de programmes au démarrage</h2><ul><li><b>Windows</b> : ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) › Applications de démarrage et désactivez ce qui ne sert pas dès l'allumage. Laissez l'antivirus actif.</li><li><b>Mac</b> : Réglages Système › Général › Ouverture.</li></ul><h2>2. De l&#x27;espace libre sur le disque</h2><p>Laissez libre au moins 15 à 20 % du disque. Sous Windows : Paramètres › Système › Stockage › Recommandations de nettoyage. Videz le dossier Téléchargements et la corbeille, et désinstallez les programmes que vous n'utilisez pas.</p><h2>3. Un navigateur léger</h2><p>Peu d'onglets ouverts, retirez les extensions inutilisées. Un seul navigateur suffit.</p><h2>4. Mises à jour et vérification</h2><p>Mettez à jour le système et les pilotes et lancez une analyse avec Microsoft Defender, déjà inclus dans Windows.</p><p>Méfiez-vous des « logiciels pour accélérer le PC » vantés en ligne : souvent ils ralentissent l'ordinateur, ou ce sont des arnaques.</p><h2>5. Poussière et chaleur</h2><p>La poussière dans les ventilateurs fait chauffer l'ordinateur, qui ralentit pour se protéger. Ordinateur éteint et débranché, soufflez de l'air comprimé par petits coups en maintenant le ventilateur immobile.</p><p>Si la batterie d'un portable est gonflée, arrêtez de l'utiliser et faites-la remplacer : elle est dangereuse.</p><h2>Quand cela ne suffit pas</h2><ul><li><b>Disque mécanique</b> : le remplacer par un SSD est le changement qui se sent le plus.</li><li><b>4 Go de mémoire ou moins</b> : si possible, ajouter de la RAM coûte peu.</li><li><b>Système trop lourd</b> : un Linux léger redonne vie même aux ordinateurs de dix ou quinze ans.</li></ul>
   <p class="box">Vous voulez savoir ce qu&#x27;il vaut la peine de faire avec votre ordinateur ? Faites le test d&#x27;une minute sur le site : je vous indique la voie et le coût.</p>
+  <p class="invito">Si ce guide vous a été utile, le bilan est gratuit et sans engagement. <a href="../../#prenota">Réservez votre bilan gratuit</a> · <a href="../../pdf/guide/fr/pc-veloce.pdf" target="_blank" rel="noopener">Téléchargez ce guide en PDF</a></p>
   <p class="piede"><a href="../../#guide" data-torna>← Retour au site et aux autres guides</a><br>Guide de Danilo D&#x27;Auria · danilodauria.github.io · danilodauria.site@gmail.com<br>Texte sous licence Creative Commons BY-NC-SA 4.0 : vous pouvez l&#x27;imprimer et le partager librement, sans but lucratif, en citant l&#x27;auteur.</p>
 </main>
 <script src="../../torna.js"></script>
