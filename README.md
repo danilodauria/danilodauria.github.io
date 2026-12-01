@@ -15,10 +15,10 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 6, in 6 lingue |
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 142 KB |
+| Peso di `index.html` | 255 KB |
 | Script in `strumenti/` | 32 |
 | Robot di GitHub Actions | 6 |
-| File nel repository | 251 |
+| File nel repository | 282 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
