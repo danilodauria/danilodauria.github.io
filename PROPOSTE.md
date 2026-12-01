@@ -32,6 +32,9 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   e indirizzo (`e8edd4b`).
 - [x] P07 Versione 1.0.0, changelog, linee guida per contribuire, politica di sicurezza e questa
   lista con il suo strumento di controllo (questa consegna).
+- [x] P08 PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al
+  check-up si stampa (senza il link che scarica il PDF stesso), 36 documenti e 80 pagine
+  controllate una per una (questa consegna).
 
 ## Priorità alta
 
@@ -43,9 +46,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   scrive i meta tag e i file richiesti.
 - [ ] A03 Decidere se pubblicare un **numero di telefono** per la prenotazione: oggi il sito
   offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
-- [ ] A04 **Rigenerare i PDF delle guide** dopo il riquadro di invito: gli HTML sono aggiornati,
-  i PDF in `pdf/guide/` sono precedenti. Il robot dei PDF lo fa a ogni push, ma nella copia di
-  lavoro non è stato rilanciato.
 - [ ] A05 Controllo settimanale più rapido: oggi fa **tre tentativi da 40 secondi** anche quando
   il sito risponde e mancano solo pagine da pubblicare. Si può aspettare solo se la risposta è
   un errore, non se è un 404 di pagina.

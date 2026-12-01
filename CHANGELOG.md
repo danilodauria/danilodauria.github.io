@@ -3,6 +3,12 @@
 Le versioni del sito. Ogni voce dice cosa è cambiato per chi lo usa, non solo per chi lo
 sviluppa.
 
+## Dopo la 1.0.0 — 1 dicembre 2026
+
+- PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al check-up
+  gratuito ora compare anche in stampa, senza il link che scarica il PDF stesso (che su carta non
+  serve). 36 documenti, 80 pagine.
+
 ## 1.0.0 — 1 dicembre 2026
 
 Primo punto stabile: il sito è completo e verificato, pronto da distribuire appena le otto pagine
