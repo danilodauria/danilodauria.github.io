@@ -12,6 +12,9 @@ sviluppa.
   risponde ma mancano pagine da pubblicare; aspetta solo se il sito non risponde affatto.
 - Controllo automatico degli script a ogni push: sintassi di tutti i `.py` di `strumenti/`,
   funzioni e costanti che gli altri script chiamano, ed esistenza degli script citati dai robot.
+- Le impronte dei PDF delle guide non dipendono più dai fine riga: prima, su Windows, ogni
+  esecuzione considerava tutte e 36 le guide da rifare, e anche il robot poteva rifarle senza
+  motivo. Ora la stessa guida dà la stessa impronta su Windows e su Linux.
 
 ## 1.0.0 — 1 dicembre 2026
 

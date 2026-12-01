@@ -18,7 +18,11 @@ da_fare = []
 for g in elenco:
     for l in g.get("lingue", ["it"]):
         rel = g["id"] if l == "it" else l + "/" + g["id"]
-        h = motore + hashlib.sha256(open(os.path.join(REPO, "guide", rel + ".html"), "rb").read()).hexdigest()
+        # I fine riga si normalizzano prima dell'impronta: su Windows i file escono con CRLF,
+        # sul robot Linux con LF, e senza questa riga l'impronta non tornerebbe mai e ogni
+        # esecuzione (anche quella del robot) rifarebbe tutte le guide.
+        h = motore + hashlib.sha256(open(os.path.join(REPO, "guide", rel + ".html"), "rb").read()
+                                     .replace(b"\r\n", b"\n")).hexdigest()
         if SEMPRE or impronte.get(rel) != h or not os.path.exists(os.path.join(OUT, rel + ".pdf")):
             da_fare.append((rel, l, h))
 if not da_fare:

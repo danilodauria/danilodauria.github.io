@@ -34,7 +34,8 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   lista con il suo strumento di controllo (questa consegna).
 - [x] P08 PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al
   check-up si stampa (senza il link che scarica il PDF stesso), 36 documenti e 80 pagine
-  controllate una per una (questa consegna).
+  controllate una per una (questa consegna). Le impronte non dipendono più dai fine riga:
+  «già aggiornate» vale anche su Windows, senza rifare tutto a ogni esecuzione.
 - [x] P09 Controllo settimanale senza attese inutili: quando il sito risponde ma alcune pagine
   sono 404 non fa più tre tentativi da 40 secondi, aspetta solo se il sito non risponde affatto
   (questa consegna).
