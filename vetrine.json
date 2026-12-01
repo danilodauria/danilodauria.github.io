@@ -32,7 +32,7 @@
   "versione_foto": "2.2"
  },
  "grande-quiz": {
-  "versione_foto": "1.0.0"
+  "versione_foto": "1.1.0"
  },
  "naturopata-digitale": {
   "sezioni": [
@@ -50,7 +50,7 @@
    "sicurezza",
    "sopravvivenza"
   ],
-  "versione_foto": "1.3.42"
+  "versione_foto": "1.3.46"
  },
  "nonni-teach": {},
  "professore-digitale": {
@@ -89,7 +89,7 @@
    "taccuino",
    "valutazione"
   ],
-  "versione_foto": "1.7.18"
+  "versione_foto": "1.8.0"
  },
  "tutor-digitale": {
   "novita": {
