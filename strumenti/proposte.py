@@ -20,21 +20,37 @@ LISTA = os.path.join(os.path.dirname(QUI), "PROPOSTE.md")
 
 SEZIONE = re.compile(r"^## (.+?)\s*$")
 VOCE = re.compile(r"^- \[( |x|X)\] ([A-Z]\d{2})\s+(.+)$")
+# Una voce può continuare sulle righe dopo, rientrate di qualche spazio: fanno parte del testo.
+CONTINUAZIONE = re.compile(r"^\s+\S")
 
 
 def leggi(percorso=LISTA):
-    """Le sezioni del file, ognuna con le sue voci: (titolo, [(codice, fatta, testo)])."""
+    """Le sezioni del file, ognuna con le sue voci: (titolo, [(codice, fatta, testo)]).
+
+    Il testo di una voce è tutto quello che segue il codice, righe di continuazione comprese
+    (unite con uno spazio): così un elenco non perde mai la seconda metà di una voce.
+    """
     sezioni = []
+    corrente = None
     with open(percorso, encoding="utf-8") as f:
         for riga in f:
+            riga = riga.rstrip("\n")
             titolo = SEZIONE.match(riga)
             if titolo:
                 sezioni.append((titolo.group(1), []))
+                corrente = None
                 continue
-            voce = VOCE.match(riga.rstrip("\n"))
+            voce = VOCE.match(riga)
             if voce and sezioni:
-                sezioni[-1][1].append((voce.group(2), voce.group(1).lower() == "x", voce.group(3)))
-    return [s for s in sezioni if s[1]]
+                corrente = [voce.group(2), voce.group(1).lower() == "x", [voce.group(3).strip()]]
+                sezioni[-1][1].append(corrente)
+                continue
+            if corrente and CONTINUAZIONE.match(riga):
+                corrente[2].append(riga.strip())
+                continue
+            corrente = None
+    return [(titolo, [(codice, fatta, " ".join(righe)) for codice, fatta, righe in voci])
+            for titolo, voci in sezioni if voci]
 
 
 def controlla(sezioni):
