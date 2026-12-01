@@ -10,6 +10,8 @@ sviluppa.
   serve). 36 documenti, 80 pagine.
 - Controllo settimanale più rapido: non ripete più tre volte la stessa attesa quando il sito
   risponde ma mancano pagine da pubblicare; aspetta solo se il sito non risponde affatto.
+- Controllo automatico degli script a ogni push: sintassi di tutti i `.py` di `strumenti/`,
+  funzioni e costanti che gli altri script chiamano, ed esistenza degli script citati dai robot.
 
 ## 1.0.0 — 1 dicembre 2026
 

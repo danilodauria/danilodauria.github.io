@@ -38,6 +38,9 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 - [x] P09 Controllo settimanale senza attese inutili: quando il sito risponde ma alcune pagine
   sono 404 non fa più tre tentativi da 40 secondi, aspetta solo se il sito non risponde affatto
   (questa consegna).
+- [x] P10 Controllo degli script a ogni push: sintassi di tutti i `.py` di `strumenti/`, funzioni
+  e costanti che gli altri script chiamano, e script citati dai robot che devono esistere davvero
+  (`strumenti/controllo-script.py`, `.github/workflows/script.yml`, questa consegna).
 
 ## Priorità alta
 
@@ -52,8 +55,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità media
 
-- [ ] M01 Aggiungere un controllo automatico degli script Python (sintassi e funzioni chiave) a
-  ogni push: oggi girano a mano e nel controllo settimanale.
 - [ ] M02 Tradurre in inglese `README.md`, `CONTRIBUTING.md` e `PROPOSTE.md` per chi arriva da
   fuori: il sito è già in sei lingue, la documentazione no.
 - [ ] M03 Pagina pubblica «Stato del sito» con ultimo controllo, versione e cose in sospeso,
