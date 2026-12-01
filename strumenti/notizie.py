@@ -16,8 +16,11 @@ OFFERTE (offerte.json)
 - «controllato» diventa la data di oggi; gli eventi con date fisse già finiti escono dal file
   (quelli con una regola annuale, come il Black Friday, si ricalcolano da soli sulla pagina).
 
-In fondo copia i due elenchi aggiornati dentro index.html (le copie di riserva SALVATI e OFF_SALVATE),
-così anche senza linea, e nel GitHub di casa, si vede l'elenco nuovo.
+In fondo copia i due elenchi aggiornati dentro il codice della pagina (le copie di riserva SALVATI
+e OFF_SALVATE in script.<impronta>.js), così anche senza linea, e nel GitHub di casa, si vede
+l'elenco nuovo. Se il contenuto cambia davvero, il file prende un nome nuovo (l'impronta è del
+contenuto) e si aggiornano i riferimenti in index.html e nella lista offline di sw.js, compresa la
+VERSIONE della cassetta: altrimenti il browser resterebbe con la copia vecchia.
 Uso: python3 strumenti/notizie.py [--senza-rete] [--elenca]   · Autore: Danilo D'Auria - MIT."""
 import datetime, hashlib, html, json, os, re, sys, time, urllib.request
 
@@ -125,6 +128,58 @@ def avvisi_della_fonte(f):
     return out
 
 
+def aggiorna_copie(bandi, offerte):
+    """Riscrive le copie di riserva dentro il codice della pagina, nome compreso.
+
+    Il nome `script.<impronta>.js` e' l'impronta del contenuto: se cambiano gli elenchi, il file
+    ne prende uno nuovo e si aggiornano i riferimenti in index.html e nella lista offline di
+    sw.js (con la VERSIONE della cassetta), altrimenti il browser resta con la copia vecchia.
+    Se cambia solo la data di controllo non si tocca niente: nessun nome nuovo per un giorno in
+    piu' scritto su un elenco identico. Restituisce una riga di resoconto, o "".
+    """
+    fi = os.path.join(REPO, "index.html")
+    with open(fi, encoding="utf-8") as f:
+        pagina = f.read()
+    trovato = re.search(r'src="(script\.[0-9a-f]{10}\.js)"', pagina)
+    if not trovato:
+        return "copie di riserva: non trovo il codice della pagina (script.<impronta>.js)"
+    vecchio_nome = trovato.group(1)
+    percorso = os.path.join(REPO, vecchio_nome)
+    with open(percorso, encoding="utf-8") as f:
+        codice = f.read()
+
+    nuovo = codice
+    for nome, dati in (("SALVATI", bandi), ("OFF_SALVATE", offerte)):
+        riga = "  var %s = %s;" % (nome, json.dumps(dati, ensure_ascii=False).replace("</", "<\\/"))
+        nuovo, quante = re.subn(r"(?m)^  var %s = .*;$" % nome, lambda m: riga, nuovo, count=1)
+        if not quante:
+            return "copie di riserva: in %s manca «var %s»" % (vecchio_nome, nome)
+    if nuovo == codice:
+        return ""
+    senza_data = lambda t: re.sub(r'"controllato": "[^"]*"', "", t)
+    if senza_data(nuovo) == senza_data(codice):
+        return ""                       # solo la data di controllo: la copia resta quella
+
+    nuovo_nome = "script.%s.js" % hashlib.sha1(nuovo.encode("utf-8")).hexdigest()[:10]
+    with open(os.path.join(REPO, nuovo_nome), "w", encoding="utf-8") as f:
+        f.write(nuovo)
+    os.remove(percorso)
+    with open(fi, "w", encoding="utf-8") as f:
+        f.write(pagina.replace(vecchio_nome, nuovo_nome))
+
+    fs = os.path.join(REPO, "sw.js")
+    with open(fs, encoding="utf-8") as f:
+        servizio = f.read().replace(vecchio_nome, nuovo_nome)
+    blocco = re.search(r"var BASE = \[(.*?)\];", servizio, re.S)
+    if blocco:
+        nomi = re.findall(r'"([^"]*)"', blocco.group(1))
+        versione = "dd-" + hashlib.sha1("\n".join(nomi).encode("utf-8")).hexdigest()[:8]
+        servizio = re.sub(r'var VERSIONE = "[^"]*";', 'var VERSIONE = "%s";' % versione, servizio, count=1)
+    with open(fs, "w", encoding="utf-8") as f:
+        f.write(servizio)
+    return "copie di riserva: %s -> %s" % (vecchio_nome, nuovo_nome)
+
+
 def main():
     fb = os.path.join(REPO, "bandi.json")
     fo = os.path.join(REPO, "offerte.json")
@@ -213,13 +268,10 @@ def main():
     if archivio["bandi"]:
         scrivi(fa, archivio)
 
-    # 5) copie di riserva dentro la pagina
-    fi = os.path.join(REPO, "index.html")
-    s = open(fi, encoding="utf-8").read()
-    s2 = re.sub(r"(?m)^(  var SALVATI = ).*;$", lambda m: m.group(1) + json.dumps(bandi, ensure_ascii=False).replace("</", "<\\/") + ";", s, count=1)
-    s2 = re.sub(r"(?m)^(  var OFF_SALVATE = ).*;$", lambda m: m.group(1) + json.dumps(offerte, ensure_ascii=False).replace("</", "<\\/") + ";", s2, count=1)
-    if s2 != s:
-        open(fi, "w", encoding="utf-8").write(s2)
+    # 5) copie di riserva dentro il codice della pagina
+    esito = aggiorna_copie(bandi, offerte)
+    if esito:
+        resoconto.append(esito)
     print("Bandi e offerte:", "; ".join(resoconto) if resoconto else "nessun cambiamento, solo la data di controllo")
     print("Fonti:", " · ".join(STATO_FONTI) or "nessuna")
 

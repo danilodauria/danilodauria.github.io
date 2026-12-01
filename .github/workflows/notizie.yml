@@ -38,12 +38,13 @@ jobs:
       - name: Salva se qualcosa è cambiato
         if: ${{ vars.PACCHETTO_IN_ARRIVO != '1' }}
         run: |
-          if [ -z "$(git status --porcelain -- bandi.json offerte.json index.html fonti-viste.json bandi-archivio.json)" ]; then
+          if [ -z "$(git status --porcelain -- bandi.json offerte.json index.html sw.js 'script.*.js' fonti-viste.json bandi-archivio.json)" ]; then
             echo "Nessuna novità."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add bandi.json offerte.json index.html fonti-viste.json
+            git add bandi.json offerte.json index.html sw.js fonti-viste.json
+            git add -A -- 'script.*.js'
             [ -f bandi-archivio.json ] && git add bandi-archivio.json
             git commit -m "Bandi e offerte ricontrollati in automatico"
             for prova in 1 2 3; do
