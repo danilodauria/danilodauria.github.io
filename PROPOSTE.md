@@ -35,6 +35,9 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 - [x] P08 PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al
   check-up si stampa (senza il link che scarica il PDF stesso), 36 documenti e 80 pagine
   controllate una per una (questa consegna).
+- [x] P09 Controllo settimanale senza attese inutili: quando il sito risponde ma alcune pagine
+  sono 404 non fa più tre tentativi da 40 secondi, aspetta solo se il sito non risponde affatto
+  (questa consegna).
 
 ## Priorità alta
 
@@ -46,9 +49,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   scrive i meta tag e i file richiesti.
 - [ ] A03 Decidere se pubblicare un **numero di telefono** per la prenotazione: oggi il sito
   offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
-- [ ] A05 Controllo settimanale più rapido: oggi fa **tre tentativi da 40 secondi** anche quando
-  il sito risponde e mancano solo pagine da pubblicare. Si può aspettare solo se la risposta è
-  un errore, non se è un 404 di pagina.
 
 ## Priorità media
 

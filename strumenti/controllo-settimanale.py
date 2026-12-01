@@ -20,47 +20,48 @@ pubblicato, pubblicato_avvisi, o_mancanti = [], 0, []
 
 
 def controllo_del_sito(modulo, pausa=40, tentativi=3):
-    """Il sito davvero online, con calma: un ritardo di GitHub Pages non deve far rumore.
+    """Il sito davvero online, aspettando solo quando serve davvero.
 
-    Si riprova qualche volta aspettando: se il sito e' solo indietro di qualche minuto, al
-    secondo o al terzo tentativo torna a posto e non resta niente nel resoconto. Se invece
-    non risponde affatto, e' un disservizio di GitHub e non una cosa da correggere qui.
-    Quello che si vede online nasce da una pubblicazione, quindi i suoi problemi diventano
-    avvisi da tenere d'occhio. La differenza tra il sitemap del repository e le pagine che il
-    sito serve davvero, invece, e' una cosa da fare (pubblicare), e torna a chi scrive il
-    resoconto in `mancanti`. Restituisce (avvisi, info, stato, mancanti), dove lo stato e'
-    "allineato", "da guardare" o "non controllato".
+    Si riprova con una pausa **solo se il sito non risponde affatto** (rete assente, timeout,
+    risposta di errore): li' puo' essere un disservizio passeggero di GitHub o una
+    pubblicazione appena partita, e un secondo tentativo puo' smentire il primo. Se invece il
+    sito risponde e le pagine sono diverse da quelle preparate qui, non c'e' niente da
+    aspettare: e' una pubblicazione che non e' arrivata, e ripetere la stessa risposta dopo
+    40 secondi allunga il controllo senza cambiare il risultato. Quello che si vede online
+    nasce da una pubblicazione, quindi i suoi problemi diventano avvisi da tenere d'occhio.
+    La differenza tra il sitemap del repository e le pagine che il sito serve davvero, invece,
+    e' una cosa da fare (pubblicare), e torna a chi scrive il resoconto in `mancanti`.
+    Restituisce (avvisi, info, stato, mancanti), dove lo stato e' "allineato", "da guardare"
+    o "non controllato".
     """
     import time
     for tentativo in range(1, tentativi + 1):
         stato, _, _, errore = modulo.scarica(modulo.SITO + "/", {})
-        if stato != 200:
-            if tentativo < tentativi:
-                time.sleep(pausa)
-                continue
-            causa = "risposta %d" % stato if stato else errore
-            return [], ["Sito pubblicato: non ha risposto (%s). Se il sito si apre, era un "
-                        "disservizio passeggero di GitHub." % causa], "non controllato", []
-        try:
-            problemi, _, resoconto, mancanti = modulo.controlla_pubblicato(modulo.SITO)
-        except Exception as errore:
-            return [], ["Sito pubblicato: non si e' potuto controllare (%s)." % errore], "non controllato", []
-        if not problemi and not mancanti:
-            return [], ["Sito pubblicato: " + riga for riga in resoconto], "allineato", []
-        if tentativo == tentativi:
-            avvisi = []
-            if problemi:
-                avvisi.append("Sito pubblicato: il sito che risponde non e' ancora quello preparato qui.")
-                avvisi += ["Sito pubblicato: " + riga for riga in problemi[:12]]
-                if len(problemi) > 12:
-                    avvisi.append("Sito pubblicato: ... e altre %d voci." % (len(problemi) - 12))
-                avvisi.append("Sito pubblicato: se avete appena pubblicato, GitHub Pages puo' impiegare qualche "
-                              "minuto. Altrimenti la pubblicazione non e' arrivata. In dubbio, rilanciate il controllo.")
-            # Le pagine mai pubblicate non si ripetono qui: il resoconto le mette una volta
-            # sola, nel blocco «Da fare per pubblicare».
-            return avvisi, [], "da guardare", mancanti
-        time.sleep(pausa)
-    return [], [], "non controllato", []
+        if stato == 200:
+            break
+        if tentativo < tentativi:
+            time.sleep(pausa)
+            continue
+        causa = "risposta %d" % stato if stato else errore
+        return [], ["Sito pubblicato: non ha risposto (%s). Se il sito si apre, era un "
+                    "disservizio passeggero di GitHub." % causa], "non controllato", []
+    try:
+        problemi, _, resoconto, mancanti = modulo.controlla_pubblicato(modulo.SITO)
+    except Exception as errore:
+        return [], ["Sito pubblicato: non si e' potuto controllare (%s)." % errore], "non controllato", []
+    if not problemi and not mancanti:
+        return [], ["Sito pubblicato: " + riga for riga in resoconto], "allineato", []
+    avvisi = []
+    if problemi:
+        avvisi.append("Sito pubblicato: il sito che risponde non e' ancora quello preparato qui.")
+        avvisi += ["Sito pubblicato: " + riga for riga in problemi[:12]]
+        if len(problemi) > 12:
+            avvisi.append("Sito pubblicato: ... e altre %d voci." % (len(problemi) - 12))
+        avvisi.append("Sito pubblicato: se avete appena pubblicato, GitHub Pages puo' impiegare qualche "
+                      "minuto. Altrimenti la pubblicazione non e' arrivata. In dubbio, rilanciate il controllo.")
+    # Le pagine mai pubblicate non si ripetono qui: il resoconto le mette una volta sola,
+    # nel blocco «Da fare per pubblicare».
+    return avvisi, [], "da guardare", mancanti
 
 # ---- elenco dei siti che bloccano i robot: uno solo per tutto il controllo
 # strumenti/link-esterni.py tiene l'elenco ESCLUSI (oggi Amazon e account.microsoft.com) con il

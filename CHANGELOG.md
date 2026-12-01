@@ -8,6 +8,8 @@ sviluppa.
 - PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al check-up
   gratuito ora compare anche in stampa, senza il link che scarica il PDF stesso (che su carta non
   serve). 36 documenti, 80 pagine.
+- Controllo settimanale più rapido: non ripete più tre volte la stessa attesa quando il sito
+  risponde ma mancano pagine da pubblicare; aspetta solo se il sito non risponde affatto.
 
 ## 1.0.0 — 1 dicembre 2026
 
