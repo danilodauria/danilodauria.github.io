@@ -132,6 +132,16 @@ for b in bandi["bandi"]:
         attenzione.append("Il bando «%s» scade tra %d giorni (%s)." % (b["titolo"], g, d_it(iso(b["scadenza"]))))
     elif -30 <= g < 0:
         info.append("Il bando «%s» è chiuso dal %s: si può tenere tra i chiusi o togliere." % (b["titolo"], d_it(iso(b["scadenza"]))))
+# ---- migliorie proposte: la lista sta in PROPOSTE.md e il resoconto la ricorda ogni settimana
+# (le aperte, contate per codice: cosi' niente sparisce in silenzio tra una consegna e l'altra)
+try:
+    with open(os.path.join(REPO, "PROPOSTE.md"), encoding="utf-8") as f:
+        aperte = len(re.findall(r"(?m)^- \[ \] [A-Z]\d{2} ", f.read()))
+    if aperte:
+        info.append("Migliorie proposte ancora aperte: %d, dalla priorita' piu' alta (PROPOSTE.md)." % aperte)
+except OSError:
+    pass
+
 eta_b = (OGGI - iso(bandi["aggiornato"])).days
 if eta_b > 30:
     da_fare.append("L'elenco dei bandi non viene rivisto da %d giorni: chiedete a Claude di cercare i bandi nuovi." % eta_b)

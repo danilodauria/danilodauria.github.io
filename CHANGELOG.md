@@ -1,0 +1,42 @@
+# Cambiamenti
+
+Le versioni del sito. Ogni voce dice cosa è cambiato per chi lo usa, non solo per chi lo
+sviluppa.
+
+## 1.0.0 — 1 dicembre 2026
+
+Primo punto stabile: il sito è completo e verificato, pronto da distribuire appena le otto pagine
+preparate qui saranno pubblicate (vedi `PROPOSTE.md`, voce A01).
+
+**Cosa c'è**
+
+- Una pagina principale in sei lingue, con ricerca interna, calcolatori, prenotazione del
+  check-up, moduli che compongono l'email nel browser e copia offline installabile.
+- Sei guide gratuite in sei lingue (36 pagine), con PDF, anteprime social, invito al check-up e
+  dichiarazione di accessibilità; privacy e pagina 404.
+- Bandi, offerte, progetti e novità aggiornati dai robot di GitHub Actions.
+- Controlli automatici: link locali ed esterni, JSON, titoli, pesi, accessibilità, sicurezza,
+  sitemap, sito pubblicato comprese le pagine mai pubblicate, e numeri del README.
+
+**Verificato in questa versione**
+
+- 48 pagine HTML, 41 PDF, 251 file; ogni pagina sotto 400 KB, copia offline circa 1,03 MB.
+- `controlla-pagine.py`: tutto a posto (48 pagine, sitemap 47 indirizzi, 44 immagini social).
+- `link-esterni.py`: 18 link distinti in 14 pagine, 1 sito escluso e spiegato (Amazon, 503).
+- `sicurezza.py`: nessun accesso non consentito.
+- `controllo-settimanale.py`: verde sui file; le 8 pagine non ancora servite online sono nel
+  blocco «Da fare per pubblicare».
+
+**Aggiunto**
+
+- `CONTRIBUTING.md`, `SECURITY.md`, `PROPOSTE.md` e questo changelog.
+- `strumenti/proposte.py`, che elenca le migliorie aperte e controlla i codici; il controllo
+  settimanale ne riporta il numero.
+
+**Limiti noti**
+
+- Otto pagine (sei guide SPID, privacy, accessibilità) rispondono ancora 404 online: serve
+  `pubblica.cmd` dal computer di Danilo.
+- Verifica Google e Bing non ancora registrata: mancano i due codici.
+- Nessun numero di telefono: la prenotazione passa dall'email.
+- I PDF delle guide non sono stati rigenerati dopo il riquadro di invito.

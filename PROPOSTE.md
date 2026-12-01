@@ -1,0 +1,82 @@
+# Migliorie proposte
+
+La lista delle cose che si possono ancora migliorare, in ordine di priorità. Non è un elenco di
+desideri: ogni voce ha un **codice fisso** (`A01`, `M01`, `B01`…), così si può citare in un
+commit, in un avviso o in una discussione senza confonderla con un'altra.
+
+**Come si tiene viva**
+
+- Le voci **importanti** si fanno subito e passano tra le «Fatte», con data e commit: qui non
+  restano come promesse.
+- Le altre restano aperte e **non si cancellano**: quando una è fatta si spunta (`[x]`), quando
+  non serve più si sposta tra le «Scartate» con il motivo.
+- Ogni consegna rilegge questa lista e la ripete (le aperte, dalla priorità più alta), così niente
+  si perde; il controllo settimanale ne scrive il numero in «Per informazione».
+- Chi contribuisce può aggiungere una voce in coda alla sezione giusta e aprire una proposta:
+  vedi `CONTRIBUTING.md`. Prima di scrivere una voce nuova, si guarda se esiste già.
+- `python3 strumenti/proposte.py` elenca le aperte e controlla che i codici non si ripetano.
+
+## Fatte
+
+- [x] P01 Confronto tra il sitemap del repository e quello online: le pagine mai pubblicate
+  finiscono tra le cose da fare per pubblicare, non restano invisibili (commit `ce6b7cf`).
+- [x] P02 Conteggio completo delle pagine mancanti, con solo gli esempi tagliati a dieci; il
+  totale di `--pubblicato` conta le pagine, non le righe del riepilogo (`9b421b4`, `44207bb`).
+- [x] P03 La copia di riserva dei bandi dentro il codice della pagina segue `bandi.json`, con
+  nome del file e riferimenti ricalcolati (`085b0b9`).
+- [x] P04 Bando Erasmus+ 2027 completato con importo, scadenza e fonte ufficiale; tolti i due
+  avvisi automatici doppioni (`5603e16`).
+- [x] P05 Riquadro di invito e link al PDF in coda a tutte le guide, nelle sei lingue (`b4fe99b`).
+- [x] P06 Link esterni riprovati con lo User-Agent di un browser, esclusioni spiegate con pagina
+  e indirizzo (`e8edd4b`).
+- [x] P07 Versione 1.0.0, changelog, linee guida per contribuire, politica di sicurezza e questa
+  lista con il suo strumento di controllo (questa consegna).
+
+## Priorità alta
+
+- [ ] A01 Pubblicare le **8 pagine** che online rispondono ancora 404 (sei guide SPID, privacy,
+  accessibilità): serve `pubblica.cmd` dal computer di Danilo. È l'unica cosa che separa la
+  versione 1.0.0 dal sito pubblico.
+- [ ] A02 Registrare i codici di verifica di **Google Search Console** e **Bing Webmaster Tools**
+  (`strumenti/seo/verifica.py --stato` dice che mancano): servono i due codici, poi lo script
+  scrive i meta tag e i file richiesti.
+- [ ] A03 Decidere se pubblicare un **numero di telefono** per la prenotazione: oggi il sito
+  offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
+- [ ] A04 **Rigenerare i PDF delle guide** dopo il riquadro di invito: gli HTML sono aggiornati,
+  i PDF in `pdf/guide/` sono precedenti. Il robot dei PDF lo fa a ogni push, ma nella copia di
+  lavoro non è stato rilanciato.
+- [ ] A05 Controllo settimanale più rapido: oggi fa **tre tentativi da 40 secondi** anche quando
+  il sito risponde e mancano solo pagine da pubblicare. Si può aspettare solo se la risposta è
+  un errore, non se è un 404 di pagina.
+
+## Priorità media
+
+- [ ] M01 Aggiungere un controllo automatico degli script Python (sintassi e funzioni chiave) a
+  ogni push: oggi girano a mano e nel controllo settimanale.
+- [ ] M02 Tradurre in inglese `README.md`, `CONTRIBUTING.md` e `PROPOSTE.md` per chi arriva da
+  fuori: il sito è già in sei lingue, la documentazione no.
+- [ ] M03 Pagina pubblica «Stato del sito» con ultimo controllo, versione e cose in sospeso,
+  generata dal controllo settimanale.
+- [ ] M04 Ridurre il peso di `index.html` (circa 142 KB) e della copia offline (circa 1,03 MB):
+  sono sotto i tetti, ma la prima visita da telefono si può ancora alleggerire.
+- [ ] M05 Accessibilità dei **PDF**: oggi la dichiarazione cita i limiti; si può verificare il
+  PDF/UA e correggere i documenti uno per uno.
+- [ ] M06 Mostrare i bandi chiusi di `bandi-archivio.json` in una sezione «Bandi conclusi»,
+  invece di tenerli solo nel file.
+- [ ] M07 Sostituire o affiancare il link ad Amazon (risponde 503 ai controlli automatici) con
+  un indirizzo verificabile, o accettare che resti l'unico escluso.
+
+## Priorità bassa e contributi della community
+
+- [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
+- [ ] B02 Tema scuro a scelta: è una decisione di design, non una correzione.
+- [ ] B03 Cercare anche dentro bandi e offerte dalla ricerca del sito (oggi cerca sezioni, PDF e
+  guide).
+- [ ] B04 Anteprime social generate da sole per le guide nuove, senza passare da `--rendi` a mano.
+
+## Scartate
+
+- [x] S01 Scartata: contare gli indirizzi «citati nel testo» delle guide (tolto in `2583fdb`,
+  non aggiungeva nessun collegamento vero).
+- [x] S02 Scartata: escludere `account.microsoft.com` dai link esterni (non serve, il controllo
+  riprova con lo User-Agent del browser e vede i 404 veri).

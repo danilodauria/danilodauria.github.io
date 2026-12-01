@@ -16,10 +16,23 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
 | Peso di `index.html` | 142 KB |
-| Script in `strumenti/` | 30 |
+| Script in `strumenti/` | 31 |
 | Robot di GitHub Actions | 5 |
-| File nel repository | 246 |
+| File nel repository | 251 |
 <!--/NUMERI-->
+
+## Versione 1.0.0 — punto stabile (1 dicembre 2026)
+
+Il sito è completo e verificato: una pagina in sei lingue, sei guide tradotte, PDF e anteprime social, copia offline e controlli automatici. Il codice è MIT, i contenuti CC BY-NC-SA 4.0. Da qui in avanti si distribuisce così; le migliorie non urgenti stanno in `PROPOSTE.md` e non si perdono.
+
+| Cosa | Dove |
+|---|---|
+| Cosa è cambiato in questa versione | `CHANGELOG.md` |
+| Come contribuire | `CONTRIBUTING.md` |
+| Segnalare un problema di sicurezza | `SECURITY.md` |
+| Migliorie proposte, con priorità e stato | `PROPOSTE.md` |
+
+Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer di Danilo: **pubblicare le 8 pagine** (sei guide SPID, privacy, accessibilità) che online rispondono ancora 404 (`pubblica.cmd`, voce A01 di `PROPOSTE.md`).
 
 | File | Cosa contiene |
 |---|---|
@@ -70,6 +83,8 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | `.github/workflows/controllo.yml` | Il controllo di ogni lunedì: link delle fonti e **link esterni delle pagine, comprese le guide** (e lo stesso elenco dei siti che bloccano i robot vale anche per le **fonti di bandi e offerte**, che così non finiscono tra le cose da fare solo perché rifiutano le richieste automatiche), bandi in scadenza, prezzi da rivedere, traduzioni mancanti, accessibilità (WCAG 2.1 AA con axe-core, `strumenti/accessibilita/controlla.py`) e il sito davvero online (`--pubblicato`): oltre a quello che il sitemap online elenca, confronta gli indirizzi del sitemap del repository con quelli che rispondono davvero, così le pagine mai pubblicate arrivano anche loro nell'avviso, in un blocco «Da fare per pubblicare» con i percorsi da pubblicare; riprova con calma per non prendere per guasto un ritardo di GitHub Pages. Se c'è qualcosa da fare apre un avviso nella scheda «Issues» (e GitHub manda un'email) |
 | `.github/workflows/sicurezza.yml` | Il controllo di sicurezza a ogni push che tocca pagina, schede, JSON o robot, e ogni lunedì alle 06:13 UTC: non scrive niente, se trova qualcosa l'esecuzione diventa rossa e GitHub manda un'email |
 | `strumenti/social/anteprima-home.py` | Le sei carte della home (`anteprime/home-<lingua>.jpg`, 1200×630, 69–72 KB) e le cinque porte `/en/`…: i testi vengono da `i18n/<lingua>.json`, quindi si rigenera dopo aver cambiato una traduzione. `--html` scrive i fogli in `anteprime/_home/`, `--rendi` li fotografa con Chromium |
+| `PROPOSTE.md`, `strumenti/proposte.py` | Le migliorie proposte, con un codice fisso e lo stato (fatte, aperte, scartate): le consegne le rileggono e il controllo settimanale ne scrive il numero. `python3 strumenti/proposte.py` elenca le aperte; `--controlla` esce rosso se un codice si ripete |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` | Come contribuire (licenze, controlli, regole, niente segreti), come segnalare un problema di sicurezza in privato, e cosa è cambiato in ogni versione |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## I tre robot
