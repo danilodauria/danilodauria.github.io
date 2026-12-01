@@ -48,8 +48,14 @@ preparate qui saranno pubblicate (vedi `PROPOSTE.md`, voce A01).
 
 **Limiti noti**
 
-- Otto pagine (sei guide SPID, privacy, accessibilità) rispondono ancora 404 online: serve
-  `pubblica.cmd` dal computer di Danilo.
 - Verifica Google e Bing non ancora registrata: mancano i due codici.
 - Nessun numero di telefono: la prenotazione passa dall'email.
-- I PDF delle guide non sono stati rigenerati dopo il riquadro di invito.
+
+**Pubblicato il 1 dicembre 2026**
+
+- Le otto pagine che rispondevano 404 (sei guide SPID, privacy, accessibilità) e i PDF delle guide
+  con l'invito al check-up sono online, verificati sul sito vero.
+- Prima della pubblicazione le due storie del repository sono state fuse: la linea preparata qui
+  (56 commit) sopra i 37 commit che nel frattempo erano arrivati online. Struttura e contenuti del
+  sito sono quelli pubblicati; in più arrivano documenti, pagine, guide con l'invito, PDF e i
+  controlli automatici.

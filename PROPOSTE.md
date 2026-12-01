@@ -42,12 +42,12 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 - [x] P10 Controllo degli script a ogni push: sintassi di tutti i `.py` di `strumenti/`, funzioni
   e costanti che gli altri script chiamano, e script citati dai robot che devono esistere davvero
   (`strumenti/controllo-script.py`, `.github/workflows/script.yml`, questa consegna).
+- [x] P11 Pubblicate le **8 pagine** che rispondevano 404 (sei guide SPID, privacy, accessibilità) e
+  i PDF con l'invito: prima le due storie del repository sono state fuse (56 commit locali sopra i
+  37 che erano online), poi il push e la verifica sul sito vero (`5ffac98`).
 
 ## Priorità alta
 
-- [ ] A01 Pubblicare le **8 pagine** che online rispondono ancora 404 (sei guide SPID, privacy,
-  accessibilità): serve `pubblica.cmd` dal computer di Danilo. È l'unica cosa che separa la
-  versione 1.0.0 dal sito pubblico.
 - [ ] A02 Registrare i codici di verifica di **Google Search Console** e **Bing Webmaster Tools**
   (`strumenti/seo/verifica.py --stato` dice che mancano): servono i due codici, poi lo script
   scrive i meta tag e i file richiesti.
