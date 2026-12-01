@@ -6,6 +6,7 @@ Uso locale: python3 strumenti/controllo-settimanale.py [CARTELLA_REPO]. Autore: 
 import datetime as dt, importlib.util, json, os, re, sys, urllib.parse, urllib.request, urllib.error
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # gli script fratelli (proposte.py)
 OGGI = dt.date.today()
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 def d_it(d): return "%d %s %d" % (d.day, MESI[d.month - 1], d.year)
@@ -133,13 +134,14 @@ for b in bandi["bandi"]:
     elif -30 <= g < 0:
         info.append("Il bando «%s» è chiuso dal %s: si può tenere tra i chiusi o togliere." % (b["titolo"], d_it(iso(b["scadenza"]))))
 # ---- migliorie proposte: la lista sta in PROPOSTE.md e il resoconto la ricorda ogni settimana
-# (le aperte, contate per codice: cosi' niente sparisce in silenzio tra una consegna e l'altra)
+# (le aperte si contano con lo stesso lettore di strumenti/proposte.py, non con una regola a parte)
 try:
-    with open(os.path.join(REPO, "PROPOSTE.md"), encoding="utf-8") as f:
-        aperte = len(re.findall(r"(?m)^- \[ \] [A-Z]\d{2} ", f.read()))
+    from proposte import leggi as leggi_proposte
+    aperte = sum(1 for titolo, voci in leggi_proposte(os.path.join(REPO, "PROPOSTE.md"))
+                 if "Scartate" not in titolo for _, fatta, _ in voci if not fatta)
     if aperte:
         info.append("Migliorie proposte ancora aperte: %d, dalla priorita' piu' alta (PROPOSTE.md)." % aperte)
-except OSError:
+except (OSError, ImportError):
     pass
 
 eta_b = (OGGI - iso(bandi["aggiornato"])).days

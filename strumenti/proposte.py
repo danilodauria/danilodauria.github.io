@@ -53,8 +53,8 @@ def leggi(percorso=LISTA):
             for titolo, voci in sezioni if voci]
 
 
-def controlla(sezioni):
-    """I codici devono essere unici e le voci devono stare sotto una sezione."""
+def controlla(sezioni, percorso=LISTA):
+    """I codici devono essere unici e nessuna voce deve restare fuori dalle sezioni."""
     visti, doppi = {}, []
     for titolo, voci in sezioni:
         for codice, _, _ in voci:
@@ -65,7 +65,14 @@ def controlla(sezioni):
     for doppio in doppi:
         print("Codice ripetuto: %s" % doppio)
     if not visti:
-        print("Nessuna voce trovata in %s: il formato è «- [ ] A01 testo»." % LISTA)
+        print("Nessuna voce trovata in %s: il formato è «- [ ] A01 testo»." % percorso)
+        return 1
+    # Una voce scritta prima della prima sezione non verrebbe letta: il conto deve tornare.
+    with open(percorso, encoding="utf-8") as f:
+        scritte = sum(1 for riga in f if VOCE.match(riga.rstrip("\n")))
+    lette = sum(len(voci) for _, voci in sezioni)
+    if scritte != lette:
+        print("Voci scritte: %d, voci lette: %d: una voce sta fuori da ogni sezione." % (scritte, lette))
         return 1
     return 1 if doppi else 0
 
@@ -85,8 +92,12 @@ def main():
     scartate = sum(len(v) for t, v in sezioni if "Scartate" in t)
     print("Migliorie proposte: %d in tutto, %d fatte, %d aperte, %d scartate." %
           (totale, fatte, len(aperte), scartate))
+    sezione = None
     for titolo, codice, testo in aperte:
-        print("  [%s] %s — %s" % (codice, titolo, testo))
+        if titolo != sezione:
+            print("%s:" % titolo)
+            sezione = titolo
+        print("  [%s] %s" % (codice, testo))
     if aperte:
         print("\nLa lista completa, con il motivo e lo stato, è in PROPOSTE.md.")
     return 0

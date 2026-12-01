@@ -6,15 +6,16 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 **Come si tiene viva**
 
-- Le voci **importanti** si fanno subito e passano tra le «Fatte», con data e commit: qui non
-  restano come promesse.
-- Le altre restano aperte e **non si cancellano**: quando una è fatta si spunta (`[x]`), quando
-  non serve più si sposta tra le «Scartate» con il motivo.
-- Ogni consegna rilegge questa lista e la ripete (le aperte, dalla priorità più alta), così niente
-  si perde; il controllo settimanale ne scrive il numero in «Per informazione».
-- Chi contribuisce può aggiungere una voce in coda alla sezione giusta e aprire una proposta:
-  vedi `CONTRIBUTING.md`. Prima di scrivere una voce nuova, si guarda se esiste già.
-- `python3 strumenti/proposte.py` elenca le aperte e controlla che i codici non si ripetano.
+- Le voci **importanti** si fanno subito e passano tra le «Fatte», con data e commit; le altre
+  restano aperte e **non si cancellano**: si spuntano (`[x]`) quando sono fatte e si spostano tra
+  le «Scartate» con il motivo quando non servono più.
+- Ogni consegna rilegge la lista e ripete le aperte, dalla priorità più alta; il controllo
+  settimanale ne scrive il numero in «Per informazione».
+- Chi contribuisce aggiunge una voce in coda alla sezione giusta, dopo aver controllato che non
+  esista già (`CONTRIBUTING.md`).
+- `python3 strumenti/proposte.py` elenca le aperte, leggendo ogni voce per intero (righe di
+  continuazione comprese); `--controlla` esce rosso se un codice si ripete o se una voce non
+  viene letta.
 
 ## Fatte
 

@@ -60,8 +60,6 @@ pagina; se hai toccato il codice o lo stile, il file prende un nome nuovo e i ri
 - **La firma dell'autore** resta in testa agli script e ai robot.
 - **Un cambiamento, un motivo**: niente refactor non richiesti insieme a una correzione.
 
-## Idee, dubbi, tempi
+## Tempi
 
-Le priorità stanno in `PROPOSTE.md`; le cose importantissime si fanno subito, le altre restano in
-lista e non si perdono. Non c'è una scadenza: meglio una modifica piccola e verificata che una
-grande e incerta.
+Non c'è una scadenza: meglio una modifica piccola e verificata che una grande e incerta.
