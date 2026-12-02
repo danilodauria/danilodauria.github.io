@@ -86,8 +86,8 @@ Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer d
 | `anteprima.png` | L'immagine che compare quando si condivide il link su WhatsApp e social |
 | `HANDOFF.md` | Il passaggio di consegne tra assistenti IA: regole comuni a tutti i repository, come scoprire i progetti (anche i futuri), cosa è dei robot e come proporre idee senza toccare ciò che funziona. Ogni repository ha poi il suo `AGENTS.md` che rimanda qui |
 | `HANDOFF-REGISTRO.md` | Il registro dei passaggi tra assistenti IA, solo in aggiunta: una riga per ogni intervento, la più recente in fondo |
-| `strumenti/punto-di-ripristino.py` | Crea un punto di ripristino prima di un aggiornamento rischioso: etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, pacchetto git completo nella cartella sorella `../punti-di-ripristino/` e, con `--pubblica`, etichetta anche su GitHub. Con `--installa-aggancio` mette l'aggancio `pre-push` in quel computer. Tiene i 10 pacchetti più recenti |
-| `strumenti/agganci/pre-push` | L'aggancio che salva un pacchetto locale prima di ogni push: lo installa `strumenti/punto-di-ripristino.py --installa-aggancio`, una volta per computer. Non blocca mai il push |
+| `strumenti/punto-di-ripristino.py` | Crea un punto di ripristino prima di un aggiornamento rischioso: etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, copia completa dei file (zip) nella cartella sorella `../punti-di-ripristino/` e, con `--pubblica`, etichetta anche su GitHub. Con `--installa-aggancio` mette l'aggancio `pre-push` in quel computer. Tiene le 10 copie più recenti |
+| `strumenti/agganci/pre-push` | L'aggancio che salva una copia locale prima di ogni push: lo installa `strumenti/punto-di-ripristino.py --installa-aggancio`, una volta per computer. Non blocca mai il push |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## Lavorare da un altro PC e punti di ripristino
@@ -105,8 +105,8 @@ cd sito
 python strumenti/punto-di-ripristino.py --installa-aggancio
 ```
 
-L'ultimo comando mette in `.git/hooks/pre-push` un aggancio che, a ogni push, salva prima un
-pacchetto completo nella cartella sorella `punti-di-ripristino/` (tiene i 10 più recenti). Vale
+L'ultimo comando mette in `.git/hooks/pre-push` un aggancio che, a ogni push, salva prima una
+copia completa dei file (zip) nella cartella sorella `punti-di-ripristino/` (tiene i 10 più recenti). Vale
 per quel computer: va rifatto una volta su ogni PC.
 
 Prima di un aggiornamento rischioso si crea un punto di ripristino:
@@ -115,13 +115,12 @@ Prima di un aggiornamento rischioso si crea un punto di ripristino:
 python strumenti/punto-di-ripristino.py --pubblica
 ```
 
-Crea l'etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, un pacchetto git completo in
+Crea l'etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, una copia completa dei file (zip) in
 `../punti-di-ripristino/` e, con `--pubblica`, manda l'etichetta su GitHub: il punto resta anche
 online. Per tornare indietro:
 
 ```bash
-git clone ../punti-di-ripristino/punto-AAAAMMGG-HHMM.bundle sito-ripristino
-git -C sito-ripristino switch --detach punto-AAAAMMGG-HHMM
+unzip ../punti-di-ripristino/punto-AAAAMMGG-HHMM.zip -d sito-ripristino
 ```
 
 Le etichette online si vedono in GitHub → Tags; da lì si può anche creare una Release. Lo stesso

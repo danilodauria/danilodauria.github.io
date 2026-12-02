@@ -1,21 +1,24 @@
 #!/bin/sh
 # Punto di ripristino locale prima di ogni push.
 # Lo installa: python3 strumenti/punto-di-ripristino.py --installa-aggancio
-# Tiene gli ultimi 10 pacchetti nella cartella sorella «punti-di-ripristino/».
-# Non blocca mai il push: se qualcosa va storto, si prosegue.
+# Salva una copia completa dei file (zip) nella cartella sorella
+# «punti-di-ripristino/» e tiene le ultime 10. Non blocca mai il push.
 # Autore: Danilo D'Auria - licenza MIT.
 
-RADICE=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+# Il gancio parte dalla radice del repository: niente pipe verso Git, che su
+# Windows puo' restare aperta da un processo di servizio.
+RADICE=$(pwd)
 DEST=${SITO_PUNTI:-"$RADICE/../punti-di-ripristino"}
 mkdir -p "$DEST" 2>/dev/null || exit 0
 
-SHA=$(git rev-parse --short HEAD 2>/dev/null) || exit 0
-FILE="$DEST/pre-push-$SHA.bundle"
-if [ ! -f "$FILE" ]; then
-  git bundle create "$FILE" --all >/dev/null 2>&1 || exit 0
-fi
+STAMP=$(date +%Y%m%d-%H%M%S)
+FILE="$DEST/pre-push-$STAMP.zip"
+git archive --format=zip -o "$FILE" HEAD >/dev/null 2>&1 || {
+  rm -f "$FILE"
+  exit 0
+}
 
-ls -1t "$DEST"/*.bundle 2>/dev/null | tail -n +11 | while IFS= read -r vecchio; do
+ls -1t "$DEST"/*.zip 2>/dev/null | tail -n +11 | while IFS= read -r vecchio; do
   rm -f "$vecchio"
 done
 exit 0

@@ -16,9 +16,9 @@ sviluppa.
   esecuzione considerava tutte e 36 le guide da rifare, e anche il robot poteva rifarle senza
   motivo. Ora la stessa guida dà la stessa impronta su Windows e su Linux.
 - Punti di ripristino: prima di un aggiornamento rischioso
-  `strumenti/punto-di-ripristino.py --pubblica` salva un pacchetto completo in locale e
-  un'etichetta su GitHub; l'aggancio `pre-push` (installato una volta per computer) salva un
-  pacchetto locale prima di ogni push. Il README spiega come ripartire da un altro PC con un clone.
+  `strumenti/punto-di-ripristino.py --pubblica` salva una copia completa dei file in locale e
+  un'etichetta su GitHub; l'aggancio `pre-push` (installato una volta per computer) salva una
+  copia locale prima di ogni push. Il README spiega come ripartire da un altro PC con un clone.
 
 ## 1.0.0 — 1 dicembre 2026
 
