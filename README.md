@@ -18,7 +18,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Peso di `index.html` | 257 KB |
 | Script in `strumenti/` | 34 |
 | Robot di GitHub Actions | 7 |
-| File nel repository | 284 |
+| File nel repository | 286 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
@@ -40,7 +40,7 @@ Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer d
 | `script.<impronta>.js` | Il codice della pagina (ricerca, lingue, test del computer, calcolatrici, prenotazione e moduli), tenuto fuori da `index.html`: il nome porta l'impronta del contenuto, così il browser può tenerlo in cache per sempre e il service worker lo prevede nella copia offline. Se cambia il codice, il file prende un nome nuovo (l'impronta è del contenuto); nella pagina i caratteri di sopra la piega hanno il `preload` |
 | `stile.<impronta>.css` | Il foglio di stile della pagina (layout, colori, schede), tenuto fuori da `index.html` con lo stesso schema dello script: il nome porta l'impronta del contenuto, così il browser può tenerlo in cache per sempre e il service worker lo prevede nella copia offline; i caratteri restano in `fonti/fonti.css`. Se cambia lo stile, il file prende un nome nuovo |
 | `404.html` | La pagina che GitHub Pages mostra quando un indirizzo non esiste: spiega cos'è successo e riporta le **sei guide** una per una, la **prenotazione del check-up**, l'email e la pagina iniziale, con una nota in inglese. Ha una `description` ma nessun `canonical` (non ha un indirizzo suo) e chiede ai motori di non elencarla; non compare nel sitemap |
-| `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema. È collegata dal piede della pagina iniziale ed è nel sitemap |
+| `accessibilita.html` | La dichiarazione di accessibilità: a quale livello punta il sito (WCAG 2.1 AA), cosa è stato controllato, i limiti che restano (PDF, video di terze parti) e come segnalare un problema; in fondo c'è il **disclaimer** (contenuti informativi e non consulenza, strumenti «così come sono», limiti di responsabilità, diritti dei consumatori), collegato dal piede della pagina iniziale. È nel sitemap |
 | `privacy.html` | L'informativa privacy: chi è il titolare, cosa il sito non fa, i dati della prenotazione su Cal.com, le statistiche senza cookie con GoatCounter, gli altri fornitori (GitHub, Gmail), i cookie, per quanto tempo restano i dati e i diritti. È collegata dal piede della pagina iniziale e dalla dichiarazione di accessibilità, ed è nel sitemap |
 | `video/seconda-vita-digitale.mp4` | Il video «Seconda vita digitale» (2 minuti e mezzo, 720×1280): la pagina lo scarica solo quando lo aprite (`preload="none"`) e mostra un segnaposto disegnato dentro la pagina (SVG, 0 byte di rete) invece di un'immagine: il JPEG `seconda-vita-digitale.jpg` (36 KB) resta solo per il libretto in PDF, che lo incorpora |
 | `video/seconda-vita-digitale.vtt` | I sottotitoli in italiano del video (57 didascalie, righe entro 42 caratteri): li carica il lettore del browser, che li mostra con il pulsante «CC»; sotto il video c'è la trascrizione completa, scritta nella pagina |

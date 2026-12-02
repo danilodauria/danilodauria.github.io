@@ -24,6 +24,7 @@ sviluppa.
   qualcosa non torna l'esecuzione diventa rossa e arriva un'email. Il README spiega anche come
   usare uno specchio locale per rimettere il repository e quali impostazioni GitHub bloccano le
   modifiche non autorizzate. Una volta a settimana il robot ricontrolla anche gli ultimi 200 commit e l'intero elenco dei file, comprese le licenze e l'assenza di file di segreti.
+- Nella dichiarazione di accessibilità c'è una voce **Disclaimer**: contenuti informativi e non consulenza (salute, legge, fisco, denaro), strumenti «così come sono», errori e aggiornamenti, collegamenti esterni, prenotazioni e preventivi, nomi e marchi, limiti di responsabilità, con i diritti dei consumatori e i casi dell'art. 1229 del Codice civile lasciati intatti. È collegata dal piede della pagina iniziale.
 
 ## 1.0.0 — 1 dicembre 2026
 
