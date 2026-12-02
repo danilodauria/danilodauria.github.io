@@ -5,7 +5,7 @@ sviluppa.
 
 ## Dopo la 1.0.0 — 1 dicembre 2026
 
-- **Sito portatile**: `strumenti/portatile.py` prepara un clone completo di danilodauria.github.io su un disco esterno (Hdd, Ssd o pendrive), con l'archivio zip del giorno e la sua impronta sha256, tre lanciatori (Windows, macOS, Linux) e un libretto di istruzioni in PDF impaginato dal programma stesso. Apre il sito dal disco con un server locale, dice quando su GitHub ci sono aggiornamenti e li applica, si installa come attività giornaliera di Windows e copia tutto su un secondo disco. Funziona senza Internet e senza dipendenze.
+- **Sito portatile**: `strumenti/portatile.py` prepara un clone completo di danilodauria.github.io su un disco esterno (Hdd, Ssd o pendrive), con l'archivio zip del giorno e la sua impronta sha256, tre lanciatori (Windows, macOS, Linux) e un libretto di istruzioni in PDF impaginato dal programma stesso. Apre il sito dal disco con un server locale, dice quando su GitHub ci sono aggiornamenti e li applica, mantiene anche lo specchio (mirror) con verifica di rami/etichette, `git fsck` e pacchetto unico con impronta sha256, si installa come **una sola** attività giornaliera di Windows che aggiorna tutto (`--sincronizza`), copia tutto su un secondo disco. Funziona senza Internet e senza dipendenze. `strumenti/specchio.py` è stato assorbito in questo programma.
 - PDF delle guide rigenerati dai testi attuali, in tutte e sei le lingue: l'invito al check-up
   gratuito ora compare anche in stampa, senza il link che scarica il PDF stesso (che su carta non
   serve). 36 documenti, 80 pagine.

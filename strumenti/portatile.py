@@ -20,6 +20,8 @@ Uso:
     python3 strumenti/portatile.py --installa --unita D: [--ora 09:00]
     python3 strumenti/portatile.py --stato | --disinstalla
     python3 strumenti/portatile.py --copia --unita D: --a E:
+    python3 strumenti/portatile.py --specchio --unita D: [--senza-pacchetto]
+    python3 strumenti/portatile.py --sincronizza --unita D: [--senza-pacchetto]
 
 Se --unita non è indicata si usa la variabile SITO_PORTATILE, oppure la cartella
 in cui si trova questo programma (utile quando si lancia dal disco stesso).
@@ -52,6 +54,11 @@ NOME_AVVISO = "aggiornamenti.html"
 COMPITO = "Sito portatile"
 UNITA = os.environ.get("SITO_PORTATILE", "")
 TENERE_ARCHIVI = 3
+
+# specchio (mirror) del repository: copia nuda di Git, con verifica e pacchetto unico
+CARTELLA_SPECCHIO = "backup-sito"
+SPECCHIO = "sito.git"
+TENERE_PACCHETTI = 3
 
 
 # ---------------------------------------------------------------- utilita' di base
@@ -223,6 +230,177 @@ def prepara(unita):
     print("")
     print("Per aprire il sito da questo disco: --apri --unita \"%s\"" % unita)
     return 0
+
+
+# ---------------------------------------------------------------- specchio (mirror) del repository
+def prepara_specchio(percorso):
+    """Crea lo specchio la prima volta, altrimenti lo aggiorna (rami, etichette, prune)."""
+    if not os.path.isdir(percorso):
+        git("clone", "--mirror", REMOTO, percorso, cattura=True)
+        return "creato"
+    git("remote", "update", "--prune", cartella=percorso, cattura=True)
+    return "aggiornato"
+
+
+def riferimenti_locali(percorso):
+    """Rami ed etichette dello specchio: nome -> commit."""
+    elenco = git("for-each-ref", "--format=%(refname) %(objectname)",
+                 "refs/heads", "refs/tags", cartella=percorso, cattura=True)
+    fuori = {}
+    for riga in elenco.splitlines():
+        if not riga.strip():
+            continue
+        nome, impronta_commit = riga.split()
+        fuori[nome] = impronta_commit
+    return fuori
+
+
+def riferimenti_remoti(percorso):
+    """Rami ed etichette su GitHub, letti adesso, non dal disco."""
+    elenco = git("ls-remote", "--heads", "--tags", "origin",
+                 cartella=percorso, cattura=True)
+    fuori = {}
+    for riga in elenco.splitlines():
+        if not riga.strip():
+            continue
+        impronta_commit, nome = riga.split()
+        if nome.endswith("^{}"):
+            continue          # etichetta annotata: vale il commit, non l'oggetto tag
+        fuori[nome] = impronta_commit
+    return fuori
+
+
+def confronta_riferimenti(locali, remoti):
+    """Differenze fra specchio e GitHub, in italiano."""
+    problemi = []
+    for nome in sorted(set(remoti) - set(locali)):
+        problemi.append("%s: c'e' su GitHub e non nello specchio." % nome)
+    for nome in sorted(set(locali) - set(remoti)):
+        problemi.append("%s: c'e' nello specchio e non su GitHub." % nome)
+    for nome in sorted(set(locali) & set(remoti)):
+        if locali[nome] != remoti[nome]:
+            problemi.append("%s: specchio %s, GitHub %s."
+                            % (nome, locali[nome][:9], remoti[nome][:9]))
+    return problemi
+
+
+def controlla_integrita(percorso):
+    """git fsck leggero: verifica che ogni oggetto raggiungibile ci sia davvero."""
+    try:
+        git("fsck", "--connectivity-only", "--no-progress",
+            cartella=percorso, cattura=True)
+    except RuntimeError as errore:
+        return False, str(errore)
+    return True, ""
+
+
+def crea_pacchetto_specchio(percorso, cartella):
+    """Un file unico con tutta la storia dello specchio, verificato e con la sua impronta."""
+    nome = "sito-%s.bundle" % time.strftime("%Y-%m-%d")
+    pacchetto = os.path.join(cartella, nome)
+    git("bundle", "create", pacchetto, "--all", cartella=percorso)
+    git("bundle", "verify", pacchetto, cartella=percorso, cattura=True)
+    firma = impronta(pacchetto)
+    with open(pacchetto + ".sha256", "w", encoding="utf-8", newline="\n") as file:
+        file.write("%s  %s\n" % (firma, nome))
+    return pacchetto, firma
+
+
+def ruota_pacchetti(cartella):
+    """Tiene i pacchetti piu' recenti e cancella i piu' vecchi."""
+    pacchetti = sorted(n for n in os.listdir(cartella) if n.startswith("sito-") and n.endswith(".bundle"))
+    tolte = 0
+    for nome in (pacchetti[:-TENERE_PACCHETTI] if len(pacchetti) > TENERE_PACCHETTI else []):
+        for fine in ("", ".sha256"):
+            percorso = os.path.join(cartella, nome + fine)
+            if os.path.isfile(percorso):
+                os.remove(percorso)
+        tolte += 1
+    return tolte
+
+
+def esegui_specchio(unita, con_pacchetto=True, silenzioso=False):
+    """Aggiorna il mirror, confronta, controlla integrita', salva il pacchetto. Torna 0 o 1."""
+    radice = controlla_unita(unita)
+    if not radice:
+        return 1
+    cartella = os.path.join(radice, CARTELLA_SPECCHIO)
+    percorso = os.path.join(cartella, SPECCHIO)
+    os.makedirs(cartella, exist_ok=True)
+
+    esito = prepara_specchio(percorso)
+    locali = riferimenti_locali(percorso)
+    remoti = riferimenti_remoti(percorso)
+    problemi = confronta_riferimenti(locali, remoti)
+    if problemi:
+        git("remote", "update", "--prune", cartella=percorso, cattura=True)
+        locali = riferimenti_locali(percorso)
+        remoti = riferimenti_remoti(percorso)
+        problemi = confronta_riferimenti(locali, remoti)
+
+    sano, dettaglio = controlla_integrita(percorso)
+    testa = locali.get("refs/heads/main", "")
+    if not silenzioso:
+        print("Specchio: %s (%s)" % (percorso, esito))
+        print("  Riferimenti: %d rami/etichette; main %s"
+              % (len(locali), testa[:9] if testa else "assente"))
+        if problemi:
+            for voce in problemi:
+                print("  - " + voce)
+            print("  Riferimenti NON allineati a GitHub: %d differenze." % len(problemi))
+        else:
+            print("  Riferimenti allineati a GitHub: %d su %d." % (len(locali), len(remoti)))
+        print("  Integrita': %s" % ("nessun oggetto mancante (fsck uscita 0)" if sano
+                                    else "PROBLEMA - %s" % dettaglio))
+
+    if con_pacchetto:
+        pacchetto, firma = crea_pacchetto_specchio(percorso, cartella)
+        tolte = ruota_pacchetti(cartella)
+        if not silenzioso:
+            print("  Pacchetto: %s (%.1f MB)"
+                  % (pacchetto, os.path.getsize(pacchetto) / 1048576.0))
+            print("    sha256 %s" % firma)
+            if tolte:
+                print("    Pacchetti vecchi rimossi: %d (restano i %d piu' recenti)." % (tolte, TENERE_PACCHETTI))
+
+    if problemi or not sano:
+        if not silenzioso:
+            print("")
+            print("Backup NON verificato: sistemare le voci segnate sopra prima di fidarsene.")
+        return 1
+    if not silenzioso:
+        print("")
+        print("Backup verificato: riferimenti, integrita'%s a posto."
+              % (" e impronta" if con_pacchetto else ""))
+    return 0
+
+
+# ---------------------------------------------------------------- sincronizzazione completa
+def sincronizza(unita, con_pacchetto=True, silenzioso=False, applica=True):
+    """Aggiorna specchio, clone e archivi in un solo passo (compito giornaliero)."""
+    if not silenzioso:
+        print("=== Specchio (mirror + pacchetto) ===")
+    esito_specchio = esegui_specchio(unita, con_pacchetto=con_pacchetto, silenzioso=silenzioso)
+    if not silenzioso:
+        print("")
+        print("=== Clone sul disco ===")
+    esito_clone = aggiorna(unita, applica=applica, silenzioso=silenzioso)
+    clone = cartella_lavoro(unita)
+    if os.path.isdir(os.path.join(clone, ".git")) and esito_clone == 0:
+        try:
+            archivio = crea_archivio(clone, controlla_unita(unita))
+            if not silenzioso:
+                print("Archivio aggiornato: %s (%.1f MB)" % (archivio, os.path.getsize(archivio) / 1048576.0))
+        except Exception as errore:
+            if not silenzioso:
+                print("Archivio non aggiornato: %s" % errore)
+    if not silenzioso:
+        print("")
+        print("=== Libretto ===")
+    libretto(controlla_unita(unita), silenzioso=True)
+    if not silenzioso:
+        print("Sincronizzazione finita.")
+    return 0 if (esito_specchio == 0 and esito_clone == 0) else 1
 
 
 # ---------------------------------------------------------------- apertura del sito
@@ -726,7 +904,7 @@ def installa(unita, ora):
     with open(lanciatore, "w", encoding="utf-8", newline="") as file:
         file.write("@echo off\r\n")
         file.write('echo ==== %%DATE%% %%TIME%% ==== >> "%s"\r\n' % registro)
-        file.write('"%s" "%s" --aggiorna --applica --unita "%s" --silenzioso >> "%s" 2>&1\r\n'
+        file.write('"%s" "%s" --sincronizza --unita "%s" --silenzioso >> "%s" 2>&1\r\n'
                    % (sys.executable, SCRIPT, unita, registro))
     uscita, testo = comando_esterno(["schtasks", "/Create", "/SC", "DAILY", "/ST", ora,
                                      "/TN", COMPITO, "/TR", '"%s"' % lanciatore, "/F"])
@@ -796,6 +974,12 @@ def main():
             print("Indica il disco di arrivo: --copia --unita D: --a E:")
             return 1
         return copia(unita, altra)
+    if "--specchio" in argomenti:
+        return esegui_specchio(unita, con_pacchetto="--senza-pacchetto" not in argomenti,
+                               silenzioso="--silenzioso" in argomenti)
+    if "--sincronizza" in argomenti:
+        return sincronizza(unita, con_pacchetto="--senza-pacchetto" not in argomenti,
+                           silenzioso="--silenzioso" in argomenti)
     if "--aggiorna" in argomenti:
         return aggiorna(unita, applica="--applica" in argomenti, silenzioso="--silenzioso" in argomenti)
     if "--libretto" in argomenti:
