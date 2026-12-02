@@ -3,20 +3,9 @@
   "controllato": "2026-12-02",
   "progetti": [
     {
-      "nome": "portatile",
-      "titolo": "Portatile",
-      "descrizione": "Portatile: clone completo di danilodauria.github.io su supporto esterno, apertura offline, aggiornamenti, verifica/riparazione e libretto PDF. Programma Python senza dipendenze e versione PWA online.",
-      "versione": "1.1.0",
-      "sito": "https://danilodauria.github.io/portatile/",
-      "github": "https://github.com/danilodauria/portatile",
-      "linguaggio": "Python",
-      "creato": "2026-12-02",
-      "aggiornato": "2026-12-02"
-    },
-    {
       "nome": "tutor-digitale",
       "titolo": "Tutor Digitale",
-      "descrizione": "Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto · quiz casuali, esercizi, clienti, liberatoria e attestato PDF · PWA anche offline",
+      "descrizione": "Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto — quiz casuali, esercizi, clienti, libreria e attestato PDF — PWA anche offline",
       "versione": "1.13.0",
       "sito": "https://danilodauria.github.io/tutor-digitale/",
       "github": "https://github.com/danilodauria/tutor-digitale",
@@ -27,7 +16,7 @@
     {
       "nome": "psicologo-digitale",
       "titolo": "Psicologo Digitale",
-      "descrizione": "Psicologo Digitale · La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.",
+      "descrizione": "Psicologo Digitale — La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.",
       "versione": "1.8.0",
       "sito": "https://danilodauria.github.io/psicologo-digitale/",
       "github": "https://github.com/danilodauria/psicologo-digitale",
@@ -36,23 +25,23 @@
       "aggiornato": "2026-12-01"
     },
     {
-      "nome": "naturopata-digitale",
-      "titolo": "Naturopata Digitale",
+      "nome": "naturapata-digitale",
+      "titolo": "Naturapata Digitale",
       "descrizione": "",
       "versione": "1.3.46",
-      "sito": "https://danilodauria.github.io/naturopata-digitale/",
-      "github": "https://github.com/danilodauria/naturopata-digitale",
+      "sito": "https://danilodauria.github.io/naturapata-digitale/",
+      "github": "https://github.com/danilodauria/naturapata-digitale",
       "linguaggio": "JavaScript",
       "creato": "2026-10-23",
       "aggiornato": "2026-11-26"
     },
     {
-      "nome": "consulente-digitale",
-      "titolo": "Consulente Digitale",
-      "descrizione": "Consulente Digitale: Il cervello che sceglie, aggiorna e ottimizza i vostri dispositivi · Windows · Linux · macOS",
+      "nome": "consultente-digitale",
+      "titolo": "Consultente Digitale",
+      "descrizione": "Consultente Digitale: Il cervello che scelgi, aggiorna e ottimizza i vostri dispositivi — Windows — Linux — macOS",
       "versione": "1.5.2",
-      "sito": "https://danilodauria.github.io/consulente-digitale/",
-      "github": "https://github.com/danilodauria/consulente-digitale",
+      "sito": "https://danilodauria.github.io/consultente-digitale/",
+      "github": "https://github.com/danilodauria/consultente-digitale",
       "linguaggio": "JavaScript",
       "creato": "2026-10-15",
       "aggiornato": "2026-11-04"
@@ -93,7 +82,7 @@
     {
       "nome": "professore-digitale",
       "titolo": "Professore Digitale",
-      "descrizione": "Cattedra Digitale Portatile – alfabetizzazione digitale offline",
+      "descrizione": "Cattedra Digitale Portatile — alfabetizzazione digitale offline",
       "versione": "3.9.0",
       "sito": "https://danilodauria.github.io/professore-digitale/",
       "github": "https://github.com/danilodauria/professore-digitale",
