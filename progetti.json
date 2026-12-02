@@ -5,9 +5,9 @@
     {
       "nome": "portatile",
       "titolo": "Portatile",
-      "descrizione": "Portatile: clone completo di danilodauria.github.io su supporto esterno, apertura offline, aggiornamenti e libretto PDF. Programma Python senza dipendenze.",
+      "descrizione": "Portatile: clone completo di danilodauria.github.io su supporto esterno, apertura offline, aggiornamenti e libretto PDF. Programma Python senza dipendenze e versione PWA online.",
       "versione": "1.0.0",
-      "sito": "",
+      "sito": "https://danilodauria.github.io/portatile/",
       "github": "https://github.com/danilodauria/portatile",
       "linguaggio": "Python",
       "creato": "2026-12-02",
