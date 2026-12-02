@@ -240,6 +240,24 @@ def esegui_specchio(unita, con_pacchetto=True):
     return 0
 
 
+def decodifica(dati):
+    """schtasks risponde nella codifica del terminale (cp850 in italiano), non in UTF-8."""
+    for codifica in (os.device_encoding(1), "utf-8", "cp850", "cp1252"):
+        if not codifica:
+            continue
+        try:
+            return dati.decode(codifica)
+        except UnicodeDecodeError:
+            continue
+    return dati.decode("utf-8", errors="replace")
+
+
+def comando_esterno(comando):
+    """Esegue un programma di Windows e torna (uscita, testo), senza mai sollevare per la codifica."""
+    esito = subprocess.run(comando, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return esito.returncode, decodifica(esito.stdout or b"")
+
+
 def cartella_compito():
     base = os.environ.get("LOCALAPPDATA") or tempfile.gettempdir()
     return os.path.join(base, "SpecchioSito")
@@ -267,10 +285,9 @@ def installa(unita, ora):
 
     comando = ["schtasks", "/Create", "/SC", "DAILY", "/ST", ora,
                "/TN", COMPITO, "/TR", '"%s"' % lanciatore, "/F"]
-    esito = subprocess.run(comando, stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, text=True)
-    print(esito.stdout.strip())
-    if esito.returncode != 0:
+    uscita, testo = comando_esterno(comando)
+    print(testo.strip())
+    if uscita != 0:
         print("Non sono riuscito a creare l'attivita' pianificata.")
         return 1
     print("")
@@ -285,20 +302,18 @@ def stato():
     if os.name != "nt":
         print("Lo stato dell'attivita' pianificata si legge solo su Windows.")
         return 1
-    esito = subprocess.run(["schtasks", "/Query", "/TN", COMPITO, "/FO", "LIST"],
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    print(esito.stdout.strip())
-    return 0 if esito.returncode == 0 else 1
+    uscita, testo = comando_esterno(["schtasks", "/Query", "/TN", COMPITO, "/FO", "LIST"])
+    print(testo.strip())
+    return 0 if uscita == 0 else 1
 
 
 def disinstalla():
     if os.name != "nt":
         print("La rimozione dell'attivita' pianificata si fa solo su Windows.")
         return 1
-    esito = subprocess.run(["schtasks", "/Delete", "/TN", COMPITO, "/F"],
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    print(esito.stdout.strip())
-    if esito.returncode != 0:
+    uscita, testo = comando_esterno(["schtasks", "/Delete", "/TN", COMPITO, "/F"])
+    print(testo.strip())
+    if uscita != 0:
         return 1
     print("Attivita' rimossa. Lo specchio sul disco resta: si cancella a mano se non serve piu'.")
     return 0
