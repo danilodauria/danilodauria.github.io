@@ -15,8 +15,8 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 6, in 6 lingue |
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
-| Peso di `index.html` | 255 KB |
-| Script in `strumenti/` | 32 |
+| Peso di `index.html` | 257 KB |
+| Script in `strumenti/` | 33 |
 | Robot di GitHub Actions | 6 |
 | File nel repository | 282 |
 <!--/NUMERI-->
@@ -86,7 +86,47 @@ Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer d
 | `anteprima.png` | L'immagine che compare quando si condivide il link su WhatsApp e social |
 | `HANDOFF.md` | Il passaggio di consegne tra assistenti IA: regole comuni a tutti i repository, come scoprire i progetti (anche i futuri), cosa è dei robot e come proporre idee senza toccare ciò che funziona. Ogni repository ha poi il suo `AGENTS.md` che rimanda qui |
 | `HANDOFF-REGISTRO.md` | Il registro dei passaggi tra assistenti IA, solo in aggiunta: una riga per ogni intervento, la più recente in fondo |
+| `strumenti/punto-di-ripristino.py` | Crea un punto di ripristino prima di un aggiornamento rischioso: etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, pacchetto git completo nella cartella sorella `../punti-di-ripristino/` e, con `--pubblica`, etichetta anche su GitHub. Con `--installa-aggancio` mette l'aggancio `pre-push` in quel computer. Tiene i 10 pacchetti più recenti |
+| `strumenti/agganci/pre-push` | L'aggancio che salva un pacchetto locale prima di ogni push: lo installa `strumenti/punto-di-ripristino.py --installa-aggancio`, una volta per computer. Non blocca mai il push |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
+
+## Lavorare da un altro PC e punti di ripristino
+
+La copia che conta è quella su GitHub: ogni computer ne tiene una sua, uguale. Se un PC è spento
+o lontano, si riparte da un altro con un clone, e prima di chiudere una sessione si pubblica
+(`git push`), così il lavoro non resta solo su quel computer. È quello che è mancato il 1°
+dicembre 2026: i commit erano stati pubblicati, ma sul secondo PC non c'era il clone.
+
+Su un computer nuovo (serve Git):
+
+```bash
+git clone https://github.com/danilodauria/danilodauria.github.io.git sito
+cd sito
+python strumenti/punto-di-ripristino.py --installa-aggancio
+```
+
+L'ultimo comando mette in `.git/hooks/pre-push` un aggancio che, a ogni push, salva prima un
+pacchetto completo nella cartella sorella `punti-di-ripristino/` (tiene i 10 più recenti). Vale
+per quel computer: va rifatto una volta su ogni PC.
+
+Prima di un aggiornamento rischioso si crea un punto di ripristino:
+
+```bash
+python strumenti/punto-di-ripristino.py --pubblica
+```
+
+Crea l'etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, un pacchetto git completo in
+`../punti-di-ripristino/` e, con `--pubblica`, manda l'etichetta su GitHub: il punto resta anche
+online. Per tornare indietro:
+
+```bash
+git clone ../punti-di-ripristino/punto-AAAAMMGG-HHMM.bundle sito-ripristino
+git -C sito-ripristino switch --detach punto-AAAAMMGG-HHMM
+```
+
+Le etichette online si vedono in GitHub → Tags; da lì si può anche creare una Release. Lo stesso
+schema vale per gli altri repository: repository su GitHub, un clone per computer, un punto di
+ripristino prima delle modifiche rischiose.
 
 ## I tre robot
 
