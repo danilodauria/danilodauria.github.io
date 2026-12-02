@@ -221,7 +221,6 @@ A volte il lavoro viene preparato in un ambiente che non ha il token di GitHub: 
    ```
 
    Il `verify` deve elencare due riferimenti — quello **contenuto** (l'ultimo commit) e quello **richiesto** (il punto di partenza) — senza segnalare errori. In Git Bash compare anche la riga «is okay»; su Windows con PowerShell può non comparire, e allora vale il codice di uscita: se non stampa errori, il pacchetto è buono. Se la tua copia è più indietro del punto richiesto, prima `git pull origin main`, poi riparti da qui.
-
 3. Guarda l'esito del pull: deve comparire `Fast-forward`. Se invece leggi `merge made by`, hai commit tuoi in locale: fermati e sistemali prima di portare online, perché si sta unendo storia diversa.
 
 4. Porta online e confronta i due lati:
