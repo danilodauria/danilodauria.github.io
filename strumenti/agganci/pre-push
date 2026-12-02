@@ -6,7 +6,9 @@
 # Autore: Danilo D'Auria - licenza MIT.
 
 # Il gancio parte dalla radice del repository: niente pipe verso Git, che su
-# Windows puo' restare aperta da un processo di servizio.
+# Windows puo' restare aperta da un processo di servizio. Lo standard input del
+# push (l'elenco dei rami) non serve e non va lasciato aperto.
+exec 0</dev/null
 RADICE=$(pwd)
 DEST=${SITO_PUNTI:-"$RADICE/../punti-di-ripristino"}
 mkdir -p "$DEST" 2>/dev/null || exit 0
