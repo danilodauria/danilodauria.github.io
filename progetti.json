@@ -3,6 +3,17 @@
   "controllato": "2026-12-02",
   "progetti": [
     {
+      "nome": "portatile",
+      "titolo": "Portatile",
+      "descrizione": "Portatile: clone completo di danilodauria.github.io su supporto esterno, apertura offline, aggiornamenti e libretto PDF. Programma Python senza dipendenze.",
+      "versione": "1.0.0",
+      "sito": "",
+      "github": "https://github.com/danilodauria/portatile",
+      "linguaggio": "Python",
+      "creato": "2026-12-02",
+      "aggiornato": "2026-12-02"
+    },
+    {
       "nome": "tutor-digitale",
       "titolo": "Tutor Digitale",
       "descrizione": "Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto · quiz casuali, esercizi, clienti, liberatoria e attestato PDF · PWA anche offline",
@@ -86,9 +97,9 @@
       "versione": "3.9.0",
       "sito": "https://danilodauria.github.io/professore-digitale/",
       "github": "https://github.com/danilodauria/professore-digitale",
-      "linguaggio": "JavaScript",
+      "linguaggio": "Python",
       "creato": "2026-10-11",
-      "aggiornato": "2026-12-01"
+      "aggiornato": "2026-12-02"
     }
   ]
 }
