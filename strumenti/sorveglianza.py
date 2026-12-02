@@ -2,7 +2,7 @@
 """Sorveglianza del repository: chi ha scritto i commit e se le licenze ci sono.
 
 A ogni push su main controlla i commit dell'evento; una volta a settimana (e quando
-lo si lancia a mano) ricontrolla gli ultimi 200 commit di tutta la storia.
+lo si lancia a mano) ricontrolla tutti i commit della storia, dal primo all'ultimo.
 In tutti e due i casi controlla l'albero dei file: le due licenze devono esserci
 con la licenza giusta e non devono comparire file di segreti.
 
@@ -28,7 +28,6 @@ LICENZE = {
     "LICENZA-CONTENUTI.md": "BY-NC-SA",
 }
 SEGRETI = (".env", ".dev.vars")
-QUANTI = 200  # commit ricontrollati nella verifica completa
 
 
 def git(argomenti):
@@ -52,8 +51,8 @@ def commit_dell_evento():
 
 
 def commit_della_storia():
-    """Gli ultimi QUANTI commit presi da git; None se la storia non è disponibile."""
-    codice, testo = git(["log", "-%d" % QUANTI, "--format=%H%x1f%ae%x1f%ce"])
+    """Tutti i commit della storia presi da git; None se la storia non è leggibile."""
+    codice, testo = git(["log", "--format=%H%x1f%ae%x1f%ce"])
     if codice != 0:
         return None
     commit = []
@@ -64,6 +63,12 @@ def commit_della_storia():
                            "author": {"email": pezzi[1]},
                            "committer": {"email": pezzi[2]}})
     return commit
+
+
+def storia_completa():
+    """Falso se il clone è superficiale: lì git log vedrebbe solo gli ultimi commit."""
+    codice, testo = git(["rev-parse", "--is-shallow-repository"])
+    return codice != 0 or testo.strip() != "true"
 
 
 def controlla_autori(commit):
@@ -113,6 +118,7 @@ def controlla_licenze():
 
 
 def main():
+    problemi = []
     commit = commit_dell_evento()
     if commit:
         modo = "commit del push"
@@ -121,10 +127,15 @@ def main():
         if commit is None:
             commit = []
             modo = "storia non disponibile"
+            problemi.append("non riesco a leggere la storia dei commit")
+        elif not storia_completa():
+            modo = "clone superficiale"
+            problemi.append("la copia del repository è superficiale (fetch-depth): "
+                            "la storia non è completa, quindi il controllo degli autori non vale")
         else:
-            modo = "ultimi %d commit" % QUANTI
+            modo = "tutta la storia"
 
-    problemi = controlla_autori(commit)
+    problemi += controlla_autori(commit)
     problemi_albero, quanti_file = controlla_albero()
     problemi += problemi_albero
     problemi += controlla_licenze()

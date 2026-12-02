@@ -162,7 +162,9 @@ tenuto fuori dal repository, su un disco o un computer diverso, e aggiornato con
 controlla che autore e committente di ogni commit siano Danilo o il robot di GitHub Actions e
 che in tutto l'elenco dei file `LICENSE` e `LICENZA-CONTENUTI.md` ci siano ancora con la licenza
 giusta e non compaia nessun file di segreti (`.env`, `.dev.vars`). Una volta a settimana, e
-quando lo lanci a mano, ricontrolla anche gli ultimi 200 commit di tutta la storia. Se qualcosa
+quando lo lanci a mano, ricontrolla anche tutti i commit della storia, dal primo all'ultimo: se la
+copia del repository è superficiale (clone senza storia completa) lo dice e diventa rosso, invece
+di controllare in silenzio solo un commit. Se qualcosa
 non torna l'esecuzione diventa rossa e GitHub manda un'email. Non scrive niente, non tocca il
 sito e non è un controllo obbligatorio: non può bloccare un push né una pubblicazione.
 

@@ -5,7 +5,7 @@ name: Sorveglianza
 
 # A ogni push su main controlla chi ha scritto i commit (Danilo o il robot di GitHub)
 # e tutto l'albero dei file (licenze presenti e giuste, nessun file di segreti).
-# Una volta a settimana ricontrolla anche gli ultimi 200 commit di tutta la storia.
+# Una volta a settimana ricontrolla anche tutti i commit della storia, dal primo all'ultimo.
 # Non scrive niente: se qualcosa non torna l'esecuzione diventa rossa e GitHub manda
 # un'email. Non è un controllo obbligatorio, quindi non blocca push né pubblicazioni.
 on:
