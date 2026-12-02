@@ -23,7 +23,7 @@ sviluppa.
   robot di GitHub Actions e che `LICENSE` e `LICENZA-CONTENUTI.md` restino al loro posto; se
   qualcosa non torna l'esecuzione diventa rossa e arriva un'email. Il README spiega anche come
   usare uno specchio locale per rimettere il repository e quali impostazioni GitHub bloccano le
-  modifiche non autorizzate.
+  modifiche non autorizzate. Una volta a settimana il robot ricontrolla anche gli ultimi 200 commit e l'intero elenco dei file, comprese le licenze e l'assenza di file di segreti.
 
 ## 1.0.0 — 1 dicembre 2026
 
