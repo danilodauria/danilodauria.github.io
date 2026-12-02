@@ -19,6 +19,11 @@ sviluppa.
   `strumenti/punto-di-ripristino.py --pubblica` salva una copia completa dei file in locale e
   un'etichetta su GitHub; l'aggancio `pre-push` (installato una volta per computer) salva una
   copia locale prima di ogni push. Il README spiega come ripartire da un altro PC con un clone.
+- Robot «Sorveglianza»: a ogni push su `main` controlla che i commit siano di Danilo o del
+  robot di GitHub Actions e che `LICENSE` e `LICENZA-CONTENUTI.md` restino al loro posto; se
+  qualcosa non torna l'esecuzione diventa rossa e arriva un'email. Il README spiega anche come
+  usare uno specchio locale per rimettere il repository e quali impostazioni GitHub bloccano le
+  modifiche non autorizzate.
 
 ## 1.0.0 — 1 dicembre 2026
 

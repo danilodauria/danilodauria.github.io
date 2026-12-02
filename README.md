@@ -16,9 +16,9 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
 | Progetti pubblici | 8 |
 | Peso di `index.html` | 257 KB |
-| Script in `strumenti/` | 33 |
-| Robot di GitHub Actions | 6 |
-| File nel repository | 282 |
+| Script in `strumenti/` | 34 |
+| Robot di GitHub Actions | 7 |
+| File nel repository | 284 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
@@ -88,6 +88,8 @@ Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer d
 | `HANDOFF-REGISTRO.md` | Il registro dei passaggi tra assistenti IA, solo in aggiunta: una riga per ogni intervento, la più recente in fondo |
 | `strumenti/punto-di-ripristino.py` | Crea un punto di ripristino prima di un aggiornamento rischioso: etichetta `punto-AAAAMMGG-HHMM` sul commit attuale, copia completa dei file (zip) nella cartella sorella `../punti-di-ripristino/` e, con `--pubblica`, etichetta anche su GitHub. Con `--installa-aggancio` mette l'aggancio `pre-push` in quel computer. Tiene le 10 copie più recenti |
 | `strumenti/agganci/pre-push` | L'aggancio che salva una copia locale prima di ogni push: lo installa `strumenti/punto-di-ripristino.py --installa-aggancio`, una volta per computer. Non blocca mai il push |
+| `strumenti/sorveglianza.py` | Il controllo del robot «Sorveglianza»: autore e committente di ogni commit devono essere Danilo o il robot di GitHub Actions, e le due licenze devono restare al loro posto. A mano: `python3 strumenti/sorveglianza.py` (senza evento di push controlla solo le licenze) |
+| `.github/workflows/sorveglianza.yml` | Il robot che a ogni push su `main` esegue `strumenti/sorveglianza.py`: se trova un commit di un autore non riconosciuto o una licenza mancante, l'esecuzione diventa rossa e GitHub manda un'email |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## Lavorare da un altro PC e punti di ripristino
@@ -126,6 +128,49 @@ unzip ../punti-di-ripristino/punto-AAAAMMGG-HHMM.zip -d sito-ripristino
 Le etichette online si vedono in GitHub → Tags; da lì si può anche creare una Release. Lo stesso
 schema vale per gli altri repository: repository su GitHub, un clone per computer, un punto di
 ripristino prima delle modifiche rischiose.
+
+## Se qualcuno modifica il repository senza permesso
+
+La copia locale serve, ma dipende da **come** è fatta. Un clone normale (`git clone`) porta solo
+il ramo `main`: basta per rimettere i file, non per i rami e le etichette. Uno **specchio**
+(`git clone --mirror`) porta tutto e permette di rimettere il repository com'era:
+
+```bash
+git clone --mirror https://github.com/danilodauria/danilodauria.github.io.git sito.git
+# se qualcosa va storto, dal computer dove sta lo specchio:
+git -C sito.git push --mirror https://github.com/danilodauria/danilodauria.github.io.git
+```
+
+`--mirror` sovrascrive i riferimenti sul remoto e cancella quelli che nello specchio non ci sono:
+si usa solo quando si è sicuri che lo specchio sia la copia buona. Per rimettere solo `main`:
+`git push --force-with-lease origin main`, dopo aver controllato il commit giusto. Lo specchio va
+tenuto fuori dal repository, su un disco o un computer diverso, e aggiornato con
+`git -C sito.git remote update`.
+
+**Prevenire** (impostazioni GitHub, non codice):
+
+- verifica in due passaggi sull'account, password lunga e unica;
+- un *ruleset* sul ramo `main` che blocca force push e cancellazione e chiede una pull request,
+  con un'esenzione per i robot di GitHub Actions (altrimenti non possono aggiornare il sito);
+- token e chiavi con il minimo permesso, rinnovati; ogni tanto controllare deploy key, webhook e
+  applicazioni OAuth autorizzate;
+- il registro di sicurezza di GitHub (Security log) per vedere accessi e modifiche.
+
+**Il robot «Sorveglianza»** (`.github/workflows/sorveglianza.yml`) parte a ogni push su `main`:
+controlla che autore e committente di ogni commit siano Danilo o il robot di GitHub Actions, e
+che `LICENSE` e `LICENZA-CONTENUTI.md` ci siano ancora con la licenza giusta. Se qualcosa non
+torna l'esecuzione diventa rossa e GitHub manda un'email. Non corregge niente: serve ad
+accorgersene subito.
+
+**Licenze.** Il codice è MIT (`LICENSE`), i contenuti sono CC BY-NC-SA 4.0
+(`LICENZA-CONTENUTI.md`). Chi scarica può usare, modificare e ridistribuire il codice secondo la
+MIT, tenendo avviso di copyright e licenza; i contenuti si possono condividere e adattare solo
+con attribuzione, non per uso commerciale e con la stessa licenza. Una licenza non "blocca" chi
+non la rispetta: è il permesso che concediamo, e il robot controlla che resti scritto qui.
+
+**Limite onesto.** Un robot dentro lo stesso repository può essere spento da chi ha i permessi di
+amministratore. La difesa vera è nelle impostazioni sopra e una copia offline che l'attaccante
+non può raggiungere.
 
 ## I tre robot
 
