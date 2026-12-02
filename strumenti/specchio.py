@@ -277,7 +277,7 @@ def installa(unita, ora):
     os.makedirs(dove, exist_ok=True)
     lanciatore = os.path.join(dove, "specchio.cmd")
     registro = os.path.join(dove, "registro.txt")
-    with open(lanciatore, "w", encoding="utf-8", newline="\r\n") as file:
+    with open(lanciatore, "w", encoding="utf-8", newline="") as file:
         file.write("@echo off\r\n")
         file.write('echo ==== %%DATE%% %%TIME%% ==== >> "%s"\r\n' % registro)
         file.write('"%s" "%s" --unita "%s" >> "%s" 2>&1\r\n'
