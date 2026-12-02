@@ -1,0 +1,30 @@
+# Autore: Danilo D'Auria · licenza MIT.
+# TEMPORANEO: prova che un robot di GitHub Actions possa ancora aggiornare main
+# con il ruleset «Protezione main» attivo. L'esecuzione rimuove questo stesso file
+# e spinge il commit, poi si può cancellare dalla scheda Actions.
+
+name: Prova ruleset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Il robot aggiorna main e toglie il workflow di prova
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/prova-ruleset.yml
+          git commit -m "Prova ruleset: il robot aggiorna main e toglie il workflow di prova"
+          for prova in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
