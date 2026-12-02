@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-01",
-  "controllato": "2026-12-01",
+  "aggiornato": "2026-12-02",
+  "controllato": "2026-12-02",
   "progetti": [
     {
       "nome": "tutor-digitale",
@@ -83,7 +83,7 @@
       "nome": "professore-digitale",
       "titolo": "Professore Digitale",
       "descrizione": "Cattedra Digitale Portatile – alfabetizzazione digitale offline",
-      "versione": "3.8.0",
+      "versione": "3.9.0",
       "sito": "https://danilodauria.github.io/professore-digitale/",
       "github": "https://github.com/danilodauria/professore-digitale",
       "linguaggio": "JavaScript",
