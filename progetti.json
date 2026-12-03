@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-02",
-  "controllato": "2026-12-02",
+  "aggiornato": "2026-12-03",
+  "controllato": "2026-12-03",
   "progetti": [
     {
       "nome": "tutor-digitale",
@@ -89,6 +89,17 @@
       "linguaggio": "JavaScript",
       "creato": "2026-10-11",
       "aggiornato": "2026-12-02"
+    },
+    {
+      "nome": "artigianato-digitale",
+      "titolo": "Artigianato Digitale",
+      "descrizione": "Artigianato Digitale · Le mani conoscono il mestiere, la testa lo fa durare: otto botteghe, schede, ripasso, quiz e attestato · PWA offline in italiano, senza account e senza tracciamento.",
+      "versione": "1.0.1",
+      "sito": "https://danilodauria.github.io/artigianato-digitale/",
+      "github": "https://github.com/danilodauria/artigianato-digitale",
+      "linguaggio": "JavaScript",
+      "creato": "2026-12-03",
+      "aggiornato": "2026-12-03"
     }
   ]
 }
