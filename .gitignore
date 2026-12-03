@@ -6,3 +6,6 @@ accessibilita.json
 .scatti-da-fare
 anteprime/_carte/
 anteprime/_home/
+
+# Pillow e gli strumenti locali dell officina (non vanno su GitHub)
+officina/.strumenti/
