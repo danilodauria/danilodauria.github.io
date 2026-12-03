@@ -103,9 +103,12 @@ foreach ($prova in @(@("py", @("-3", "--version")), @("python", @("--version")))
     }
   }
 }
+# "py" usa il flag -3 per scegliere Python 3; "python" è già l'interprete giusto
+# e non accetta quel flag. Memorizzo gli argomenti di base in base al comando trovato.
+$pyArgs = if ($pyComando -eq "py") { @("-3") } else { @() }
 if (-not $pyComando) {
   Manca "Python"
-  if (Installa "Python.Python.3.12" "Python 3.12") { $pyComando = "py" }
+  if (Installa "Python.Python.3.12" "Python 3.12") { $pyComando = "py"; $pyArgs = @("-3") }
 }
 if (-not $pyComando) {
   Nota "Senza Python restano possibili solo le modifiche ai file di testo."
@@ -171,7 +174,7 @@ Titolo "4. Pillow (per rifare le fotografie delle schede)"
 $strumenti = Join-Path $PSScriptRoot ".strumenti\python"
 $pillowOk = $false
 if ($pyComando) {
-  $provaPillow = Prova $pyComando @("-3", "-c", "import sys; sys.path.insert(0, r'$strumenti'); import PIL")
+  $provaPillow = Prova $pyComando ($pyArgs + @("-c", "import sys; sys.path.insert(0, r'$strumenti'); import PIL"))
   if ($provaPillow.Codice -eq 0) { $pillowOk = $true; Bene "Pillow già presente in officina\.strumenti" }
 }
 if (-not $pillowOk) {
@@ -179,7 +182,7 @@ if (-not $pillowOk) {
   elseif ($pyComando) {
     Write-Host "   Installo Pillow dentro officina\.strumenti (non tocca il Python di sistema)..." -ForegroundColor Yellow
     $cartella = Join-Path $PSScriptRoot ".strumenti\python"
-    & $pyComando -3 -m pip install --quiet --disable-pip-version-check --target $cartella pillow
+    & $pyComando @($pyArgs + @("-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", $cartella, "pillow"))
     if ($LASTEXITCODE -eq 0) { Bene "Pillow installato" } else { Manca "Pillow non installato (serve la rete)" }
   }
 }
@@ -197,6 +200,36 @@ if (Test-Path (Join-Path $Radice ".git")) {
       Write-Host "   Su GitHub ci sono $indietro commit nuovi: allineo." -ForegroundColor Yellow
       & git -C $Radice pull --ff-only origin main
     } else { Bene "allineato a GitHub" }
+  }
+} elseif (Test-Path (Join-Path $Radice "index.html")) {
+  # Cartella con i file del sito ma senza .git: capita a chi ha scaricato il ZIP.
+  # Non clono in una cartella nuova (sarebbe non vuota e git si bloccherebbe):
+  # inizializzo il repository qui e lo allineo a GitHub.
+  Bene "trovati i file del sito in $Radice (sembra un download ZIP)"
+  if ($Controlla) {
+    Nota "inizializzerei il repository qui e lo allineerei a GitHub"
+  } elseif (-not $gitOk) {
+    Manca "senza Git non posso inizializzare il repository"
+  } else {
+    Write-Host "   Inizializzo il repository in $Radice e lo allineo a GitHub..." -ForegroundColor Yellow
+    # git init -b richiede Git 2.28+; sui PC più vecchi ripiego su symbolic-ref.
+    $init = Prova "git" @("-C", $Radice, "init", "-b", "main")
+    if ($init.Codice -ne 0) {
+      & git -C $Radice init | Out-Null
+      & git -C $Radice symbolic-ref HEAD refs/heads/main | Out-Null
+    }
+    $remote = Prova "git" @("-C", $Radice, "remote", "add", "origin", $Repository)
+    if ($remote.Codice -ne 0) {
+      & git -C $Radice remote set-url origin $Repository | Out-Null
+    }
+    & git -C $Radice fetch --quiet origin
+    if ($LASTEXITCODE -eq 0) {
+      & git -C $Radice reset --hard origin/main
+      if ($LASTEXITCODE -eq 0) { Bene "repository inizializzato e allineato a GitHub" }
+      else { Manca "allineamento non riuscito: controlla i messaggi sopra" }
+    } else {
+      Manca "download dal repository non riuscito (serve la rete)"
+    }
   }
 } else {
   if (-not $Cartella) { $Cartella = Join-Path $env:USERPROFILE "Documenti\sito" }
@@ -216,7 +249,7 @@ if (Test-Path (Join-Path $Radice ".git")) {
 # ---------------------------------------------------------------- 6. com'è messo il lavoro
 Titolo "6. Com'è messo il lavoro"
 if ($pyComando -and (Test-Path (Join-Path $Radice "officina\stato-lavoro.py"))) {
-  & $pyComando -3 (Join-Path $Radice "officina\stato-lavoro.py")
+  & $pyComando @($pyArgs + @(Join-Path $Radice "officina\stato-lavoro.py"))
 } else {
   Nota "lo stato lo stampa  py -3 officina\stato-lavoro.py"
 }

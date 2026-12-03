@@ -50,8 +50,9 @@ git clone https://github.com/danilodauria/danilodauria.github.io.git "$env:USERP
 Il sito finisce in `C:\Users\<il tuo nome>\Documenti\sito`.
 
 Se preferisci non usare il terminale: apri la pagina del repository su GitHub, premi il pulsante
-verde **Code → Download ZIP**, scompatta l'archivio e rinomina la cartella in `sito` dentro
-`Documenti`. Il passo 2 poi sistema tutto (compreso Git, se manca).
+verde **Code → Download ZIP**, scompatta l'archivio dove vuoi (la cartella può tenere il nome
+che ha). Il passo 2 poi sistema tutto: se la cartella ha già i file ma non Git, lo inizializza
+in quella cartella e la allinea a GitHub. Il nome della cartella non importa.
 
 ### Passo 2 — Preparare il PC (una volta sola)
 
