@@ -105,7 +105,10 @@ foreach ($prova in @(@("py", @("-3", "--version")), @("python", @("--version")))
 }
 # "py" usa il flag -3 per scegliere Python 3; "python" è già l'interprete giusto
 # e non accetta quel flag. Memorizzo gli argomenti di base in base al comando trovato.
-$pyArgs = if ($pyComando -eq "py") { @("-3") } else { @() }
+# Deve restare un array: assegnando il risultato di un if, PowerShell lo riduce
+# a una stringa e gli argomenti si incollano in un unico pezzo ("-3C:\...").
+$pyArgs = @()
+if ($pyComando -eq "py") { $pyArgs = @("-3") }
 if (-not $pyComando) {
   Manca "Python"
   if (Installa "Python.Python.3.12" "Python 3.12") { $pyComando = "py"; $pyArgs = @("-3") }
@@ -172,18 +175,26 @@ if (-not $Controlla -and (HaComando "gh")) {
 # ---------------------------------------------------------------- 4. Pillow per le fotografie
 Titolo "4. Pillow (per rifare le fotografie delle schede)"
 $strumenti = Join-Path $PSScriptRoot ".strumenti\python"
-$pillowOk = $false
-if ($pyComando) {
-  $provaPillow = Prova $pyComando ($pyArgs + @("-c", "import sys; sys.path.insert(0, r'$strumenti'); import PIL"))
-  if ($provaPillow.Codice -eq 0) { $pillowOk = $true; Bene "Pillow già presente in officina\.strumenti" }
+# La cartella è la prova che conta: l'uscita di python, da sola, può ingannare.
+$pillowOk = Test-Path (Join-Path $strumenti "PIL")
+if ($pillowOk) { Bene "Pillow già presente in officina\.strumenti" }
+if (-not $pillowOk -and $pyComando) {
+  # Nel Python di sistema accetto solo una risposta vera, con il numero di versione.
+  $nelSistema = Prova $pyComando ($pyArgs + @("-c", "import PIL; print(PIL.__version__)"))
+  if ($nelSistema.Codice -eq 0 -and $nelSistema.Testo -match '\d') {
+    $pillowOk = $true
+    Bene ("Pillow già presente nel Python di sistema (" + $nelSistema.Testo + ")")
+  }
 }
 if (-not $pillowOk) {
   if ($Controlla) { Manca "Pillow (lo installa questo file dentro officina\.strumenti)" }
   elseif ($pyComando) {
     Write-Host "   Installo Pillow dentro officina\.strumenti (non tocca il Python di sistema)..." -ForegroundColor Yellow
     $cartella = Join-Path $PSScriptRoot ".strumenti\python"
-    & $pyComando @($pyArgs + @("-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", $cartella, "pillow"))
-    if ($LASTEXITCODE -eq 0) { Bene "Pillow installato" } else { Manca "Pillow non installato (serve la rete)" }
+    $argomentiPip = $pyArgs + @("-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", $cartella, "pillow")
+    & $pyComando @argomentiPip
+    if (Test-Path (Join-Path $cartella "PIL")) { Bene "Pillow installato" }
+    else { Manca "Pillow non installato (serve la rete): si può rifare con  py -3 -m pip install --target officina\.strumenti\python pillow" }
   }
 }
 
@@ -249,7 +260,8 @@ if (Test-Path (Join-Path $Radice ".git")) {
 # ---------------------------------------------------------------- 6. com'è messo il lavoro
 Titolo "6. Com'è messo il lavoro"
 if ($pyComando -and (Test-Path (Join-Path $Radice "officina\stato-lavoro.py"))) {
-  & $pyComando @($pyArgs + @(Join-Path $Radice "officina\stato-lavoro.py"))
+  $argomentiStato = $pyArgs + @((Join-Path $Radice "officina\stato-lavoro.py"))
+  & $pyComando @argomentiStato
 } else {
   Nota "lo stato lo stampa  py -3 officina\stato-lavoro.py"
 }
@@ -259,4 +271,6 @@ Write-Host "   Guida completa: officina\CONTINUA-DA-QUI.md" -ForegroundColor Whi
 Write-Host "   Aprire il sito: doppio clic su officina\avvia-sito.cmd" -ForegroundColor White
 Write-Host "   Rifare una fotografia: py -3 officina\scatta.py NOME URL" -ForegroundColor White
 Write-Host ""
-Read-Host "Premi Invio per chiudere"
+if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+  Read-Host "Premi Invio per chiudere"
+}
