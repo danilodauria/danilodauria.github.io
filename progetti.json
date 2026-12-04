@@ -17,12 +17,12 @@
       "nome": "portatile",
       "titolo": "Portatile",
       "descrizione": "Portatile · Il tuo GitHub a casa: clone di Git del sito su Hdd, Ssd o pendrive, GitHub offline con le credenziali del computer, verifica, cronologia e libretto PDF. Programma Python senza dipendenze, PWA installabile.",
-      "versione": "1.2.0",
+      "versione": "1.2.1",
       "sito": "https://danilodauria.github.io/portatile/",
       "github": "https://github.com/danilodauria/portatile",
       "linguaggio": "Python",
       "creato": "2026-12-02",
-      "aggiornato": "2026-12-03"
+      "aggiornato": "2026-12-04"
     },
     {
       "nome": "tutor-digitale",
