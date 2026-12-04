@@ -1,14 +1,16 @@
 # Lavoro in corso
 
-Aggiornato il **3 dicembre 2026**. Serve a riprendere il filo da qualsiasi PC senza dover
+Aggiornato il **4 dicembre 2026**. Serve a riprendere il filo da qualsiasi PC senza dover
 rileggere la conversazione.
 
 ## Fatto di recente
 
 | Cosa | Dove | Stato |
 | --- | --- | --- |
-| Portatile 1.2.0: GitHub offline, credenziali del computer, GUI, cronologia e ripristino | repo `danilodauria/portatile`, release `v1.2.0` | pubblicato, `.exe` provato |
-| PWA di Portatile installabile, con icone e service worker `portatile-v4` | `danilodauria.github.io/portatile/` | online |
+| Portatile 1.2.1: GitHub offline, credenziali del computer, GUI, cronologia e ripristino | repo `danilodauria/portatile`, release `v1.2.1` | pubblicato, `.exe` provato |
+| PWA di Portatile installabile, con icone e service worker `portatile-v5` | `danilodauria.github.io/portatile/` | online |
+| Copia identica da zero: `git clone` del sito dà un progetto completo (69 MB, stesso commit) e `prepara-pc.ps1` funziona su una cartella nuova | `officina/` | verificato il 4 dicembre |
+| `prepara-pc.ps1`: corretti tre difetti che si vedevano solo su un PC senza Pillow | `officina/prepara-pc.ps1` | verificato su copia pulita |
 | Scheda «Portatile» nella home, con immagine, versione e link | `index.html`, `immagini/portatile.*` | online |
 | Scheda «Artigianato Digitale» con immagine, versione 1.0.1 e link | `index.html`, `immagini/artigianato-digitale.*` | online |
 | Naturopata Digitale: versione vera 1.3.53 (era 1.3.46) e fotografia rifatta | `progetti.json`, `immagini/naturopata-digitale.*` | online |
