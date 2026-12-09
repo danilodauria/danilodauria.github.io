@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usarla in aula — scaletta · Una sola visione, dieci progetti</title>
+<style>
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e2d6;color:var(--ink);font:400 10.5pt/1.45 "Segoe UI",system-ui,sans-serif}
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:8px 18px;background:var(--ink);color:var(--carta);font-size:9pt}
+.barra a{color:var(--carta);text-decoration:none;border-bottom:1px solid rgba(247,241,230,.45)}
+.barra a:hover{border-bottom-color:var(--carta)}
+.barra button{margin-left:auto;font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.45);border-radius:999px;padding:4px 14px;cursor:pointer}
+.barra button:hover{border-color:var(--carta)}
+.foglio{width:210mm;min-height:297mm;margin:16px auto 40px;padding:18mm;background:#fff;box-shadow:0 6px 24px rgba(20,35,46,.18)}
+h1{margin:0 0 2mm;font:600 21pt/1.15 Georgia,"Times New Roman",serif}
+.locandina{margin:0 0 6mm;color:var(--soft);font-size:9.5pt}
+.durata{margin:0 0 7mm;padding-left:4mm;border-left:2px solid var(--oro);color:var(--soft);font-size:9.5pt;font-style:italic}
+h2{margin:7mm 0 2.5mm;font:600 8.5pt/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:2.2mm 2.5mm;text-align:left;vertical-align:top;border-bottom:1px solid var(--velo)}
+th{font-size:8pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-bottom:1.2px solid var(--ink)}
+tbody tr:nth-child(even) td{background:#fbf8f2}
+.c{width:9mm;text-align:center;color:var(--oro);font-size:11pt;line-height:1}
+.t{width:20mm;font-weight:600;white-space:nowrap}
+ul{margin:0 0 3mm;padding-left:5mm}
+li{margin:0 0 1.5mm}
+li::marker{color:var(--oro)}
+.chiusa{margin:0 0 5mm;max-width:150mm}
+.materiali{margin:0;padding:3mm 4mm;background:var(--carta);border-left:3px solid var(--oro);font-size:9.5pt}
+@media (max-width:820px){
+  .foglio{width:auto;min-height:0;margin:0;padding:10mm 6mm;box-shadow:none}
+  th,td{padding:2mm}
+}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  html,body{background:#fff}
+  .barra{display:none}
+  .foglio{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  h2{break-after:avoid}
+  table{break-inside:avoid}
+  tr,li{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<nav class="barra">
+  <a href="index.html">← La lezione</a>
+  <button type="button" onclick="window.print()">Stampa</button>
+</nav>
+
+<main class="foglio">
+  <h1>Usarla in aula — scaletta</h1>
+  <p class="locandina">«Una sola visione, dieci progetti» · Tecnologia Gentile · Danilo D'Auria</p>
+  <p class="durata">25–30 minuti. Versione breve: 12 minuti, tenendo la mappa e saltando le schede non scelte.</p>
+
+  <h2>Tempi e soste</h2>
+  <table>
+    <thead>
+      <tr><th class="c">✓</th><th class="t">Tempo</th><th>Dove siamo, e cosa dire</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">☐</td><td class="t">0–3′</td><td>«La fenice come metodo» — sosta su «far rinascere»</td></tr>
+      <tr><td class="c">☐</td><td class="t">3–8′</td><td>«Il problema» e «L'idea» — l'obsolescenza è una scelta</td></tr>
+      <tr><td class="c">☐</td><td class="t">8–12′</td><td>«Lo schema» e «I dieci progetti» — toccare i riquadri</td></tr>
+      <tr><td class="c">☐</td><td class="t">12–22′</td><td>Le dieci schede — <strong>tre, non dieci</strong>: sceglierle prima</td></tr>
+      <tr><td class="c">☐</td><td class="t">22–26′</td><td>«Il patto», «A chi parla», «Come si comincia» — i cinque punti e i cinque passi</td></tr>
+      <tr><td class="c">☐</td><td class="t">26–30′</td><td>«La frase da portarsi a casa» — poi le domande</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cosa far fare al pubblico</h2>
+  <table>
+    <thead>
+      <tr><th class="c">✓</th><th>Compito</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">☐</td><td>Alzata di mano: chi ha un computer fermo in casa?</td></tr>
+      <tr><td class="c">☐</td><td>Il sito aperto sul telefono, provato in <strong>modalità aereo</strong></td></tr>
+      <tr><td class="c">☐</td><td>Un quiz solo, fatto tutti insieme</td></tr>
+      <tr><td class="c">☐</td><td>Un foglietto: a chi lo mostrerei domani</td></tr>
+      <tr><td class="c">☐</td><td>In chiusura: una domanda a testa, non un riassunto</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Le tre schede da fermare, secondo il pubblico</h2>
+  <ul>
+    <li><strong>Nonni e famiglie</strong> → Professore, Portatile, Nonni Teach</li>
+    <li><strong>Scuola</strong> → Tutor, Grande Quiz, Artigianato</li>
+    <li><strong>Tecnici e associazioni</strong> → FeniceOS, Consulente, Portatile</li>
+  </ul>
+
+  <p class="chiusa">Con poco tempo si saltano le schede non scelte e si tiene la mappa: la mappa spiega la famiglia meglio di dieci schede lette in fretta.</p>
+
+  <p class="materiali"><strong>Materiali:</strong> lavagna per i nomi dei progetti · foglietti · il sito aperto su almeno un telefono.</p>
+</main>
+</body>
+</html>
