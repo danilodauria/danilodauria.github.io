@@ -295,6 +295,7 @@ def main():
         "<body>\n"
         '<header class="barra">\n'
         '  <span id="contatore">1 / ' + str(totale) + "</span>\n"
+        '  <a class="voce" href="../index.html">← Il sito</a>\n'
         '  <a class="voce" href="scaletta-aula.html">Scaletta</a>\n'
         '  <button type="button" onclick="window.print()">Stampa</button>\n'
         '  <button type="button" onclick="schermoIntero()">Schermo intero</button>\n'
