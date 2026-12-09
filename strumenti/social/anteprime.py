@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Anteprime social: una carta 1200×630 per ogni guida e ogni lingua, più le due pagine
-indicizzabili che non siano la home (informativa privacy e dichiarazione di accessibilità).
+"""Anteprime social: una carta 1200×630 per ogni guida e ogni lingua, più le pagine
+indicizzabili che non siano la home (informativa privacy, dichiarazione di accessibilità
+e lezione in aula).
 
 Le guide non hanno una figura propria da mostrare quando qualcuno ne condivide il link:
 WhatsApp, Facebook, LinkedIn e X pescano il primo riquadro utile e spesso non c'è. Questo
@@ -32,9 +33,10 @@ CARTE = os.path.join(OUT, "_carte")
 sys.path.insert(0, os.path.join(REPO, "strumenti", "guide"))   # per dati.py
 from dati import CODICI, carica   # noqa: E402
 
-# Le due pagine sole che possono essere condivise: file, lingua, titolo, descrizione e
-# occhiello. Il nome del file è lo stesso che finisce in og:image nella pagina, così non
-# possono divergere (lo controlla strumenti/controlla-pagine.py).
+# Le pagine che non sono guide e possono essere condivise: file, lingua, titolo,
+# descrizione e occhiello. Il nome del file è lo stesso che finisce in og:image nella
+# pagina, così non possono divergere (lo controlla strumenti/controlla-pagine.py).
+# La lezione è solo in italiano: la sua carta è una sola.
 PAGINE = [
     ("privacy-it", "it", "Che dati tratta questo sito, e cosa non fa.",
      "Niente cookie e nessuna profilazione: solo i dati che affidate voi, le statistiche senza cookie e i fornitori, con il loro ruolo.",
@@ -42,6 +44,9 @@ PAGINE = [
     ("accessibilita-it", "it", "Un sito che si legge e si usa, anche senza mouse.",
      "Testo grande, alto contrasto, lettura ad alta voce, tastiera: cosa è stato controllato, quali limiti restano e come segnalare un problema.",
      "Accessibilità"),
+    ("lezione-it", "it", "Una sola visione, dieci progetti",
+     "Tecnologia Gentile: dieci progetti, un solo patto. La lezione in 21 slide, da proiettare o stampare.",
+     "Videolezione"),
 ]
 
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.

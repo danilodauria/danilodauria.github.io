@@ -22,6 +22,12 @@ SORGENTE = RADICE / "lezione" / "lezione.md"
 DESTINAZIONE = RADICE / "lezione" / "index.html"
 
 TITOLO = "Una sola visione, dieci progetti"
+# I meta e la carta social dicono le stesse parole della pagina. La carta la disegna
+# strumenti/social/anteprime.py (voce "lezione-it" in PAGINE): se cambia qui, cambia anche là.
+PAGINA = "https://danilodauria.github.io/lezione/"
+SOCIALE = "https://danilodauria.github.io/anteprime/lezione-it.jpg"
+DESCRIZIONE = ("Tecnologia Gentile: dieci progetti, un solo patto. "
+                "La lezione in 21 slide, da proiettare o stampare.")
 
 IMMAGINE = re.compile("!" + r"\[([^\]]*)\]\(([^)]+)\)")
 
@@ -267,6 +273,23 @@ def main():
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "<title>" + TITOLO + "</title>\n"
+        '<meta name="description" content="' + DESCRIZIONE + '">\n'
+        '<link rel="canonical" href="' + PAGINA + '">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="Danilo D&#x27;Auria">\n'
+        '<meta property="og:locale" content="it_IT">\n'
+        '<meta property="og:title" content="' + TITOLO + '">\n'
+        '<meta property="og:description" content="' + DESCRIZIONE + '">\n'
+        '<meta property="og:url" content="' + PAGINA + '">\n'
+        '<meta property="og:image" content="' + SOCIALE + '">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:type" content="image/jpeg">\n'
+        '<meta property="og:image:alt" content="' + TITOLO + '">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="' + TITOLO + '">\n'
+        '<meta name="twitter:description" content="' + DESCRIZIONE + '">\n'
+        '<meta name="twitter:image" content="' + SOCIALE + '">\n'
         "<style>" + STILE + "</style>\n"
         "</head>\n"
         "<body>\n"
