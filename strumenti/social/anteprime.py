@@ -36,7 +36,8 @@ from dati import CODICI, carica   # noqa: E402
 # Le pagine che non sono guide e possono essere condivise: file, lingua, titolo,
 # descrizione e occhiello. Il nome del file è lo stesso che finisce in og:image nella
 # pagina, così non possono divergere (lo controlla strumenti/controlla-pagine.py).
-# La lezione è solo in italiano: la sua carta è una sola.
+# La lezione in aula esiste in tutte e sei le lingue: una carta per ciascuna, con il titolo
+# nella lingua della pagina.
 PAGINE = [
     ("privacy-it", "it", "Che dati tratta questo sito, e cosa non fa.",
      "Niente cookie e nessuna profilazione: solo i dati che affidate voi, le statistiche senza cookie e i fornitori, con il loro ruolo.",
@@ -47,6 +48,21 @@ PAGINE = [
     ("lezione-it", "it", "Una sola visione, dieci progetti",
      "Tecnologia Gentile: dieci progetti, un solo patto. La lezione in 21 slide, da proiettare o stampare.",
      "Videolezione"),
+    ("lezione-en", "en", "One vision, ten projects",
+     "Gentle Technology: ten projects, one promise. The lesson in 21 slides, to project or to print.",
+     "Video lesson"),
+    ("lezione-fr", "fr", "Une seule vision, dix projets",
+     "Technologie bienveillante : dix projets, une seule promesse. La leçon en 21 diapositives, à projeter ou à imprimer.",
+     "Vidéoleçon"),
+    ("lezione-es", "es", "Una sola visión, diez proyectos",
+     "Tecnología amable: diez proyectos, una sola promesa. La lección en 21 diapositivas, para proyectar o imprimir.",
+     "Videolección"),
+    ("lezione-de", "de", "Eine Vision, zehn Projekte",
+     "Freundliche Technik: zehn Projekte, ein Versprechen. Die Lektion in 21 Folien, zum Projizieren oder Drucken.",
+     "Videolektion"),
+    ("lezione-ro", "ro", "O singură viziune, zece proiecte",
+     "Tehnologia blândă: zece proiecte, o singură promisiune. Lecția în 21 de diapozitive, de proiectat sau de tipărit.",
+     "Videolecție"),
 ]
 
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.

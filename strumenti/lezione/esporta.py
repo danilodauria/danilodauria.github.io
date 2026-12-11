@@ -27,10 +27,12 @@ RADICE = pathlib.Path(__file__).resolve().parents[2]
 SORGENTE = RADICE / "lezione" / "lezione.md"
 
 TITOLO = "Una sola visione, dieci progetti"
-# I meta e la carta social dicono le stesse parole della pagina. La carta la disegna
-# strumenti/social/anteprime.py (voce "lezione-it" in PAGINE): se cambia qui, cambia anche là.
+# I meta e la carta social dicono le stesse parole della pagina. Le carte le disegna
+# strumenti/social/anteprime.py (voci "lezione-<lingua>" in PAGINE): se cambia qui,
+# cambia anche là.
 PAGINA = "https://danilodauria.github.io/lezione/"
-SOCIALE = "https://danilodauria.github.io/anteprime/lezione-it.jpg"
+# La carta social è una per lingua: anteprime/lezione-<lingua>.jpg, disegnata da
+# strumenti/social/anteprime.py (voce "lezione-<lingua>" in PAGINE).
 DESCRIZIONE = ("Tecnologia Gentile: dieci progetti, un solo patto. "
                "La lezione in 21 slide, da proiettare o stampare.")
 
@@ -461,20 +463,18 @@ def costruisci(lingua, slide, totale, traduci):
         '<meta property="og:description" content="' + attributo(descrizione) + '">',
         '<meta property="og:url" content="' + indirizzo(lingua) + '">',
     ]
-    # La carta social è solo in italiano: le altre pagine non la citano, per non
-    # mostrare un titolo italiano a chi condivide il link in un'altra lingua.
-    if lingua == "it":
-        testa += [
-            '<meta property="og:image" content="' + SOCIALE + '">',
-            '<meta property="og:image:width" content="1200">',
-            '<meta property="og:image:height" content="630">',
-            '<meta property="og:image:type" content="image/jpeg">',
-            '<meta property="og:image:alt" content="' + attributo(titolo) + '">',
-            '<meta name="twitter:card" content="summary_large_image">',
-            '<meta name="twitter:image" content="' + SOCIALE + '">',
-        ]
-    else:
-        testa.append('<meta name="twitter:card" content="summary">')
+    # Ogni lingua ha la sua carta social (titolo nella lingua della pagina), così chi
+    # condivide il link vede un'anteprima nella lingua giusta.
+    sociale = "https://danilodauria.github.io/anteprime/lezione-" + lingua + ".jpg"
+    testa += [
+        '<meta property="og:image" content="' + sociale + '">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        '<meta property="og:image:alt" content="' + attributo(titolo) + '">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:image" content="' + sociale + '">',
+    ]
     testa += [
         '<meta name="twitter:title" content="' + attributo(titolo) + '">',
         '<meta name="twitter:description" content="' + attributo(descrizione) + '">',
