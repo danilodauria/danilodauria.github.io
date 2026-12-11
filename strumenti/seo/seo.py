@@ -21,7 +21,10 @@ for nome in sorted(os.listdir(REPO)):
 listino = []
 for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', codice):
     for titolo, prezzo, da in re.findall(r'\["\w+", "([^"]+)", (\d+)(, true)?\]', pacc):
-        listino.append((nome, titolo, int(prezzo), bool(da)))
+        voce_listino = (nome, titolo, int(prezzo), bool(da))
+        # lo stesso listino può stare sia in index.html sia in script.<impronta>.js: una volta sola.
+        if voce_listino not in listino:
+            listino.append(voce_listino)
 assert listino, "listino non trovato"
 offerte = []
 for nome, titolo, prezzo, da in listino:
