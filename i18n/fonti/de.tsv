@@ -133,7 +133,7 @@ af0e16	Gemeinden und Einrichtungen
 c088e7	Einrichtung und Datenübertragung
 328df0	Einrichtung und Datenübertragung · {n0} €
 95b055	Ich kenne Hardware-Architekturen bis ins Detail, ebenso
-4b1b1f	Digitaler Berater
+4b1b1f	Consulente Digitale
 84270b	IT-Berater und Systemadministrator
 b668dd	Beratung vor dem Kauf
 1afd65	Kontakt
@@ -254,7 +254,7 @@ d486b9	Ideal zum Surfen, Lernen und Arbeiten ohne Verzögerungen.
 62400f	Digitale Hygiene und Software-Ökosysteme
 c9797a	Die sanfte Cloud
 b1c0b3	Das Große Quiz
-e73f47	Das Große Informatik-Quiz
+e73f47	Il Grande Quiz dell'Informatica
 df0ba0	Das Große Informatik-Quiz: eigenständige Webseiten, die auch ohne Internetverbindung funktionieren, unter Windows, Mac und Linux, mit jedem aktuellen Browser (Chrome, Firefox, Edge oder Safari).
 04cbdd	Das Große Quiz, um spielend zu wiederholen.
 ffad65	Der alte Mac, der wieder flott reagiert und einen ganzen Tag durchhält.
@@ -387,7 +387,7 @@ f3b0a9	Modell und Baujahr anhand der Seriennummer, Prozessor (Intel, Intel mit T
 461842	Modell und Baujahr, letzte macOS- oder iOS-Version, die es erhalten kann, Akkuzustand, Aktivierungssperre.
 4417a3	Modell, Prozessor, Arbeitsspeicher, Festplattenzustand, Akku. Ich prüfe die Anforderungen von Windows {n0}: TPM {n1}, UEFI Secure Boot, Intel-Prozessor ab {n2}. Generation oder AMD Ryzen {n3} und neuer, {n4} GB RAM, {n5} GB Speicherplatz.
 db7acb	Maus, Tastatur, Smartphone, WhatsApp, digitale Identität und Schutz vor Betrug, mit dem projizierten Digitalen Professor.
-b4cbeb	Digitaler Naturheilkundler
+b4cbeb	Naturopata Digitale
 bd0158	Digitaler Naturheilkundler und Digitaler Psychologe, installiert und erklärt auf Ihrem Computer oder Telefon.
 8658f4	Digitaler Naturheilkundler für Kräuterläden und Apotheken
 5d3f86	In den Geschäften, meist ab dem ersten Samstag im Januar für etwa zwei Monate. Das Datum legt jede Region fest.
@@ -507,7 +507,7 @@ e827e9	Vorher und nachher
 35dfbb	=
 b652a5	Privatperson oder Familie
 322ad8	Der Computer ist wahrscheinlich nicht für Windows {n0} geeignet: Mit Linux wird er wieder sicher und aktuell, ohne Ablaufdatum.
-c7ddac	Digitaler Professor
+c7ddac	Professore Digitale
 d25bfe	Der Digitale Professor auf allen PCs, auch ohne Internet, von einem geprüften USB-Stick.
 9d9c0d	Profil als PDF (Italienisch)
 0d26e1	Projekte
@@ -518,7 +518,7 @@ df05f4	Bildungs- und Teilhabeprojekte gemeinnütziger Träger, die mindestens zu
 d57cbc	Barrierearme Programme: große Schrift, hoher Kontrast, Vorlesen.
 fedc27	Autostart-Programme, freier Speicher, Browser, Reinigung und wann sich eine SSD lohnt.
 e2b0d9	Apple-Aktion für Bildung
-2b074e	Digitaler Psychologe
+2b074e	Psicologo Digitale
 92b0ab	Ersetzen der Digitale Psychologe und der Digitale Naturheilkundler eine Fachperson?
 6beff0	Digitaler Psychologe für Ihre Praxis
 c96e9a	Innenreinigung, Datensicherung, Neuinstallation von Windows {n0} (oder Windows {n1} mit ESU), Treiber, Updates, Sicherheit und Datensicherung. Die vorhandene Lizenz aktiviert sich wieder.
@@ -995,7 +995,7 @@ ccb1b2	Projektkarte: Aus dem Buch Tecnologia Gentile entstehen FeniceOS, der Dig
 cdc9af	Acht Projekte, eine Familie.
 df895f	Kundenkarten mit Unterrichtsprotokoll, auf dem Bildschirm unterschreibbarer Einwilligung, Angeboten, Quittungen und Abschlusszertifikat als PDF mit prüfbarem Code.
 b6d409	Bildschirmfoto des Digitalen Tutors, Version {n0}: die Startseite mit Lektionen, Quiz, Übungen und Schüler-Apps
-23b846	Digitaler Tutor
+23b846	Tutor Digitale
 86d9b8	Unterricht nach Maß, zu Hause
 18d22a	{n0} Lektionen in {n1} Stufen und {n2} Lernpfaden, Tafelmodus für den Fernseher, {n3} praktische Übungen und Quiz, die nie gleich sind.
 # 13/11/2026 · lezioni individuali
@@ -1059,7 +1059,7 @@ a8c80c	Wie man anfängt, in fünf Schritten
 5eb99e	Ein Schema, das man laut erklärt: die Wurzel trägt alles, die drei Familien sind die echten Bedürfnisse (lernen, verstehen, tun), der Pakt unten macht aus den zehn Projekten eine Familie. Jedes Feld berühren, während man die Namen der Projekte darin nennt.
 b15553	FeniceOS ist kein Kurs: es ist die Voraussetzung dafür, dass alles andere möglich ist. Ein Computer von {n0} schreibt, druckt und surft wieder.
 ca5d42	Was hier zählt, ist der Ton: keine Eile, keine Scham. Jede Lektion passt auf einen Bildschirm, in großer Schrift.
-659154	Der Unterschied zum Professore sind der Ton und das Zertifikat: es richtet sich an Menschen, die beruflich unterrichten, mit echten Kunden.
+659154	Der Unterschied zum Professore sind das Register und das Zertifikat: es richtet sich an Menschen, die beruflich unterrichten, mit echten Kunden.
 f896e3	Auf den Fragenbildschirm hinweisen: er ist für die Projektion im Unterricht gedacht, nicht für das Telefon.
 4ad134	Hier muss die Grenze klar benannt werden: es bereitet das Gespräch vor, ersetzt es aber nicht.
 38f470	Eine Kartei ganz erzählen: so zeigt man die Qualität, nicht nur die Zahl.
@@ -1098,13 +1098,13 @@ a6a745	Menschen, die ohne Netz arbeiten, die ein Archiv wollen, das einen Defekt
 3e1ce4	Die erste Stufe: erst die Geste, dann das Wort, dann die Sicherheit.
 4efbfd	Die zweite Stufe: vom gleichen Weg für alle zum Weg, der zur Person passt.
 9bfe4c	Die dritte Stufe: die Überprüfung, in Ruhe und ohne Werbung.
-de3b72	Es ist keine Therapie und ersetzt weder Arzt noch Psychologin: Das steht klar auf der Seite selbst.
+de3b72	Es ist keine Therapie und ersetzt weder Arzt noch Psychologen: Das steht klar auf der Seite selbst.
 d9e775	Informative Inhalte mit Quellenangaben: keine medizinischen Ratschläge, keine Heilversprechen.
 f77237	Die Brücke zwischen Wissen und Tun: hier entscheidet sich, was man kauft und was man repariert.
 38bd97	Die Hände kennen das Handwerk, der Kopf lässt es dauern: das ist der Leitspruch des Projekts.
 f4a8a1	Das Projekt, das die anderen neun absichert: Wenn der Computer kaputtgeht, bleibt die Kopie.
 125421	Der Kreis schließt sich: Großeltern, die lernen, werden Großeltern, die unterrichten.
-f0179a	Software veraltet durch Entscheidung, nicht durch Zufall
+f0179a	Software veraltet **durch Entscheidung**, nicht durch Zufall
 97ef84	Wer nicht digital aufgewachsen ist, bleibt zurück und schämt sich zu fragen
 a301ae	Jeder Dienst verlangt ein Konto und lässt Daten herumliegen
 0c42f4	Reparieren kostet weniger als neu kaufen, aber niemand lehrt es
@@ -1112,7 +1112,7 @@ aa6392	Schule und Büros nutzen Werkzeuge, die für andere gedacht sind
 b908b7	Was es ist
 9b33ad	Was es nicht ist
 613d8c	Eine Methode, kein Produkt
-b9b617	Programme, die offline funktionieren
+b9b617	Programme, die **offline** funktionieren
 b4b027	Einfaches Italienisch, hoher Kontrast
 b56a10	Kein Konto, kein Tracking
 f36854	Kostenlos, mit offenem Code
@@ -1126,17 +1126,17 @@ c2a7f0	Lernen
 2df1e9	Verstehen und sich kümmern
 3378af	Tun und bewahren
 a0dacd	Der Pakt
-62bca0	FeniceOS — das System, das einen alten Computer wieder nutzbar macht
+62bca0	**FeniceOS** — das System, das einen alten Computer wieder nutzbar macht
 b4e2c9	=
 30154b	=
 78ef7c	=
 7389c5	Ein einziger Pakt: kostenlos, offline, ohne Konto
 e8a046	Zehn Projekte, ein Versprechen: niemand bleibt draußen.
 687cbb	Drei Familien, ein Pakt
-614935	Kostenlos, ohne Werbung und ohne Konto
-5eb0ad	Offline: nach dem ersten Start funktioniert es auch ohne Netz
-16ec94	Einfaches Italienisch, kurze Sätze, hoher Kontrast, vergrößerbare Texte
-924f61	MIT-Code und Inhalte CC BY-NC-SA 4.0
+614935	**Kostenlos**, ohne Werbung und ohne Konto
+5eb0ad	**Offline**: nach dem ersten Start funktioniert es auch ohne Netz
+16ec94	**Einfaches Italienisch**, kurze Sätze, hoher Kontrast, vergrößerbare Texte
+924f61	**MIT-Code** und Inhalte **CC BY-NC-SA 4.0**
 092c5d	Keine Daten verlassen das Gerät
 7c4c19	Großeltern und Familien am Anfang, die fragen, ohne zur Last fallen zu wollen
 f45a65	Lehrkräfte und Klassen mit wenig Mitteln und ohne IT-Abteilung
@@ -1146,19 +1146,19 @@ f45a65	Lehrkräfte und Klassen mit wenig Mitteln und ohne IT-Abteilung
 625adb	Wähle das Projekt, das du brauchst, nicht das, das am neuesten aussieht
 fc7984	Öffne es am Telefon oder Computer: nichts muss installiert werden
 5bf2ad	Wenn du es brauchst, installiere es als App: es funktioniert weiter offline
-d66cde	Auf einem langsamen oder alten Computer: probiere FeniceOS
-e1bc43	Nimm alles mit Portatile auf einem USB-Stick mit
+d66cde	Auf einem langsamen oder alten Computer: probiere **FeniceOS**
+e1bc43	Nimm alles mit **Portatile** auf einem USB-Stick mit
 0bf011	Zeiten und Pausen
 595ec0	25–30 Minuten, oder 12 in der Kurzfassung.
 aa8153	0–3′ · «Der Phönix als Methode»
 35293a	3–8′ · «Das Problem» und «Die Idee»
 008830	8–12′ · «Das Schema» und «Die zehn Projekte»
-4702dd	12–22′ · Die zehn Karten: drei, nicht zehn
+4702dd	12–22′ · Die zehn Karten: **drei, nicht zehn**
 16c08b	22–26′ · «Der Pakt», «Zu wem es spricht», «Wie man anfängt»
 461430	26–30′ · «Der Satz, den man mitnimmt»
 7c13f4	Was das Publikum tun soll
 e9eab2	Hände hoch: Wer hat einen Computer, der zu Hause nur herumsteht?
-11be89	Die Website am Telefon geöffnet und im Flugmodus ausprobiert
+11be89	Die Website am Telefon geöffnet und im **Flugmodus** ausprobiert
 8426aa	Nur ein Quiz, gemeinsam gemacht
 7dadee	Ein Zettel: Wem würde ich es morgen zeigen
 9792df	Zum Schluss: eine Frage pro Person, keine Zusammenfassung
@@ -1183,8 +1183,8 @@ fe5ff8	Schulen → Tutor, Grande Quiz, Artigianato
 d706b0	Techniker und Vereine → FeniceOS, Consulente, Portatile
 53fa00	Bei wenig Zeit lässt man die nicht gewählten Karten aus und behält das Schema: das Schema erklärt die Familie besser als zehn eilig gelesene Karten.
 619a5e	Material: Tafel für die Projektnamen · Zettel · die Website auf mindestens einem Telefon geöffnet.
-baa7ee	Digitale Handwerkskunst
-126335	Portable
+baa7ee	Artigianato Digitale
+126335	Portatile
 8602b4	Die Lektion ansehen
 53f525	{n0} Folien · funktioniert offline
 014e10	Freundliche Technik: Informatik, die Menschen respektiert · Videolektion

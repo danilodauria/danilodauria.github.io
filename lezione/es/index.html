@@ -59,8 +59,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   .relatore{margin-top:14px}
 }
 @media (max-width:700px){
-  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
-  .slide{padding:100px 24px 56px}
+  /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
+     «Schermo intero», che da tastiera è ancora il tasto f. */
+  .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
+  .barra span{letter-spacing:0}
+  .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
+  .barra button:last-child{display:none}
+  .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
+  .slide{padding:76px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}
@@ -98,14 +104,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s3">
     <h1>El problema que nos puso en marcha</h1>
-    <ul><li>El software envejece por decisión, no por casualidad</li><li>Quien no nació digital se queda atrás, y le da vergüenza preguntar</li><li>Cada servicio exige una cuenta y deja datos por ahí</li><li>Reparar cuesta menos que volver a comprar, pero nadie lo enseña</li><li>La escuela y las oficinas tienen herramientas pensadas para otros</li></ul>
-    <p class="relatore"><span>Ponente</span> Detenerse en un punto: la obsolescencia es una decisión comercial. Quien tiene un ordenador de 2012 no es antiguo: se lo dejó fuera.</p>
+    <ul><li>El software envejece <strong>por decisión</strong>, no por casualidad</li><li>Quien no nació digital se queda atrás, y le da vergüenza preguntar</li><li>Cada servicio exige una cuenta y deja datos por ahí</li><li>Reparar cuesta menos que volver a comprar, pero nadie lo enseña</li><li>La escuela y las oficinas tienen herramientas pensadas para otros</li></ul>
+    <p class="relatore"><span>Ponente</span> Detenerse en un punto: la obsolescencia es una decisión comercial. Quien tiene un ordenador de 2012 no es antiguo: lo dejaron fuera.</p>
     <p class="numero">3 / 21</p>
     </section>
     <section class="slide" id="s4">
     <h1>La idea: tecnología amable</h1>
     <h2 class="sezione">Qué es</h2>
-      <ul><li>Un método, no un producto</li><li>Programas que funcionan sin conexión</li><li>Textos en italiano sencillo, contraste alto</li><li>Ninguna cuenta, ningún rastreo</li><li>Gratis, con el código abierto</li></ul>
+      <ul><li>Un método, no un producto</li><li>Programas que funcionan <strong>sin conexión</strong></li><li>Textos en italiano sencillo, contraste alto</li><li>Ninguna cuenta, ningún rastreo</li><li>Gratis, con el código abierto</li></ul>
       <h2 class="sezione">Qué no es</h2>
       <ul><li>No es un curso de pago</li><li>No es una app que pide tus datos</li><li>No es una marca que comprar</li><li>No es un experimento: diez proyectos ya están publicados y se pueden usar hoy</li></ul>
     <p class="relatore"><span>Ponente</span> La palabra clave es amable: no humilla a quien aprende, no desperdicia lo que funciona, no trafica con los datos.</p>
@@ -115,7 +121,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <h1>El esquema: una raíz, tres familias</h1>
     <p class="kicker">Del sistema que hace revivir los ordenadores, a los saberes que se transmiten.</p>
     <h2 class="sezione">La raíz</h2>
-      <ul><li>FeniceOS — el sistema que vuelve a hacer usable un ordenador viejo</li></ul>
+      <ul><li><strong>FeniceOS</strong> — el sistema que vuelve a hacer usable un ordenador viejo</li></ul>
       <h2 class="sezione">Aprender</h2>
       <ul><li>Professore Digitale · Tutor Digitale · Il Grande Quiz</li></ul>
       <h2 class="sezione">Entender y cuidarse</h2>
@@ -143,7 +149,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">7 / 21</p>
     </section>
     <section class="slide" id="s8">
-    <h1>Profesor Digital</h1>
+    <h1>Professore Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>El aula digital portátil para la alfabetización informática: lecciones sobre ordenador, teléfono e Internet, con repaso, cuestionarios y guías para imprimir, incluso sin conexión.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -153,7 +159,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">8 / 21</p>
     </section>
     <section class="slide" id="s9">
-    <h1>Tutor Digital</h1>
+    <h1>Tutor Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>Lecciones de tecnología a medida, de los primeros pasos al nivel experto: itinerarios personalizados, cuestionarios aleatorios, ejercicios, registro de clientes, autorización y certificado en PDF.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -163,7 +169,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">9 / 21</p>
     </section>
     <section class="slide" id="s10">
-    <h1>El Gran Quiz de la Informática</h1>
+    <h1>Il Grande Quiz dell'Informatica</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>264 preguntas para la alfabetización digital: cuestionarios con temporizador, hoja de respuestas, pantalla de preguntas para proyectar, además de manual y guía interactivos. Funciona sin conexión.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -173,7 +179,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">10 / 21</p>
     </section>
     <section class="slide" id="s11">
-    <h1>Psicólogo Digital</h1>
+    <h1>Psicologo Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>Una entrevista preliminar con Neura, seis cuestionarios de autoevaluación, un itinerario en ocho etapas y un informe para entregar al profesional. Nada sale del dispositivo.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -183,7 +189,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">11 / 21</p>
     </section>
     <section class="slide" id="s12">
-    <h1>Naturópata Digital</h1>
+    <h1>Naturopata Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>El saber amable de las plantas: 70 fichas, manual interactivo, plantas silvestres comestibles, supervivencia, los Discursos de Mattioli y el asistente local Neura.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -193,7 +199,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">12 / 21</p>
     </section>
     <section class="slide" id="s13">
-    <h1>Consultor Digital</h1>
+    <h1>Consulente Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>El cerebro que elige, actualiza y optimiza los dispositivos: Windows, Linux y macOS, desde la decisión de compra hasta la intervención en casa, con fichas y cuestionarios.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -203,7 +209,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">13 / 21</p>
     </section>
     <section class="slide" id="s14">
-    <h1>Artesanía Digital</h1>
+    <h1>Artigianato Digitale</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>Ocho talleres para estudiar con calma: madera, hierro, fontanería, electricidad, albañilería, restauración, cerámica y laboratorio digital, con fichas, repaso, cuestionarios y certificado.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -213,7 +219,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">14 / 21</p>
     </section>
     <section class="slide" id="s15">
-    <h1>Portátil</h1>
+    <h1>Portatile</h1>
     <h2 class="sezione">Qué hace</h2>
       <p>Un clon completo del sitio en Hdd, Ssd o memoria USB: se abre sin Internet, se actualiza desde GitHub con las credenciales del ordenador, verifica las huellas y genera el cuadernillo en PDF.</p>
       <h2 class="sezione">Para quién es</h2>
@@ -234,7 +240,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s17">
     <h1>El pacto que vale para los diez</h1>
-    <ul><li>Gratis, sin publicidad y sin cuenta</li><li>Sin conexión: tras el primer arranque funciona también sin red</li><li>Italiano sencillo, frases breves, contraste alto, textos ampliables</li><li>Código MIT y contenidos CC BY-NC-SA 4.0</li><li>Ningún dato sale del dispositivo</li></ul>
+    <ul><li><strong>Gratis</strong>, sin publicidad y sin cuenta</li><li><strong>Sin conexión</strong>: tras el primer arranque funciona también sin red</li><li><strong>Italiano sencillo</strong>, frases breves, contraste alto, textos ampliables</li><li><strong>Código MIT</strong> y contenidos <strong>CC BY-NC-SA 4.0</strong></li><li>Ningún dato sale del dispositivo</li></ul>
     <p class="relatore"><span>Ponente</span> Si un proyecto nuevo no respeta estos cinco puntos, no entra en la familia. El pacto es el filtro.</p>
     <p class="numero">17 / 21</p>
     </section>
@@ -246,7 +252,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s19">
     <h1>Cómo empezar, en cinco pasos</h1>
-    <ol><li>Elige el proyecto que necesitas, no el que parece más nuevo</li><li>Ábrelo desde el teléfono o el ordenador: no hace falta instalar nada</li><li>Si lo necesitas, instálalo como app: seguirá funcionando sin conexión</li><li>En un ordenador lento o viejo, prueba FeniceOS</li><li>Llévate todo con Portatile, en una memoria USB</li></ol>
+    <ol><li>Elige el proyecto que necesitas, no el que parece más nuevo</li><li>Ábrelo desde el teléfono o el ordenador: no hace falta instalar nada</li><li>Si lo necesitas, instálalo como app: seguirá funcionando sin conexión</li><li>En un ordenador lento o viejo, prueba <strong>FeniceOS</strong></li><li>Llévate todo con <strong>Portatile</strong>, en una memoria USB</li></ol>
     <p class="relatore"><span>Ponente</span> Cerrar con una prueba práctica: abrir el sitio ahora, en el teléfono, y mostrar que funciona también en modo avión.</p>
     <p class="numero">19 / 21</p>
     </section>
@@ -254,9 +260,9 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <h1>Usarla en el aula: tiempos, pausas y tareas</h1>
     <h2 class="sezione">Tiempos y pausas</h2>
       <p class="nota-testo">25–30 minutos, o 12 en la versión breve.</p>
-      <ul><li>0–3′ · «El fénix como método»</li><li>3–8′ · «El problema» y «La idea»</li><li>8–12′ · «El esquema» y «Los diez proyectos»</li><li>12–22′ · Las diez fichas: tres, no diez</li><li>22–26′ · «El pacto», «A quién le habla», «Cómo empezar»</li><li>26–30′ · «La frase para llevarse a casa»</li></ul>
+      <ul><li>0–3′ · «El fénix como método»</li><li>3–8′ · «El problema» y «La idea»</li><li>8–12′ · «El esquema» y «Los diez proyectos»</li><li>12–22′ · Las diez fichas: <strong>tres, no diez</strong></li><li>22–26′ · «El pacto», «A quién le habla», «Cómo empezar»</li><li>26–30′ · «La frase para llevarse a casa»</li></ul>
       <h2 class="sezione">Qué hacer al público</h2>
-      <ul><li>Manos arriba: ¿quién tiene un ordenador parado en casa?</li><li>El sitio abierto en el teléfono, probado en modo avión</li><li>Un solo cuestionario, hecho todos juntos</li><li>Un papelito: a quién se lo mostraría mañana</li><li>Al cerrar: una pregunta cada uno, no un resumen</li></ul>
+      <ul><li>Manos arriba: ¿quién tiene un ordenador parado en casa?</li><li>El sitio abierto en el teléfono, probado en <strong>modo avión</strong></li><li>Un solo cuestionario, hecho todos juntos</li><li>Un papelito: a quién se lo mostraría mañana</li><li>Al cerrar: una pregunta cada uno, no un resumen</li></ul>
       <p class="nota-testo">Materiales: pizarra para los nombres de los proyectos, papelitos, el sitio abierto en al menos un teléfono.</p>
     <p class="relatore"><span>Ponente</span> Las tres fichas en las que detenerse se eligen según el público: abuelos y familias → Professore, Portatile, Nonni Teach; escuelas → Tutor, Grande Quiz, Artigianato; técnicos y asociaciones → FeniceOS, Consulente, Portatile. Si queda poco tiempo, se saltan las fichas no elegidas y se mantiene el esquema: el esquema explica la familia mejor que diez fichas leídas con prisa.</p>
     <p class="numero">20 / 21</p>

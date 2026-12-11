@@ -299,8 +299,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   .relatore{margin-top:14px}
 }
 @media (max-width:700px){
-  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
-  .slide{padding:100px 24px 56px}
+  /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
+     «Schermo intero», che da tastiera è ancora il tasto f. */
+  .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
+  .barra span{letter-spacing:0}
+  .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
+  .barra button:last-child{display:none}
+  .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
+  .slide{padding:76px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}

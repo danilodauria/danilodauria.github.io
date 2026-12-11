@@ -59,8 +59,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   .relatore{margin-top:14px}
 }
 @media (max-width:700px){
-  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
-  .slide{padding:100px 24px 56px}
+  /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
+     «Schermo intero», che da tastiera è ancora il tasto f. */
+  .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
+  .barra span{letter-spacing:0}
+  .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
+  .barra button:last-child{display:none}
+  .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
+  .slide{padding:76px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}
@@ -98,14 +104,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s3">
     <h1>Das Problem, das uns in Gang gebracht hat</h1>
-    <ul><li>Software veraltet durch Entscheidung, nicht durch Zufall</li><li>Wer nicht digital aufgewachsen ist, bleibt zurück und schämt sich zu fragen</li><li>Jeder Dienst verlangt ein Konto und lässt Daten herumliegen</li><li>Reparieren kostet weniger als neu kaufen, aber niemand lehrt es</li><li>Schule und Büros nutzen Werkzeuge, die für andere gedacht sind</li></ul>
+    <ul><li>Software veraltet <strong>durch Entscheidung</strong>, nicht durch Zufall</li><li>Wer nicht digital aufgewachsen ist, bleibt zurück und schämt sich zu fragen</li><li>Jeder Dienst verlangt ein Konto und lässt Daten herumliegen</li><li>Reparieren kostet weniger als neu kaufen, aber niemand lehrt es</li><li>Schule und Büros nutzen Werkzeuge, die für andere gedacht sind</li></ul>
     <p class="relatore"><span>Referent</span> Bei einem Punkt verweilen: Obsoleszenz ist eine geschäftliche Entscheidung. Wer einen Computer von 2012 hat, ist nicht veraltet: er wurde ausgegrenzt.</p>
     <p class="numero">3 / 21</p>
     </section>
     <section class="slide" id="s4">
     <h1>Die Idee: freundliche Technik</h1>
     <h2 class="sezione">Was es ist</h2>
-      <ul><li>Eine Methode, kein Produkt</li><li>Programme, die offline funktionieren</li><li>Einfaches Italienisch, hoher Kontrast</li><li>Kein Konto, kein Tracking</li><li>Kostenlos, mit offenem Code</li></ul>
+      <ul><li>Eine Methode, kein Produkt</li><li>Programme, die <strong>offline</strong> funktionieren</li><li>Einfaches Italienisch, hoher Kontrast</li><li>Kein Konto, kein Tracking</li><li>Kostenlos, mit offenem Code</li></ul>
       <h2 class="sezione">Was es nicht ist</h2>
       <ul><li>Es ist kein bezahlter Kurs</li><li>Es ist keine App, die nach deinen Daten fragt</li><li>Es ist keine Marke zum Kaufen</li><li>Es ist kein Experiment: zehn Projekte sind bereits veröffentlicht und heute nutzbar</li></ul>
     <p class="relatore"><span>Referent</span> Das Schlüsselwort ist freundlich: es erniedrigt niemanden, der lernt, verschwendet nicht, was funktioniert, und handelt nicht mit Daten.</p>
@@ -115,7 +121,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <h1>Das Schema: eine Wurzel, drei Familien</h1>
     <p class="kicker">Vom System, das Computer wiederbelebt, zu Wissen, das weitergegeben wird.</p>
     <h2 class="sezione">Die Wurzel</h2>
-      <ul><li>FeniceOS — das System, das einen alten Computer wieder nutzbar macht</li></ul>
+      <ul><li><strong>FeniceOS</strong> — das System, das einen alten Computer wieder nutzbar macht</li></ul>
       <h2 class="sezione">Lernen</h2>
       <ul><li>Professore Digitale · Tutor Digitale · Il Grande Quiz</li></ul>
       <h2 class="sezione">Verstehen und sich kümmern</h2>
@@ -143,7 +149,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">7 / 21</p>
     </section>
     <section class="slide" id="s8">
-    <h1>Digitaler Professor</h1>
+    <h1>Professore Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Das tragbare digitale Klassenzimmer für Computer-Grundbildung: Lektionen zu Computer, Telefon und Internet, mit Wiederholung, Quiz und Arbeitsblättern zum Ausdrucken, auch ohne Verbindung.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -153,17 +159,17 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">8 / 21</p>
     </section>
     <section class="slide" id="s9">
-    <h1>Digitaler Tutor</h1>
+    <h1>Tutor Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Maßgeschneiderte Technik-Lektionen, vom ersten Schritt bis zum Könner: individuelle Wege, Zufallsquiz, Übungen, Kundenregister, Einwilligung und Zertifikat als PDF.</p>
       <h2 class="sezione">Für wen es ist</h2>
       <p>Trainer und Tutorinnen, die Einzelpersonen oder kleine Gruppen betreuen, auch aus der Ferne; wer beruflich unterrichtet und alles geordnet haben will.</p>
       <p>Die zweite Stufe: vom gleichen Weg für alle zum Weg, der zur Person passt.</p>
-    <p class="relatore"><span>Referent</span> Der Unterschied zum Professore sind der Ton und das Zertifikat: es richtet sich an Menschen, die beruflich unterrichten, mit echten Kunden.</p>
+    <p class="relatore"><span>Referent</span> Der Unterschied zum Professore sind das Register und das Zertifikat: es richtet sich an Menschen, die beruflich unterrichten, mit echten Kunden.</p>
     <p class="numero">9 / 21</p>
     </section>
     <section class="slide" id="s10">
-    <h1>Das Große Informatik-Quiz</h1>
+    <h1>Il Grande Quiz dell'Informatica</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>264 Fragen zur digitalen Grundbildung: Quiz mit Zeitlimit, Antwortblatt, Fragenbildschirm zum Projizieren, dazu interaktives Handbuch und Nachschlagewerk. Funktioniert offline.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -173,17 +179,17 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">10 / 21</p>
     </section>
     <section class="slide" id="s11">
-    <h1>Digitaler Psychologe</h1>
+    <h1>Psicologo Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Ein Vorgespräch mit Neura, sechs Selbsteinschätzungs-Fragebögen, ein Weg in acht Schritten und ein Bericht für die Fachperson. Nichts verlässt das Gerät.</p>
       <h2 class="sezione">Für wen es ist</h2>
       <p>Menschen, die sich besser verstehen möchten, bevor sie zu einer Fachperson gehen, und Fachpersonen, die eine geordnete erste Einschätzung wünschen.</p>
-      <p>Es ist keine Therapie und ersetzt weder Arzt noch Psychologin: Das steht klar auf der Seite selbst.</p>
+      <p>Es ist keine Therapie und ersetzt weder Arzt noch Psychologen: Das steht klar auf der Seite selbst.</p>
     <p class="relatore"><span>Referent</span> Hier muss die Grenze klar benannt werden: es bereitet das Gespräch vor, ersetzt es aber nicht.</p>
     <p class="numero">11 / 21</p>
     </section>
     <section class="slide" id="s12">
-    <h1>Digitaler Naturheilkundler</h1>
+    <h1>Naturopata Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Das freundliche Wissen der Pflanzen: 70 Karteikarten, interaktives Handbuch, essbare Wildpflanzen, Survival, Mattiolis Discorsi und der lokale Assistent Neura.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -193,7 +199,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">12 / 21</p>
     </section>
     <section class="slide" id="s13">
-    <h1>Digitaler Berater</h1>
+    <h1>Consulente Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Der Kopf, der Geräte auswählt, aktualisiert und optimiert: Windows, Linux und macOS, vom Kauf bis zum Einsatz zu Hause, mit Karteikarten und Quiz.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -203,7 +209,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">13 / 21</p>
     </section>
     <section class="slide" id="s14">
-    <h1>Digitale Handwerkskunst</h1>
+    <h1>Artigianato Digitale</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Acht Werkstätten zum ruhigen Lernen: Holz, Eisen, Sanitär, Elektrik, Mauerwerk, Restaurierung, Keramik und ein digitales Labor, mit Karteikarten, Wiederholung, Quiz und Zertifikat.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -213,7 +219,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <p class="numero">14 / 21</p>
     </section>
     <section class="slide" id="s15">
-    <h1>Portable</h1>
+    <h1>Portatile</h1>
     <h2 class="sezione">Was es macht</h2>
       <p>Ein vollständiger Klon der Website auf Hdd, Ssd oder USB-Stick: er öffnet ohne Internet, aktualisiert sich von GitHub mit den Zugangsdaten des Computers, prüft die Fingerabdrücke und erzeugt das PDF-Heft.</p>
       <h2 class="sezione">Für wen es ist</h2>
@@ -234,7 +240,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s17">
     <h1>Der Pakt, der für alle zehn gilt</h1>
-    <ul><li>Kostenlos, ohne Werbung und ohne Konto</li><li>Offline: nach dem ersten Start funktioniert es auch ohne Netz</li><li>Einfaches Italienisch, kurze Sätze, hoher Kontrast, vergrößerbare Texte</li><li>MIT-Code und Inhalte CC BY-NC-SA 4.0</li><li>Keine Daten verlassen das Gerät</li></ul>
+    <ul><li><strong>Kostenlos</strong>, ohne Werbung und ohne Konto</li><li><strong>Offline</strong>: nach dem ersten Start funktioniert es auch ohne Netz</li><li><strong>Einfaches Italienisch</strong>, kurze Sätze, hoher Kontrast, vergrößerbare Texte</li><li><strong>MIT-Code</strong> und Inhalte <strong>CC BY-NC-SA 4.0</strong></li><li>Keine Daten verlassen das Gerät</li></ul>
     <p class="relatore"><span>Referent</span> Wenn ein neues Projekt diese fünf Punkte nicht einhält, kommt es nicht in die Familie. Der Pakt ist der Filter.</p>
     <p class="numero">17 / 21</p>
     </section>
@@ -246,7 +252,7 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     </section>
     <section class="slide" id="s19">
     <h1>Wie man anfängt, in fünf Schritten</h1>
-    <ol><li>Wähle das Projekt, das du brauchst, nicht das, das am neuesten aussieht</li><li>Öffne es am Telefon oder Computer: nichts muss installiert werden</li><li>Wenn du es brauchst, installiere es als App: es funktioniert weiter offline</li><li>Auf einem langsamen oder alten Computer: probiere FeniceOS</li><li>Nimm alles mit Portatile auf einem USB-Stick mit</li></ol>
+    <ol><li>Wähle das Projekt, das du brauchst, nicht das, das am neuesten aussieht</li><li>Öffne es am Telefon oder Computer: nichts muss installiert werden</li><li>Wenn du es brauchst, installiere es als App: es funktioniert weiter offline</li><li>Auf einem langsamen oder alten Computer: probiere <strong>FeniceOS</strong></li><li>Nimm alles mit <strong>Portatile</strong> auf einem USB-Stick mit</li></ol>
     <p class="relatore"><span>Referent</span> Mit einem praktischen Test schließen: die Website jetzt am Telefon öffnen und zeigen, dass sie auch im Flugmodus funktioniert.</p>
     <p class="numero">19 / 21</p>
     </section>
@@ -254,9 +260,9 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
     <h1>Im Unterricht einsetzen: Zeiten, Pausen und Aufgaben</h1>
     <h2 class="sezione">Zeiten und Pausen</h2>
       <p class="nota-testo">25–30 Minuten, oder 12 in der Kurzfassung.</p>
-      <ul><li>0–3′ · «Der Phönix als Methode»</li><li>3–8′ · «Das Problem» und «Die Idee»</li><li>8–12′ · «Das Schema» und «Die zehn Projekte»</li><li>12–22′ · Die zehn Karten: drei, nicht zehn</li><li>22–26′ · «Der Pakt», «Zu wem es spricht», «Wie man anfängt»</li><li>26–30′ · «Der Satz, den man mitnimmt»</li></ul>
+      <ul><li>0–3′ · «Der Phönix als Methode»</li><li>3–8′ · «Das Problem» und «Die Idee»</li><li>8–12′ · «Das Schema» und «Die zehn Projekte»</li><li>12–22′ · Die zehn Karten: <strong>drei, nicht zehn</strong></li><li>22–26′ · «Der Pakt», «Zu wem es spricht», «Wie man anfängt»</li><li>26–30′ · «Der Satz, den man mitnimmt»</li></ul>
       <h2 class="sezione">Was das Publikum tun soll</h2>
-      <ul><li>Hände hoch: Wer hat einen Computer, der zu Hause nur herumsteht?</li><li>Die Website am Telefon geöffnet und im Flugmodus ausprobiert</li><li>Nur ein Quiz, gemeinsam gemacht</li><li>Ein Zettel: Wem würde ich es morgen zeigen</li><li>Zum Schluss: eine Frage pro Person, keine Zusammenfassung</li></ul>
+      <ul><li>Hände hoch: Wer hat einen Computer, der zu Hause nur herumsteht?</li><li>Die Website am Telefon geöffnet und im <strong>Flugmodus</strong> ausprobiert</li><li>Nur ein Quiz, gemeinsam gemacht</li><li>Ein Zettel: Wem würde ich es morgen zeigen</li><li>Zum Schluss: eine Frage pro Person, keine Zusammenfassung</li></ul>
       <p class="nota-testo">Material: Tafel für die Projektnamen, Zettel, die Website auf mindestens einem Telefon geöffnet.</p>
     <p class="relatore"><span>Referent</span> Die drei Karten, bei denen man verweilt, wählt man nach dem Publikum: Großeltern und Familien → Professore, Portatile, Nonni Teach; Schulen → Tutor, Grande Quiz, Artigianato; Techniker und Vereine → FeniceOS, Consulente, Portatile. Bleibt wenig Zeit, lässt man die nicht gewählten Karten aus und behält das Schema: das Schema erklärt die Familie besser als zehn eilig gelesene Karten.</p>
     <p class="numero">20 / 21</p>
