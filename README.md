@@ -11,14 +11,14 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 <!--NUMERI-->
 | Cosa | Quanti |
 |---|---|
-| Pagine HTML | 48 |
+| Pagine HTML | 55 |
 | Guide gratuite | 6, in 6 lingue |
-| Frasi del sito | 1035, tradotte per lingua: 1035 · 1035 · 1035 · 1035 · 1035 |
-| Progetti pubblici | 8 |
-| Peso di `index.html` | 257 KB |
-| Script in `strumenti/` | 34 |
+| Frasi del sito | 1186, tradotte per lingua: 1186 · 1186 · 1186 · 1186 · 1186 |
+| Progetti pubblici | 10 |
+| Peso di `index.html` | 267 KB |
+| Script in `strumenti/` | 38 |
 | Robot di GitHub Actions | 7 |
-| File nel repository | 286 |
+| File nel repository | 315 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
