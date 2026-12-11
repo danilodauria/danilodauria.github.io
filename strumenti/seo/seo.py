@@ -56,11 +56,11 @@ if s2 != s:
 
 # sitemap con le versioni nelle altre lingue
 oggi = datetime.date.today().isoformat()
-def voce(it_url, alt):
+def voce(it_url, alt, predefinito=None):
     righe = [f"  <url>\n    <loc>{it_url}</loc>\n    <lastmod>{oggi}</lastmod>"]
     for l, u in alt:
         righe.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>')
-    righe.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{it_url}"/>\n  </url>')
+    righe.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{predefinito or it_url}"/>\n  </url>')
     return "\n".join(righe)
 urls = []
 alt_home = [(l, SITO if l == "it" else SITO + "?lang=" + l) for l in LINGUE]
@@ -74,9 +74,14 @@ for g in elenco:
 for extra in ["pdf/Danilo_DAuria_Tecnologia_Gentile.pdf", "pdf/Kit_bandi_Danilo_DAuria.pdf", "pdf/Danilo_DAuria_volantino.pdf"]:
     if os.path.exists(os.path.join(REPO, extra)):
         urls.append(f"  <url>\n    <loc>{SITO}{extra}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
-# La dichiarazione di accessibilità, l'informativa privacy e la lezione in aula sono pagine
-# sole, in italiano: nessun alternate.
-for sola in ["accessibilita.html", "privacy.html", "lezione/"]:
+# La lezione in aula esiste in sei lingue, una pagina per lingua: ogni voce nomina le altre.
+alt_lezione = [(l, SITO + ("lezione/" if l == "it" else "lezione/" + l + "/")) for l in LINGUE
+               if os.path.exists(os.path.join(REPO, "lezione" if l == "it" else os.path.join("lezione", l)))]
+for l, u in alt_lezione:
+    urls.append(voce(u, alt_lezione, predefinito=SITO + "lezione/"))
+# La dichiarazione di accessibilità e l'informativa privacy sono pagine sole, in italiano:
+# nessun alternate.
+for sola in ["accessibilita.html", "privacy.html"]:
     if os.path.exists(os.path.join(REPO, sola)):
         urls.append(f"  <url>\n    <loc>{SITO}{sola}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
 mappa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
