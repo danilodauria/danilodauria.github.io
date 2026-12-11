@@ -32,8 +32,13 @@ jobs:
       # Sul push bastano i commit dell'evento (profondità 1); per la verifica completa
       # serve la storia, quindi si scarica tutta solo quando non è un push.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: github.event_name == 'push'
         with:
-          fetch-depth: ${{ github.event_name == 'push' && 1 || 0 }}
+          fetch-depth: 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: github.event_name != 'push'
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"

@@ -38,6 +38,10 @@ SEGRETI = [
 NOMI_VIETATI = re.compile(
     r"(^|/)(\.env(\..*)?|id_rsa|.*\.(pem|key|p12|pfx|log|zip|bundle|bak|ps1|kdbx))$", re.I)
 
+# L'unico .ps1 che sta nel repository: prepara un PC nuovo al lavoro sul sito. È
+# documentato, non contiene segreti e serve proprio a chi clona il sito.
+PS1_PUBBLICI = {"officina/prepara-pc.ps1"}
+
 FILE_DATI = ["progetti.json", "novita.json", "casi.json", "bandi.json", "offerte.json",
              "prenota.json", "guide/elenco.json", "guide/piedi.json", "pdf/info.json"]
 CHIAVI_LINK = ("link", "sito", "github", "url", "fonte", "homepage")
@@ -98,7 +102,7 @@ def tracciati():
 
 def controlla_segreti(elenco):
     for relativo in elenco:
-        if NOMI_VIETATI.search(relativo):
+        if NOMI_VIETATI.search(relativo) and relativo.replace("\\", "/") not in PS1_PUBBLICI:
             problema("%s: è un file che non va pubblicato (copia, registro o chiave), "
                      "va tolto dal repository" % relativo)
         contenuto = testo_di(relativo)
