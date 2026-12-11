@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Controllo delle pagine del sito: link e file locali che non esistono, file JSON non validi,
-titoli piu' lunghi del limite, caratteri presi da Google, indirizzi del sitemap che non
-corrispondono a una pagina.
+titoli piu' lunghi del limite, caratteri presi da Google, dati strutturati illeggibili o con
+la stessa offerta elencata due volte, indirizzi del sitemap che non corrispondono a una pagina.
 
 Legge soltanto, non tocca niente. Esce con 0 se non c'e' nulla da sistemare, con 1 se c'e'.
 
@@ -117,6 +117,60 @@ def controlla_json(radice):
             except Exception as errore:
                 rotti.append("%s: %s" % (relativo(percorso, radice), str(errore).split("\n")[0]))
     return rotti, quanti
+
+
+def nodi(dati):
+    """Tutti i dizionari dentro un dato strutturato, anche dentro le liste e dentro @graph."""
+    if isinstance(dati, dict):
+        yield dati
+        for valore in dati.values():
+            yield from nodi(valore)
+    elif isinstance(dati, list):
+        for valore in dati:
+            yield from nodi(valore)
+
+
+def controlla_dati_strutturati(radice, pagine):
+    """Dati strutturati (JSON-LD) illeggibili, o con la stessa offerta elencata due volte.
+
+    Il listino dei dati strutturati si costruisce da solo leggendo il listino della pagina. Se
+    quella lettura lo prende due volte (per esempio dal file HTML e dal suo script), il
+    risultato resta un JSON valido e nessun altro controllo se ne accorge, ma Google vede
+    offerte doppie. Qui ogni offerta si confronta con le altre della stessa pagina.
+    Restituisce (illeggibili, doppioni, pagine_con_dati, offerte_totali).
+    """
+    illeggibili, doppioni = [], []
+    pagine_con_offerte = offerte_totali = 0
+    for pagina, testo in testi(pagine):
+        blocchi = re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', testo, re.S)
+        if not blocchi:
+            continue
+        offerte = {}
+        offerte_qui = 0
+        for numero, blocco in enumerate(blocchi, 1):
+            try:
+                dati = json.loads(blocco)
+            except Exception as errore:
+                illeggibili.append("%s (blocco %d): %s"
+                                   % (relativo(pagina, radice), numero, str(errore).split("\n")[0]))
+                continue
+            for nodo in nodi(dati):
+                if nodo.get("@type") != "Offer":
+                    continue
+                offerte_totali += 1
+                offerte_qui += 1
+                servizio = nodo.get("itemOffered")
+                firma = (nodo.get("name"),
+                         servizio.get("name") if isinstance(servizio, dict) else servizio,
+                         str(nodo.get("price", "")),
+                         json.dumps(nodo.get("priceSpecification", {}), sort_keys=True, ensure_ascii=False))
+                offerte[firma] = offerte.get(firma, 0) + 1
+        if offerte_qui:
+            pagine_con_offerte += 1
+        for firma, quante in offerte.items():
+            if quante > 1:
+                doppioni.append("%s: «%s» elencata %d volte" % (relativo(pagina, radice), firma[0], quante))
+    return illeggibili, doppioni, pagine_con_offerte, offerte_totali
 
 
 def controlla_titoli(radice, pagine):
@@ -511,6 +565,17 @@ def controlla(radice=None):
         problemi += rotti
     else:
         info.append("File JSON letti: %d, nessun errore." % quanti_json)
+
+    illeggibili, doppioni, pagine_dati, offerte_dati = controlla_dati_strutturati(radice, pagine)
+    if illeggibili:
+        problemi.append("Dati strutturati non leggibili: %d" % len(illeggibili))
+        problemi += illeggibili[:DETTAGLI_MAX]
+    if doppioni:
+        problemi.append("Offerte elencate due volte nei dati strutturati: %d" % len(doppioni))
+        problemi += doppioni[:DETTAGLI_MAX]
+    if not (illeggibili or doppioni) and pagine_dati:
+        info.append("Dati strutturati: %d offerte in %d %s, nessun doppione."
+                    % (offerte_dati, pagine_dati, "pagina" if pagine_dati == 1 else "pagine"))
 
     mancanti, quanti_url = controlla_sitemap(radice)
     if mancanti:
