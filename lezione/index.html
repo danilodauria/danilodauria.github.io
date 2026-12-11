@@ -6,6 +6,13 @@
 <title>Una sola visione, dieci progetti</title>
 <meta name="description" content="Tecnologia Gentile: dieci progetti, un solo patto. La lezione in 21 slide, da proiettare o stampare.">
 <link rel="canonical" href="https://danilodauria.github.io/lezione/">
+<link rel="alternate" hreflang="it" href="https://danilodauria.github.io/lezione/">
+<link rel="alternate" hreflang="en" href="https://danilodauria.github.io/lezione/en/">
+<link rel="alternate" hreflang="fr" href="https://danilodauria.github.io/lezione/fr/">
+<link rel="alternate" hreflang="es" href="https://danilodauria.github.io/lezione/es/">
+<link rel="alternate" hreflang="de" href="https://danilodauria.github.io/lezione/de/">
+<link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/lezione/ro/">
+<link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/lezione/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danilo D&#x27;Auria">
 <meta property="og:locale" content="it_IT">
@@ -18,9 +25,9 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Una sola visione, dieci progetti">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danilodauria.github.io/anteprime/lezione-it.jpg">
 <meta name="twitter:title" content="Una sola visione, dieci progetti">
 <meta name="twitter:description" content="Tecnologia Gentile: dieci progetti, un solo patto. La lezione in 21 slide, da proiettare o stampare.">
-<meta name="twitter:image" content="https://danilodauria.github.io/anteprime/lezione-it.jpg">
 <style>
 :root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd}
 *{box-sizing:border-box}
@@ -30,6 +37,10 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 .barra span{margin-right:auto;letter-spacing:.04em;color:var(--velo)}
 .barra button,.barra .voce{font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.4);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
 .barra button:hover,.barra .voce:hover{border-color:var(--carta)}
+.lingue{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lingue a{color:var(--velo);text-decoration:none}
+.lingue a:hover{color:var(--carta)}
+.lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
 .slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
@@ -54,7 +65,8 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   .relatore{margin-top:14px}
 }
 @media (max-width:700px){
-  .slide{padding:78px 24px 56px}
+  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
+  .slide{padding:100px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}
@@ -64,6 +76,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
 <body>
 <header class="barra">
   <span id="contatore">1 / 21</span>
+  <nav class="lingue" aria-label="Lingua">
+    <span class="attuale" lang="it">IT</span>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+    <a href="fr/" hreflang="fr" lang="fr">FR</a>
+    <a href="es/" hreflang="es" lang="es">ES</a>
+    <a href="de/" hreflang="de" lang="de">DE</a>
+    <a href="ro/" hreflang="ro" lang="ro">RO</a>
+  </nav>
   <a class="voce" href="../index.html">← Il sito</a>
   <a class="voce" href="scaletta-aula.html">Scaletta</a>
   <button type="button" onclick="window.print()">Stampa</button>
@@ -259,15 +279,43 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
 const slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
 const contatore = document.getElementById("contatore");
 let posizione = 0;
+let bloccato = false;
+let pronto = false;
+let attesa = 0;
 
 function aggiorna() {
   contatore.textContent = (posizione + 1) + " / " + slides.length;
 }
 
-function mostra(n) {
+function ancora(n) {
+  return "#s" + (n + 1);
+}
+
+// L'indirizzo segue la slide: così il tasto indietro torna alla slide di prima e il
+// collegamento a una slide si può salvare. Da file:// history non è sempre permesso:
+// in quel caso si cambia solo l'ancora, che funziona comunque.
+function scrivi(spingere) {
+  const nuovo = ancora(posizione);
+  if (window.location.hash === nuovo) return;
+  try {
+    history[spingere ? "pushState" : "replaceState"](null, "", nuovo);
+  } catch (errore) {
+    if (spingere) {
+      window.location.hash = nuovo;
+    } else {
+      window.location.replace(nuovo);
+    }
+  }
+}
+
+function mostra(n, spingere) {
   posizione = Math.max(0, Math.min(slides.length - 1, n));
+  bloccato = true;
   slides[posizione].scrollIntoView({ behavior: "smooth", block: "start" });
   aggiorna();
+  scrivi(spingere !== false);
+  clearTimeout(attesa);
+  attesa = setTimeout(function () { bloccato = false; }, 700);
 }
 
 function schermoIntero() {
@@ -306,21 +354,37 @@ slides.forEach(function (s, n) {
   });
 });
 
-if (window.location.hash) {
-  const numero = parseInt(window.location.hash.replace("#s", ""), 10);
-  if (numero >= 1 && numero <= slides.length) {
-    posizione = numero - 1;
-    slides[posizione].scrollIntoView({ block: "start" });
-    aggiorna();
-  }
+function numeroDaAncora() {
+  const trovato = /^#s(\d+)$/.exec(window.location.hash);
+  if (!trovato) return null;
+  const numero = parseInt(trovato[1], 10);
+  return numero >= 1 && numero <= slides.length ? numero : null;
 }
+
+const iniziale = numeroDaAncora();
+if (iniziale !== null) {
+  posizione = iniziale - 1;
+  slides[posizione].scrollIntoView({ block: "start" });
+  aggiorna();
+}
+setTimeout(function () { pronto = true; }, 400);
+
+// Il tasto indietro del browser riporta alla slide precedente invece di uscire.
+window.addEventListener("popstate", function () {
+  const numero = numeroDaAncora();
+  if (numero !== null) {
+    mostra(numero - 1, false);
+  }
+});
 
 const osservatore = new IntersectionObserver(function (voci) {
   voci.forEach(function (v) {
-    if (v.isIntersecting) {
-      posizione = slides.indexOf(v.target);
-      aggiorna();
-    }
+    if (!v.isIntersecting || !pronto) return;
+    const n = slides.indexOf(v.target);
+    if (n === posizione) return;
+    posizione = n;
+    aggiorna();
+    if (!bloccato) scrivi(true);
   });
 }, { threshold: 0.55 });
 slides.forEach(function (s) { osservatore.observe(s); });

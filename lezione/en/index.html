@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One vision, ten projects</title>
+<meta name="description" content="Gentle Technology: ten projects, one promise. The lesson in 21 slides, to project or to print.">
+<link rel="canonical" href="https://danilodauria.github.io/lezione/en/">
+<link rel="alternate" hreflang="it" href="https://danilodauria.github.io/lezione/">
+<link rel="alternate" hreflang="en" href="https://danilodauria.github.io/lezione/en/">
+<link rel="alternate" hreflang="fr" href="https://danilodauria.github.io/lezione/fr/">
+<link rel="alternate" hreflang="es" href="https://danilodauria.github.io/lezione/es/">
+<link rel="alternate" hreflang="de" href="https://danilodauria.github.io/lezione/de/">
+<link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/lezione/ro/">
+<link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/lezione/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danilo D&#x27;Auria">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="One vision, ten projects">
+<meta property="og:description" content="Gentle Technology: ten projects, one promise. The lesson in 21 slides, to project or to print.">
+<meta property="og:url" content="https://danilodauria.github.io/lezione/en/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One vision, ten projects">
+<meta name="twitter:description" content="Gentle Technology: ten projects, one promise. The lesson in 21 slides, to project or to print.">
+<style>
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-ui,sans-serif}
+.barra{position:fixed;top:0;left:0;right:0;height:46px;display:flex;gap:10px;align-items:center;padding:0 18px;background:rgba(20,35,46,.94);color:var(--carta);font-size:14px;z-index:10}
+.barra span{margin-right:auto;letter-spacing:.04em;color:var(--velo)}
+.barra button,.barra .voce{font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.4);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.barra button:hover,.barra .voce:hover{border-color:var(--carta)}
+.lingue{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lingue a{color:var(--velo);text-decoration:none}
+.lingue a:hover{color:var(--carta)}
+.lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
+.slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
+.kicker{color:var(--oro);font-size:20px;margin:0}
+.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);margin:16px 0 -6px}
+p{margin:0;max-width:64ch}
+ul,ol{margin:0;padding-left:24px;max-width:64ch}
+li{margin:0 0 10px}
+blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
+.nota-testo{color:var(--soft);font-style:italic}
+.relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
+.relatore span{color:var(--oro);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
+.numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  main{height:auto;overflow:visible}
+  .slide{min-height:auto;page-break-after:always;padding:0 0 10mm 0;gap:10px}
+  .slide:last-child{page-break-after:auto}
+  .numero{position:static;align-self:flex-end;margin-top:6px}
+  .relatore{margin-top:14px}
+}
+@media (max-width:700px){
+  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
+  .slide{padding:100px 24px 56px}
+  .slide h1{font-size:30px}
+  blockquote{font-size:23px}
+  .numero{right:24px}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <span id="contatore">1 / 21</span>
+  <nav class="lingue" aria-label="Language">
+    <a href="../" hreflang="it" lang="it">IT</a>
+    <span class="attuale" lang="en">EN</span>
+    <a href="../fr/" hreflang="fr" lang="fr">FR</a>
+    <a href="../es/" hreflang="es" lang="es">ES</a>
+    <a href="../de/" hreflang="de" lang="de">DE</a>
+    <a href="../ro/" hreflang="ro" lang="ro">RO</a>
+  </nav>
+  <a class="voce" href="../../index.html">← The site</a>
+  <a class="voce" href="../scaletta-aula.html">Running order</a>
+  <button type="button" onclick="window.print()">Print</button>
+  <button type="button" onclick="schermoIntero()">Full screen</button>
+</header>
+<main id="palco">
+    <section class="slide" id="s1">
+    <h1>One vision, ten projects</h1>
+    <p class="kicker">Gentle Technology: computing that respects people · video lesson</p>
+    <p class="relatore"><span>Speaker</span> Opening: I am not presenting ten programs, I am presenting a way of thinking about computing. Ten projects are ten doors of the same building.</p>
+    <p class="numero">1 / 21</p>
+    </section>
+    <section class="slide" id="s2">
+    <h1>The phoenix as a method</h1>
+    <p class="kicker">Bringing back to life what still works: the gesture that holds all ten projects together.</p>
+    <p class="relatore"><span>Speaker</span> The phoenix as a gesture, not as a logo. Leave it on screen while you tell why rebirth is the theme of all the projects.</p>
+    <p class="numero">2 / 21</p>
+    </section>
+    <section class="slide" id="s3">
+    <h1>The problem that set us in motion</h1>
+    <ul><li>Software ages by choice, not by chance</li><li>Those who were not born digital fall behind, and are ashamed to ask</li><li>Every service demands an account and leaves data lying around</li><li>Repairing costs less than buying new, but nobody teaches it</li><li>Schools and offices use tools designed for someone else</li></ul>
+    <p class="relatore"><span>Speaker</span> Stop on one point: obsolescence is a business decision. Someone with a computer from 2012 is not outdated: they were left out.</p>
+    <p class="numero">3 / 21</p>
+    </section>
+    <section class="slide" id="s4">
+    <h1>The idea: Gentle Technology</h1>
+    <h2 class="sezione">What it is</h2>
+      <ul><li>A method, not a product</li><li>Programs that work offline</li><li>Plain Italian, high contrast</li><li>No account, no tracking</li><li>Free, with open code</li></ul>
+      <h2 class="sezione">What it is not</h2>
+      <ul><li>It is not a paid course</li><li>It is not an app that asks for your data</li><li>It is not a brand to buy</li><li>It is not an experiment: ten projects are already published and usable today</li></ul>
+    <p class="relatore"><span>Speaker</span> The key word is gentle: it does not humiliate whoever is learning, does not waste what still works, does not trade in data.</p>
+    <p class="numero">4 / 21</p>
+    </section>
+    <section class="slide" id="s5">
+    <h1>The scheme: one root, three families</h1>
+    <p class="kicker">From the system that brings computers back to life, to knowledge handed down.</p>
+    <h2 class="sezione">The root</h2>
+      <ul><li>FeniceOS — the system that makes an old computer usable again</li></ul>
+      <h2 class="sezione">Learning</h2>
+      <ul><li>Professore Digitale · Tutor Digitale · Il Grande Quiz</li></ul>
+      <h2 class="sezione">Understanding and caring for yourself</h2>
+      <ul><li>Psicologo · Naturopata · Consulente Digitale</li></ul>
+      <h2 class="sezione">Doing and keeping</h2>
+      <ul><li>Artigianato · Portatile · Nonni Teach</li></ul>
+      <h2 class="sezione">The pact</h2>
+      <ul><li>One single pact: free, offline, no account</li><li>Ten projects, one promise: nobody is left out.</li></ul>
+    <p class="relatore"><span>Speaker</span> A diagram to explain out loud: the root holds everything up, the three families are the real needs (learning, understanding, doing), the pact at the bottom is what makes the ten projects one family. Touch each box as you say the names of the projects inside it.</p>
+    <p class="numero">5 / 21</p>
+    </section>
+    <section class="slide" id="s6">
+    <h1>The ten projects</h1>
+    <p class="kicker">Three families, one pact</p>
+    <p class="numero">6 / 21</p>
+    </section>
+    <section class="slide" id="s7">
+    <h1>FeniceOS</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>A free system (Debian 12 with the MATE desktop) in Italian, built to make usable again the computers the market considers obsolete: it installs, updates and repairs without licences.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Anyone with a slow or old computer, schools and associations with few resources, technicians who prefer to repair instead of throwing away.</p>
+      <p>The root of the family: without a machine that works, no course stands.</p>
+    <p class="relatore"><span>Speaker</span> FeniceOS is not a course: it is the condition that makes everything else possible. A computer from 2012 writes, prints and browses the web again.</p>
+    <p class="numero">7 / 21</p>
+    </section>
+    <section class="slide" id="s8">
+    <h1>Digital Professor</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>The portable digital classroom for computer literacy: lessons on computers, phones and the Internet, with revision, quizzes and printable guides, even without a connection.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>People starting from zero or almost: grandparents, families, first-literacy classes, volunteers who teach.</p>
+      <p>The first step: first the gesture, then the word, then safety.</p>
+    <p class="relatore"><span>Speaker</span> What matters here is the tone: no hurry, no shame. Every lesson fits on one screen, in large type.</p>
+    <p class="numero">8 / 21</p>
+    </section>
+    <section class="slide" id="s9">
+    <h1>Digital Tutor</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>Tailor-made technology lessons, from first steps to expert: personalised paths, random quizzes, exercises, a client register, a consent form and a PDF certificate.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Trainers and tutors who follow individuals or small groups, also remotely; people who teach as a profession and want everything in order.</p>
+      <p>The second step: from one path for everyone to a path tailored to the person.</p>
+    <p class="relatore"><span>Speaker</span> The difference from the Professore is the register and the certificate: it is for people who teach as a profession, with real clients.</p>
+    <p class="numero">9 / 21</p>
+    </section>
+    <section class="slide" id="s10">
+    <h1>The Great Computer Quiz</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>264 questions for digital literacy: timed quizzes, an answer sheet, a questions screen to project, plus an interactive handbook and guide. It works offline.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Teachers who want to test in class, students practising, self-learners putting themselves to the test.</p>
+      <p>The third step: the check, done calmly and without advertising.</p>
+    <p class="relatore"><span>Speaker</span> Insist on the questions screen: it is designed for projecting in class, not for a phone.</p>
+    <p class="numero">10 / 21</p>
+    </section>
+    <section class="slide" id="s11">
+    <h1>Digital Psychologist</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>A preliminary talk with Neura, six self-assessment questionnaires, an eight-step path and a report to hand to the professional. Nothing leaves the device.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>People who want to understand themselves better before turning to a professional, and professionals who would like an orderly first picture.</p>
+      <p>It is not therapy and does not replace a doctor or psychologist: the page says so, plainly.</p>
+    <p class="relatore"><span>Speaker</span> Here the line must be drawn plainly: it helps prepare the meeting, it does not replace it.</p>
+    <p class="numero">11 / 21</p>
+    </section>
+    <section class="slide" id="s12">
+    <h1>Digital Naturopath</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>The gentle knowledge of plants: 70 cards, an interactive handbook, wild food plants, survival, Mattioli's Discourses and the local assistant Neura.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Lovers of herbs and nature, gardens and vegetable plots, anyone looking for a serious and cautious reference instead of improvised advice.</p>
+      <p>Informative content with sources cited: no medical advice, no promise of a cure.</p>
+    <p class="relatore"><span>Speaker</span> Tell one card through to the end: that is how you show the quality, not just the number.</p>
+    <p class="numero">12 / 21</p>
+    </section>
+    <section class="slide" id="s13">
+    <h1>Digital Consultant</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>The brain that chooses, updates and tunes your devices: Windows, Linux and macOS, from buying advice to the job at home, with cards and quizzes.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Families, schools, senior centres and small businesses that want a clear, free technical reference with nothing to sell.</p>
+      <p>The bridge between knowing and doing: here you decide what to buy and what to repair.</p>
+    <p class="relatore"><span>Speaker</span> The value is independence: no sponsored brand, no link that pays.</p>
+    <p class="numero">13 / 21</p>
+    </section>
+    <section class="slide" id="s14">
+    <h1>Digital Craftsmanship</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>Eight workshops to study calmly: wood, iron, plumbing, electrical work, masonry, restoration, ceramics and a digital lab, with cards, revision, quizzes and a certificate.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>People learning a craft, people teaching it in a training centre, and anyone who wants to understand what is behind a job done well.</p>
+      <p>The hands know the craft, the head makes it last: that is the project's motto.</p>
+    <p class="relatore"><span>Speaker</span> This is the project closest to the idea of rebirth: a craft handed on instead of disappearing.</p>
+    <p class="numero">14 / 21</p>
+    </section>
+    <section class="slide" id="s15">
+    <h1>Portable</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>A complete clone of the site on an Hdd, Ssd or USB stick: it opens without the Internet, updates from GitHub with the computer's credentials, checks the fingerprints and builds the PDF booklet.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>People working where there is no network, people who want an archive that survives a failure, people taking the contents into a classroom or on a visit.</p>
+      <p>The project that keeps the other nine safe: if the computer breaks, the copy remains.</p>
+    <p class="relatore"><span>Speaker</span> A direct link with the discussion about working from several PCs: the repository is the copy you cannot lose.</p>
+    <p class="numero">15 / 21</p>
+    </section>
+    <section class="slide" id="s16">
+    <h1>Nonni Teach</h1>
+    <h2 class="sezione">What it does</h2>
+      <p>A podcast where grandparents teach: memories, crafts, recipes, words and advice told in their own voice, with interviews conducted by Neura.</p>
+      <h2 class="sezione">Who it is for</h2>
+      <p>Schools and families that want to listen to memory, and anyone who believes knowledge also passes through the voice of those who lived it.</p>
+      <p>The circle closes: grandparents who learn become grandparents who teach.</p>
+    <p class="relatore"><span>Speaker</span> Close the review with this card: it is the only one where the baton really passes from hand to hand.</p>
+    <p class="numero">16 / 21</p>
+    </section>
+    <section class="slide" id="s17">
+    <h1>The pact that holds for all ten</h1>
+    <ul><li>Free, no advertising and no account</li><li>Offline: after the first start it works without a network too</li><li>Plain Italian, short sentences, high contrast, text you can enlarge</li><li>MIT code and CC BY-NC-SA 4.0 content</li><li>No data leaving the device</li></ul>
+    <p class="relatore"><span>Speaker</span> If a new project does not respect these five points, it does not join the family. The pact is the filter.</p>
+    <p class="numero">17 / 21</p>
+    </section>
+    <section class="slide" id="s18">
+    <h1>Who it really speaks to</h1>
+    <ul><li>Grandparents and families taking their first steps, who ask without wanting to be a burden</li><li>Teachers and classrooms with few resources and no IT department</li><li>Senior centres, libraries, neighbourhood associations</li><li>Technicians who repair instead of throwing away</li><li>Professionals looking for a sober tool, not another platform</li></ul>
+    <p class="relatore"><span>Speaker</span> Every project starts from a real person met in a classroom, in a day centre or in a repair workshop.</p>
+    <p class="numero">18 / 21</p>
+    </section>
+    <section class="slide" id="s19">
+    <h1>How to start, in five steps</h1>
+    <ol><li>Choose the project you need, not the one that looks newest</li><li>Open it from your phone or computer: nothing needs installing</li><li>If you need it, install it as an app: it will keep working offline</li><li>On a slow or old computer, try FeniceOS</li><li>Take everything with you with Portatile, on a USB stick</li></ol>
+    <p class="relatore"><span>Speaker</span> Close with something practical: open the site now, on the phone, and show that it works in aeroplane mode too.</p>
+    <p class="numero">19 / 21</p>
+    </section>
+    <section class="slide" id="s20">
+    <h1>Using it in class: timings, pauses and tasks</h1>
+    <h2 class="sezione">Timings and pauses</h2>
+      <p class="nota-testo">25–30 minutes, or 12 in the short version.</p>
+      <ul><li>0–3′ · «The phoenix as a method»</li><li>3–8′ · «The problem» and «The idea»</li><li>8–12′ · «The scheme» and «The ten projects»</li><li>12–22′ · The ten cards: three, not ten</li><li>22–26′ · «The pact», «Who it speaks to», «How to start»</li><li>26–30′ · «The sentence to take home»</li></ul>
+      <h2 class="sezione">What to get the audience to do</h2>
+      <ul><li>Hands up: who has a computer sitting idle at home?</li><li>The site open on the phone, tried in aeroplane mode</li><li>One quiz only, done all together</li><li>A slip of paper: who I would show it to tomorrow</li><li>At the end: one question each, not a summary</li></ul>
+      <p class="nota-testo">Materials: a board for the project names, slips of paper, the site open on at least one phone.</p>
+    <p class="relatore"><span>Speaker</span> The three cards to stop at are chosen for the audience: grandparents and families → Professore, Portatile, Nonni Teach; schools → Tutor, Grande Quiz, Artigianato; technicians and associations → FeniceOS, Consulente, Portatile. If time runs short, skip the cards you did not choose and keep the map: the map explains the family better than ten cards read in a hurry.</p>
+    <p class="numero">20 / 21</p>
+    </section>
+    <section class="slide" id="s21">
+    <h1>The sentence to take home</h1>
+    <p class="kicker">Danilo D'Auria · Tecnologia Gentile</p>
+    <blockquote>«The phoenix is not a logo: it is the gesture of bringing back to life what the market calls old. Ten projects, one promise: nobody is left out.»</blockquote>
+    <p class="relatore"><span>Speaker</span> Last slide left on screen: it holds the promise and the address of the site.</p>
+    <p class="numero">21 / 21</p>
+    </section>
+</main>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+const contatore = document.getElementById("contatore");
+let posizione = 0;
+let bloccato = false;
+let pronto = false;
+let attesa = 0;
+
+function aggiorna() {
+  contatore.textContent = (posizione + 1) + " / " + slides.length;
+}
+
+function ancora(n) {
+  return "#s" + (n + 1);
+}
+
+// L'indirizzo segue la slide: così il tasto indietro torna alla slide di prima e il
+// collegamento a una slide si può salvare. Da file:// history non è sempre permesso:
+// in quel caso si cambia solo l'ancora, che funziona comunque.
+function scrivi(spingere) {
+  const nuovo = ancora(posizione);
+  if (window.location.hash === nuovo) return;
+  try {
+    history[spingere ? "pushState" : "replaceState"](null, "", nuovo);
+  } catch (errore) {
+    if (spingere) {
+      window.location.hash = nuovo;
+    } else {
+      window.location.replace(nuovo);
+    }
+  }
+}
+
+function mostra(n, spingere) {
+  posizione = Math.max(0, Math.min(slides.length - 1, n));
+  bloccato = true;
+  slides[posizione].scrollIntoView({ behavior: "smooth", block: "start" });
+  aggiorna();
+  scrivi(spingere !== false);
+  clearTimeout(attesa);
+  attesa = setTimeout(function () { bloccato = false; }, 700);
+}
+
+function schermoIntero() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+document.addEventListener("keydown", function (e) {
+  const tasto = e.key;
+  if (tasto === "ArrowRight" || tasto === "PageDown" || tasto === " ") {
+    e.preventDefault();
+    mostra(posizione + 1);
+  } else if (tasto === "ArrowLeft" || tasto === "PageUp") {
+    e.preventDefault();
+    mostra(posizione - 1);
+  } else if (tasto === "Home") {
+    e.preventDefault();
+    mostra(0);
+  } else if (tasto === "End") {
+    e.preventDefault();
+    mostra(slides.length - 1);
+  } else if (tasto === "f") {
+    schermoIntero();
+  } else if (tasto === "p") {
+    window.print();
+  }
+});
+
+slides.forEach(function (s, n) {
+  s.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    mostra(n + 1);
+  });
+});
+
+function numeroDaAncora() {
+  const trovato = /^#s(\d+)$/.exec(window.location.hash);
+  if (!trovato) return null;
+  const numero = parseInt(trovato[1], 10);
+  return numero >= 1 && numero <= slides.length ? numero : null;
+}
+
+const iniziale = numeroDaAncora();
+if (iniziale !== null) {
+  posizione = iniziale - 1;
+  slides[posizione].scrollIntoView({ block: "start" });
+  aggiorna();
+}
+setTimeout(function () { pronto = true; }, 400);
+
+// Il tasto indietro del browser riporta alla slide precedente invece di uscire.
+window.addEventListener("popstate", function () {
+  const numero = numeroDaAncora();
+  if (numero !== null) {
+    mostra(numero - 1, false);
+  }
+});
+
+const osservatore = new IntersectionObserver(function (voci) {
+  voci.forEach(function (v) {
+    if (!v.isIntersecting || !pronto) return;
+    const n = slides.indexOf(v.target);
+    if (n === posizione) return;
+    posizione = n;
+    aggiorna();
+    if (!bloccato) scrivi(true);
+  });
+}, { threshold: 0.55 });
+slides.forEach(function (s) { osservatore.observe(s); });
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O singură viziune, zece proiecte</title>
+<meta name="description" content="Tehnologia blândă: zece proiecte, o singură promisiune. Lecția în 21 de diapozitive, de proiectat sau de tipărit.">
+<link rel="canonical" href="https://danilodauria.github.io/lezione/ro/">
+<link rel="alternate" hreflang="it" href="https://danilodauria.github.io/lezione/">
+<link rel="alternate" hreflang="en" href="https://danilodauria.github.io/lezione/en/">
+<link rel="alternate" hreflang="fr" href="https://danilodauria.github.io/lezione/fr/">
+<link rel="alternate" hreflang="es" href="https://danilodauria.github.io/lezione/es/">
+<link rel="alternate" hreflang="de" href="https://danilodauria.github.io/lezione/de/">
+<link rel="alternate" hreflang="ro" href="https://danilodauria.github.io/lezione/ro/">
+<link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/lezione/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danilo D&#x27;Auria">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="O singură viziune, zece proiecte">
+<meta property="og:description" content="Tehnologia blândă: zece proiecte, o singură promisiune. Lecția în 21 de diapozitive, de proiectat sau de tipărit.">
+<meta property="og:url" content="https://danilodauria.github.io/lezione/ro/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="O singură viziune, zece proiecte">
+<meta name="twitter:description" content="Tehnologia blândă: zece proiecte, o singură promisiune. Lecția în 21 de diapozitive, de proiectat sau de tipărit.">
+<style>
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-ui,sans-serif}
+.barra{position:fixed;top:0;left:0;right:0;height:46px;display:flex;gap:10px;align-items:center;padding:0 18px;background:rgba(20,35,46,.94);color:var(--carta);font-size:14px;z-index:10}
+.barra span{margin-right:auto;letter-spacing:.04em;color:var(--velo)}
+.barra button,.barra .voce{font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.4);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.barra button:hover,.barra .voce:hover{border-color:var(--carta)}
+.lingue{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lingue a{color:var(--velo);text-decoration:none}
+.lingue a:hover{color:var(--carta)}
+.lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
+.slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
+.kicker{color:var(--oro);font-size:20px;margin:0}
+.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);margin:16px 0 -6px}
+p{margin:0;max-width:64ch}
+ul,ol{margin:0;padding-left:24px;max-width:64ch}
+li{margin:0 0 10px}
+blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
+.nota-testo{color:var(--soft);font-style:italic}
+.relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
+.relatore span{color:var(--oro);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
+.numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  main{height:auto;overflow:visible}
+  .slide{min-height:auto;page-break-after:always;padding:0 0 10mm 0;gap:10px}
+  .slide:last-child{page-break-after:auto}
+  .numero{position:static;align-self:flex-end;margin-top:6px}
+  .relatore{margin-top:14px}
+}
+@media (max-width:700px){
+  .barra{height:auto;flex-wrap:wrap;padding:7px 14px;row-gap:6px}
+  .slide{padding:100px 24px 56px}
+  .slide h1{font-size:30px}
+  blockquote{font-size:23px}
+  .numero{right:24px}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <span id="contatore">1 / 21</span>
+  <nav class="lingue" aria-label="Limbă">
+    <a href="../" hreflang="it" lang="it">IT</a>
+    <a href="../en/" hreflang="en" lang="en">EN</a>
+    <a href="../fr/" hreflang="fr" lang="fr">FR</a>
+    <a href="../es/" hreflang="es" lang="es">ES</a>
+    <a href="../de/" hreflang="de" lang="de">DE</a>
+    <span class="attuale" lang="ro">RO</span>
+  </nav>
+  <a class="voce" href="../../index.html">← Site-ul</a>
+  <a class="voce" href="../scaletta-aula.html">Scenariu</a>
+  <button type="button" onclick="window.print()">Imprimă</button>
+  <button type="button" onclick="schermoIntero()">Ecran complet</button>
+</header>
+<main id="palco">
+    <section class="slide" id="s1">
+    <h1>O singură viziune, zece proiecte</h1>
+    <p class="kicker">Tehnologia blândă: informatica ce respectă oamenii · lecție video</p>
+    <p class="relatore"><span>Vorbitor</span> Deschidere: nu prezint zece programe, ci un mod de a gândi informatica. Zece proiecte sunt zece uși ale aceleiași clădiri.</p>
+    <p class="numero">1 / 21</p>
+    </section>
+    <section class="slide" id="s2">
+    <h1>Phoenixul ca metodă</h1>
+    <p class="kicker">A renaște ceea ce încă funcționează: gestul care ține împreună toate cele zece proiecte.</p>
+    <p class="relatore"><span>Vorbitor</span> Phoenixul ca gest, nu ca marcă. Lăsați-l pe ecran în timp ce povestiți de ce renașterea este tema tuturor proiectelor.</p>
+    <p class="numero">2 / 21</p>
+    </section>
+    <section class="slide" id="s3">
+    <h1>Problema care ne-a pus în mișcare</h1>
+    <ul><li>Software-ul îmbătrânește prin decizie, nu din întâmplare</li><li>Cine nu s-a născut digital rămâne în urmă și se rușinează să întrebe</li><li>Fiecare serviciu cere un cont și lasă date împrăștiate</li><li>Reparatul costă mai puțin decât o achiziție nouă, dar nimeni nu-l predă</li><li>Școala și birourile au instrumente gândite pentru alții</li></ul>
+    <p class="relatore"><span>Vorbitor</span> Opriți-vă la un punct: obsolescența este o decizie comercială. Cine are un calculator din 2012 nu este demodat: a fost lăsat pe dinafară.</p>
+    <p class="numero">3 / 21</p>
+    </section>
+    <section class="slide" id="s4">
+    <h1>Ideea: tehnologia blândă</h1>
+    <h2 class="sezione">Ce este</h2>
+      <ul><li>O metodă, nu un produs</li><li>Programe care funcționează offline</li><li>Texte în italiană simplă, contrast ridicat</li><li>Fără cont, fără urmărire</li><li>Gratuit, cu cod deschis</li></ul>
+      <h2 class="sezione">Ce nu este</h2>
+      <ul><li>Nu este un curs plătit</li><li>Nu este o aplicație care îți cere datele</li><li>Nu este o marcă de cumpărat</li><li>Nu este un experiment: zece proiecte sunt deja publicate și utilizabile astăzi</li></ul>
+    <p class="relatore"><span>Vorbitor</span> Cuvântul cheie este blând: nu umilește pe cine învață, nu risipește ce funcționează, nu face comerț cu datele.</p>
+    <p class="numero">4 / 21</p>
+    </section>
+    <section class="slide" id="s5">
+    <h1>Schema: o rădăcină, trei familii</h1>
+    <p class="kicker">De la sistemul care readuce la viață calculatoarele, la cunoștințele care se transmit.</p>
+    <h2 class="sezione">Rădăcina</h2>
+      <ul><li>FeniceOS — sistemul care face un calculator vechi din nou utilizabil</li></ul>
+      <h2 class="sezione">A învăța</h2>
+      <ul><li>Professore Digitale · Tutor Digitale · Il Grande Quiz</li></ul>
+      <h2 class="sezione">A înțelege și a avea grijă de sine</h2>
+      <ul><li>Psicologo · Naturopata · Consulente Digitale</li></ul>
+      <h2 class="sezione">A face și a păstra</h2>
+      <ul><li>Artigianato · Portatile · Nonni Teach</li></ul>
+      <h2 class="sezione">Pactul</h2>
+      <ul><li>Un singur pact: gratuit, offline, fără cont</li><li>Zece proiecte, o singură promisiune: nimeni nu rămâne pe dinafară.</li></ul>
+    <p class="relatore"><span>Vorbitor</span> O schemă de explicat cu voce tare: rădăcina susține totul, cele trei familii sunt nevoile reale (a învăța, a înțelege, a face), pactul de jos este ceea ce face din cele zece proiecte o singură familie. Atingeți fiecare casetă în timp ce spuneți numele proiectelor din ea.</p>
+    <p class="numero">5 / 21</p>
+    </section>
+    <section class="slide" id="s6">
+    <h1>Cele zece proiecte</h1>
+    <p class="kicker">Trei familii, un singur pact</p>
+    <p class="numero">6 / 21</p>
+    </section>
+    <section class="slide" id="s7">
+    <h1>FeniceOS</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Un sistem liber (Debian 12 cu mediul MATE) în italiană, gândit să readucă în uz calculatoarele pe care piața le consideră învechite: se instalează, se actualizează și se repară fără licențe.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Cine are un calculator lent sau vechi, școli și asociații cu puține resurse, tehnicieni care preferă să repare în loc să arunce.</p>
+      <p>Rădăcina familiei: fără un calculator care funcționează, niciun curs nu rezistă.</p>
+    <p class="relatore"><span>Vorbitor</span> FeniceOS nu este un curs: este condiția care face posibil tot restul. Un calculator din 2012 scrie, tipărește și navighează din nou.</p>
+    <p class="numero">7 / 21</p>
+    </section>
+    <section class="slide" id="s8">
+    <h1>Profesorul Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Catedra digitală portabilă pentru alfabetizare digitală: lecții despre calculator, telefon și internet, cu recapitulare, chestionare și ghiduri de tipărit, chiar și fără conexiune.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Cei care pornesc de la zero sau aproape: bunici, familii, clase de alfabetizare, voluntari care predau.</p>
+      <p>Prima treaptă: se învață gestul, apoi cuvântul, apoi siguranța.</p>
+    <p class="relatore"><span>Vorbitor</span> Ce contează aici este tonul: fără grabă, fără rușine. Fiecare lecție încape pe un ecran, cu litere mari.</p>
+    <p class="numero">8 / 21</p>
+    </section>
+    <section class="slide" id="s9">
+    <h1>Tutorele Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Lecții de tehnologie pe măsură, de la primii pași la expert: trasee personalizate, chestionare aleatorii, exerciții, registru de clienți, acord scris și atestat în PDF.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Formatori și tutori care lucrează cu persoane singure sau grupuri mici, și la distanță; cei care predau ca profesie și vor totul în ordine.</p>
+      <p>A doua treaptă: de la traseul la fel pentru toți la traseul croit pe persoană.</p>
+    <p class="relatore"><span>Vorbitor</span> Diferența față de Professore este registrul și atestatul: se adresează celor care predau ca profesie, cu clienți reali.</p>
+    <p class="numero">9 / 21</p>
+    </section>
+    <section class="slide" id="s10">
+    <h1>Marele Quiz de Informatică</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>264 întrebări pentru alfabetizare digitală: chestionare cu cronometru, fișă de răspunsuri, ecran cu întrebări pentru proiecție, plus manual și îndrumar interactive. Funcționează offline.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Profesori care vor să verifica în clasă, elevi care exersează, autodidacți care se pun la încercare.</p>
+      <p>A treia treaptă: verificarea, făcută cu calm și fără publicitate.</p>
+    <p class="relatore"><span>Vorbitor</span> Insistați pe ecranul cu întrebări: este gândit pentru proiecție în clasă, nu pentru telefon.</p>
+    <p class="numero">10 / 21</p>
+    </section>
+    <section class="slide" id="s11">
+    <h1>Psihologul Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>O discuție preliminară cu Neura, șase chestionare de autoevaluare, un parcurs în opt etape și un raport de predat specialistului. Nimic nu pleacă din dispozitiv.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Cei care vor să se înțeleagă mai bine înainte de a apela la un specialist, și specialiștii care doresc o primă evaluare ordonată.</p>
+      <p>Nu este o terapie și nu înlocuiește medicul sau psihologul: o spune pagina însăși, răspicat.</p>
+    <p class="relatore"><span>Vorbitor</span> Aici limita trebuie spusă fără ocolișuri: ajută la pregătirea întâlnirii, nu o înlocuiește.</p>
+    <p class="numero">11 / 21</p>
+    </section>
+    <section class="slide" id="s12">
+    <h1>Naturopatul Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Știința blândă a plantelor: 70 fișe, manual interactiv, plante sălbatice comestibile, supraviețuire, Discorsi di Mattioli și asistentul local Neura.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Pasionați de plante și natură, grădini și livezi, cei care caută o referință serioasă și prudentă în locul unui sfat improvizat.</p>
+      <p>Conținut informativ și surse citate: niciun sfat medical, nicio promisiune de vindecare.</p>
+    <p class="relatore"><span>Vorbitor</span> Povestiți o fișă întreagă: așa arătați calitatea, nu doar numărul.</p>
+    <p class="numero">12 / 21</p>
+    </section>
+    <section class="slide" id="s13">
+    <h1>Consultantul Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Mintea care alege, actualizează și optimizează dispozitivele: Windows, Linux și macOS, de la alegerea cumpărăturii până la intervenția acasă, cu fișe și chestionare.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Familii, școli, centre pentru vârstnici și firme mici care vor o referință tehnică clară, liberă și fără interese de vânzare.</p>
+      <p>Punte între știință și faptă: aici se decide ce se cumpără și ce se repară.</p>
+    <p class="relatore"><span>Vorbitor</span> Valoarea este independența: nicio marcă sponsorizată, niciun link care aduce bani.</p>
+    <p class="numero">13 / 21</p>
+    </section>
+    <section class="slide" id="s14">
+    <h1>Meșteșug Digital</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Opt ateliere de studiat cu calm: lemn, fier, instalații, electricitate, zidărie, restaurare, ceramică și laborator digital, cu fișe, recapitulare, chestionare și atestat.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Cei care învață o meserie, cei care o predau într-un centru de formare și cei care vor să înțeleagă ce stă în spatele unei lucrări făcute bine.</p>
+      <p>Mâinile cunosc meseria, capul o face să dureze: este moto-ul proiectului.</p>
+    <p class="relatore"><span>Vorbitor</span> Este proiectul cel mai apropiat de ideea de renaștere: meseria care se transmite în loc să dispară.</p>
+    <p class="numero">14 / 21</p>
+    </section>
+    <section class="slide" id="s15">
+    <h1>Portabil</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>O clonă completă a site-ului pe Hdd, Ssd sau stick USB: se deschide fără internet, se actualizează de pe GitHub cu datele calculatorului, verifică amprentele și generează broșura în PDF.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Cei care lucrează unde nu există rețea, cei care vor o arhivă ce supraviețuiește unei defecțiuni, cei care duc conținuturile în clasă sau în vizită.</p>
+      <p>Proiectul care le pune la adăpost pe celelalte nouă: dacă se strică calculatorul, copia rămâne.</p>
+    <p class="relatore"><span>Vorbitor</span> Legătură directă cu discuția despre lucrul de pe mai multe PC-uri: depozitul este copia care nu se pierde.</p>
+    <p class="numero">15 / 21</p>
+    </section>
+    <section class="slide" id="s16">
+    <h1>Nonni Teach</h1>
+    <h2 class="sezione">Ce face</h2>
+      <p>Un podcast în care bunicii predau: amintiri, meserii, rețete, cuvinte și sfaturi povestite cu vocea lor, cu interviuri conduse de Neura.</p>
+      <h2 class="sezione">Pentru cine este</h2>
+      <p>Școli și familii care vor să asculte memoria, și oricine crede că știința trece și prin vocea celor care au trăit-o.</p>
+      <p>Cercul se închide: bunicii care învață devin bunicii care predau.</p>
+    <p class="relatore"><span>Vorbitor</span> Încheiați trecerea în revistă cu această fișă: este singura în care ștafeta trece cu adevărat din mână în mână.</p>
+    <p class="numero">16 / 21</p>
+    </section>
+    <section class="slide" id="s17">
+    <h1>Pactul valabil pentru toate zece</h1>
+    <ul><li>Gratuit, fără publicitate și fără cont</li><li>Offline: după prima pornire funcționează și fără rețea</li><li>Italiană simplă, fraze scurte, contrast ridicat, texte care pot fi mărite</li><li>Cod MIT și conținut CC BY-NC-SA 4.0</li><li>Niciun dat care pleacă din dispozitiv</li></ul>
+    <p class="relatore"><span>Vorbitor</span> Dacă un proiect nou nu respectă aceste cinci puncte, nu intră în familie. Pactul este filtrul.</p>
+    <p class="numero">17 / 21</p>
+    </section>
+    <section class="slide" id="s18">
+    <h1>Cui i se adresează, de fapt</h1>
+    <ul><li>Bunici și familii la primii pași, care întreabă fără să vrea să deranjeze</li><li>Profesori și clase cu puține resurse și fără departament IT</li><li>Centre pentru vârstnici, biblioteci, asociații de cartier</li><li>Tehnicieni care repară în loc să arunce</li><li>Profesioniști care caută un instrument sobru, nu încă o platformă</li></ul>
+    <p class="relatore"><span>Vorbitor</span> Fiecare proiect se naște dintr-o persoană reală întâlnită în clasă, într-un centru pentru vârstnici sau într-un atelier de reparații.</p>
+    <p class="numero">18 / 21</p>
+    </section>
+    <section class="slide" id="s19">
+    <h1>Cum se începe, în cinci pași</h1>
+    <ol><li>Alege proiectul de care ai nevoie, nu pe cel care pare mai nou</li><li>Deschide-l de pe telefon sau calculator: nu trebuie instalat nimic</li><li>Dacă ai nevoie, instalează-l ca aplicație: va funcționa în continuare offline</li><li>Pe un calculator lent sau vechi, încearcă FeniceOS</li><li>Ia totul cu tine cu Portatile, pe un stick USB</li></ol>
+    <p class="relatore"><span>Vorbitor</span> Încheiați cu o probă practică: deschideți site-ul acum, pe telefon, și arătați că funcționează și în modul avion.</p>
+    <p class="numero">19 / 21</p>
+    </section>
+    <section class="slide" id="s20">
+    <h1>Folosirea în clasă: durate, pauze și sarcini</h1>
+    <h2 class="sezione">Durate și pauze</h2>
+      <p class="nota-testo">25–30 minute, sau 12 în versiunea scurtă.</p>
+      <ul><li>0–3′ · «Phoenixul ca metodă»</li><li>3–8′ · «Problema» și «Ideea»</li><li>8–12′ · «Schema» și «Cele zece proiecte»</li><li>12–22′ · Cele zece fișe: trei, nu zece</li><li>22–26′ · «Pactul», «Cui i se adresează», «Cum se începe»</li><li>26–30′ · «Fraza de luat acasă»</li></ul>
+      <h2 class="sezione">Ce să le pui pe public să facă</h2>
+      <ul><li>Mâini sus: cine are acasă un calculator care stă degeaba?</li><li>Site-ul deschis pe telefon, încercat în modul avion</li><li>Un singur chestionar, făcut împreună</li><li>O hârtie: cui i-aș arăta mâine</li><li>La final: o întrebare fiecare, nu o recapitulare</li></ul>
+      <p class="nota-testo">Materiale: tablă pentru numele proiectelor, hârtii, site-ul deschis pe cel puțin un telefon.</p>
+    <p class="relatore"><span>Vorbitor</span> Cele trei fișe la care vă opriți se aleg după public: bunici și familii → Professore, Portatile, Nonni Teach; școli → Tutor, Grande Quiz, Artigianato; tehnicieni și asociații → FeniceOS, Consulente, Portatile. Dacă rămâne puțin timp, săriți fișele nealese și păstrați schema: schema explică familia mai bine decât zece fișe citite în grabă.</p>
+    <p class="numero">20 / 21</p>
+    </section>
+    <section class="slide" id="s21">
+    <h1>Fraza de luat acasă</h1>
+    <p class="kicker">Danilo D'Auria · Tecnologia Gentile</p>
+    <blockquote>«Phoenixul nu este un logo: este gestul de a readuce la viață ceea ce piața numește vechi. Zece proiecte, o singură promisiune: nimeni nu rămâne pe dinafară.»</blockquote>
+    <p class="relatore"><span>Vorbitor</span> Ultimul slide rămas pe ecran: conține promisiunea și adresa site-ului.</p>
+    <p class="numero">21 / 21</p>
+    </section>
+</main>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+const contatore = document.getElementById("contatore");
+let posizione = 0;
+let bloccato = false;
+let pronto = false;
+let attesa = 0;
+
+function aggiorna() {
+  contatore.textContent = (posizione + 1) + " / " + slides.length;
+}
+
+function ancora(n) {
+  return "#s" + (n + 1);
+}
+
+// L'indirizzo segue la slide: così il tasto indietro torna alla slide di prima e il
+// collegamento a una slide si può salvare. Da file:// history non è sempre permesso:
+// in quel caso si cambia solo l'ancora, che funziona comunque.
+function scrivi(spingere) {
+  const nuovo = ancora(posizione);
+  if (window.location.hash === nuovo) return;
+  try {
+    history[spingere ? "pushState" : "replaceState"](null, "", nuovo);
+  } catch (errore) {
+    if (spingere) {
+      window.location.hash = nuovo;
+    } else {
+      window.location.replace(nuovo);
+    }
+  }
+}
+
+function mostra(n, spingere) {
+  posizione = Math.max(0, Math.min(slides.length - 1, n));
+  bloccato = true;
+  slides[posizione].scrollIntoView({ behavior: "smooth", block: "start" });
+  aggiorna();
+  scrivi(spingere !== false);
+  clearTimeout(attesa);
+  attesa = setTimeout(function () { bloccato = false; }, 700);
+}
+
+function schermoIntero() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+document.addEventListener("keydown", function (e) {
+  const tasto = e.key;
+  if (tasto === "ArrowRight" || tasto === "PageDown" || tasto === " ") {
+    e.preventDefault();
+    mostra(posizione + 1);
+  } else if (tasto === "ArrowLeft" || tasto === "PageUp") {
+    e.preventDefault();
+    mostra(posizione - 1);
+  } else if (tasto === "Home") {
+    e.preventDefault();
+    mostra(0);
+  } else if (tasto === "End") {
+    e.preventDefault();
+    mostra(slides.length - 1);
+  } else if (tasto === "f") {
+    schermoIntero();
+  } else if (tasto === "p") {
+    window.print();
+  }
+});
+
+slides.forEach(function (s, n) {
+  s.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    mostra(n + 1);
+  });
+});
+
+function numeroDaAncora() {
+  const trovato = /^#s(\d+)$/.exec(window.location.hash);
+  if (!trovato) return null;
+  const numero = parseInt(trovato[1], 10);
+  return numero >= 1 && numero <= slides.length ? numero : null;
+}
+
+const iniziale = numeroDaAncora();
+if (iniziale !== null) {
+  posizione = iniziale - 1;
+  slides[posizione].scrollIntoView({ block: "start" });
+  aggiorna();
+}
+setTimeout(function () { pronto = true; }, 400);
+
+// Il tasto indietro del browser riporta alla slide precedente invece di uscire.
+window.addEventListener("popstate", function () {
+  const numero = numeroDaAncora();
+  if (numero !== null) {
+    mostra(numero - 1, false);
+  }
+});
+
+const osservatore = new IntersectionObserver(function (voci) {
+  voci.forEach(function (v) {
+    if (!v.isIntersecting || !pronto) return;
+    const n = slides.indexOf(v.target);
+    if (n === posizione) return;
+    posizione = n;
+    aggiorna();
+    if (!bloccato) scrivi(true);
+  });
+}, { threshold: 0.55 });
+slides.forEach(function (s) { osservatore.observe(s); });
+</script>
+</body>
+</html>
