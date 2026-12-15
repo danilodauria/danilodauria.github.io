@@ -35,7 +35,7 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 .lingue a:hover{color:var(--carta)}
 .lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
-.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 64px;display:flex;flex-direction:column;gap:16px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
 .kicker{color:var(--oro-testo);font-size:20px;margin:0}
 .sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
@@ -114,20 +114,28 @@ body.note-visibili .relatore{display:block}
     </section>
     <section class="slide" id="s3">
     <h1>I dieci progetti, in una mappa</h1>
-    <p class="kicker">Tre famiglie, un solo patto</p>
+    <p class="kicker">Una radice, tre famiglie, un solo patto</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale progetto vi incuriosisce di più?</aside>
-    <ul><li>Artigianato Digitale</li><li>Portatile</li><li>Tutor Digitale</li><li>Psicologo Digitale</li><li>Naturopata Digitale</li><li>Consulente Digitale</li><li>Nonni Teach</li><li>FeniceOS</li><li>Il Grande Quiz dell'Informatica</li><li>Professore Digitale</li></ul>
-      <p>La radice tiene su tutto, le tre famiglie sono i bisogni reali (imparare, capire, fare), il patto in fondo è ciò che rende i dieci progetti una famiglia sola.</p>
-    <p class="relatore"><span>Relatore</span> Toccare ogni riquadro mentre si dice il nome dei progetti che contiene.</p>
+    <h2 class="sezione">La radice</h2>
+      <p><strong>FeniceOS</strong> — il sistema che fa tornare usabile un computer vecchio</p>
+      <h2 class="sezione">Imparare</h2>
+      <p>Professore Digitale · Tutor Digitale · Il Grande Quiz dell'Informatica</p>
+      <h2 class="sezione">Capire e curarsi</h2>
+      <p>Psicologo Digitale · Naturopata Digitale · Consulente Digitale</p>
+      <h2 class="sezione">Fare e conservare</h2>
+      <p>Artigianato Digitale · Portatile · Nonni Teach</p>
+      <h2 class="sezione">Il patto</h2>
+      <p>Gratis, offline, senza account: dieci progetti, una sola promessa: nessuno resta fuori.</p>
+    <p class="relatore"><span>Relatore</span> Fermarsi su ogni famiglia e dire il nome dei progetti che contiene.</p>
     <p class="numero">3 / 25</p>
     </section>
     <section class="slide" id="s4">
     <h1>Artigianato Digitale</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Artigianato Digitale</p>
-      <ul><li>Le mani conoscono il mestiere, la testa lo fa durare: otto botteghe, schede, ripasso, quiz e attestato</li><li>PWA offline in italiano, senza account e senza tracciamento.</li></ul>
-      <p>Versione 1.0.1 · JavaScript</p>
+    <p>Le mani conoscono il mestiere, la testa lo fa durare: otto botteghe, schede, ripasso, quiz e attestato</p>
+      <ul><li>PWA offline in italiano, senza account e senza tracciamento.</li></ul>
+      <p>Versione 1.0.2 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/artigianato-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
     <p class="numero">4 / 25</p>
@@ -136,8 +144,7 @@ body.note-visibili .relatore{display:block}
     <h1>Portatile</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Portatile</p>
-      <ul><li>Il tuo GitHub a casa: clone di Git del sito su Hdd, Ssd o pendrive, GitHub offline con le credenziali del computer, verifica, cronologia e libretto PDF. Programma Python senza dipendenze, PWA installabile.</li></ul>
+    <p>Il tuo GitHub a casa: clone di Git del sito su Hdd, Ssd o pendrive, GitHub offline con le credenziali del computer, verifica, cronologia e libretto PDF. Programma Python senza dipendenze, PWA installabile.</p>
       <p>Versione 1.2.1 · Python</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/portatile/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
@@ -147,9 +154,9 @@ body.note-visibili .relatore{display:block}
     <h1>Tutor Digitale</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto</p>
+    <p>Lezioni di tecnologia su misura dai primi passi a esperto</p>
       <ul><li>quiz casuali, esercizi, clienti, liberatoria e attestato PDF</li><li>PWA anche offline</li></ul>
-      <p>Versione 1.13.0 · JavaScript</p>
+      <p>Versione 1.21.0 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/tutor-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
     <p class="numero">6 / 25</p>
@@ -158,8 +165,7 @@ body.note-visibili .relatore{display:block}
     <h1>Psicologo Digitale</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Psicologo Digitale</p>
-      <ul><li>La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.</li></ul>
+    <p>La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.</p>
       <p>Versione 1.8.0 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/psicologo-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
@@ -169,8 +175,8 @@ body.note-visibili .relatore{display:block}
     <h1>Naturopata Digitale</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Naturopata Digitale</p>
-      <ul><li>Il sapere gentile delle piante: 70 schede, manuale interattivo, fitoalimurgia, sopravvivenza, i Discorsi di Mattioli e l'assistente locale Neura.</li></ul>
+    <p>L'erbario: piante, rimedi e benessere naturale</p>
+      <ul><li>PWA offline in italiano, senza account e senza tracciamento.</li></ul>
       <p>Versione 1.3.53 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/naturopata-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
@@ -180,7 +186,7 @@ body.note-visibili .relatore{display:block}
     <h1>Consulente Digitale</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Consulente Digitale: Il cervello che sceglie, aggiorna e ottimizza i vostri dispositivi</p>
+    <p>Il cervello che sceglie, aggiorna e ottimizza i vostri dispositivi</p>
       <ul><li>Windows</li><li>Linux</li><li>macOS</li></ul>
       <p>Versione 1.5.2 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/consulente-digitale/" target="_blank" rel="noopener">Apri →</a></p>
@@ -191,9 +197,8 @@ body.note-visibili .relatore{display:block}
     <h1>Nonni Teach</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Nonni Teach</p>
-      <ul><li>Un podcast dove i nonni insegnano: ricordi, mestieri, ricette, parole e consigli raccontati con la loro voce, con le interviste condotte da Neura.</li></ul>
-      <p>Versione  · HTML</p>
+    <p>La tecnologia raccontata con calma, una puntata alla volta: podcast e sito statico con feed, senza account.</p>
+      <p>HTML</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/nonni-teach/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
     <p class="numero">10 / 25</p>
@@ -202,8 +207,7 @@ body.note-visibili .relatore{display:block}
     <h1>FeniceOS</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>FeniceOS</p>
-      <ul><li>Un sistema libero (Debian 12 con ambiente MATE) in italiano, per far tornare usabili i computer che il mercato considera obsoleti.</li></ul>
+    <p>Distribuzione Linux live basata su Debian, leggera e pronta all'uso: per computer vecchi e nuovi.</p>
       <p>Versione 2.2 · Shell</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/feniceos/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
@@ -213,8 +217,8 @@ body.note-visibili .relatore{display:block}
     <h1>Il Grande Quiz dell'Informatica</h1>
     <p class="kicker">Progetto del sito</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale problema reale risolve questo progetto per voi?</aside>
-    <p>Il Grande Quiz dell'Informatica</p>
-      <ul><li>264 domande per l'alfabetizzazione digitale: quiz con timer, scheda risposte, schermo domande da proiettare, più manuale e vademecum interattivi.</li></ul>
+    <p>Domande e manuali interattivi per imparare l'informatica giocando</p>
+      <ul><li>offline, senza account.</li></ul>
       <p>Versione 1.1.0 · HTML</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/grande-quiz/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
@@ -304,7 +308,7 @@ body.note-visibili .relatore{display:block}
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale di questi servizi vi interessa di più?</aside>
     <h2 class="sezione">Rigenerazione computer e dispositivi</h2>
       <p>Check-up diagnostico: <strong>GRATIS</strong> per tutti i computer.</p>
-      <ul><li><strong>Linux</strong>: Seconda vita <strong>45 €</strong>, Turbo <strong>85 €</strong></li><li><strong>Windows</strong>: Seconda vita Windows <strong>55 €</strong>, Turbo Windows <strong>95 €</strong></li><li><strong>Mac</strong>: Seconda vita Mac <strong>60 €</strong>, Turbo Mac <strong>da 110 €</strong></li><li><strong>iPhone o iPad</strong>: Configurazione e trasferimento dati <strong>30 €</strong></li></ul>
+      <ul><li><strong>Linux</strong>: Seconda vita <strong>45 €</strong>, Turbo <strong>85 €</strong></li><li><strong>Windows</strong>: Seconda vita Windows <strong>55 €</strong>, Turbo Windows <strong>95 €</strong></li><li><strong>Mac</strong>: Seconda vita Mac <strong>60 €</strong>, Turbo Mac <strong>da 110 €</strong></li><li><strong>iPhone o iPad</strong>: Configurazione e trasferimento dati <strong>30 €</strong></li></ul>
     <p class="relatore"><span>Relatore</span> I prezzi si aggiornano nel listino della home: qui una sintesi.</p>
     <p class="numero">21 / 25</p>
     </section>
@@ -313,11 +317,11 @@ body.note-visibili .relatore{display:block}
     <p class="kicker">Tutto il resto del listino</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale pacchetto vi sembra più adatto a voi?</aside>
     <h2 class="sezione">Lezioni</h2>
-      <ul><li>1 · Primo incontro — <strong>GRATIS</strong> (20 minuti)</li><li>2 · Lezione a domicilio — <strong>25 €</strong> l'ora</li><li>3 · Pacchetto 5 lezioni — <strong>110 €</strong> (5 ore)</li><li>4 · Lezione online — <strong>20 €</strong> l'ora</li></ul>
-      <p>Due persone della stessa famiglia: +10 € l'ora. Spostamento compreso entro 15 km.</p>
+      <ul><li>1 · Primo incontro — <strong>GRATIS</strong> (20 minuti)</li><li>2 · Lezione a domicilio — <strong>25 €</strong> l'ora</li><li>3 · Pacchetto 5 lezioni — <strong>110 €</strong> (5 ore)</li><li>4 · Lezione online — <strong>20 €</strong> l'ora</li></ul>
+      <p>Due persone della stessa famiglia: +10 € l'ora. Spostamento compreso entro 15 km.</p>
       <h2 class="sezione">Licenze</h2>
-      <p>Prezzi ufficiali, licenze a parte: Windows 11 Home <strong>145 €</strong> · Windows 11 Pro <strong>259 €</strong> · Microsoft 365 Family <strong>129 € l'anno</strong> · Office Home 2024 <strong>149 €</strong>. Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.</p>
-    <p class="relatore"><span>Relatore</span> I prezzi si aggiornano nel listino della home: qui una sintesi.</p>
+      <p>Prezzi ufficiali, licenze a parte: Windows 11 Home <strong>145 €</strong> (una tantum) · Windows 11 Pro <strong>259 €</strong> (una tantum) · Office Home 2024 <strong>149 €</strong> (una tantum) · Office Home &amp; Business 2024 <strong>299 €</strong> (una tantum) · Microsoft 365 Personal <strong>99 €</strong> (un anno) · Microsoft 365 Family <strong>129 €</strong> (un anno, fino a 6 persone). Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.</p>
+    <p class="relatore"><span>Relatore</span> Prezzi aggiornati dalla home.</p>
     <p class="numero">22 / 25</p>
     </section>
     <section class="slide" id="s23">
@@ -340,7 +344,7 @@ body.note-visibili .relatore{display:block}
       <ul><li>0–3′ · apertura</li><li>3–8′ · struttura del sito</li><li>8–12′ · mappa dei dieci progetti</li><li>12–22′ · le schede: <strong>tre, non dieci</strong></li><li>22–26′ · listino, privacy, come si comincia</li><li>26–30′ · la frase da portarsi a casa</li></ul>
       <h2 class="sezione">Cosa far fare al pubblico</h2>
       <ul><li>Alzata di mano: chi ha un computer fermo in casa?</li><li>Il sito aperto sul telefono, provato in modalità aereo</li><li>Un quiz solo, fatto tutti insieme</li><li>Un foglietto: a chi lo mostrerei domani</li><li>In chiusura: una domanda a testa, non un riassunto</li></ul>
-    <p class="relatore"><span>Relatore</span> Le tre schede da fermare si scelgono sul pubblico. Se resta poco tempo, si saltano le schede non scelte e si tiene la mappa.</p>
+    <p class="relatore"><span>Relatore</span> Tre schede da fermare; se manca tempo, si tiene la mappa.</p>
     <p class="numero">24 / 25</p>
     </section>
     <section class="slide" id="s25">

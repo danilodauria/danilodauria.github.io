@@ -4,11 +4,10 @@
 
     py -3 strumenti/presentazione/esporta.py      (dalla radice del sito g3)
 
-Legge i dati veri del sito — progetti.json, guide/elenco.json, lezioni.json,
-offerte.json e il listino della home (LISTINO in index.html e script.*.js) — e
-aggiunge slide fisse (intro, struttura del sito, listino, privacy e accessibilità,
-uso in aula, chiusura). Prezzi e numeri vengono dai dati, così restano allineati
-alla home.
+Legge i dati veri del sito — progetti.json, guide/elenco.json, lezioni.json e il
+listino della home (LISTINO e LICENZE_P in index.html) — e aggiunge slide fisse
+(intro, struttura del sito, listino, privacy e accessibilità, uso in aula,
+chiusura). Prezzi e numeri vengono dai dati, così restano allineati alla home.
 
 Una sola lingua per ora (italiano). Ogni slide ha un riquadro «Domanda per i
 partecipanti» visibile a tutti, e note del relatore nascoste fino al tasto n.
@@ -45,6 +44,14 @@ DESCRIZIONE = ("Presentazione del sito Danilo D'Auria, Tecnologia Gentile: proge
 ETICHETTE = {"sito": "← Il sito", "stampa": "Stampa", "schermo": "Schermo intero",
              "relatore": "Relatore", "domanda": "Domanda per i partecipanti"}
 
+# La mappa dei progetti, come nella lezione: una radice, tre famiglie, il patto.
+PROGETTO_RADICE = "feniceos"
+FAMIGLIE = [
+    ("Imparare", ["professore-digitale", "tutor-digitale", "grande-quiz"]),
+    ("Capire e curarsi", ["psicologo-digitale", "naturopata-digitale", "consulente-digitale"]),
+    ("Fare e conservare", ["artigianato-digitale", "portatile", "nonni-teach"]),
+]
+
 
 # --- dati ----------------------------------------------------------------
 
@@ -55,13 +62,8 @@ def leggi_json(relativo):
 def leggi_listino():
     """Il listino dei servizi, preso dalla stessa LISTINO che usa la home."""
     codice = (RADICE / "index.html").read_text(encoding="utf-8")
-    for file in sorted((RADICE).glob("script.*.js")):
-        codice += file.read_text(encoding="utf-8")
-    sistemi, visti = [], set()
+    sistemi = []
     for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', codice):
-        if nome in visti:
-            continue
-        visti.add(nome)
         voci = [(titolo, int(prezzo), bool(da)) for titolo, prezzo, da in
                 re.findall(r'\["\w+", "([^"]+)", (\d+)(, true)?\]', pacc)]
         sistemi.append((nome, voci))
@@ -70,11 +72,18 @@ def leggi_listino():
     return sistemi
 
 
+def leggi_licenze():
+    """Le licenze a pagamento, con gli stessi prezzi del listino della home."""
+    codice = (RADICE / "index.html").read_text(encoding="utf-8")
+    return [(nome, tipo, int(valore)) for nome, tipo, valore in
+            re.findall(r'\["\w+", "([^"]+)", "([^"]+)", (\d+)\]', codice)]
+
+
 def prezzo(valore, da=False):
     """Il prezzo in grassetto; zero diventa GRATIS."""
     if valore == 0:
         return "**GRATIS**"
-    return "**" + ("da " if da else "") + str(valore) + " €**"
+    return "**" + ("da " if da else "") + str(valore) + "\u00a0€**"
 
 
 NUMERI = {1: "un", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei",
@@ -108,8 +117,8 @@ def costruisci_slide():
     progetti = leggi_json("progetti.json")["progetti"]
     guide = leggi_json("guide/elenco.json")
     lezioni = leggi_json("lezioni.json")
-    offerte = leggi_json("offerte.json")
     listino = leggi_listino()
+    licenze = leggi_licenze()
 
     n_progetti = in_parole(len(progetti))
     n_guide = in_parole(len(guide))
@@ -157,23 +166,44 @@ def costruisci_slide():
     ))
 
     # 3. mappa dei progetti
-    titoli = [p["titolo"] for p in progetti]
+    titoli = {p["nome"]: p["titolo"] for p in progetti}
+    usati = set()
+    blocchi_mappa = []
+    if PROGETTO_RADICE in titoli:
+        blocchi_mappa += [
+            blocco("sezione", testo="La radice"),
+            blocco("paragrafo", testo="**" + titoli[PROGETTO_RADICE] + "** — il sistema che fa tornare usabile un computer vecchio"),
+        ]
+        usati.add(PROGETTO_RADICE)
+    for famiglia, nomi in FAMIGLIE:
+        presenti = [titoli[n] for n in nomi if n in titoli]
+        if presenti:
+            blocchi_mappa += [blocco("sezione", testo=famiglia),
+                              blocco("paragrafo", testo=" · ".join(presenti))]
+            usati.update(nomi)
+    altri = [t for n, t in titoli.items() if n not in usati]
+    if altri:
+        blocchi_mappa += [blocco("sezione", testo="Altri progetti"),
+                          blocco("paragrafo", testo=" · ".join(altri))]
+    blocchi_mappa += [
+        blocco("sezione", testo="Il patto"),
+        blocco("paragrafo", testo=f"Gratis, offline, senza account: {n_progetti} progetti, una sola promessa: nessuno resta fuori."),
+    ]
     s.append(slide(
         f"I {n_progetti} progetti, in una mappa",
-        "Tre famiglie, un solo patto",
-        blocchi=[
-            blocco("elenco", voci=titoli),
-            blocco("paragrafo", testo=f"La radice tiene su tutto, le tre famiglie sono i bisogni reali "
-                                     f"(imparare, capire, fare), il patto in fondo è ciò che rende i "
-                                     f"{n_progetti} progetti una famiglia sola."),
-        ],
-        note=["Toccare ogni riquadro mentre si dice il nome dei progetti che contiene."],
+        "Una radice, tre famiglie, un solo patto",
+        blocchi=blocchi_mappa,
+        note=["Fermarsi su ogni famiglia e dire il nome dei progetti che contiene."],
         domanda="Quale progetto vi incuriosisce di più?",
     ))
 
     # una slide per progetto
     for p in progetti:
         descrizione = (p.get("descrizione") or "").strip()
+        # il titolo è già in cima alla slide: non si ripete nel testo
+        if descrizione.casefold().startswith(p["titolo"].casefold()):
+            descrizione = descrizione[len(p["titolo"]):].lstrip(" ·:—–-")
+            descrizione = descrizione[:1].upper() + descrizione[1:]
         # spezza sulla "·" per avere punti leggibili
         parti = [x.strip() for x in descrizione.split("·") if x.strip()]
         blocchi = []
@@ -181,8 +211,13 @@ def costruisci_slide():
             blocchi.append(blocco("paragrafo", testo=parti[0]))
             if len(parti) > 1:
                 blocchi.append(blocco("elenco", voci=parti[1:]))
-        blocchi.append(blocco("paragrafo", testo="Versione " + p.get("versione", "") +
-                                            " · " + p.get("linguaggio", "")))
+        firma = []
+        if (p.get("versione") or "").strip():
+            firma.append("Versione " + p["versione"])
+        if (p.get("linguaggio") or "").strip():
+            firma.append(p["linguaggio"])
+        if firma:
+            blocchi.append(blocco("paragrafo", testo=" · ".join(firma)))
         s.append(slide(
             p["titolo"],
             "Progetto del sito",
@@ -233,8 +268,8 @@ def costruisci_slide():
         f"3 · Pacchetto 5 lezioni — {prezzo(lezioni['pacchetto_5'])} (5 ore)",
         f"4 · Lezione online — {prezzo(lezioni['online_ora'])} l'ora",
     ]
-    voci_licenze = [x["nome"] + " **" + x["listino"] + "**"
-                    for x in offerte.get("cerca", []) if "€" in (x.get("listino") or "")]
+    voci_licenze = [nome + " **" + str(valore) + "\u00a0€** (" + tipo + ")"
+                    for nome, tipo, valore in licenze]
     testo_licenze = ("Prezzi ufficiali, licenze a parte: " + " · ".join(voci_licenze)
                      + ". Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.")
     blocchi_listino = [
@@ -257,12 +292,12 @@ def costruisci_slide():
         blocchi=[
             blocco("sezione", testo="Lezioni"),
             blocco("elenco", voci=voci_lezioni),
-            blocco("paragrafo", testo=f"Due persone della stessa famiglia: +{lezioni['persona_in_piu_ora']} € l'ora. "
+            blocco("paragrafo", testo=f"Due persone della stessa famiglia: +{lezioni['persona_in_piu_ora']}\u00a0€ l'ora. "
                                      f"Spostamento compreso entro {lezioni['km_compresi']} km."),
             blocco("sezione", testo="Licenze"),
             blocco("paragrafo", testo=testo_licenze),
         ],
-        note=["I prezzi si aggiornano nel listino della home: qui una sintesi."],
+        note=["Prezzi aggiornati dalla home."],
         domanda="Quale pacchetto vi sembra più adatto a voi?",
     ))
 
@@ -313,8 +348,7 @@ def costruisci_slide():
                 "In chiusura: una domanda a testa, non un riassunto",
             ]),
         ],
-        note=["Le tre schede da fermare si scelgono sul pubblico. Se resta poco tempo, "
-              "si saltano le schede non scelte e si tiene la mappa."],
+        note=["Tre schede da fermare; se manca tempo, si tiene la mappa."],
         domanda="Quale scheda fermiamo insieme oggi?",
     ))
 

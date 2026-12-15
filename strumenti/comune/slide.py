@@ -134,7 +134,7 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 .lingue a:hover{color:var(--carta)}
 .lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
-.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 64px;display:flex;flex-direction:column;gap:16px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
 .kicker{color:var(--oro-testo);font-size:20px;margin:0}
 .sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
