@@ -12,7 +12,9 @@ on:
       - "progetti.json"
       - "guide/elenco.json"
       - "offerte.json"
+      - "lezioni.json"
       - "index.html"
+      - "script.*.js"
       - "strumenti/presentazione/esporta.py"
       - "strumenti/comune/slide.py"
   schedule:

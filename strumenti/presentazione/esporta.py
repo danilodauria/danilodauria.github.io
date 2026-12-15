@@ -4,8 +4,11 @@
 
     py -3 strumenti/presentazione/esporta.py      (dalla radice del sito g3)
 
-Legge progetti.json e guide/elenco.json e aggiunge slide fisse (intro, struttura
-del sito, listino, privacy e accessibilità, uso in aula, chiusura).
+Legge i dati veri del sito — progetti.json, guide/elenco.json, lezioni.json,
+offerte.json e il listino della home (LISTINO in index.html e script.*.js) — e
+aggiunge slide fisse (intro, struttura del sito, listino, privacy e accessibilità,
+uso in aula, chiusura). Prezzi e numeri vengono dai dati, così restano allineati
+alla home.
 
 Una sola lingua per ora (italiano). Ogni slide ha un riquadro «Domanda per i
 partecipanti» visibile a tutti, e note del relatore nascoste fino al tasto n.
@@ -21,6 +24,7 @@ Autore: Danilo D'Auria · MIT.
 
 import json
 import pathlib
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -40,6 +44,45 @@ DESCRIZIONE = ("Presentazione del sito Danilo D'Auria, Tecnologia Gentile: proge
 
 ETICHETTE = {"sito": "← Il sito", "stampa": "Stampa", "schermo": "Schermo intero",
              "relatore": "Relatore", "domanda": "Domanda per i partecipanti"}
+
+
+# --- dati ----------------------------------------------------------------
+
+def leggi_json(relativo):
+    return json.loads((RADICE / relativo).read_text(encoding="utf-8"))
+
+
+def leggi_listino():
+    """Il listino dei servizi, preso dalla stessa LISTINO che usa la home."""
+    codice = (RADICE / "index.html").read_text(encoding="utf-8")
+    for file in sorted((RADICE).glob("script.*.js")):
+        codice += file.read_text(encoding="utf-8")
+    sistemi, visti = [], set()
+    for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', codice):
+        if nome in visti:
+            continue
+        visti.add(nome)
+        voci = [(titolo, int(prezzo), bool(da)) for titolo, prezzo, da in
+                re.findall(r'\["\w+", "([^"]+)", (\d+)(, true)?\]', pacc)]
+        sistemi.append((nome, voci))
+    if not sistemi:
+        raise SystemExit("Listino non trovato nella home.")
+    return sistemi
+
+
+def prezzo(valore, da=False):
+    """Il prezzo in grassetto; zero diventa GRATIS."""
+    if valore == 0:
+        return "**GRATIS**"
+    return "**" + ("da " if da else "") + str(valore) + " €**"
+
+
+NUMERI = {1: "un", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei",
+          7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici"}
+
+
+def in_parole(n):
+    return NUMERI.get(n, str(n))
 
 
 # --- slide ----------------------------------------------------------------
@@ -62,13 +105,23 @@ def blocco(tipo, **kw):
 def costruisci_slide():
     s = []
 
+    progetti = leggi_json("progetti.json")["progetti"]
+    guide = leggi_json("guide/elenco.json")
+    lezioni = leggi_json("lezioni.json")
+    offerte = leggi_json("offerte.json")
+    listino = leggi_listino()
+
+    n_progetti = in_parole(len(progetti))
+    n_guide = in_parole(len(guide))
+    n_lingue = in_parole(len({l for g in guide for l in g.get("lingue", ["it"])}))
+
     # 1. apertura
     s.append(slide(
         "Presentazione: tutto il sito, in aula",
         "Per schermo grande, passo passo",
         blocchi=[
-            blocco("paragrafo", testo="Non presento dieci programmi: presento un modo di pensare l'informatica. "
-                                     "Dieci progetti sono dieci porte dello stesso edificio."),
+            blocco("paragrafo", testo=f"Non presento {n_progetti} programmi: presento un modo di pensare l'informatica. "
+                                     f"{n_progetti.capitalize()} progetti sono {n_progetti} porte dello stesso edificio."),
             blocco("elenco", voci=[
                 "**Gratis**, senza pubblicità e senza account",
                 "**Offline**: dopo il primo avvio funziona anche senza rete",
@@ -77,7 +130,7 @@ def costruisci_slide():
                 "Nessun dato che esce dal dispositivo",
             ]),
         ],
-        note=["Apertura: il patto vale per tutti e dieci i progetti. Lasciarlo a schermo mentre si parla."],
+        note=[f"Apertura: il patto vale per tutti e {n_progetti} i progetti. Lasciarlo a schermo mentre si parla."],
         domanda="Cosa vi aspettate da oggi?",
     ))
 
@@ -89,46 +142,36 @@ def costruisci_slide():
             blocco("sezione", testo="Home"),
             blocco("elenco", voci=[
                 "Listino della rigenerazione (computer, lezioni, licenze)",
-                "I dieci progetti con versione e link",
-                "Le sei guide pratiche",
+                f"I {n_progetti} progetti con versione e link",
+                f"Le {n_guide} guide pratiche",
                 "Calcolatori di preventivo e di risparmio",
                 "Prenotazione del primo incontro",
             ]),
             blocco("sezione", testo="Progetti"),
-            blocco("paragrafo", testo="Dieci app, tutte PWA, tutte offline, tutte in italiano."),
+            blocco("paragrafo", testo=f"{n_progetti.capitalize()} app, tutte PWA, tutte offline, tutte in italiano."),
             blocco("sezione", testo="Guide"),
-            blocco("paragrafo", testo="Sei guide passo passo, anche in sei lingue."),
+            blocco("paragrafo", testo=f"{n_guide.capitalize()} guide passo passo, anche in {n_lingue} lingue."),
         ],
         note=["Mostrare la home dal vivo: il sito è la presentazione."],
         domanda="Quale parte del sito vi sembra più utile per voi?",
     ))
 
-    # 3. mappa dei dieci progetti
-    FALLBACK_DESCRIZIONI = {
-        "naturopata-digitale": "Naturopata Digitale · Il sapere gentile delle piante: 70 schede, manuale interattivo, fitoalimurgia, sopravvivenza, i Discorsi di Mattioli e l'assistente locale Neura.",
-        "nonni-teach": "Nonni Teach · Un podcast dove i nonni insegnano: ricordi, mestieri, ricette, parole e consigli raccontati con la loro voce, con le interviste condotte da Neura.",
-        "feniceos": "FeniceOS · Un sistema libero (Debian 12 con ambiente MATE) in italiano, per far tornare usabili i computer che il mercato considera obsoleti.",
-        "grande-quiz": "Il Grande Quiz dell'Informatica · 264 domande per l'alfabetizzazione digitale: quiz con timer, scheda risposte, schermo domande da proiettare, più manuale e vademecum interattivi.",
-    }
-    progetti = json.loads((RADICE / "progetti.json").read_text(encoding="utf-8"))["progetti"]
-    for p in progetti:
-        if not (p.get("descrizione") or "").strip():
-            p["descrizione"] = FALLBACK_DESCRIZIONI.get(p.get("nome", ""), "")
+    # 3. mappa dei progetti
     titoli = [p["titolo"] for p in progetti]
     s.append(slide(
-        "I dieci progetti, in una mappa",
+        f"I {n_progetti} progetti, in una mappa",
         "Tre famiglie, un solo patto",
         blocchi=[
             blocco("elenco", voci=titoli),
-            blocco("paragrafo", testo="La radice tiene su tutto, le tre famiglie sono i bisogni reali "
-                                     "(imparare, capire, fare), il patto in fondo è ciò che rende i "
-                                     "dieci progetti una famiglia sola."),
+            blocco("paragrafo", testo=f"La radice tiene su tutto, le tre famiglie sono i bisogni reali "
+                                     f"(imparare, capire, fare), il patto in fondo è ciò che rende i "
+                                     f"{n_progetti} progetti una famiglia sola."),
         ],
         note=["Toccare ogni riquadro mentre si dice il nome dei progetti che contiene."],
         domanda="Quale progetto vi incuriosisce di più?",
     ))
 
-    # 4-13. una slide per progetto
+    # una slide per progetto
     for p in progetti:
         descrizione = (p.get("descrizione") or "").strip()
         # spezza sulla "·" per avere punti leggibili
@@ -149,19 +192,18 @@ def costruisci_slide():
             link=p.get("sito", ""),
         ))
 
-    # 14. le guide
-    guide = json.loads((RADICE / "guide" / "elenco.json").read_text(encoding="utf-8"))
+    # le guide
     s.append(slide(
-        "Le sei guide pratiche",
+        f"Le {n_guide} guide pratiche",
         "Saperi che si tramandano",
         blocchi=[
             blocco("elenco", voci=[g["titolo"] + " — " + g["breve"] for g in guide]),
         ],
-        note=["Le guide esistono anche in sei lingue."],
+        note=[f"Le guide esistono anche in {n_lingue} lingue."],
         domanda="Quale guida vorreste leggere per prima?",
     ))
 
-    # 15. una slide per guida
+    # una slide per guida
     for g in guide:
         s.append(slide(
             g["titolo"],
@@ -175,35 +217,56 @@ def costruisci_slide():
             link="https://danilodauria.github.io/guide/" + g["id"] + ".html",
         ))
 
-    # 16. listino
+    # listino
+    gratis, voci_listino = [], []
+    for nome, voci in listino:
+        for titolo, valore, da in voci:
+            if valore == 0 and titolo not in gratis:
+                gratis.append(titolo)
+        pezzi = [titolo.split(" · ")[0] + " " + prezzo(valore, da)
+                 for titolo, valore, da in voci if valore > 0]
+        if pezzi:
+            voci_listino.append("**" + nome + "**: " + ", ".join(pezzi))
+    voci_lezioni = [
+        "1 · Primo incontro — **GRATIS** (20 minuti)",
+        f"2 · Lezione a domicilio — {prezzo(lezioni['domicilio_ora'])} l'ora",
+        f"3 · Pacchetto 5 lezioni — {prezzo(lezioni['pacchetto_5'])} (5 ore)",
+        f"4 · Lezione online — {prezzo(lezioni['online_ora'])} l'ora",
+    ]
+    voci_licenze = [x["nome"] + " **" + x["listino"] + "**"
+                    for x in offerte.get("cerca", []) if "€" in (x.get("listino") or "")]
+    testo_licenze = ("Prezzi ufficiali, licenze a parte: " + " · ".join(voci_licenze)
+                     + ". Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.")
+    blocchi_listino = [
+        blocco("sezione", testo="Rigenerazione computer e dispositivi"),
+        blocco("elenco", voci=voci_listino),
+    ]
+    if gratis:
+        blocchi_listino.insert(1, blocco("paragrafo", testo=", ".join(gratis) + ": " + prezzo(0) + " per tutti i computer."))
     s.append(slide(
-        "Il listino",
+        "Il listino: computer e dispositivi",
         "Prezzi chiari, check-up sempre gratis",
+        blocchi=blocchi_listino,
+        note=["I prezzi si aggiornano nel listino della home: qui una sintesi."],
+        domanda="Quale di questi servizi vi interessa di più?",
+    ))
+
+    s.append(slide(
+        "Il listino: lezioni e licenze",
+        "Tutto il resto del listino",
         blocchi=[
-            blocco("sezione", testo="Rigenerazione computer"),
-            blocco("elenco", voci=[
-                "1 · Check-up diagnostico — **GRATIS**",
-                "2 · Seconda vita — **45 €** a computer",
-                "3 · Turbo (hardware + software) — **85 €** a computer",
-            ]),
             blocco("sezione", testo="Lezioni"),
-            blocco("elenco", voci=[
-                "1 · Primo incontro — **GRATIS** (20 minuti)",
-                "2 · Lezione a domicilio — **25 €** l'ora",
-                "3 · Pacchetto 5 lezioni — **110 €** (5 ore)",
-                "4 · Lezione online — **20 €** l'ora",
-            ]),
-            blocco("paragrafo", testo="Due persone della stessa famiglia: +10 € l'ora. "
-                                     "Spostamento compreso entro 15 km."),
+            blocco("elenco", voci=voci_lezioni),
+            blocco("paragrafo", testo=f"Due persone della stessa famiglia: +{lezioni['persona_in_piu_ora']} € l'ora. "
+                                     f"Spostamento compreso entro {lezioni['km_compresi']} km."),
             blocco("sezione", testo="Licenze"),
-            blocco("paragrafo", testo="Windows, Office, Apple: prezzi ufficiali, licenze a parte. "
-                                     "Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti."),
+            blocco("paragrafo", testo=testo_licenze),
         ],
         note=["I prezzi si aggiornano nel listino della home: qui una sintesi."],
         domanda="Quale pacchetto vi sembra più adatto a voi?",
     ))
 
-    # 17. privacy e accessibilità
+    # privacy e accessibilità
     s.append(slide(
         "Privacy e accessibilità",
         "Cosa il sito fa e non fa",
@@ -227,7 +290,7 @@ def costruisci_slide():
         domanda="Cosa vi dà più fiducia in un sito del genere?",
     ))
 
-    # 18. come si usa in aula
+    # come si usa in aula
     s.append(slide(
         "Usarla in aula: tempi, soste e compiti",
         "25–30 minuti, oppure 12 nella versione breve",
@@ -236,8 +299,8 @@ def costruisci_slide():
             blocco("elenco", voci=[
                 "0–3′ · apertura",
                 "3–8′ · struttura del sito",
-                "8–12′ · mappa dei dieci progetti",
-                "12–22′ · le schede: **tre, non dieci**",
+                f"8–12′ · mappa dei {n_progetti} progetti",
+                f"12–22′ · le schede: **tre, non {n_progetti}**",
                 "22–26′ · listino, privacy, come si comincia",
                 "26–30′ · la frase da portarsi a casa",
             ]),
@@ -255,14 +318,15 @@ def costruisci_slide():
         domanda="Quale scheda fermiamo insieme oggi?",
     ))
 
-    # 19. chiusura
+    # chiusura
     s.append(slide(
         "La frase da portarsi a casa",
         "Danilo D'Auria · Tecnologia Gentile",
         blocchi=[
-            blocco("citazione", testo="La fenice non è un logo: è il gesto di far rinascere "
-                                      "quello che il mercato chiama vecchio. Dieci progetti, "
-                                      "una sola promessa: nessuno resta fuori."),
+            blocco("citazione", testo=f"La fenice non è un logo: è il gesto di far rinascere "
+                                      f"quello che il mercato chiama vecchio. "
+                                      f"{n_progetti.capitalize()} progetti, "
+                                      f"una sola promessa: nessuno resta fuori."),
         ],
         note=["Ultima slide lasciata a schermo: contiene la promessa e l'indirizzo del sito."],
         domanda="A chi lo mostrereste domani?",

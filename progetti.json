@@ -49,7 +49,7 @@
     {
       "nome": "naturopata-digitale",
       "titolo": "Naturopata Digitale",
-      "descrizione": "",
+      "descrizione": "Naturopata Digitale · Il sapere gentile delle piante: 70 schede, manuale interattivo, fitoalimurgia, sopravvivenza, i Discorsi di Mattioli e l'assistente locale Neura.",
       "versione": "1.3.53",
       "sito": "https://danilodauria.github.io/naturopata-digitale/",
       "github": "https://github.com/danilodauria/naturopata-digitale",
@@ -71,7 +71,7 @@
     {
       "nome": "nonni-teach",
       "titolo": "Nonni Teach",
-      "descrizione": "",
+      "descrizione": "Nonni Teach · Un podcast dove i nonni insegnano: ricordi, mestieri, ricette, parole e consigli raccontati con la loro voce, con le interviste condotte da Neura.",
       "versione": "",
       "sito": "https://danilodauria.github.io/nonni-teach/",
       "github": "https://github.com/danilodauria/nonni-teach",
@@ -82,7 +82,7 @@
     {
       "nome": "feniceos",
       "titolo": "FeniceOS",
-      "descrizione": "",
+      "descrizione": "FeniceOS · Un sistema libero (Debian 12 con ambiente MATE) in italiano, per far tornare usabili i computer che il mercato considera obsoleti.",
       "versione": "2.2",
       "sito": "https://danilodauria.github.io/feniceos/",
       "github": "https://github.com/danilodauria/feniceos",
@@ -93,7 +93,7 @@
     {
       "nome": "grande-quiz",
       "titolo": "Il Grande Quiz dell'Informatica",
-      "descrizione": "",
+      "descrizione": "Il Grande Quiz dell'Informatica · 264 domande per l'alfabetizzazione digitale: quiz con timer, scheda risposte, schermo domande da proiettare, più manuale e vademecum interattivi.",
       "versione": "1.1.0",
       "sito": "https://danilodauria.github.io/grande-quiz/",
       "github": "https://github.com/danilodauria/grande-quiz",

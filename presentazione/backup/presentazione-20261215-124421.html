@@ -16,12 +16,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Presentazione: tutto il sito, in aula">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://danilodauria.github.io/anteprime/presentazione-it.jpg">
 <meta name="twitter:title" content="Presentazione: tutto il sito, in aula">
 <meta name="twitter:description" content="Presentazione del sito Danilo D&#x27;Auria, Tecnologia Gentile: progetti, guide, listino, privacy. Slide per schermo grande, passo passo.">
 <style>
-:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd;--domanda:#1f3a2a}
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--oro-testo:#7a5412;--carta:#f7f1e6;--velo:#ece1cd;--domanda:#1f3a2a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -29,25 +30,29 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 .barra span{margin-right:auto;letter-spacing:.04em;color:var(--velo)}
 .barra button,.barra .voce{font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.4);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
 .barra button:hover,.barra .voce:hover{border-color:var(--carta)}
+.lingue{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lingue a{color:var(--velo);text-decoration:none}
+.lingue a:hover{color:var(--carta)}
+.lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
 .slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
-.kicker{color:var(--oro);font-size:20px;margin:0}
-.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);margin:16px 0 -6px}
+.kicker{color:var(--oro-testo);font-size:20px;margin:0}
+.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
 p{margin:0;max-width:64ch}
 ul,ol{margin:0;padding-left:24px;max-width:64ch}
 li{margin:0 0 10px}
 blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
 .nota-testo{color:var(--soft);font-style:italic}
 .relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
-.relatore span{color:var(--oro);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
+.relatore span{color:var(--oro-testo);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
 .numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
 .domanda{background:#eaf1ea;border-left:4px solid var(--domanda);padding:14px 18px;border-radius:8px;max-width:64ch}
 .domanda-etichetta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--domanda);margin-bottom:4px;font-weight:600}
 .domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
 .link-slide a{color:var(--domanda);font-weight:600}
-/* note del relatore nascoste fino al tasto n */
-.relatore{display:none}
+/* note del relatore: nascoste quando la pagina lo chiede (body.note-nascoste), tasto n per mostrarle */
+.note-nascoste .relatore{display:none}
 body.note-visibili .relatore{display:block}
 @page{size:A4 landscape;margin:12mm}
 @media print{
@@ -58,9 +63,17 @@ body.note-visibili .relatore{display:block}
   .slide:last-child{page-break-after:auto}
   .numero{position:static;align-self:flex-end;margin-top:6px}
   .relatore{display:block;margin-top:14px}
+  .note-nascoste .relatore{display:block}
 }
 @media (max-width:700px){
+  /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
+     «Schermo intero» (da tastiera è ancora il tasto f) e niente PDF. */
   .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
+  .barra span{letter-spacing:0}
+  .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
+  .barra button:last-child{display:none}
+  .barra .pdf{display:none}
+  .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
   .slide{padding:76px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
@@ -69,14 +82,14 @@ body.note-visibili .relatore{display:block}
 }
 </style>
 </head>
-<body>
+<body class="note-nascoste">
 <header class="barra">
   <span id="contatore">1 / 24</span>
   <a class="voce" href="../index.html">← Il sito</a>
   <button type="button" onclick="window.print()">Stampa</button>
   <button type="button" onclick="schermoIntero()">Schermo intero</button>
 </header>
-<main id="palco">
+<main id="palco" tabindex="0">
     <section class="slide" id="s1">
     <h1>Presentazione: tutto il sito, in aula</h1>
     <p class="kicker">Per schermo grande, passo passo</p>
@@ -289,13 +302,13 @@ body.note-visibili .relatore{display:block}
     <h1>Il listino</h1>
     <p class="kicker">Prezzi chiari, check-up sempre gratis</p>
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale pacchetto vi sembra più adatto a voi?</aside>
-    <h2 class="sezione">Rigenerazione computer</h2>
-      <ul><li>1 · Check-up diagnostico — <strong>GRATIS</strong></li><li>2 · Seconda vita — <strong>45 €</strong> a computer</li><li>3 · Turbo (hardware + software) — <strong>85 €</strong> a computer</li></ul>
+    <h2 class="sezione">Rigenerazione computer e dispositivi</h2>
+      <ul><li><strong>Linux</strong>: Check-up diagnostico <strong>GRATIS</strong>, Seconda vita <strong>45 €</strong>, Turbo · hardware + software <strong>85 €</strong></li><li><strong>Windows</strong>: Check-up diagnostico <strong>GRATIS</strong>, Seconda vita Windows <strong>55 €</strong>, Turbo Windows · hardware + software <strong>95 €</strong></li><li><strong>Mac</strong>: Check-up diagnostico <strong>GRATIS</strong>, Seconda vita Mac <strong>60 €</strong>, Turbo Mac · hardware + software <strong>da 110 €</strong></li><li><strong>iPhone o iPad</strong>: Configurazione e trasferimento dati <strong>30 €</strong></li></ul>
       <h2 class="sezione">Lezioni</h2>
       <ul><li>1 · Primo incontro — <strong>GRATIS</strong> (20 minuti)</li><li>2 · Lezione a domicilio — <strong>25 €</strong> l'ora</li><li>3 · Pacchetto 5 lezioni — <strong>110 €</strong> (5 ore)</li><li>4 · Lezione online — <strong>20 €</strong> l'ora</li></ul>
       <p>Due persone della stessa famiglia: +10 € l'ora. Spostamento compreso entro 15 km.</p>
       <h2 class="sezione">Licenze</h2>
-      <p>Windows, Office, Apple: prezzi ufficiali, licenze a parte. Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.</p>
+      <p>Prezzi ufficiali, licenze a parte: Windows 11 Home <strong>145 €</strong> · Windows 11 Pro <strong>259 €</strong> · Microsoft 365 Family <strong>129 € l'anno</strong> · Office Home 2024 <strong>149 €</strong>. Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.</p>
     <p class="relatore"><span>Relatore</span> I prezzi si aggiornano nel listino della home: qui una sintesi.</p>
     <p class="numero">21 / 24</p>
     </section>
@@ -343,15 +356,24 @@ function aggiorna() {
   contatore.textContent = (posizione + 1) + " / " + slides.length;
 }
 
-function ancora(n) { return "#s" + (n + 1); }
+function ancora(n) {
+  return "#s" + (n + 1);
+}
 
+// L'indirizzo segue la slide: così il tasto indietro torna alla slide di prima e il
+// collegamento a una slide si può salvare. Da file:// history non è sempre permesso:
+// in quel caso si cambia solo l'ancora, che funziona comunque.
 function scrivi(spingere) {
   const nuovo = ancora(posizione);
   if (window.location.hash === nuovo) return;
-  try { history[spingere ? "pushState" : "replaceState"](null, "", nuovo); }
-  catch (errore) {
-    if (spingere) window.location.hash = nuovo;
-    else window.location.replace(nuovo);
+  try {
+    history[spingere ? "pushState" : "replaceState"](null, "", nuovo);
+  } catch (errore) {
+    if (spingere) {
+      window.location.hash = nuovo;
+    } else {
+      window.location.replace(nuovo);
+    }
   }
 }
 
@@ -366,13 +388,15 @@ function mostra(n, spingere) {
 }
 
 function schermoIntero() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen();
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
 }
 
 function evidenziaDomanda() {
-  const s = slides[posizione];
-  const d = s.querySelector(".domanda");
+  const d = slides[posizione].querySelector(".domanda");
   if (!d) return;
   d.classList.add("highlight");
   d.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -382,15 +406,26 @@ function evidenziaDomanda() {
 document.addEventListener("keydown", function (e) {
   const tasto = e.key;
   if (tasto === "ArrowRight" || tasto === "PageDown" || tasto === " ") {
-    e.preventDefault(); mostra(posizione + 1);
+    e.preventDefault();
+    mostra(posizione + 1);
   } else if (tasto === "ArrowLeft" || tasto === "PageUp") {
-    e.preventDefault(); mostra(posizione - 1);
-  } else if (tasto === "Home") { e.preventDefault(); mostra(0); }
-  else if (tasto === "End") { e.preventDefault(); mostra(slides.length - 1); }
-  else if (tasto === "f") { schermoIntero(); }
-  else if (tasto === "p") { window.print(); }
-  else if (tasto === "n") { document.body.classList.toggle("note-visibili"); }
-  else if (tasto === "q") { evidenziaDomanda(); }
+    e.preventDefault();
+    mostra(posizione - 1);
+  } else if (tasto === "Home") {
+    e.preventDefault();
+    mostra(0);
+  } else if (tasto === "End") {
+    e.preventDefault();
+    mostra(slides.length - 1);
+  } else if (tasto === "f") {
+    schermoIntero();
+  } else if (tasto === "p") {
+    window.print();
+  } else if (tasto === "n") {
+    document.body.classList.toggle("note-visibili");
+  } else if (tasto === "q") {
+    evidenziaDomanda();
+  }
 });
 
 slides.forEach(function (s, n) {
@@ -401,7 +436,7 @@ slides.forEach(function (s, n) {
 });
 
 function numeroDaAncora() {
-  const trovato = /^#s(\d+)$/.exec(window.location.hash);
+  const trovato = /^#s([0-9]+)$/.exec(window.location.hash);
   if (!trovato) return null;
   const numero = parseInt(trovato[1], 10);
   return numero >= 1 && numero <= slides.length ? numero : null;
@@ -415,9 +450,12 @@ if (iniziale !== null) {
 }
 setTimeout(function () { pronto = true; }, 400);
 
+// Il tasto indietro del browser riporta alla slide precedente invece di uscire.
 window.addEventListener("popstate", function () {
   const numero = numeroDaAncora();
-  if (numero !== null) mostra(numero - 1, false);
+  if (numero !== null) {
+    mostra(numero - 1, false);
+  }
 });
 
 const osservatore = new IntersectionObserver(function (voci) {
