@@ -2,7 +2,7 @@
    - pagine e dati del sito: prima la rete (sempre aggiornati), se manca Internet la copia salvata;
    - tutto il resto (GitHub, comparatori…): solo rete.
    Autore: Danilo D'Auria · licenza MIT */
-var VERSIONE = "dd-8977d76c";
+var VERSIONE = "dd-597a91c7";
 var BASE = [
   "./", "fenice.svg", "manifest.webmanifest", "bandi.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
   "icone/icona-192.png", "icone/icona-512.png", "icone/apple-touch-icon.png",
