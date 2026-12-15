@@ -63,6 +63,9 @@ PAGINE = [
     ("lezione-ro", "ro", "O singură viziune, zece proiecte",
      "Tehnologia blândă: zece proiecte, o singură promisiune. Lecția în 21 de diapozitive, de proiectat sau de tipărit.",
      "Videolecție"),
+    ("presentazione-it", "it", "Presentazione: tutto il sito, in aula",
+     "Presentazione del sito Danilo D'Auria, Tecnologia Gentile: progetti, guide, listino, privacy. Slide per schermo grande, passo passo.",
+     "Presentazione"),
 ]
 
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.

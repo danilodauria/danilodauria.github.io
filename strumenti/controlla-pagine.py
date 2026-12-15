@@ -41,7 +41,7 @@ PRECACHE_MAX = 2000000   # byte della copia offline (lista BASE di sw.js)
 FIRMA = "Danilo D'Auria"  # ogni script e ogni robot porta il nome dell'autore
 # Cartelle che non fanno parte del sito: `_carte` e `_home` sono i fogli di lavoro delle
 # anteprime social, in .gitignore, e non vengono mai pubblicati.
-SALTA = {".git", "node_modules", "_carte", "_home"}
+SALTA = {".git", "node_modules", "_carte", "_home", "backup"}
 SCHEMI = ("#", "//", "http://", "https://", "mailto:", "tel:", "sms:", "data:", "javascript:", "blob:")
 DETTAGLI_MAX = 10        # quanti esempi elencare per ogni tipo di problema
 # I caratteri stanno tutti in fonti/ (self-hosted): se ricompare uno di questi domini,

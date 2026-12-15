@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Eine Vision, zehn Projekte">
 <meta name="twitter:description" content="Freundliche Technik: zehn Projekte, ein Versprechen. Die Lektion in 21 Folien, zum Projizieren oder Drucken.">
 <style>
-:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--carta:#f7f1e6;--velo:#ece1cd}
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--oro-testo:#7a5412;--carta:#f7f1e6;--velo:#ece1cd;--domanda:#1f3a2a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-ui,sans-serif}
@@ -44,16 +44,23 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
 .slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 72px;display:flex;flex-direction:column;gap:16px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
-.kicker{color:var(--oro);font-size:20px;margin:0}
-.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);margin:16px 0 -6px}
+.kicker{color:var(--oro-testo);font-size:20px;margin:0}
+.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
 p{margin:0;max-width:64ch}
 ul,ol{margin:0;padding-left:24px;max-width:64ch}
 li{margin:0 0 10px}
 blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
 .nota-testo{color:var(--soft);font-style:italic}
 .relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
-.relatore span{color:var(--oro);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
+.relatore span{color:var(--oro-testo);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
 .numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
+.domanda{background:#eaf1ea;border-left:4px solid var(--domanda);padding:14px 18px;border-radius:8px;max-width:64ch}
+.domanda-etichetta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--domanda);margin-bottom:4px;font-weight:600}
+.domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
+.link-slide a{color:var(--domanda);font-weight:600}
+/* note del relatore: nascoste quando la pagina lo chiede (body.note-nascoste), tasto n per mostrarle */
+.note-nascoste .relatore{display:none}
+body.note-visibili .relatore{display:block}
 @page{size:A4 landscape;margin:12mm}
 @media print{
   body{background:#fff}
@@ -62,20 +69,23 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   .slide{min-height:auto;page-break-after:always;padding:0 0 10mm 0;gap:10px}
   .slide:last-child{page-break-after:auto}
   .numero{position:static;align-self:flex-end;margin-top:6px}
-  .relatore{margin-top:14px}
+  .relatore{display:block;margin-top:14px}
+  .note-nascoste .relatore{display:block}
 }
 @media (max-width:700px){
   /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
-     «Schermo intero», che da tastiera è ancora il tasto f. */
+     «Schermo intero» (da tastiera è ancora il tasto f) e niente PDF. */
   .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
   .barra span{letter-spacing:0}
   .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
   .barra button:last-child{display:none}
+  .barra .pdf{display:none}
   .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
   .slide{padding:76px 24px 56px}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}
+  .domanda{max-width:100%}
 }
 </style>
 </head>
@@ -92,10 +102,11 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
   </nav>
   <a class="voce" href="../../index.html">← Die Website</a>
   <a class="voce" href="../scaletta-aula.html">Ablauf</a>
+  <a class="voce pdf" href="../../pdf/Danilo_DAuria_Lezione_DE.pdf" download>PDF herunterladen</a>
   <button type="button" onclick="window.print()">Drucken</button>
   <button type="button" onclick="schermoIntero()">Vollbild</button>
 </header>
-<main id="palco">
+<main id="palco" tabindex="0">
     <section class="slide" id="s1">
     <h1>Eine Vision, zehn Projekte</h1>
     <p class="kicker">Freundliche Technik: Informatik, die Menschen respektiert · Videolektion</p>
@@ -332,6 +343,14 @@ function schermoIntero() {
   }
 }
 
+function evidenziaDomanda() {
+  const d = slides[posizione].querySelector(".domanda");
+  if (!d) return;
+  d.classList.add("highlight");
+  d.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(function () { d.classList.remove("highlight"); }, 1800);
+}
+
 document.addEventListener("keydown", function (e) {
   const tasto = e.key;
   if (tasto === "ArrowRight" || tasto === "PageDown" || tasto === " ") {
@@ -350,6 +369,10 @@ document.addEventListener("keydown", function (e) {
     schermoIntero();
   } else if (tasto === "p") {
     window.print();
+  } else if (tasto === "n") {
+    document.body.classList.toggle("note-visibili");
+  } else if (tasto === "q") {
+    evidenziaDomanda();
   }
 });
 
@@ -361,7 +384,7 @@ slides.forEach(function (s, n) {
 });
 
 function numeroDaAncora() {
-  const trovato = /^#s(\d+)$/.exec(window.location.hash);
+  const trovato = /^#s([0-9]+)$/.exec(window.location.hash);
   if (!trovato) return null;
   const numero = parseInt(trovato[1], 10);
   return numero >= 1 && numero <= slides.length ? numero : null;

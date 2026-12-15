@@ -44,6 +44,7 @@ grafo = [
      "knowsAbout": ["Rigenerazione di computer", "Linux", "FeniceOS", "Inclusione digitale", "Informatica sostenibile", "Formazione digitale per anziani"]},
     {"@type": "ProfessionalService", "@id": SITO + "#servizi", "name": "Danilo D'Auria · Tecnologia Gentile", "url": SITO,
      "founder": {"@id": SITO + "#danilo"}, "image": SITO + "anteprime/home-it.jpg", "areaServed": {"@type": "Country", "name": "Italia"},
+     "priceRange": "€€",
      "description": "Rigenerazione di computer con Linux, Windows e Mac, configurazione di iPhone e iPad, corsi e assistenza. Check-up sempre gratuito.",
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Listino della rigenerazione", "itemListElement": offerte}},
     {"@type": "Book", "@id": SITO + "#libro", "name": "Tecnologia Gentile: Informatica Sostenibile", "author": {"@id": SITO + "#danilo"}, "inLanguage": "it"},
@@ -83,8 +84,8 @@ alt_lezione = [(l, SITO + ("lezione/" if l == "it" else "lezione/" + l + "/")) f
 for l, u in alt_lezione:
     urls.append(voce(u, alt_lezione, predefinito=SITO + "lezione/"))
 # La dichiarazione di accessibilità e l'informativa privacy sono pagine sole, in italiano:
-# nessun alternate.
-for sola in ["accessibilita.html", "privacy.html"]:
+# nessun alternate. Anche la presentazione è una pagina sola, in italiano.
+for sola in ["accessibilita.html", "privacy.html", "presentazione/"]:
     if os.path.exists(os.path.join(REPO, sola)):
         urls.append(f"  <url>\n    <loc>{SITO}{sola}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
 mappa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

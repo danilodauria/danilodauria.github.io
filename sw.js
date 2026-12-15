@@ -8,7 +8,8 @@ var BASE = [
   "icone/icona-192.png", "icone/icona-512.png", "icone/apple-touch-icon.png",
   "fonti/fonti.css", "fonti/atkinson-400.woff2", "fonti/atkinson-400-ext.woff2", "fonti/atkinson-700.woff2", "fonti/atkinson-700-ext.woff2", "fonti/atkinson-400i.woff2", "fonti/atkinson-400i-ext.woff2",
   "fonti/youngserif-400.woff2", "fonti/youngserif-400-ext.woff2", "fonti/jetbrains-400.woff2", "fonti/jetbrains-400-ext.woff2", "fonti/jetbrains-600.woff2", "fonti/jetbrains-600-ext.woff2",
-  "lezione/", "lezione/en/", "lezione/fr/", "lezione/es/", "lezione/de/", "lezione/ro/"
+  "lezione/", "lezione/en/", "lezione/fr/", "lezione/es/", "lezione/de/", "lezione/ro/",
+  "presentazione/"
   /* Tutto il resto (emblema, guide, i dizionari di lingua, scheda, vista, torna.js, PDF.js)
      si scarica e si salva in cache solo quando serve: la prima visita non li tocca. */
 ];
