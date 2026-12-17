@@ -23,11 +23,11 @@
   },
   {
    "data": "2026-12-17",
-   "titolo": "Fioridiluce",
-   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "titolo": "Fioridiluce 1.0.5",
+   "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://github.com/danilodauria/fioridiluce",
-   "id": "fioridiluce@nuovo"
+   "id": "fioridiluce@1.0.5"
   },
   {
    "data": "2026-12-04",
