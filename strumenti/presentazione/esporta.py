@@ -9,8 +9,8 @@ listino della home (LISTINO e LICENZE_P in index.html) — e aggiunge slide fiss
 (intro, struttura del sito, listino, privacy e accessibilità, uso in aula,
 chiusura). Prezzi e numeri vengono dai dati, così restano allineati alla home.
 
-Due lingue: italiano e inglese. I nomi dei progetti restano in italiano in tutte
-e due. Ogni slide ha un riquadro «Domanda per i partecipanti» visibile a tutti,
+Due lingue: italiano e inglese. I nomi dei progetti restano in italiano in tutte e
+due. Ogni slide ha un riquadro «Domanda per i partecipanti» visibile a tutti,
 e note del relatore nascoste fino al tasto n; nel piede c'è la data dei dati.
 
 Barra, stile, navigazione e meta vengono dal motore comune strumenti/comune/slide.py,
@@ -118,6 +118,286 @@ MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
 MESI_EN = ["January", "February", "March", "April", "May", "June",
            "July", "August", "September", "October", "November", "December"]
 
+NUMERI = {
+    "it": {1: "un", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei",
+           7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici"},
+    "en": {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+           7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"},
+}
+
+# Tutti i testi fissi delle slide, lingua per lingua. I nomi dei progetti e i
+# nomi del listino restano in italiano: le traduzioni sono in DESC_EN, GUIDE_EN e
+# VOCE_EN. I segnaposto {n}, {N}, {l} ecc. vengono riempiti con i dati del sito.
+TESTI = {
+    "it": {
+        "apertura_titolo": TITOLO,
+        "apertura_kicker": "Per schermo grande, passo passo",
+        "apertura_paragrafo": "Non presento {n} programmi: presento un modo di pensare l'informatica. "
+                              "{N} progetti sono {n} porte dello stesso edificio.",
+        "apertura_voci": [
+            "**Gratis**, senza pubblicità e senza account",
+            "**Offline**: dopo il primo avvio funziona anche senza rete",
+            "**Italiano semplice**, frasi brevi, contrasto alto, testi ingrandibili",
+            "**Codice MIT** e contenuti **CC BY-NC-SA 4.0**",
+            "Nessun dato che esce dal dispositivo",
+        ],
+        "apertura_nota": "Apertura: il patto vale per tutti e {n} i progetti. Lasciarlo a schermo mentre si parla.",
+        "apertura_domanda": "Cosa vi aspettate da oggi?",
+
+        "struttura_titolo": "Come è fatto il sito",
+        "struttura_kicker": "Tre parti, un solo patto",
+        "struttura_home": "Home",
+        "struttura_home_voci": [
+            "Listino della rigenerazione (computer, lezioni, licenze)",
+            "I {n} progetti con versione e link",
+            "Le {g} guide pratiche",
+            "Calcolatori di preventivo e di risparmio",
+            "Prenotazione del primo incontro",
+        ],
+        "struttura_progetti": "Progetti",
+        "struttura_progetti_testo": "{N} app, tutte PWA, tutte offline, tutte in italiano.",
+        "struttura_guide": "Guide",
+        "struttura_guide_testo": "{G} guide passo passo, anche in {l} lingue.",
+        "struttura_nota": "Mostrare la home dal vivo: il sito è la presentazione.",
+        "struttura_domanda": "Quale parte del sito vi sembra più utile per voi?",
+
+        "mappa_titolo": "I {n} progetti, in una mappa",
+        "mappa_kicker": "Una radice, tre famiglie, un solo patto",
+        "mappa_radice": "La radice",
+        "mappa_radice_testo": "**{titolo}** — il sistema che fa tornare usabile un computer vecchio",
+        "mappa_famiglie": FAMIGLIE,
+        "mappa_altri": "Altri progetti",
+        "mappa_patto": "Il patto",
+        "mappa_patto_testo": "Gratis, offline, senza account: {n} progetti, una sola promessa: nessuno resta fuori.",
+        "mappa_nota": "Fermarsi su ogni famiglia e dire il nome dei progetti che contiene.",
+        "mappa_domanda": "Quale progetto vi incuriosisce di più?",
+
+        "progetto_kicker": "Progetto del sito",
+        "progetto_versione": "Versione ",
+        "progetto_nota": "Aprire il progetto dal vivo, se la rete lo permette.",
+        "progetto_domanda": "Quale problema reale risolve questo progetto per voi?",
+
+        "guide_titolo": "Le {g} guide pratiche",
+        "guide_kicker": "Saperi che si tramandano",
+        "guide_nota": "Le guide esistono anche in {l} lingue.",
+        "guide_domanda": "Quale guida vorreste leggere per prima?",
+
+        "guida_kicker": "Guida pratica",
+        "guida_lingue": "Disponibile in: ",
+        "guida_nota": "Aprire la guida dal vivo.",
+        "guida_domanda": "A chi la consigliereste?",
+
+        "listino_computer_titolo": "Il listino: computer e dispositivi",
+        "listino_computer_kicker": "Prezzi chiari, check-up sempre gratis",
+        "listino_computer_sezione": "Rigenerazione computer e dispositivi",
+        "listino_gratis_testo": "{gratis}: {prezzo} per tutti i computer.",
+        "listino_computer_nota": "I prezzi si aggiornano nel listino della home: qui una sintesi.",
+        "listino_computer_domanda": "Quale di questi servizi vi interessa di più?",
+
+        "listino_lezioni_titolo": "Il listino: lezioni e licenze",
+        "listino_lezioni_kicker": "Tutto il resto del listino",
+        "listino_lezioni_sezione": "Lezioni",
+        "listino_lezioni_voci": [
+            "1 · Primo incontro — **GRATIS** (20 minuti)",
+            "2 · Lezione a domicilio — {domicilio} l'ora",
+            "3 · Pacchetto 5 lezioni — {pacchetto} (5 ore)",
+            "4 · Lezione online — {online} l'ora",
+        ],
+        "listino_lezioni_piu": "Due persone della stessa famiglia: +{piu}\u00a0€ l'ora. "
+                               "Spostamento compreso entro {km} km.",
+        "listino_licenze_sezione": "Licenze",
+        "listino_licenze_testo": "Prezzi ufficiali, licenze a parte: {voci}. "
+                                 "Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.",
+        "listino_lezioni_nota": "Prezzi aggiornati dalla home.",
+        "listino_lezioni_domanda": "Quale pacchetto vi sembra più adatto a voi?",
+
+        "privacy_titolo": "Privacy e accessibilità",
+        "privacy_kicker": "Cosa il sito fa e non fa",
+        "privacy_fa": "Cosa fa",
+        "privacy_fa_voci": [
+            "Funziona offline dopo il primo avvio",
+            "Nessun account, nessun tracciamento",
+            "Nessun dato che esce dal dispositivo",
+            "Contrasto alto, testi ingrandibili, navigazione da tastiera",
+        ],
+        "privacy_non": "Cosa non fa",
+        "privacy_non_voci": [
+            "Non è un corso a pagamento",
+            "Non è un'app che chiede i tuoi dati",
+            "Non è un marchio da comprare",
+        ],
+        "privacy_paragrafo": "Privacy e dichiarazione di accessibilità sono pagine a parte, in italiano.",
+        "privacy_nota": "Leggere la dichiarazione di accessibilità se serve.",
+        "privacy_domanda": "Cosa vi dà più fiducia in un sito del genere?",
+
+        "aula_titolo": "Usarla in aula: tempi, soste e compiti",
+        "aula_kicker": "25–30 minuti, oppure 12 nella versione breve",
+        "aula_tempi": "Tempi e soste",
+        "aula_tempi_voci": [
+            "0–3′ · apertura",
+            "3–8′ · struttura del sito",
+            "8–12′ · mappa dei {n} progetti",
+            "12–22′ · le schede: **tre, non {n}**",
+            "22–26′ · listino, privacy, come si comincia",
+            "26–30′ · la frase da portarsi a casa",
+        ],
+        "aula_pubblico": "Cosa far fare al pubblico",
+        "aula_pubblico_voci": [
+            "Alzata di mano: chi ha un computer fermo in casa?",
+            "Il sito aperto sul telefono, provato in modalità aereo",
+            "Un quiz solo, fatto tutti insieme",
+            "Un foglietto: a chi lo mostrerei domani",
+            "In chiusura: una domanda a testa, non un riassunto",
+        ],
+        "aula_nota": "Tre schede da fermare; se manca tempo, si tiene la mappa.",
+        "aula_domanda": "Quale scheda fermiamo insieme oggi?",
+
+        "chiusura_titolo": "La frase da portarsi a casa",
+        "chiusura_kicker": "Danilo D'Auria · Tecnologia Gentile",
+        "chiusura_citazione": "La fenice non è un logo: è il gesto di far rinascere "
+                              "quello che il mercato chiama vecchio. "
+                              "{N} progetti, una sola promessa: nessuno resta fuori.",
+        "chiusura_nota": "Ultima slide lasciata a schermo: contiene la promessa e l'indirizzo del sito.",
+        "chiusura_domanda": "A chi lo mostrereste domani?",
+    },
+    "en": {
+        "apertura_titolo": TITOLO_EN,
+        "apertura_kicker": "For a big screen, step by step",
+        "apertura_paragrafo": "I am not presenting {n} programs: I am presenting a way of thinking about computing. "
+                              "{N} projects are {n} doors of the same building.",
+        "apertura_voci": [
+            "**Free**, no ads and no account",
+            "**Offline**: after the first launch it works without a network too",
+            "**Plain Italian**, short sentences, high contrast, text can be enlarged",
+            "**MIT code** and **CC BY-NC-SA 4.0** content",
+            "No data leaves the device",
+        ],
+        "apertura_nota": "Opening: the promise applies to all {n} projects. Leave it on screen while speaking.",
+        "apertura_domanda": "What do you expect from today?",
+
+        "struttura_titolo": "How the site is built",
+        "struttura_kicker": "Three parts, one promise",
+        "struttura_home": "Home",
+        "struttura_home_voci": [
+            "Price list for refurbishment (computers, lessons, licences)",
+            "The {n} projects with version and link",
+            "The {g} practical guides",
+            "Quote and savings calculators",
+            "Booking the first meeting",
+        ],
+        "struttura_progetti": "Projects",
+        "struttura_progetti_testo": "{N} apps, all PWAs, all offline, all in Italian.",
+        "struttura_guide": "Guides",
+        "struttura_guide_testo": "{G} step-by-step guides, also in {l} languages.",
+        "struttura_nota": "Show the home page live: the site is the presentation.",
+        "struttura_domanda": "Which part of the site seems most useful to you?",
+
+        "mappa_titolo": "The {n} projects, on one map",
+        "mappa_kicker": "One root, three families, one promise",
+        "mappa_radice": "The root",
+        "mappa_radice_testo": "**{titolo}** — the system that makes an old computer usable again",
+        "mappa_famiglie": FAMIGLIE_EN,
+        "mappa_altri": "Other projects",
+        "mappa_patto": "The promise",
+        "mappa_patto_testo": "Free, offline, no account: {n} projects, one promise: nobody is left out.",
+        "mappa_nota": "Stop at each family and say the names of the projects in it.",
+        "mappa_domanda": "Which project makes you most curious?",
+
+        "progetto_kicker": "Project on the site",
+        "progetto_versione": "Version ",
+        "progetto_nota": "Open the project live, if the network allows it.",
+        "progetto_domanda": "Which real problem does this project solve for you?",
+
+        "guide_titolo": "The {g} practical guides",
+        "guide_kicker": "Knowledge handed down",
+        "guide_nota": "The guides are also available in {l} languages.",
+        "guide_domanda": "Which guide would you like to read first?",
+
+        "guida_kicker": "Practical guide",
+        "guida_lingue": "Available in: ",
+        "guida_nota": "Open the guide live.",
+        "guida_domanda": "Who would you recommend it to?",
+
+        "listino_computer_titolo": "The price list: computers and devices",
+        "listino_computer_kicker": "Clear prices, check-up always free",
+        "listino_computer_sezione": "Computer and device refurbishment",
+        "listino_gratis_testo": "{gratis}: {prezzo} for all computers.",
+        "listino_computer_nota": "Prices are updated in the home price list: this is a summary.",
+        "listino_computer_domanda": "Which of these services interests you most?",
+
+        "listino_lezioni_titolo": "The price list: lessons and licences",
+        "listino_lezioni_kicker": "Everything else on the price list",
+        "listino_lezioni_sezione": "Lessons",
+        "listino_lezioni_voci": [
+            "1 · First meeting — **FREE** (20 minutes)",
+            "2 · Lesson at home — {domicilio} per hour",
+            "3 · Pack of 5 lessons — {pacchetto} (5 hours)",
+            "4 · Online lesson — {online} per hour",
+        ],
+        "listino_lezioni_piu": "Two people from the same family: +{piu}\u00a0€ per hour. "
+                               "Travel included within {km} km.",
+        "listino_licenze_sezione": "Licences",
+        "listino_licenze_testo": "Official prices, licences aside: {voci}. "
+                                 "Free alternatives (LibreOffice, Pages, Numbers, Keynote) are enough for many.",
+        "listino_lezioni_nota": "Prices updated from the home page.",
+        "listino_lezioni_domanda": "Which package seems best for you?",
+
+        "privacy_titolo": "Privacy and accessibility",
+        "privacy_kicker": "What the site does and does not do",
+        "privacy_fa": "What it does",
+        "privacy_fa_voci": [
+            "Works offline after the first launch",
+            "No account, no tracking",
+            "No data leaves the device",
+            "High contrast, enlargeable text, keyboard navigation",
+        ],
+        "privacy_non": "What it does not do",
+        "privacy_non_voci": [
+            "It is not a paid course",
+            "It is not an app that asks for your data",
+            "It is not a brand to buy",
+        ],
+        "privacy_paragrafo": "Privacy and accessibility are separate pages, in Italian.",
+        "privacy_nota": "Read the accessibility statement if needed.",
+        "privacy_domanda": "What gives you most trust in a site like this?",
+
+        "aula_titolo": "Using it in class: timings, pauses and tasks",
+        "aula_kicker": "25–30 minutes, or 12 in the short version",
+        "aula_tempi": "Timings and pauses",
+        "aula_tempi_voci": [
+            "0–3′ · opening",
+            "3–8′ · how the site is built",
+            "8–12′ · map of the {n} projects",
+            "12–22′ · the cards: **three, not {n}**",
+            "22–26′ · price list, privacy, how to start",
+            "26–30′ · the sentence to take home",
+        ],
+        "aula_pubblico": "What to ask the audience",
+        "aula_pubblico_voci": [
+            "Hands up: who has a computer sitting idle at home?",
+            "The site open on the phone, tried in airplane mode",
+            "One quiz only, done all together",
+            "A slip of paper: who would I show it to tomorrow",
+            "At the end: one question each, not a summary",
+        ],
+        "aula_nota": "Stop at three cards; if time is short, keep the map.",
+        "aula_domanda": "Which card shall we look at together today?",
+
+        "chiusura_titolo": "The sentence to take home",
+        "chiusura_kicker": "Danilo D'Auria · Tecnologia Gentile",
+        "chiusura_citazione": "The phoenix is not a logo: it is the gesture of bringing back to life "
+                              "what the market calls old. "
+                              "{N} projects, one promise: nobody is left out.",
+        "chiusura_nota": "Last slide left on screen: it holds the promise and the site address.",
+        "chiusura_domanda": "Who would you show it to tomorrow?",
+    },
+}
+
+# Traduzioni dei dati che restano in italiano: solo l'inglese ne ha bisogno.
+DESC = {"it": {}, "en": DESC_EN}
+GUIDE = {"it": {}, "en": GUIDE_EN}
+VOCE = {"it": {}, "en": VOCE_EN}
+
 
 # --- dati ----------------------------------------------------------------
 
@@ -173,32 +453,16 @@ def data_in_parole(iso, lingua="it"):
         return iso
 
 
-def prezzo(valore, da=False):
-    """Il prezzo in grassetto; zero diventa GRATIS."""
+def prezzo(valore, da=False, lingua="it"):
+    """Il prezzo in grassetto; zero diventa GRATIS (FREE in inglese)."""
     if valore == 0:
-        return "**GRATIS**"
-    return "**" + ("da " if da else "") + str(valore) + "\u00a0€**"
+        return "**FREE**" if lingua == "en" else "**GRATIS**"
+    prefisso = ("from " if lingua == "en" else "da ") if da else ""
+    return "**" + prefisso + str(valore) + "\u00a0€**"
 
 
-def prezzo_en(valore, da=False):
-    """Il prezzo in grassetto; zero diventa FREE."""
-    if valore == 0:
-        return "**FREE**"
-    return "**" + ("from " if da else "") + str(valore) + "\u00a0€**"
-
-
-NUMERI = {1: "un", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei",
-          7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici"}
-NUMERI_EN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
-             7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
-
-
-def in_parole(n):
-    return NUMERI.get(n, str(n))
-
-
-def in_parole_en(n):
-    return NUMERI_EN.get(n, str(n))
+def in_parole(n, lingua="it"):
+    return NUMERI[lingua].get(n, str(n))
 
 
 # --- slide ----------------------------------------------------------------
@@ -238,8 +502,12 @@ def blocchi_descrizione(descrizione, titolo):
     return blocchi
 
 
-def costruisci_slide():
-    """Le slide in italiano, dai dati veri del sito."""
+def costruisci_slide(lingua="it"):
+    """Le slide nella lingua scelta (it o en), dagli stessi dati veri del sito."""
+    T = TESTI[lingua]
+    desc = DESC[lingua]
+    guide_trad = GUIDE[lingua]
+    voci_trad = VOCE[lingua]
     s = []
 
     progetti = leggi_json("progetti.json")["progetti"]
@@ -248,49 +516,52 @@ def costruisci_slide():
     listino = leggi_listino()
     licenze = leggi_licenze()
 
-    n_progetti = in_parole(len(progetti))
-    n_guide = in_parole(len(guide))
-    n_lingue = in_parole(len({l for g in guide for l in g.get("lingue", ["it"])}))
+    n_progetti = in_parole(len(progetti), lingua)
+    n_guide = in_parole(len(guide), lingua)
+    n_lingue = in_parole(len({l for g in guide for l in g.get("lingue", ["it"])}), lingua)
+    N = n_progetti.capitalize()
+    G = n_guide.capitalize()
+
+    def prezzo_lingua(valore, da=False):
+        return prezzo(valore, da, lingua)
+
+    def guida(g):
+        return guide_trad.get(g["id"], (g["titolo"], g["breve"]))
+
+    def voci_testo(voci):
+        return [v.format(n=n_progetti, g=n_guide, N=N, G=G) for v in voci]
+
+    def testo(chiave, **kw):
+        valori = {"n": n_progetti, "N": N, "g": n_guide, "G": G, "l": n_lingue}
+        valori.update(kw)
+        return T[chiave].format(**valori)
 
     # 1. apertura
     s.append(slide(
-        "Presentazione: tutto il sito, in aula",
-        "Per schermo grande, passo passo",
+        T["apertura_titolo"],
+        T["apertura_kicker"],
         blocchi=[
-            blocco("paragrafo", testo=f"Non presento {n_progetti} programmi: presento un modo di pensare l'informatica. "
-                                     f"{n_progetti.capitalize()} progetti sono {n_progetti} porte dello stesso edificio."),
-            blocco("elenco", voci=[
-                "**Gratis**, senza pubblicità e senza account",
-                "**Offline**: dopo il primo avvio funziona anche senza rete",
-                "**Italiano semplice**, frasi brevi, contrasto alto, testi ingrandibili",
-                "**Codice MIT** e contenuti **CC BY-NC-SA 4.0**",
-                "Nessun dato che esce dal dispositivo",
-            ]),
+            blocco("paragrafo", testo=testo("apertura_paragrafo")),
+            blocco("elenco", voci=list(T["apertura_voci"])),
         ],
-        note=[f"Apertura: il patto vale per tutti e {n_progetti} i progetti. Lasciarlo a schermo mentre si parla."],
-        domanda="Cosa vi aspettate da oggi?",
+        note=[testo("apertura_nota")],
+        domanda=T["apertura_domanda"],
     ))
 
     # 2. struttura del sito
     s.append(slide(
-        "Come è fatto il sito",
-        "Tre parti, un solo patto",
+        T["struttura_titolo"],
+        T["struttura_kicker"],
         blocchi=[
-            blocco("sezione", testo="Home"),
-            blocco("elenco", voci=[
-                "Listino della rigenerazione (computer, lezioni, licenze)",
-                f"I {n_progetti} progetti con versione e link",
-                f"Le {n_guide} guide pratiche",
-                "Calcolatori di preventivo e di risparmio",
-                "Prenotazione del primo incontro",
-            ]),
-            blocco("sezione", testo="Progetti"),
-            blocco("paragrafo", testo=f"{n_progetti.capitalize()} app, tutte PWA, tutte offline, tutte in italiano."),
-            blocco("sezione", testo="Guide"),
-            blocco("paragrafo", testo=f"{n_guide.capitalize()} guide passo passo, anche in {n_lingue} lingue."),
+            blocco("sezione", testo=T["struttura_home"]),
+            blocco("elenco", voci=voci_testo(T["struttura_home_voci"])),
+            blocco("sezione", testo=T["struttura_progetti"]),
+            blocco("paragrafo", testo=testo("struttura_progetti_testo")),
+            blocco("sezione", testo=T["struttura_guide"]),
+            blocco("paragrafo", testo=testo("struttura_guide_testo")),
         ],
-        note=["Mostrare la home dal vivo: il sito è la presentazione."],
-        domanda="Quale parte del sito vi sembra più utile per voi?",
+        note=[T["struttura_nota"]],
+        domanda=T["struttura_domanda"],
     ))
 
     # 3. mappa dei progetti
@@ -299,11 +570,11 @@ def costruisci_slide():
     blocchi_mappa = []
     if PROGETTO_RADICE in titoli:
         blocchi_mappa += [
-            blocco("sezione", testo="La radice"),
-            blocco("paragrafo", testo="**" + titoli[PROGETTO_RADICE] + "** — il sistema che fa tornare usabile un computer vecchio"),
+            blocco("sezione", testo=T["mappa_radice"]),
+            blocco("paragrafo", testo=T["mappa_radice_testo"].format(titolo=titoli[PROGETTO_RADICE])),
         ]
         usati.add(PROGETTO_RADICE)
-    for famiglia, nomi in FAMIGLIE:
+    for famiglia, nomi in T["mappa_famiglie"]:
         presenti = [titoli[n] for n in nomi if n in titoli]
         if presenti:
             blocchi_mappa += [blocco("sezione", testo=famiglia),
@@ -311,314 +582,63 @@ def costruisci_slide():
             usati.update(nomi)
     altri = [t for n, t in titoli.items() if n not in usati]
     if altri:
-        blocchi_mappa += [blocco("sezione", testo="Altri progetti"),
+        blocchi_mappa += [blocco("sezione", testo=T["mappa_altri"]),
                           blocco("paragrafo", testo=" · ".join(altri))]
     blocchi_mappa += [
-        blocco("sezione", testo="Il patto"),
-        blocco("paragrafo", testo=f"Gratis, offline, senza account: {n_progetti} progetti, una sola promessa: nessuno resta fuori."),
+        blocco("sezione", testo=T["mappa_patto"]),
+        blocco("paragrafo", testo=testo("mappa_patto_testo")),
     ]
     s.append(slide(
-        f"I {n_progetti} progetti, in una mappa",
-        "Una radice, tre famiglie, un solo patto",
+        testo("mappa_titolo"),
+        T["mappa_kicker"],
         blocchi=blocchi_mappa,
-        note=["Fermarsi su ogni famiglia e dire il nome dei progetti che contiene."],
-        domanda="Quale progetto vi incuriosisce di più?",
+        note=[T["mappa_nota"]],
+        domanda=T["mappa_domanda"],
     ))
 
     # una slide per progetto
     for p in progetti:
-        blocchi = blocchi_descrizione((p.get("descrizione") or "").strip(), p["titolo"])
-        firma = []
-        if (p.get("versione") or "").strip():
-            firma.append("Versione " + p["versione"])
-        if (p.get("linguaggio") or "").strip():
-            firma.append(p["linguaggio"])
-        if firma:
-            blocchi.append(blocco("paragrafo", testo=" · ".join(firma)))
-        s.append(slide(
-            p["titolo"],
-            "Progetto del sito",
-            blocchi=blocchi,
-            note=["Aprire il progetto dal vivo, se la rete lo permette."],
-            domanda="Quale problema reale risolve questo progetto per voi?",
-            link=p.get("sito", ""),
-        ))
-
-    # le guide
-    s.append(slide(
-        f"Le {n_guide} guide pratiche",
-        "Saperi che si tramandano",
-        blocchi=[
-            blocco("elenco", voci=[g["titolo"] + " — " + g["breve"] for g in guide]),
-        ],
-        note=[f"Le guide esistono anche in {n_lingue} lingue."],
-        domanda="Quale guida vorreste leggere per prima?",
-    ))
-
-    # una slide per guida
-    for g in guide:
-        s.append(slide(
-            g["titolo"],
-            "Guida pratica",
-            blocchi=[
-                blocco("paragrafo", testo=g["breve"]),
-                blocco("paragrafo", testo="Disponibile in: " + ", ".join(g.get("lingue", ["it"]))),
-            ],
-            note=["Aprire la guida dal vivo."],
-            domanda="A chi la consigliereste?",
-            link="https://danilodauria.github.io/guide/" + g["id"] + ".html",
-        ))
-
-    # listino
-    gratis, voci_listino = [], []
-    for nome, voci in listino:
-        for titolo, valore, da in voci:
-            if valore == 0 and titolo not in gratis:
-                gratis.append(titolo)
-        pezzi = [titolo.split(" · ")[0] + " " + prezzo(valore, da)
-                 for titolo, valore, da in voci if valore > 0]
-        if pezzi:
-            voci_listino.append("**" + nome + "**: " + ", ".join(pezzi))
-    voci_lezioni = [
-        "1 · Primo incontro — **GRATIS** (20 minuti)",
-        f"2 · Lezione a domicilio — {prezzo(lezioni['domicilio_ora'])} l'ora",
-        f"3 · Pacchetto 5 lezioni — {prezzo(lezioni['pacchetto_5'])} (5 ore)",
-        f"4 · Lezione online — {prezzo(lezioni['online_ora'])} l'ora",
-    ]
-    voci_licenze = [nome + " **" + str(valore) + "\u00a0€** (" + tipo + ")"
-                    for nome, tipo, valore in licenze]
-    testo_licenze = ("Prezzi ufficiali, licenze a parte: " + " · ".join(voci_licenze)
-                     + ". Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.")
-    blocchi_listino = [
-        blocco("sezione", testo="Rigenerazione computer e dispositivi"),
-        blocco("elenco", voci=voci_listino),
-    ]
-    if gratis:
-        blocchi_listino.insert(1, blocco("paragrafo", testo=", ".join(gratis) + ": " + prezzo(0) + " per tutti i computer."))
-    s.append(slide(
-        "Il listino: computer e dispositivi",
-        "Prezzi chiari, check-up sempre gratis",
-        blocchi=blocchi_listino,
-        note=["I prezzi si aggiornano nel listino della home: qui una sintesi."],
-        domanda="Quale di questi servizi vi interessa di più?",
-    ))
-
-    s.append(slide(
-        "Il listino: lezioni e licenze",
-        "Tutto il resto del listino",
-        blocchi=[
-            blocco("sezione", testo="Lezioni"),
-            blocco("elenco", voci=voci_lezioni),
-            blocco("paragrafo", testo=f"Due persone della stessa famiglia: +{lezioni['persona_in_piu_ora']}\u00a0€ l'ora. "
-                                     f"Spostamento compreso entro {lezioni['km_compresi']} km."),
-            blocco("sezione", testo="Licenze"),
-            blocco("paragrafo", testo=testo_licenze),
-        ],
-        note=["Prezzi aggiornati dalla home."],
-        domanda="Quale pacchetto vi sembra più adatto a voi?",
-    ))
-
-    # privacy e accessibilità
-    s.append(slide(
-        "Privacy e accessibilità",
-        "Cosa il sito fa e non fa",
-        blocchi=[
-            blocco("sezione", testo="Cosa fa"),
-            blocco("elenco", voci=[
-                "Funziona offline dopo il primo avvio",
-                "Nessun account, nessun tracciamento",
-                "Nessun dato che esce dal dispositivo",
-                "Contrasto alto, testi ingrandibili, navigazione da tastiera",
-            ]),
-            blocco("sezione", testo="Cosa non fa"),
-            blocco("elenco", voci=[
-                "Non è un corso a pagamento",
-                "Non è un'app che chiede i tuoi dati",
-                "Non è un marchio da comprare",
-            ]),
-            blocco("paragrafo", testo="Privacy e dichiarazione di accessibilità sono pagine a parte, in italiano."),
-        ],
-        note=["Leggere la dichiarazione di accessibilità se serve."],
-        domanda="Cosa vi dà più fiducia in un sito del genere?",
-    ))
-
-    # come si usa in aula
-    s.append(slide(
-        "Usarla in aula: tempi, soste e compiti",
-        "25–30 minuti, oppure 12 nella versione breve",
-        blocchi=[
-            blocco("sezione", testo="Tempi e soste"),
-            blocco("elenco", voci=[
-                "0–3′ · apertura",
-                "3–8′ · struttura del sito",
-                f"8–12′ · mappa dei {n_progetti} progetti",
-                f"12–22′ · le schede: **tre, non {n_progetti}**",
-                "22–26′ · listino, privacy, come si comincia",
-                "26–30′ · la frase da portarsi a casa",
-            ]),
-            blocco("sezione", testo="Cosa far fare al pubblico"),
-            blocco("elenco", voci=[
-                "Alzata di mano: chi ha un computer fermo in casa?",
-                "Il sito aperto sul telefono, provato in modalità aereo",
-                "Un quiz solo, fatto tutti insieme",
-                "Un foglietto: a chi lo mostrerei domani",
-                "In chiusura: una domanda a testa, non un riassunto",
-            ]),
-        ],
-        note=["Tre schede da fermare; se manca tempo, si tiene la mappa."],
-        domanda="Quale scheda fermiamo insieme oggi?",
-    ))
-
-    # chiusura
-    s.append(slide(
-        "La frase da portarsi a casa",
-        "Danilo D'Auria · Tecnologia Gentile",
-        blocchi=[
-            blocco("citazione", testo=f"La fenice non è un logo: è il gesto di far rinascere "
-                                      f"quello che il mercato chiama vecchio. "
-                                      f"{n_progetti.capitalize()} progetti, "
-                                      f"una sola promessa: nessuno resta fuori."),
-        ],
-        note=["Ultima slide lasciata a schermo: contiene la promessa e l'indirizzo del sito."],
-        domanda="A chi lo mostrereste domani?",
-    ))
-
-    return s
-
-
-def costruisci_slide_en():
-    """Le slide in inglese, dagli stessi dati veri del sito."""
-    s = []
-
-    progetti = leggi_json("progetti.json")["progetti"]
-    guide = leggi_json("guide/elenco.json")
-    lezioni = leggi_json("lezioni.json")
-    listino = leggi_listino()
-    licenze = leggi_licenze()
-
-    n_progetti = in_parole_en(len(progetti))
-    n_guide = in_parole_en(len(guide))
-    n_lingue = in_parole_en(len({l for g in guide for l in g.get("lingue", ["it"])}))
-
-    # 1. apertura
-    s.append(slide(
-        TITOLO_EN,
-        "For a big screen, step by step",
-        blocchi=[
-            blocco("paragrafo", testo=f"I am not presenting {n_progetti} programs: I am presenting a way of thinking about computing. "
-                                     f"{n_progetti.capitalize()} projects are {n_progetti} doors of the same building."),
-            blocco("elenco", voci=[
-                "**Free**, no ads and no account",
-                "**Offline**: after the first launch it works without a network too",
-                "**Plain Italian**, short sentences, high contrast, text can be enlarged",
-                "**MIT code** and **CC BY-NC-SA 4.0** content",
-                "No data leaves the device",
-            ]),
-        ],
-        note=[f"Opening: the promise applies to all {n_progetti} projects. Leave it on screen while speaking."],
-        domanda="What do you expect from today?",
-    ))
-
-    # 2. struttura del sito
-    s.append(slide(
-        "How the site is built",
-        "Three parts, one promise",
-        blocchi=[
-            blocco("sezione", testo="Home"),
-            blocco("elenco", voci=[
-                "Price list for refurbishment (computers, lessons, licences)",
-                f"The {n_progetti} projects with version and link",
-                f"The {n_guide} practical guides",
-                "Quote and savings calculators",
-                "Booking the first meeting",
-            ]),
-            blocco("sezione", testo="Projects"),
-            blocco("paragrafo", testo=f"{n_progetti.capitalize()} apps, all PWAs, all offline, all in Italian."),
-            blocco("sezione", testo="Guides"),
-            blocco("paragrafo", testo=f"{n_guide.capitalize()} step-by-step guides, also in {n_lingue} languages."),
-        ],
-        note=["Show the home page live: the site is the presentation."],
-        domanda="Which part of the site seems most useful to you?",
-    ))
-
-    # 3. mappa dei progetti
-    titoli = {p["nome"]: p["titolo"] for p in progetti}
-    usati = set()
-    blocchi_mappa = []
-    if PROGETTO_RADICE in titoli:
-        blocchi_mappa += [
-            blocco("sezione", testo="The root"),
-            blocco("paragrafo", testo="**" + titoli[PROGETTO_RADICE] + "** — the system that makes an old computer usable again"),
-        ]
-        usati.add(PROGETTO_RADICE)
-    for famiglia, nomi in FAMIGLIE_EN:
-        presenti = [titoli[n] for n in nomi if n in titoli]
-        if presenti:
-            blocchi_mappa += [blocco("sezione", testo=famiglia),
-                              blocco("paragrafo", testo=" · ".join(presenti))]
-            usati.update(nomi)
-    altri = [t for n, t in titoli.items() if n not in usati]
-    if altri:
-        blocchi_mappa += [blocco("sezione", testo="Other projects"),
-                          blocco("paragrafo", testo=" · ".join(altri))]
-    blocchi_mappa += [
-        blocco("sezione", testo="The promise"),
-        blocco("paragrafo", testo=f"Free, offline, no account: {n_progetti} projects, one promise: nobody is left out."),
-    ]
-    s.append(slide(
-        f"The {n_progetti} projects, on one map",
-        "One root, three families, one promise",
-        blocchi=blocchi_mappa,
-        note=["Stop at each family and say the names of the projects in it."],
-        domanda="Which project makes you most curious?",
-    ))
-
-    # una slide per progetto
-    for p in progetti:
-        descrizione = (DESC_EN.get(p.get("nome")) or (p.get("descrizione") or "")).strip()
+        descrizione = (desc.get(p.get("nome")) or (p.get("descrizione") or "")).strip()
         blocchi = blocchi_descrizione(descrizione, p["titolo"])
         firma = []
         if (p.get("versione") or "").strip():
-            firma.append("Version " + p["versione"])
+            firma.append(T["progetto_versione"] + p["versione"])
         if (p.get("linguaggio") or "").strip():
             firma.append(p["linguaggio"])
         if firma:
             blocchi.append(blocco("paragrafo", testo=" · ".join(firma)))
         s.append(slide(
             p["titolo"],
-            "Project on the site",
+            T["progetto_kicker"],
             blocchi=blocchi,
-            note=["Open the project live, if the network allows it."],
-            domanda="Which real problem does this project solve for you?",
+            note=[T["progetto_nota"]],
+            domanda=T["progetto_domanda"],
             link=p.get("sito", ""),
         ))
 
     # le guide
-    def guida_en(g):
-        return GUIDE_EN.get(g["id"], (g["titolo"], g["breve"]))
-
     s.append(slide(
-        f"The {n_guide} practical guides",
-        "Knowledge handed down",
+        testo("guide_titolo"),
+        T["guide_kicker"],
         blocchi=[
-            blocco("elenco", voci=[guida_en(g)[0] + " — " + guida_en(g)[1] for g in guide]),
+            blocco("elenco", voci=[guida(g)[0] + " — " + guida(g)[1] for g in guide]),
         ],
-        note=[f"The guides are also available in {n_lingue} languages."],
-        domanda="Which guide would you like to read first?",
+        note=[testo("guide_nota")],
+        domanda=T["guide_domanda"],
     ))
 
     # una slide per guida
     for g in guide:
-        titolo_en, breve_en = guida_en(g)
+        titolo_g, breve_g = guida(g)
         s.append(slide(
-            titolo_en,
-            "Practical guide",
+            titolo_g,
+            T["guida_kicker"],
             blocchi=[
-                blocco("paragrafo", testo=breve_en),
-                blocco("paragrafo", testo="Available in: " + ", ".join(g.get("lingue", ["it"]))),
+                blocco("paragrafo", testo=breve_g),
+                blocco("paragrafo", testo=T["guida_lingue"] + ", ".join(g.get("lingue", ["it"]))),
             ],
-            note=["Open the guide live."],
-            domanda="Who would you recommend it to?",
+            note=[T["guida_nota"]],
+            domanda=T["guida_domanda"],
             link="https://danilodauria.github.io/guide/" + g["id"] + ".html",
         ))
 
@@ -628,113 +648,88 @@ def costruisci_slide_en():
         for titolo, valore, da in voci:
             if valore == 0 and titolo not in gratis:
                 gratis.append(titolo)
-        pezzi = [VOCE_EN.get(titolo.split(" · ")[0], titolo.split(" · ")[0]) + " " + prezzo_en(valore, da)
+        pezzi = [voci_trad.get(titolo.split(" · ")[0], titolo.split(" · ")[0]) + " " + prezzo_lingua(valore, da)
                  for titolo, valore, da in voci if valore > 0]
         if pezzi:
-            voci_listino.append("**" + VOCE_EN.get(nome, nome) + "**: " + ", ".join(pezzi))
+            voci_listino.append("**" + voci_trad.get(nome, nome) + "**: " + ", ".join(pezzi))
     voci_lezioni = [
-        "1 · First meeting — **FREE** (20 minutes)",
-        f"2 · Lesson at home — {prezzo_en(lezioni['domicilio_ora'])} per hour",
-        f"3 · Pack of 5 lessons — {prezzo_en(lezioni['pacchetto_5'])} (5 hours)",
-        f"4 · Online lesson — {prezzo_en(lezioni['online_ora'])} per hour",
+        T["listino_lezioni_voci"][0],
+        T["listino_lezioni_voci"][1].format(domicilio=prezzo_lingua(lezioni["domicilio_ora"])),
+        T["listino_lezioni_voci"][2].format(pacchetto=prezzo_lingua(lezioni["pacchetto_5"])),
+        T["listino_lezioni_voci"][3].format(online=prezzo_lingua(lezioni["online_ora"])),
     ]
-    voci_licenze = [nome + " **" + str(valore) + "\u00a0€** (" + VOCE_EN.get(tipo, tipo) + ")"
+    voci_licenze = [nome + " **" + str(valore) + "\u00a0€** (" + voci_trad.get(tipo, tipo) + ")"
                     for nome, tipo, valore in licenze]
-    testo_licenze = ("Official prices, licences aside: " + " · ".join(voci_licenze)
-                     + ". Free alternatives (LibreOffice, Pages, Numbers, Keynote) are enough for many.")
+    testo_licenze = T["listino_licenze_testo"].format(voci=" · ".join(voci_licenze))
     blocchi_listino = [
-        blocco("sezione", testo="Computer and device refurbishment"),
+        blocco("sezione", testo=T["listino_computer_sezione"]),
         blocco("elenco", voci=voci_listino),
     ]
     if gratis:
-        nomi_gratis = ", ".join(VOCE_EN.get(x, x) for x in gratis)
-        blocchi_listino.insert(1, blocco("paragrafo", testo=nomi_gratis + ": " + prezzo_en(0) + " for all computers."))
+        nomi_gratis = ", ".join(voci_trad.get(x, x) for x in gratis)
+        blocchi_listino.insert(1, blocco("paragrafo", testo=T["listino_gratis_testo"].format(
+            gratis=nomi_gratis, prezzo=prezzo_lingua(0))))
     s.append(slide(
-        "The price list: computers and devices",
-        "Clear prices, check-up always free",
+        T["listino_computer_titolo"],
+        T["listino_computer_kicker"],
         blocchi=blocchi_listino,
-        note=["Prices are updated in the home price list: this is a summary."],
-        domanda="Which of these services interests you most?",
+        note=[T["listino_computer_nota"]],
+        domanda=T["listino_computer_domanda"],
     ))
 
     s.append(slide(
-        "The price list: lessons and licences",
-        "Everything else on the price list",
+        T["listino_lezioni_titolo"],
+        T["listino_lezioni_kicker"],
         blocchi=[
-            blocco("sezione", testo="Lessons"),
+            blocco("sezione", testo=T["listino_lezioni_sezione"]),
             blocco("elenco", voci=voci_lezioni),
-            blocco("paragrafo", testo=f"Two people from the same family: +{lezioni['persona_in_piu_ora']}\u00a0€ per hour. "
-                                     f"Travel included within {lezioni['km_compresi']} km."),
-            blocco("sezione", testo="Licences"),
+            blocco("paragrafo", testo=T["listino_lezioni_piu"].format(
+                piu=lezioni["persona_in_piu_ora"], km=lezioni["km_compresi"])),
+            blocco("sezione", testo=T["listino_licenze_sezione"]),
             blocco("paragrafo", testo=testo_licenze),
         ],
-        note=["Prices updated from the home page."],
-        domanda="Which package seems best for you?",
+        note=[T["listino_lezioni_nota"]],
+        domanda=T["listino_lezioni_domanda"],
     ))
 
     # privacy e accessibilità
     s.append(slide(
-        "Privacy and accessibility",
-        "What the site does and does not do",
+        T["privacy_titolo"],
+        T["privacy_kicker"],
         blocchi=[
-            blocco("sezione", testo="What it does"),
-            blocco("elenco", voci=[
-                "Works offline after the first launch",
-                "No account, no tracking",
-                "No data leaves the device",
-                "High contrast, enlargeable text, keyboard navigation",
-            ]),
-            blocco("sezione", testo="What it does not do"),
-            blocco("elenco", voci=[
-                "It is not a paid course",
-                "It is not an app that asks for your data",
-                "It is not a brand to buy",
-            ]),
-            blocco("paragrafo", testo="Privacy and accessibility are separate pages, in Italian."),
+            blocco("sezione", testo=T["privacy_fa"]),
+            blocco("elenco", voci=list(T["privacy_fa_voci"])),
+            blocco("sezione", testo=T["privacy_non"]),
+            blocco("elenco", voci=list(T["privacy_non_voci"])),
+            blocco("paragrafo", testo=T["privacy_paragrafo"]),
         ],
-        note=["Read the accessibility statement if needed."],
-        domanda="What gives you most trust in a site like this?",
+        note=[T["privacy_nota"]],
+        domanda=T["privacy_domanda"],
     ))
 
     # uso in aula
     s.append(slide(
-        "Using it in class: timings, pauses and tasks",
-        "25–30 minutes, or 12 in the short version",
+        T["aula_titolo"],
+        T["aula_kicker"],
         blocchi=[
-            blocco("sezione", testo="Timings and pauses"),
-            blocco("elenco", voci=[
-                "0–3′ · opening",
-                "3–8′ · how the site is built",
-                f"8–12′ · map of the {n_progetti} projects",
-                f"12–22′ · the cards: **three, not {n_progetti}**",
-                "22–26′ · price list, privacy, how to start",
-                "26–30′ · the sentence to take home",
-            ]),
-            blocco("sezione", testo="What to ask the audience"),
-            blocco("elenco", voci=[
-                "Hands up: who has a computer sitting idle at home?",
-                "The site open on the phone, tried in airplane mode",
-                "One quiz only, done all together",
-                "A slip of paper: who would I show it to tomorrow",
-                "At the end: one question each, not a summary",
-            ]),
+            blocco("sezione", testo=T["aula_tempi"]),
+            blocco("elenco", voci=voci_testo(T["aula_tempi_voci"])),
+            blocco("sezione", testo=T["aula_pubblico"]),
+            blocco("elenco", voci=list(T["aula_pubblico_voci"])),
         ],
-        note=["Stop at three cards; if time is short, keep the map."],
-        domanda="Which card shall we look at together today?",
+        note=[T["aula_nota"]],
+        domanda=T["aula_domanda"],
     ))
 
     # chiusura
     s.append(slide(
-        "The sentence to take home",
-        "Danilo D'Auria · Tecnologia Gentile",
+        T["chiusura_titolo"],
+        T["chiusura_kicker"],
         blocchi=[
-            blocco("citazione", testo=f"The phoenix is not a logo: it is the gesture of bringing back to life "
-                                      f"what the market calls old. "
-                                      f"{n_progetti.capitalize()} projects, "
-                                      f"one promise: nobody is left out."),
+            blocco("citazione", testo=testo("chiusura_citazione")),
         ],
-        note=["Last slide left on screen: it holds the promise and the site address."],
-        domanda="Who would you show it to tomorrow?",
+        note=[T["chiusura_nota"]],
+        domanda=T["chiusura_domanda"],
     ))
 
     return s
@@ -787,8 +782,8 @@ def backup_precedente():
 
 def main():
     data_iso = data_dati()
-    for lingua, funzione in (("it", costruisci_slide), ("en", costruisci_slide_en)):
-        slide = funzione()
+    for lingua in LINGUE:
+        slide = costruisci_slide(lingua)
         if not slide:
             raise SystemExit("Nessuna slide generata (" + lingua + ").")
         totale = len(slide)
