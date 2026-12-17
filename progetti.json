@@ -1,7 +1,18 @@
 {
-  "aggiornato": "2026-12-15",
-  "controllato": "2026-12-15",
+  "aggiornato": "2026-12-17",
+  "controllato": "2026-12-17",
   "progetti": [
+    {
+      "nome": "fioridiluce",
+      "titolo": "Fioridiluce",
+      "descrizione": "Sito e tema WordPress dell’Associazione Fiori di Luce ODV — tema 1.0.5 con eventi, prenotazioni, newsletter e pagina Sostienici",
+      "versione": "1.0.5",
+      "sito": "",
+      "github": "https://github.com/danilodauria/fioridiluce",
+      "linguaggio": "HTML",
+      "creato": "2026-12-17",
+      "aggiornato": "2026-12-17"
+    },
     {
       "nome": "artigianato-digitale",
       "titolo": "Artigianato Digitale",
@@ -28,12 +39,12 @@
       "nome": "tutor-digitale",
       "titolo": "Tutor Digitale",
       "descrizione": "Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto · quiz casuali, esercizi, clienti, liberatoria e attestato PDF · PWA anche offline",
-      "versione": "1.21.0",
+      "versione": "1.22.0",
       "sito": "https://danilodauria.github.io/tutor-digitale/",
       "github": "https://github.com/danilodauria/tutor-digitale",
       "linguaggio": "JavaScript",
       "creato": "2026-11-13",
-      "aggiornato": "2026-12-15"
+      "aggiornato": "2026-12-17"
     },
     {
       "nome": "psicologo-digitale",

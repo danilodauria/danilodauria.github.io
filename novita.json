@@ -3,22 +3,31 @@
   "artigianato-digitale": "1.0.2",
   "consulente-digitale": "1.5.2",
   "feniceos": "2.2",
+  "fioridiluce": "1.0.5",
   "grande-quiz": "1.1.0",
   "naturopata-digitale": "1.3.53",
   "nonni-teach": "",
   "portatile": "1.2.1",
   "professore-digitale": "3.9.1",
   "psicologo-digitale": "1.8.0",
-  "tutor-digitale": "1.21.0"
+  "tutor-digitale": "1.22.0"
  },
  "voci": [
   {
-   "data": "2026-12-15",
-   "titolo": "Tutor Digitale 1.21.0",
+   "data": "2026-12-17",
+   "titolo": "Tutor Digitale 1.22.0",
    "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://danilodauria.github.io/tutor-digitale/",
-   "id": "tutor-digitale@1.21.0"
+   "id": "tutor-digitale@1.22.0"
+  },
+  {
+   "data": "2026-12-17",
+   "titolo": "Fioridiluce",
+   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "nome": true,
+   "link": "https://github.com/danilodauria/fioridiluce",
+   "id": "fioridiluce@nuovo"
   },
   {
    "data": "2026-12-04",
@@ -117,5 +126,5 @@
    "id": "consulente-digitale@1.5.2"
   }
  ],
- "aggiornato": "2026-12-15"
+ "aggiornato": "2026-12-17"
 }
