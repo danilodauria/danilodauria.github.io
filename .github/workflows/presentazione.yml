@@ -11,10 +11,8 @@ on:
     paths:
       - "progetti.json"
       - "guide/elenco.json"
-      - "offerte.json"
       - "lezioni.json"
       - "index.html"
-      - "script.*.js"
       - "strumenti/presentazione/esporta.py"
       - "strumenti/comune/slide.py"
   schedule:
@@ -32,7 +30,10 @@ jobs:
   aggiorna:
     runs-on: ubuntu-latest
     steps:
+      # Storia completa: la data dei dati nel piede delle slide si legge da git log.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -42,14 +43,19 @@ jobs:
         run: |
           python3 strumenti/controlla-pagine.py
           python3 strumenti/sicurezza.py
+      - name: Controlla gli sfori delle slide
+        run: |
+          pip install --quiet playwright==1.48.0
+          python -m playwright install --with-deps chromium
+          python3 strumenti/presentazione/sfori.py
       - name: Salva se qualcosa è cambiato
         run: |
-          if git diff --quiet -- presentazione/index.html; then
+          if [ -z "$(git status --porcelain -- presentazione/index.html presentazione/en/index.html)" ]; then
             echo "Nessuna novità."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add presentazione/index.html presentazione/backup
+            git add presentazione/index.html presentazione/en/index.html
             git commit -m "Presentazione aggiornata in automatico"
             for prova in 1 2 3; do
               git pull --rebase origin main && git push && exit 0

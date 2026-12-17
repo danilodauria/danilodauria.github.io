@@ -13,7 +13,8 @@ PAGINE = [("?lang=it", 1280, "light", "Pagina principale (computer, chiaro)"), (
           ("accessibilita.html", 375, "dark", "Dichiarazione di accessibilità"),
           ("lezione/", 1280, "light", "Lezione in italiano (computer)"),
           ("lezione/en/", 375, "light", "Lezione in inglese (telefono)"),
-          ("presentazione/", 1280, "light", "Presentazione in italiano (computer)")]
+          ("presentazione/", 1280, "light", "Presentazione in italiano (computer)"),
+          ("presentazione/en/", 375, "light", "Presentazione in inglese (telefono)")]
 TAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]
 esito = []
 with sync_playwright() as p:

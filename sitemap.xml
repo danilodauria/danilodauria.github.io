@@ -550,6 +550,13 @@
   </url>
   <url>
     <loc>https://danilodauria.github.io/presentazione/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://danilodauria.github.io/presentazione/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danilodauria.github.io/presentazione/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/presentazione/"/>
+  </url>
+  <url>
+    <loc>https://danilodauria.github.io/presentazione/en/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

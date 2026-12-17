@@ -6,6 +6,9 @@
 <title>Presentazione: tutto il sito, in aula</title>
 <meta name="description" content="Presentazione del sito Danilo D&#x27;Auria, Tecnologia Gentile: progetti, guide, listino, privacy. Slide per schermo grande, passo passo.">
 <link rel="canonical" href="https://danilodauria.github.io/presentazione/">
+<link rel="alternate" hreflang="it" href="https://danilodauria.github.io/presentazione/">
+<link rel="alternate" hreflang="en" href="https://danilodauria.github.io/presentazione/en/">
+<link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/presentazione/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danilo D&#x27;Auria">
 <meta property="og:locale" content="it_IT">
@@ -35,18 +38,20 @@ body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-
 .lingue a:hover{color:var(--carta)}
 .lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
 main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
-.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:92px 76px 64px;display:flex;flex-direction:column;gap:16px}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:84px 76px 56px;display:flex;flex-direction:column;gap:10px}
 .slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
 .kicker{color:var(--oro-testo);font-size:20px;margin:0}
 .sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
 p{margin:0;max-width:64ch}
 ul,ol{margin:0;padding-left:24px;max-width:64ch}
-li{margin:0 0 10px}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
 blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
 .nota-testo{color:var(--soft);font-style:italic}
 .relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
 .relatore span{color:var(--oro-testo);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
 .numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
+.aggiornata{margin-left:12px;font-size:12px}
 .domanda{background:#eaf1ea;border-left:4px solid var(--domanda);padding:14px 18px;border-radius:8px;max-width:64ch}
 .domanda-etichetta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--domanda);margin-bottom:4px;font-weight:600}
 .domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
@@ -78,6 +83,7 @@ body.note-visibili .relatore{display:block}
   .slide h1{font-size:30px}
   blockquote{font-size:23px}
   .numero{right:24px}
+  .aggiornata{display:none}
   .domanda{max-width:100%}
 }
 </style>
@@ -85,7 +91,12 @@ body.note-visibili .relatore{display:block}
 <body class="note-nascoste">
 <header class="barra">
   <span id="contatore">1 / 25</span>
+  <nav class="lingue" aria-label="Lingua">
+    <span class="attuale" lang="it">IT</span>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
   <a class="voce" href="../index.html">← Il sito</a>
+  <a class="voce pdf" href="../pdf/Danilo_DAuria_Presentazione.pdf" download>Scarica il PDF</a>
   <button type="button" onclick="window.print()">Stampa</button>
   <button type="button" onclick="schermoIntero()">Schermo intero</button>
 </header>
@@ -97,7 +108,7 @@ body.note-visibili .relatore{display:block}
     <p>Non presento dieci programmi: presento un modo di pensare l'informatica. Dieci progetti sono dieci porte dello stesso edificio.</p>
       <ul><li><strong>Gratis</strong>, senza pubblicità e senza account</li><li><strong>Offline</strong>: dopo il primo avvio funziona anche senza rete</li><li><strong>Italiano semplice</strong>, frasi brevi, contrasto alto, testi ingrandibili</li><li><strong>Codice MIT</strong> e contenuti <strong>CC BY-NC-SA 4.0</strong></li><li>Nessun dato che esce dal dispositivo</li></ul>
     <p class="relatore"><span>Relatore</span> Apertura: il patto vale per tutti e dieci i progetti. Lasciarlo a schermo mentre si parla.</p>
-    <p class="numero">1 / 25</p>
+    <p class="numero">1 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s2">
     <h1>Come è fatto il sito</h1>
@@ -110,7 +121,7 @@ body.note-visibili .relatore{display:block}
       <h2 class="sezione">Guide</h2>
       <p>Sei guide passo passo, anche in sei lingue.</p>
     <p class="relatore"><span>Relatore</span> Mostrare la home dal vivo: il sito è la presentazione.</p>
-    <p class="numero">2 / 25</p>
+    <p class="numero">2 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s3">
     <h1>I dieci progetti, in una mappa</h1>
@@ -127,7 +138,7 @@ body.note-visibili .relatore{display:block}
       <h2 class="sezione">Il patto</h2>
       <p>Gratis, offline, senza account: dieci progetti, una sola promessa: nessuno resta fuori.</p>
     <p class="relatore"><span>Relatore</span> Fermarsi su ogni famiglia e dire il nome dei progetti che contiene.</p>
-    <p class="numero">3 / 25</p>
+    <p class="numero">3 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s4">
     <h1>Artigianato Digitale</h1>
@@ -138,7 +149,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.0.2 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/artigianato-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">4 / 25</p>
+    <p class="numero">4 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s5">
     <h1>Portatile</h1>
@@ -148,7 +159,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.2.1 · Python</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/portatile/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">5 / 25</p>
+    <p class="numero">5 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s6">
     <h1>Tutor Digitale</h1>
@@ -159,7 +170,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.21.0 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/tutor-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">6 / 25</p>
+    <p class="numero">6 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s7">
     <h1>Psicologo Digitale</h1>
@@ -169,7 +180,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.8.0 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/psicologo-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">7 / 25</p>
+    <p class="numero">7 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s8">
     <h1>Naturopata Digitale</h1>
@@ -180,7 +191,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.3.53 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/naturopata-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">8 / 25</p>
+    <p class="numero">8 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s9">
     <h1>Consulente Digitale</h1>
@@ -191,7 +202,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.5.2 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/consulente-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">9 / 25</p>
+    <p class="numero">9 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s10">
     <h1>Nonni Teach</h1>
@@ -201,7 +212,7 @@ body.note-visibili .relatore{display:block}
       <p>HTML</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/nonni-teach/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">10 / 25</p>
+    <p class="numero">10 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s11">
     <h1>FeniceOS</h1>
@@ -211,7 +222,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 2.2 · Shell</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/feniceos/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">11 / 25</p>
+    <p class="numero">11 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s12">
     <h1>Il Grande Quiz dell'Informatica</h1>
@@ -222,7 +233,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 1.1.0 · HTML</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/grande-quiz/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">12 / 25</p>
+    <p class="numero">12 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s13">
     <h1>Professore Digitale</h1>
@@ -232,7 +243,7 @@ body.note-visibili .relatore{display:block}
       <p>Versione 3.9.1 · JavaScript</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/professore-digitale/" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire il progetto dal vivo, se la rete lo permette.</p>
-    <p class="numero">13 / 25</p>
+    <p class="numero">13 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s14">
     <h1>Le sei guide pratiche</h1>
@@ -240,7 +251,7 @@ body.note-visibili .relatore{display:block}
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> Quale guida vorreste leggere per prima?</aside>
     <ul><li>Il backup: foto e documenti al sicuro — La regola del 3-2-1 e come attivare la copia automatica su Windows, Mac, Linux e telefono.</li><li>Truffe online: come riconoscerle e cosa fare — I segnali d'allarme, le truffe più diffuse e cosa fare subito se ci siete cascati.</li><li>Prima di vendere, regalare o buttare un computer o un telefono — Copiare i dati, uscire dagli account, cancellare tutto in sicurezza e dove portarlo.</li><li>Password e accessi sicuri, senza impazzire — Password che si ricordano, un gestore di password, la verifica in due passaggi, SPID e CIE.</li><li>Un computer più veloce, gratis, in un pomeriggio — Programmi all'avvio, spazio libero, browser, pulizia e quando conviene un SSD.</li><li>SPID, CIE, IO, PEC e firma digitale, spiegati con calma — Cosa sono, a cosa servono, quanto costano e come si usano, senza gergo: la guida per chi ha più di sessant'anni.</li></ul>
     <p class="relatore"><span>Relatore</span> Le guide esistono anche in sei lingue.</p>
-    <p class="numero">14 / 25</p>
+    <p class="numero">14 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s15">
     <h1>Il backup: foto e documenti al sicuro</h1>
@@ -250,7 +261,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/backup.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">15 / 25</p>
+    <p class="numero">15 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s16">
     <h1>Truffe online: come riconoscerle e cosa fare</h1>
@@ -260,7 +271,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/truffe.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">16 / 25</p>
+    <p class="numero">16 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s17">
     <h1>Prima di vendere, regalare o buttare un computer o un telefono</h1>
@@ -270,7 +281,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/vendere-donare.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">17 / 25</p>
+    <p class="numero">17 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s18">
     <h1>Password e accessi sicuri, senza impazzire</h1>
@@ -280,7 +291,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/password.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">18 / 25</p>
+    <p class="numero">18 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s19">
     <h1>Un computer più veloce, gratis, in un pomeriggio</h1>
@@ -290,7 +301,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/pc-veloce.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">19 / 25</p>
+    <p class="numero">19 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s20">
     <h1>SPID, CIE, IO, PEC e firma digitale, spiegati con calma</h1>
@@ -300,7 +311,7 @@ body.note-visibili .relatore{display:block}
       <p>Disponibile in: it, en, fr, es, de, ro</p>
     <p class="link-slide"><a href="https://danilodauria.github.io/guide/spid-cie-io-pec.html" target="_blank" rel="noopener">Apri →</a></p>
     <p class="relatore"><span>Relatore</span> Aprire la guida dal vivo.</p>
-    <p class="numero">20 / 25</p>
+    <p class="numero">20 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s21">
     <h1>Il listino: computer e dispositivi</h1>
@@ -310,7 +321,7 @@ body.note-visibili .relatore{display:block}
       <p>Check-up diagnostico: <strong>GRATIS</strong> per tutti i computer.</p>
       <ul><li><strong>Linux</strong>: Seconda vita <strong>45 €</strong>, Turbo <strong>85 €</strong></li><li><strong>Windows</strong>: Seconda vita Windows <strong>55 €</strong>, Turbo Windows <strong>95 €</strong></li><li><strong>Mac</strong>: Seconda vita Mac <strong>60 €</strong>, Turbo Mac <strong>da 110 €</strong></li><li><strong>iPhone o iPad</strong>: Configurazione e trasferimento dati <strong>30 €</strong></li></ul>
     <p class="relatore"><span>Relatore</span> I prezzi si aggiornano nel listino della home: qui una sintesi.</p>
-    <p class="numero">21 / 25</p>
+    <p class="numero">21 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s22">
     <h1>Il listino: lezioni e licenze</h1>
@@ -322,7 +333,7 @@ body.note-visibili .relatore{display:block}
       <h2 class="sezione">Licenze</h2>
       <p>Prezzi ufficiali, licenze a parte: Windows 11 Home <strong>145 €</strong> (una tantum) · Windows 11 Pro <strong>259 €</strong> (una tantum) · Office Home 2024 <strong>149 €</strong> (una tantum) · Office Home &amp; Business 2024 <strong>299 €</strong> (una tantum) · Microsoft 365 Personal <strong>99 €</strong> (un anno) · Microsoft 365 Family <strong>129 €</strong> (un anno, fino a 6 persone). Le alternative gratuite (LibreOffice, Pages, Numbers, Keynote) bastano per molti.</p>
     <p class="relatore"><span>Relatore</span> Prezzi aggiornati dalla home.</p>
-    <p class="numero">22 / 25</p>
+    <p class="numero">22 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s23">
     <h1>Privacy e accessibilità</h1>
@@ -334,7 +345,7 @@ body.note-visibili .relatore{display:block}
       <ul><li>Non è un corso a pagamento</li><li>Non è un'app che chiede i tuoi dati</li><li>Non è un marchio da comprare</li></ul>
       <p>Privacy e dichiarazione di accessibilità sono pagine a parte, in italiano.</p>
     <p class="relatore"><span>Relatore</span> Leggere la dichiarazione di accessibilità se serve.</p>
-    <p class="numero">23 / 25</p>
+    <p class="numero">23 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s24">
     <h1>Usarla in aula: tempi, soste e compiti</h1>
@@ -345,7 +356,7 @@ body.note-visibili .relatore{display:block}
       <h2 class="sezione">Cosa far fare al pubblico</h2>
       <ul><li>Alzata di mano: chi ha un computer fermo in casa?</li><li>Il sito aperto sul telefono, provato in modalità aereo</li><li>Un quiz solo, fatto tutti insieme</li><li>Un foglietto: a chi lo mostrerei domani</li><li>In chiusura: una domanda a testa, non un riassunto</li></ul>
     <p class="relatore"><span>Relatore</span> Tre schede da fermare; se manca tempo, si tiene la mappa.</p>
-    <p class="numero">24 / 25</p>
+    <p class="numero">24 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
     <section class="slide" id="s25">
     <h1>La frase da portarsi a casa</h1>
@@ -353,7 +364,7 @@ body.note-visibili .relatore{display:block}
     <aside class="domanda"><span class="domanda-etichetta">Domanda per i partecipanti</span> A chi lo mostrereste domani?</aside>
     <blockquote>La fenice non è un logo: è il gesto di far rinascere quello che il mercato chiama vecchio. Dieci progetti, una sola promessa: nessuno resta fuori.</blockquote>
     <p class="relatore"><span>Relatore</span> Ultima slide lasciata a schermo: contiene la promessa e l'indirizzo del sito.</p>
-    <p class="numero">25 / 25</p>
+    <p class="numero">25 / 25 <span class="aggiornata">Dati aggiornati al 15 dicembre 2026</span></p>
     </section>
 </main>
 <script>

@@ -4,8 +4,8 @@
 
 name: Aggiorna il PDF
 
-# Rifà il profilo in PDF, le guide in PDF, il volantino e i biglietti da visita (pdf/) quando cambia il sito, quando cambiano i progetti,
-# e ogni giorno (per lo stato dei bandi). Se i contenuti non cambiano, non tocca nulla.
+# Rifà il profilo in PDF, le guide in PDF, il libretto della presentazione, il volantino e i biglietti da visita (pdf/)
+# quando cambia il sito, quando cambiano i progetti, e ogni giorno (per lo stato dei bandi). Se i contenuti non cambiano, non tocca nulla.
 on:
   push:
     branches: [main]
@@ -56,6 +56,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
           python strumenti/pdf/libretto.py http://127.0.0.1:8765/ pdf ${{ inputs.sempre && '--sempre' || '' }}
+          python strumenti/pdf/presentazione-pdf.py http://127.0.0.1:8765/ pdf ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/guide-pdf.py http://127.0.0.1:8765/ ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/stampa/stampa.py http://127.0.0.1:8765/ ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/info.py

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation: the whole site, in class</title>
+<meta name="description" content="Presentation of the Danilo D&#x27;Auria site, Gentle Technology: projects, guides, price list, privacy. Slides for a big screen, step by step.">
+<link rel="canonical" href="https://danilodauria.github.io/presentazione/en/">
+<link rel="alternate" hreflang="it" href="https://danilodauria.github.io/presentazione/">
+<link rel="alternate" hreflang="en" href="https://danilodauria.github.io/presentazione/en/">
+<link rel="alternate" hreflang="x-default" href="https://danilodauria.github.io/presentazione/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danilo D&#x27;Auria">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Presentation: the whole site, in class">
+<meta property="og:description" content="Presentation of the Danilo D&#x27;Auria site, Gentle Technology: projects, guides, price list, privacy. Slides for a big screen, step by step.">
+<meta property="og:url" content="https://danilodauria.github.io/presentazione/en/">
+<meta property="og:image" content="https://danilodauria.github.io/anteprime/presentazione-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Presentation: the whole site, in class">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danilodauria.github.io/anteprime/presentazione-en.jpg">
+<meta name="twitter:title" content="Presentation: the whole site, in class">
+<meta name="twitter:description" content="Presentation of the Danilo D&#x27;Auria site, Gentle Technology: projects, guides, price list, privacy. Slides for a big screen, step by step.">
+<style>
+:root{--ink:#14232e;--soft:#53646f;--oro:#a4711a;--oro-testo:#7a5412;--carta:#f7f1e6;--velo:#ece1cd;--domanda:#1f3a2a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--ink);font:400 19px/1.5 "Segoe UI",system-ui,sans-serif}
+.barra{position:fixed;top:0;left:0;right:0;height:46px;display:flex;gap:10px;align-items:center;padding:0 18px;background:rgba(20,35,46,.94);color:var(--carta);font-size:14px;z-index:10}
+.barra span{margin-right:auto;letter-spacing:.04em;color:var(--velo)}
+.barra button,.barra .voce{font:inherit;color:var(--carta);background:transparent;border:1px solid rgba(247,241,230,.4);border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.barra button:hover,.barra .voce:hover{border-color:var(--carta)}
+.lingue{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lingue a{color:var(--velo);text-decoration:none}
+.lingue a:hover{color:var(--carta)}
+.lingue .attuale{color:var(--carta);border-bottom:1px solid var(--oro)}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;background:var(--carta);padding:84px 76px 56px;display:flex;flex-direction:column;gap:10px}
+.slide h1{font:600 40px/1.15 Georgia,"Times New Roman",serif;margin:0;max-width:28ch}
+.kicker{color:var(--oro-testo);font-size:20px;margin:0}
+.sezione{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro-testo);margin:16px 0 -6px}
+p{margin:0;max-width:64ch}
+ul,ol{margin:0;padding-left:24px;max-width:64ch}
+li{margin:0 0 6px}
+li:last-child{margin-bottom:0}
+blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
+.nota-testo{color:var(--soft);font-style:italic}
+.relatore{margin-top:auto;padding-top:18px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
+.relatore span{color:var(--oro-testo);text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:8px}
+.numero{position:absolute;right:76px;bottom:24px;color:var(--soft);font-size:13px}
+.aggiornata{margin-left:12px;font-size:12px}
+.domanda{background:#eaf1ea;border-left:4px solid var(--domanda);padding:14px 18px;border-radius:8px;max-width:64ch}
+.domanda-etichetta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--domanda);margin-bottom:4px;font-weight:600}
+.domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
+.link-slide a{color:var(--domanda);font-weight:600}
+/* note del relatore: nascoste quando la pagina lo chiede (body.note-nascoste), tasto n per mostrarle */
+.note-nascoste .relatore{display:none}
+body.note-visibili .relatore{display:block}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  main{height:auto;overflow:visible}
+  .slide{min-height:auto;page-break-after:always;padding:0 0 10mm 0;gap:10px}
+  .slide:last-child{page-break-after:auto}
+  .numero{position:static;align-self:flex-end;margin-top:6px}
+  .relatore{display:block;margin-top:14px}
+  .note-nascoste .relatore{display:block}
+}
+@media (max-width:700px){
+  /* Sul telefono la barra resta su una riga: tasti più piccoli e niente
+     «Schermo intero» (da tastiera è ancora il tasto f) e niente PDF. */
+  .barra{height:44px;flex-wrap:nowrap;gap:4px;padding:0 8px;font-size:11px;overflow:hidden}
+  .barra span{letter-spacing:0}
+  .barra button,.barra .voce{padding:3px 7px;white-space:nowrap}
+  .barra button:last-child{display:none}
+  .barra .pdf{display:none}
+  .lingue{gap:4px;font-size:10px;letter-spacing:.04em}
+  .slide{padding:76px 24px 56px}
+  .slide h1{font-size:30px}
+  blockquote{font-size:23px}
+  .numero{right:24px}
+  .aggiornata{display:none}
+  .domanda{max-width:100%}
+}
+</style>
+</head>
+<body class="note-nascoste">
+<header class="barra">
+  <span id="contatore">1 / 25</span>
+  <nav class="lingue" aria-label="Language">
+    <a href="../" hreflang="it" lang="it">IT</a>
+    <span class="attuale" lang="en">EN</span>
+  </nav>
+  <a class="voce" href="../../index.html">← The site</a>
+  <a class="voce pdf" href="../../pdf/Danilo_DAuria_Presentazione_EN.pdf" download>Download PDF</a>
+  <button type="button" onclick="window.print()">Print</button>
+  <button type="button" onclick="schermoIntero()">Full screen</button>
+</header>
+<main id="palco" tabindex="0">
+    <section class="slide" id="s1">
+    <h1>Presentation: the whole site, in class</h1>
+    <p class="kicker">For a big screen, step by step</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> What do you expect from today?</aside>
+    <p>I am not presenting ten programs: I am presenting a way of thinking about computing. Ten projects are ten doors of the same building.</p>
+      <ul><li><strong>Free</strong>, no ads and no account</li><li><strong>Offline</strong>: after the first launch it works without a network too</li><li><strong>Plain Italian</strong>, short sentences, high contrast, text can be enlarged</li><li><strong>MIT code</strong> and <strong>CC BY-NC-SA 4.0</strong> content</li><li>No data leaves the device</li></ul>
+    <p class="relatore"><span>Speaker</span> Opening: the promise applies to all ten projects. Leave it on screen while speaking.</p>
+    <p class="numero">1 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s2">
+    <h1>How the site is built</h1>
+    <p class="kicker">Three parts, one promise</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which part of the site seems most useful to you?</aside>
+    <h2 class="sezione">Home</h2>
+      <ul><li>Price list for refurbishment (computers, lessons, licences)</li><li>The ten projects with version and link</li><li>The six practical guides</li><li>Quote and savings calculators</li><li>Booking the first meeting</li></ul>
+      <h2 class="sezione">Projects</h2>
+      <p>Ten apps, all PWAs, all offline, all in Italian.</p>
+      <h2 class="sezione">Guides</h2>
+      <p>Six step-by-step guides, also in six languages.</p>
+    <p class="relatore"><span>Speaker</span> Show the home page live: the site is the presentation.</p>
+    <p class="numero">2 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s3">
+    <h1>The ten projects, on one map</h1>
+    <p class="kicker">One root, three families, one promise</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which project makes you most curious?</aside>
+    <h2 class="sezione">The root</h2>
+      <p><strong>FeniceOS</strong> — the system that makes an old computer usable again</p>
+      <h2 class="sezione">Learning</h2>
+      <p>Professore Digitale · Tutor Digitale · Il Grande Quiz dell'Informatica</p>
+      <h2 class="sezione">Understanding and caring</h2>
+      <p>Psicologo Digitale · Naturopata Digitale · Consulente Digitale</p>
+      <h2 class="sezione">Making and keeping</h2>
+      <p>Artigianato Digitale · Portatile · Nonni Teach</p>
+      <h2 class="sezione">The promise</h2>
+      <p>Free, offline, no account: ten projects, one promise: nobody is left out.</p>
+    <p class="relatore"><span>Speaker</span> Stop at each family and say the names of the projects in it.</p>
+    <p class="numero">3 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s4">
+    <h1>Artigianato Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Hands know the craft, the head makes it last: eight workshops, cards, review, quiz and certificate</p>
+      <ul><li>Offline PWA in Italian, no account and no tracking.</li></ul>
+      <p>Version 1.0.2 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/artigianato-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">4 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s5">
+    <h1>Portatile</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Your GitHub at home: Git clone of the site on HDD, SSD or USB stick, offline GitHub with the computer's credentials, check, history and PDF booklet. Python program with no dependencies, installable PWA.</p>
+      <p>Version 1.2.1 · Python</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/portatile/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">5 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s6">
+    <h1>Tutor Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Tech lessons tailored to you, from first steps to expert</p>
+      <ul><li>random quizzes, exercises, clients, release form and PDF certificate</li><li>PWA, works offline too</li></ul>
+      <p>Version 1.21.0 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/tutor-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">6 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s7">
+    <h1>Psicologo Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>The listening room — session with Neura, six questionnaires, eight-step path and PDF report for the professional. Static, offline PWA in Italian.</p>
+      <p>Version 1.8.0 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/psicologo-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">7 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s8">
+    <h1>Naturopata Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>The herb garden: plants, remedies and natural wellbeing</p>
+      <ul><li>Offline PWA in Italian, no account and no tracking.</li></ul>
+      <p>Version 1.3.53 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/naturopata-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">8 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s9">
+    <h1>Consulente Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>The brain that chooses, updates and optimises your devices</p>
+      <ul><li>Windows</li><li>Linux</li><li>macOS</li></ul>
+      <p>Version 1.5.2 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/consulente-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">9 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s10">
+    <h1>Nonni Teach</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Technology told calmly, one episode at a time: podcast and static site with feed, no account.</p>
+      <p>HTML</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/nonni-teach/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">10 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s11">
+    <h1>FeniceOS</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Lightweight, ready-to-use Debian-based live Linux distribution: for old and new computers.</p>
+      <p>Version 2.2 · Shell</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/feniceos/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">11 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s12">
+    <h1>Il Grande Quiz dell'Informatica</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Questions and interactive manuals to learn computer science by playing</p>
+      <ul><li>offline, no account.</li></ul>
+      <p>Version 1.1.0 · HTML</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/grande-quiz/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">12 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s13">
+    <h1>Professore Digitale</h1>
+    <p class="kicker">Project on the site</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which real problem does this project solve for you?</aside>
+    <p>Cattedra Digitale Portatile – offline digital literacy</p>
+      <p>Version 3.9.1 · JavaScript</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/professore-digitale/" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the project live, if the network allows it.</p>
+    <p class="numero">13 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s14">
+    <h1>The six practical guides</h1>
+    <p class="kicker">Knowledge handed down</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which guide would you like to read first?</aside>
+    <ul><li>Backups: your photos and documents kept safe — The 3-2-1 rule and how to turn on automatic backup on Windows, Mac, Linux and phone.</li><li>Online scams: how to recognise them and what to do — Warning signs, the most common scams and what to do straight away if you've fallen for one.</li><li>Before selling, giving away or throwing out a computer or a phone — Copying your data, signing out of accounts, wiping everything safely and where to take it.</li><li>Passwords and secure logins, without going crazy — Passwords you can remember, a password manager, two-step verification, digital ID.</li><li>A faster computer, for free, in one afternoon — Start-up programs, free space, browser, cleaning and when an SSD is worth it.</li><li>SPID, CIE, IO, PEC and digital signature, explained calmly — What they are, what they are for, what they cost and how to use them, without jargon: the guide for people over sixty.</li></ul>
+    <p class="relatore"><span>Speaker</span> The guides are also available in six languages.</p>
+    <p class="numero">14 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s15">
+    <h1>Backups: your photos and documents kept safe</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>The 3-2-1 rule and how to turn on automatic backup on Windows, Mac, Linux and phone.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/backup.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">15 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s16">
+    <h1>Online scams: how to recognise them and what to do</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>Warning signs, the most common scams and what to do straight away if you've fallen for one.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/truffe.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">16 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s17">
+    <h1>Before selling, giving away or throwing out a computer or a phone</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>Copying your data, signing out of accounts, wiping everything safely and where to take it.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/vendere-donare.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">17 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s18">
+    <h1>Passwords and secure logins, without going crazy</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>Passwords you can remember, a password manager, two-step verification, digital ID.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/password.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">18 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s19">
+    <h1>A faster computer, for free, in one afternoon</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>Start-up programs, free space, browser, cleaning and when an SSD is worth it.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/pc-veloce.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">19 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s20">
+    <h1>SPID, CIE, IO, PEC and digital signature, explained calmly</h1>
+    <p class="kicker">Practical guide</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you recommend it to?</aside>
+    <p>What they are, what they are for, what they cost and how to use them, without jargon: the guide for people over sixty.</p>
+      <p>Available in: it, en, fr, es, de, ro</p>
+    <p class="link-slide"><a href="https://danilodauria.github.io/guide/spid-cie-io-pec.html" target="_blank" rel="noopener">Apri →</a></p>
+    <p class="relatore"><span>Speaker</span> Open the guide live.</p>
+    <p class="numero">20 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s21">
+    <h1>The price list: computers and devices</h1>
+    <p class="kicker">Clear prices, check-up always free</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which of these services interests you most?</aside>
+    <h2 class="sezione">Computer and device refurbishment</h2>
+      <p>Diagnostic check-up: <strong>FREE</strong> for all computers.</p>
+      <ul><li><strong>Linux</strong>: Second life <strong>45 €</strong>, Turbo <strong>85 €</strong></li><li><strong>Windows</strong>: Second life Windows <strong>55 €</strong>, Turbo Windows <strong>95 €</strong></li><li><strong>Mac</strong>: Second life Mac <strong>60 €</strong>, Turbo Mac <strong>from 110 €</strong></li><li><strong>iPhone or iPad</strong>: Setup and data transfer <strong>30 €</strong></li></ul>
+    <p class="relatore"><span>Speaker</span> Prices are updated in the home price list: this is a summary.</p>
+    <p class="numero">21 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s22">
+    <h1>The price list: lessons and licences</h1>
+    <p class="kicker">Everything else on the price list</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which package seems best for you?</aside>
+    <h2 class="sezione">Lessons</h2>
+      <ul><li>1 · First meeting — <strong>FREE</strong> (20 minutes)</li><li>2 · Lesson at home — <strong>25 €</strong> per hour</li><li>3 · Pack of 5 lessons — <strong>110 €</strong> (5 hours)</li><li>4 · Online lesson — <strong>20 €</strong> per hour</li></ul>
+      <p>Two people from the same family: +10 € per hour. Travel included within 15 km.</p>
+      <h2 class="sezione">Licences</h2>
+      <p>Official prices, licences aside: Windows 11 Home <strong>145 €</strong> (one-off) · Windows 11 Pro <strong>259 €</strong> (one-off) · Office Home 2024 <strong>149 €</strong> (one-off) · Office Home &amp; Business 2024 <strong>299 €</strong> (one-off) · Microsoft 365 Personal <strong>99 €</strong> (one year) · Microsoft 365 Family <strong>129 €</strong> (one year, up to 6 people). Free alternatives (LibreOffice, Pages, Numbers, Keynote) are enough for many.</p>
+    <p class="relatore"><span>Speaker</span> Prices updated from the home page.</p>
+    <p class="numero">22 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s23">
+    <h1>Privacy and accessibility</h1>
+    <p class="kicker">What the site does and does not do</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> What gives you most trust in a site like this?</aside>
+    <h2 class="sezione">What it does</h2>
+      <ul><li>Works offline after the first launch</li><li>No account, no tracking</li><li>No data leaves the device</li><li>High contrast, enlargeable text, keyboard navigation</li></ul>
+      <h2 class="sezione">What it does not do</h2>
+      <ul><li>It is not a paid course</li><li>It is not an app that asks for your data</li><li>It is not a brand to buy</li></ul>
+      <p>Privacy and accessibility are separate pages, in Italian.</p>
+    <p class="relatore"><span>Speaker</span> Read the accessibility statement if needed.</p>
+    <p class="numero">23 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s24">
+    <h1>Using it in class: timings, pauses and tasks</h1>
+    <p class="kicker">25–30 minutes, or 12 in the short version</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Which card shall we look at together today?</aside>
+    <h2 class="sezione">Timings and pauses</h2>
+      <ul><li>0–3′ · opening</li><li>3–8′ · how the site is built</li><li>8–12′ · map of the ten projects</li><li>12–22′ · the cards: <strong>three, not ten</strong></li><li>22–26′ · price list, privacy, how to start</li><li>26–30′ · the sentence to take home</li></ul>
+      <h2 class="sezione">What to ask the audience</h2>
+      <ul><li>Hands up: who has a computer sitting idle at home?</li><li>The site open on the phone, tried in airplane mode</li><li>One quiz only, done all together</li><li>A slip of paper: who would I show it to tomorrow</li><li>At the end: one question each, not a summary</li></ul>
+    <p class="relatore"><span>Speaker</span> Stop at three cards; if time is short, keep the map.</p>
+    <p class="numero">24 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+    <section class="slide" id="s25">
+    <h1>The sentence to take home</h1>
+    <p class="kicker">Danilo D'Auria · Tecnologia Gentile</p>
+    <aside class="domanda"><span class="domanda-etichetta">Question for the audience</span> Who would you show it to tomorrow?</aside>
+    <blockquote>The phoenix is not a logo: it is the gesture of bringing back to life what the market calls old. Ten projects, one promise: nobody is left out.</blockquote>
+    <p class="relatore"><span>Speaker</span> Last slide left on screen: it holds the promise and the site address.</p>
+    <p class="numero">25 / 25 <span class="aggiornata">Data updated on 15 December 2026</span></p>
+    </section>
+</main>
+<script>
+const slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+const contatore = document.getElementById("contatore");
+let posizione = 0;
+let bloccato = false;
+let pronto = false;
+let attesa = 0;
+
+function aggiorna() {
+  contatore.textContent = (posizione + 1) + " / " + slides.length;
+}
+
+function ancora(n) {
+  return "#s" + (n + 1);
+}
+
+// L'indirizzo segue la slide: così il tasto indietro torna alla slide di prima e il
+// collegamento a una slide si può salvare. Da file:// history non è sempre permesso:
+// in quel caso si cambia solo l'ancora, che funziona comunque.
+function scrivi(spingere) {
+  const nuovo = ancora(posizione);
+  if (window.location.hash === nuovo) return;
+  try {
+    history[spingere ? "pushState" : "replaceState"](null, "", nuovo);
+  } catch (errore) {
+    if (spingere) {
+      window.location.hash = nuovo;
+    } else {
+      window.location.replace(nuovo);
+    }
+  }
+}
+
+function mostra(n, spingere) {
+  posizione = Math.max(0, Math.min(slides.length - 1, n));
+  bloccato = true;
+  slides[posizione].scrollIntoView({ behavior: "smooth", block: "start" });
+  aggiorna();
+  scrivi(spingere !== false);
+  clearTimeout(attesa);
+  attesa = setTimeout(function () { bloccato = false; }, 700);
+}
+
+function schermoIntero() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+function evidenziaDomanda() {
+  const d = slides[posizione].querySelector(".domanda");
+  if (!d) return;
+  d.classList.add("highlight");
+  d.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(function () { d.classList.remove("highlight"); }, 1800);
+}
+
+document.addEventListener("keydown", function (e) {
+  const tasto = e.key;
+  if (tasto === "ArrowRight" || tasto === "PageDown" || tasto === " ") {
+    e.preventDefault();
+    mostra(posizione + 1);
+  } else if (tasto === "ArrowLeft" || tasto === "PageUp") {
+    e.preventDefault();
+    mostra(posizione - 1);
+  } else if (tasto === "Home") {
+    e.preventDefault();
+    mostra(0);
+  } else if (tasto === "End") {
+    e.preventDefault();
+    mostra(slides.length - 1);
+  } else if (tasto === "f") {
+    schermoIntero();
+  } else if (tasto === "p") {
+    window.print();
+  } else if (tasto === "n") {
+    document.body.classList.toggle("note-visibili");
+  } else if (tasto === "q") {
+    evidenziaDomanda();
+  }
+});
+
+slides.forEach(function (s, n) {
+  s.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    mostra(n + 1);
+  });
+});
+
+function numeroDaAncora() {
+  const trovato = /^#s([0-9]+)$/.exec(window.location.hash);
+  if (!trovato) return null;
+  const numero = parseInt(trovato[1], 10);
+  return numero >= 1 && numero <= slides.length ? numero : null;
+}
+
+const iniziale = numeroDaAncora();
+if (iniziale !== null) {
+  posizione = iniziale - 1;
+  slides[posizione].scrollIntoView({ block: "start" });
+  aggiorna();
+}
+setTimeout(function () { pronto = true; }, 400);
+
+// Il tasto indietro del browser riporta alla slide precedente invece di uscire.
+window.addEventListener("popstate", function () {
+  const numero = numeroDaAncora();
+  if (numero !== null) {
+    mostra(numero - 1, false);
+  }
+});
+
+const osservatore = new IntersectionObserver(function (voci) {
+  voci.forEach(function (v) {
+    if (!v.isIntersecting || !pronto) return;
+    const n = slides.indexOf(v.target);
+    if (n === posizione) return;
+    posizione = n;
+    aggiorna();
+    if (!bloccato) scrivi(true);
+  });
+}, { threshold: 0.55 });
+slides.forEach(function (s) { osservatore.observe(s); });
+</script>
+</body>
+</html>

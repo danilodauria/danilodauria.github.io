@@ -66,6 +66,9 @@ PAGINE = [
     ("presentazione-it", "it", "Presentazione: tutto il sito, in aula",
      "Presentazione del sito Danilo D'Auria, Tecnologia Gentile: progetti, guide, listino, privacy. Slide per schermo grande, passo passo.",
      "Presentazione"),
+    ("presentazione-en", "en", "Presentation: the whole site, in class",
+     "Presentation of the Danilo D'Auria site, Gentle Technology: projects, guides, price list, privacy. Slides for a big screen, step by step.",
+     "Presentation"),
 ]
 
 # Come si dice «guida gratuita» nelle sei lingue: è l'occhiello in alto.
