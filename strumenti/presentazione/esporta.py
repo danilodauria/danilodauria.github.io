@@ -393,12 +393,6 @@ TESTI = {
     },
 }
 
-# Traduzioni dei dati che restano in italiano: solo l'inglese ne ha bisogno.
-DESC = {"it": {}, "en": DESC_EN}
-GUIDE = {"it": {}, "en": GUIDE_EN}
-VOCE = {"it": {}, "en": VOCE_EN}
-
-
 # --- dati ----------------------------------------------------------------
 
 def leggi_json(relativo):
@@ -432,9 +426,8 @@ def data_dati():
             ["git", "log", "-1", "--format=%cs", "--", "progetti.json",
              "guide/elenco.json", "lezioni.json", "index.html"],
             cwd=str(RADICE), capture_output=True, text=True, timeout=10)
-        testo = esito.stdout.strip()
-        if esito.returncode == 0 and testo:
-            return testo
+        if esito.returncode == 0 and esito.stdout.strip():
+            return esito.stdout.strip()
     except Exception:
         pass
     try:
@@ -494,20 +487,20 @@ def blocchi_descrizione(descrizione, titolo):
     """Descrizione in paragrafo e punti separati da «·»."""
     descrizione = togli_titolo(descrizione, titolo)
     parti = [x.strip() for x in descrizione.split("·") if x.strip()]
-    blocchi = []
-    if parti:
-        blocchi.append(blocco("paragrafo", testo=parti[0]))
-        if len(parti) > 1:
-            blocchi.append(blocco("elenco", voci=parti[1:]))
+    if not parti:
+        return []
+    blocchi = [blocco("paragrafo", testo=parti[0])]
+    if len(parti) > 1:
+        blocchi.append(blocco("elenco", voci=parti[1:]))
     return blocchi
 
 
 def costruisci_slide(lingua="it"):
     """Le slide nella lingua scelta (it o en), dagli stessi dati veri del sito."""
     T = TESTI[lingua]
-    desc = DESC[lingua]
-    guide_trad = GUIDE[lingua]
-    voci_trad = VOCE[lingua]
+    desc = DESC_EN if lingua == "en" else {}
+    guide_trad = GUIDE_EN if lingua == "en" else {}
+    voci_trad = VOCE_EN if lingua == "en" else {}
     s = []
 
     progetti = leggi_json("progetti.json")["progetti"]
@@ -522,19 +515,16 @@ def costruisci_slide(lingua="it"):
     N = n_progetti.capitalize()
     G = n_guide.capitalize()
 
-    def prezzo_lingua(valore, da=False):
-        return prezzo(valore, da, lingua)
+    valori = {"n": n_progetti, "N": N, "g": n_guide, "G": G, "l": n_lingue}
+
+    def testo(chiave, **kw):
+        return T[chiave].format(**{**valori, **kw})
+
+    def voci(chiave):
+        return [v.format(**valori) for v in T[chiave]]
 
     def guida(g):
         return guide_trad.get(g["id"], (g["titolo"], g["breve"]))
-
-    def voci_testo(voci):
-        return [v.format(n=n_progetti, g=n_guide, N=N, G=G) for v in voci]
-
-    def testo(chiave, **kw):
-        valori = {"n": n_progetti, "N": N, "g": n_guide, "G": G, "l": n_lingue}
-        valori.update(kw)
-        return T[chiave].format(**valori)
 
     # 1. apertura
     s.append(slide(
@@ -542,7 +532,7 @@ def costruisci_slide(lingua="it"):
         T["apertura_kicker"],
         blocchi=[
             blocco("paragrafo", testo=testo("apertura_paragrafo")),
-            blocco("elenco", voci=list(T["apertura_voci"])),
+            blocco("elenco", voci=T["apertura_voci"]),
         ],
         note=[testo("apertura_nota")],
         domanda=T["apertura_domanda"],
@@ -554,7 +544,7 @@ def costruisci_slide(lingua="it"):
         T["struttura_kicker"],
         blocchi=[
             blocco("sezione", testo=T["struttura_home"]),
-            blocco("elenco", voci=voci_testo(T["struttura_home_voci"])),
+            blocco("elenco", voci=voci("struttura_home_voci")),
             blocco("sezione", testo=T["struttura_progetti"]),
             blocco("paragrafo", testo=testo("struttura_progetti_testo")),
             blocco("sezione", testo=T["struttura_guide"]),
@@ -571,7 +561,7 @@ def costruisci_slide(lingua="it"):
     if PROGETTO_RADICE in titoli:
         blocchi_mappa += [
             blocco("sezione", testo=T["mappa_radice"]),
-            blocco("paragrafo", testo=T["mappa_radice_testo"].format(titolo=titoli[PROGETTO_RADICE])),
+            blocco("paragrafo", testo=testo("mappa_radice_testo", titolo=titoli[PROGETTO_RADICE])),
         ]
         usati.add(PROGETTO_RADICE)
     for famiglia, nomi in T["mappa_famiglie"]:
@@ -621,7 +611,7 @@ def costruisci_slide(lingua="it"):
         testo("guide_titolo"),
         T["guide_kicker"],
         blocchi=[
-            blocco("elenco", voci=[guida(g)[0] + " — " + guida(g)[1] for g in guide]),
+            blocco("elenco", voci=[" — ".join(guida(g)) for g in guide]),
         ],
         note=[testo("guide_nota")],
         domanda=T["guide_domanda"],
@@ -643,21 +633,24 @@ def costruisci_slide(lingua="it"):
         ))
 
     # listino
-    gratis, voci_listino = [], []
-    for nome, voci in listino:
-        for titolo, valore, da in voci:
-            if valore == 0 and titolo not in gratis:
-                gratis.append(titolo)
-        pezzi = [voci_trad.get(titolo.split(" · ")[0], titolo.split(" · ")[0]) + " " + prezzo_lingua(valore, da)
-                 for titolo, valore, da in voci if valore > 0]
+    gratis = list(dict.fromkeys(titolo for _, voci_servizio in listino for titolo, valore, _ in voci_servizio
+                                if valore == 0))
+    voci_listino = []
+    for nome, voci_servizio in listino:
+        pezzi = []
+        for titolo, valore, da in voci_servizio:
+            if valore == 0:
+                continue
+            nome_voce = titolo.split(" · ")[0]
+            pezzi.append(voci_trad.get(nome_voce, nome_voce) + " " + prezzo(valore, da, lingua))
         if pezzi:
             voci_listino.append("**" + voci_trad.get(nome, nome) + "**: " + ", ".join(pezzi))
-    voci_lezioni = [
-        T["listino_lezioni_voci"][0],
-        T["listino_lezioni_voci"][1].format(domicilio=prezzo_lingua(lezioni["domicilio_ora"])),
-        T["listino_lezioni_voci"][2].format(pacchetto=prezzo_lingua(lezioni["pacchetto_5"])),
-        T["listino_lezioni_voci"][3].format(online=prezzo_lingua(lezioni["online_ora"])),
-    ]
+    prezzi_lezioni = {
+        "domicilio": prezzo(lezioni["domicilio_ora"], lingua=lingua),
+        "pacchetto": prezzo(lezioni["pacchetto_5"], lingua=lingua),
+        "online": prezzo(lezioni["online_ora"], lingua=lingua),
+    }
+    voci_lezioni = [v.format(**prezzi_lezioni) for v in T["listino_lezioni_voci"]]
     voci_licenze = [nome + " **" + str(valore) + "\u00a0€** (" + voci_trad.get(tipo, tipo) + ")"
                     for nome, tipo, valore in licenze]
     testo_licenze = T["listino_licenze_testo"].format(voci=" · ".join(voci_licenze))
@@ -668,7 +661,7 @@ def costruisci_slide(lingua="it"):
     if gratis:
         nomi_gratis = ", ".join(voci_trad.get(x, x) for x in gratis)
         blocchi_listino.insert(1, blocco("paragrafo", testo=T["listino_gratis_testo"].format(
-            gratis=nomi_gratis, prezzo=prezzo_lingua(0))))
+            gratis=nomi_gratis, prezzo=prezzo(0, lingua=lingua))))
     s.append(slide(
         T["listino_computer_titolo"],
         T["listino_computer_kicker"],
@@ -698,9 +691,9 @@ def costruisci_slide(lingua="it"):
         T["privacy_kicker"],
         blocchi=[
             blocco("sezione", testo=T["privacy_fa"]),
-            blocco("elenco", voci=list(T["privacy_fa_voci"])),
+            blocco("elenco", voci=T["privacy_fa_voci"]),
             blocco("sezione", testo=T["privacy_non"]),
-            blocco("elenco", voci=list(T["privacy_non_voci"])),
+            blocco("elenco", voci=T["privacy_non_voci"]),
             blocco("paragrafo", testo=T["privacy_paragrafo"]),
         ],
         note=[T["privacy_nota"]],
@@ -713,9 +706,9 @@ def costruisci_slide(lingua="it"):
         T["aula_kicker"],
         blocchi=[
             blocco("sezione", testo=T["aula_tempi"]),
-            blocco("elenco", voci=voci_testo(T["aula_tempi_voci"])),
+            blocco("elenco", voci=voci("aula_tempi_voci")),
             blocco("sezione", testo=T["aula_pubblico"]),
-            blocco("elenco", voci=list(T["aula_pubblico_voci"])),
+            blocco("elenco", voci=T["aula_pubblico_voci"]),
         ],
         note=[T["aula_nota"]],
         domanda=T["aula_domanda"],
@@ -784,8 +777,6 @@ def main():
     data_iso = data_dati()
     for lingua in LINGUE:
         slide = costruisci_slide(lingua)
-        if not slide:
-            raise SystemExit("Nessuna slide generata (" + lingua + ").")
         totale = len(slide)
         print("Slide generate (" + lingua + "): " + str(totale))
         data_testo = data_in_parole(data_iso, lingua)
