@@ -10,16 +10,16 @@
   "portatile": "1.2.1",
   "professore-digitale": "3.9.1",
   "psicologo-digitale": "1.8.0",
-  "tutor-digitale": "1.22.0"
+  "tutor-digitale": "1.22.1"
  },
  "voci": [
   {
    "data": "2026-12-17",
-   "titolo": "Tutor Digitale 1.22.0",
+   "titolo": "Tutor Digitale 1.22.1",
    "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://danilodauria.github.io/tutor-digitale/",
-   "id": "tutor-digitale@1.22.0"
+   "id": "tutor-digitale@1.22.1"
   },
   {
    "data": "2026-12-17",
