@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-17",
-  "controllato": "2026-12-17",
+  "aggiornato": "2026-12-21",
+  "controllato": "2026-12-21",
   "progetti": [
     {
       "nome": "fioridiluce",
@@ -44,7 +44,7 @@
       "github": "https://github.com/danilodauria/tutor-digitale",
       "linguaggio": "JavaScript",
       "creato": "2026-11-13",
-      "aggiornato": "2026-12-17"
+      "aggiornato": "2026-12-21"
     },
     {
       "nome": "psicologo-digitale",
@@ -55,7 +55,7 @@
       "github": "https://github.com/danilodauria/psicologo-digitale",
       "linguaggio": "JavaScript",
       "creato": "2026-10-30",
-      "aggiornato": "2026-12-14"
+      "aggiornato": "2026-12-21"
     },
     {
       "nome": "naturopata-digitale",
