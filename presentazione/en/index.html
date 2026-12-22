@@ -61,13 +61,18 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
 body.note-visibili .relatore{display:block}
 @page{size:A4 landscape;margin:12mm}
 @media print{
-  body{background:#fff}
+  body{background:#fff;font-size:17px;line-height:1.42}
   .barra{display:none}
   main{height:auto;overflow:visible}
-  .slide{min-height:auto;page-break-after:always;padding:0 0 10mm 0;gap:10px}
+  .slide{min-height:auto;page-break-after:always;padding:0 0 4mm 0;gap:5px}
   .slide:last-child{page-break-after:auto}
-  .numero{position:static;align-self:flex-end;margin-top:6px}
-  .relatore{display:block;margin-top:14px}
+  .slide h1{font-size:32px}
+  .kicker{font-size:17px}
+  .sezione{margin:8px 0 -4px}
+  li{margin-bottom:2px}
+  blockquote{font-size:26px}
+  .numero{position:static;align-self:flex-end;margin-top:4px}
+  .relatore{display:block;margin-top:8px;padding-top:8px;font-size:13px}
   .note-nascoste .relatore{display:block}
 }
 @media (max-width:700px){

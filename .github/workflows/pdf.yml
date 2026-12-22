@@ -4,7 +4,7 @@
 
 name: Aggiorna il PDF
 
-# Rifà il profilo in PDF, le guide in PDF, il libretto della presentazione, il volantino e i biglietti da visita (pdf/)
+# Rifà il profilo in PDF, le guide in PDF, il libretto della presentazione, i PDF della lezione in sei lingue, il volantino e i biglietti da visita (pdf/)
 # quando cambia il sito, quando cambiano i progetti, e ogni giorno (per lo stato dei bandi). Se i contenuti non cambiano, non tocca nulla.
 on:
   push:
@@ -57,6 +57,7 @@ jobs:
           sleep 2
           python strumenti/pdf/libretto.py http://127.0.0.1:8765/ pdf ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/presentazione-pdf.py http://127.0.0.1:8765/ pdf ${{ inputs.sempre && '--sempre' || '' }}
+          python strumenti/pdf/lezione-pdf.py http://127.0.0.1:8765/ pdf ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/guide-pdf.py http://127.0.0.1:8765/ ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/stampa/stampa.py http://127.0.0.1:8765/ ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/info.py
