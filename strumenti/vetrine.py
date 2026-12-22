@@ -39,6 +39,7 @@ SCATTI = {
     "tutor-digitale": {"url": "https://danilodauria.github.io/tutor-digitale/"},
     "artigianato-digitale": {"url": "https://danilodauria.github.io/artigianato-digitale/"},
     "portatile": {"url": "https://danilodauria.github.io/portatile/"},
+    "catena-doro": {"url": "https://danilodauria.github.io/catena-doro/"},
     "nonni-teach": {"salta": True},
 }
 # Sezioni del README che non sono argomenti da mostrare a chi visita il sito.
