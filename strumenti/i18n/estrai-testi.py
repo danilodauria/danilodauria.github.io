@@ -2,7 +2,7 @@
 Apre il sito con Chromium, passa per tutte le schermate (profili, test, calcolatori, bandi, offerte) e usa lo stesso
 motore della pagina: numeri e date diventano {n0}, {d0}, così una frase vale per tutti i numeri.
 Uso: python3 strumenti/i18n/estrai-testi.py URL_DEL_SITO   · Autore: Danilo D'Auria · MIT."""
-import itertools, json, os, sys, time
+import hashlib, itertools, json, os, sys, time
 from playwright.sync_api import sync_playwright
 URL = sys.argv[1]
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -80,6 +80,22 @@ if os.path.exists(_lezione):
         _riga = _riga.strip()
         if _riga and not _riga.startswith("#"):
             chiavi.add(_riga.split("|")[0].strip())
+# Le frasi già tradotte nei fonti restano in it.json anche se la scansione non le trova
+# (per esempio perché compaiono solo in una schermata che oggi non si apre): così i codici
+# dei fonti non restano orfani e componi.py non deve buttare traduzioni esistenti.
+_vecchio = os.path.join(DIR, "it.json")
+_fonti = os.path.join(DIR, "fonti")
+_codici = set()
+if os.path.isdir(_fonti):
+    for _nome in sorted(os.listdir(_fonti)):
+        if _nome.endswith(".tsv"):
+            for _riga in open(os.path.join(_fonti, _nome), encoding="utf-8"):
+                if _riga.strip() and not _riga.startswith("#"):
+                    _codici.add(_riga.partition("\t")[0].strip())
+if os.path.exists(_vecchio) and _codici:
+    for _k in json.load(open(_vecchio, encoding="utf-8")):
+        if hashlib.sha1(_k.encode()).hexdigest()[:6] in _codici:
+            chiavi.add(_k)
 chiavi = sorted(k for k in chiavi if k and any(c.isalpha() for c in k))
 json.dump(chiavi, open(os.path.join(DIR, "it.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 mancanti = {}
