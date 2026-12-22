@@ -59,12 +59,12 @@ ETICHETTE_EN = {"sito": "← The site", "pdf": "Download PDF", "stampa": "Print"
 # La mappa dei progetti, come nella lezione: una radice, tre famiglie, il patto.
 PROGETTO_RADICE = "feniceos"
 FAMIGLIE = [
-    ("Imparare", ["professore-digitale", "tutor-digitale", "grande-quiz"]),
+    ("Imparare", ["professore-digitale", "tutor-digitale", "grande-quiz", "catena-doro"]),
     ("Capire e curarsi", ["psicologo-digitale", "naturopata-digitale", "consulente-digitale"]),
     ("Fare e conservare", ["artigianato-digitale", "portatile", "nonni-teach"]),
 ]
 FAMIGLIE_EN = [
-    ("Learning", ["professore-digitale", "tutor-digitale", "grande-quiz"]),
+    ("Learning", ["professore-digitale", "tutor-digitale", "grande-quiz", "catena-doro"]),
     ("Understanding and caring", ["psicologo-digitale", "naturopata-digitale", "consulente-digitale"]),
     ("Making and keeping", ["artigianato-digitale", "portatile", "nonni-teach"]),
 ]
@@ -82,6 +82,8 @@ DESC_EN = {
     "feniceos": "FeniceOS · Lightweight, ready-to-use Debian-based live Linux distribution: for old and new computers.",
     "grande-quiz": "Il Grande Quiz dell'Informatica · Questions and interactive manuals to learn computer science by playing · offline, no account.",
     "professore-digitale": "Cattedra Digitale Portatile – offline digital literacy",
+    "catena-doro": "Catena d'Oro: TV Party Edition · Living-room multiplayer quiz for TV and smartphone, 100% offline, PWA in Italian with no account and no tracking.",
+    "fioridiluce": "Website and WordPress theme for the Fiori di Luce ODV association — theme 1.0.5 with events, bookings, newsletter and a Support us page",
 }
 
 # Titoli e presentazioni delle guide in inglese, come nel sito.

@@ -72,6 +72,14 @@ with sync_playwright() as p:
     br.close()
 
 chiavi.update(EXTRA)
+# Le frasi della videolezione non stanno nella home: senza questa riga il controllo
+# settimanale le toglierebbe da it.json e le pagine della lezione resterebbero in italiano.
+_lezione = os.path.join(DIR, "lezione.tsv")
+if os.path.exists(_lezione):
+    for _riga in open(_lezione, encoding="utf-8"):
+        _riga = _riga.strip()
+        if _riga and not _riga.startswith("#"):
+            chiavi.add(_riga.split("|")[0].strip())
 chiavi = sorted(k for k in chiavi if k and any(c.isalpha() for c in k))
 json.dump(chiavi, open(os.path.join(DIR, "it.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 mancanti = {}

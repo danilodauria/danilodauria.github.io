@@ -1,10 +1,10 @@
-## Una sola visione, dieci progetti
+## Una sola visione, undici progetti
 *Tecnologia Gentile: l'informatica che rispetta le persone · videolezione*
 
-> Relatore: Apertura: non presento dieci programmi, presento un modo di pensare l'informatica. Dieci progetti sono dieci porte dello stesso edificio.
+> Relatore: Apertura: non presento undici programmi, presento un modo di pensare l'informatica. Undici progetti sono undici porte dello stesso edificio.
 
 ## La fenice come metodo
-*Far rinascere ciò che funziona ancora: il gesto che tiene insieme tutti e dieci i progetti.*
+*Far rinascere ciò che funziona ancora: il gesto che tiene insieme tutti e undici i progetti.*
 
 > Relatore: La fenice come gesto, non come marchio. Lasciarla a schermo mentre si racconta perché rinascere è il tema di tutti i progetti.
 
@@ -33,7 +33,7 @@
 - Non è un corso a pagamento
 - Non è un'app che chiede i tuoi dati
 - Non è un marchio da comprare
-- Non è un esperimento: dieci progetti sono già pubblicati e usabili oggi
+- Non è un esperimento: undici progetti sono già pubblicati e usabili oggi
 
 > Relatore: La parola chiave è gentile: non umilia chi impara, non spreca ciò che funziona, non traffica con i dati.
 
@@ -46,7 +46,7 @@
 
 ### Imparare
 
-- Professore Digitale · Tutor Digitale · Il Grande Quiz
+- Professore Digitale · Tutor Digitale · Il Grande Quiz · Catena d'Oro
 
 ### Capire e curarsi
 
@@ -59,11 +59,11 @@
 ### Il patto
 
 - Un solo patto: gratis, offline, senza account
-- Dieci progetti, una sola promessa: nessuno resta fuori.
+- Undici progetti, una sola promessa: nessuno resta fuori.
 
-> Relatore: Diagramma da spiegare a voce: la radice tiene su tutto, le tre famiglie sono i bisogni reali (imparare, capire, fare), il patto in fondo è ciò che rende i dieci progetti una famiglia sola. Toccare ogni riquadro mentre si dice il nome dei progetti che contiene.
+> Relatore: Diagramma da spiegare a voce: la radice tiene su tutto, le tre famiglie sono i bisogni reali (imparare, capire, fare), il patto in fondo è ciò che rende gli undici progetti una famiglia sola. Toccare ogni riquadro mentre si dice il nome dei progetti che contiene.
 
-## I dieci progetti
+## Gli undici progetti
 *Tre famiglie, un solo patto*
 
 ## FeniceOS
@@ -121,6 +121,20 @@ Insegnanti che vogliono verificare in aula, studenti che si allenano, autodidatt
 Il terzo gradino: la verifica, fatta con calma e senza pubblicità.
 
 > Relatore: Insistere sullo schermo domande: è pensato per chi proietta in aula, non per il telefono.
+
+## Catena d'Oro
+
+### Che cosa fa
+
+Il quiz multiplayer da salotto: la TV fa da conduttore, gli smartphone sono i pulsantiari della squadra. Cinque fasi ispirate ai grandi show, pacchetti quiz sempre aggiornabili, tutto offline.
+
+### Per chi è
+
+Famiglie e amici che si ritrovano in salotto, scuole e centri che vogliono giocare e ripassare insieme, senza account e senza rete.
+
+Il gioco che porta il quiz in salotto: si gioca in tanti, davanti alla TV.
+
+> Relatore: Aprire il gioco dal vivo, se possibile: la TV fa da conduttore e i telefoni diventano i pulsanti della squadra.
 
 ## Psicologo Digitale
 
@@ -188,7 +202,7 @@ Un clone completo del sito su Hdd, Ssd o pendrive: si apre senza Internet, si ag
 
 Chi lavora dove la rete non c'è, chi vuole un archivio che sopravvive a un guasto, chi porta i contenuti in aula o in visita.
 
-Il progetto che mette al sicuro gli altri nove: se il computer si rompe, la copia resta.
+Il progetto che mette al sicuro gli altri dieci: se il computer si rompe, la copia resta.
 
 > Relatore: Legame diretto con la discussione sul lavoro da più PC: il repository è la copia che non si perde.
 
@@ -206,7 +220,7 @@ Il cerchio si chiude: i nonni che imparano diventano i nonni che insegnano.
 
 > Relatore: Chiudere la rassegna con questa scheda: è l'unica in cui il testimone passa di mano davvero.
 
-## Il patto che vale per tutti e dieci
+## Il patto che vale per tutti e undici
 
 - **Gratis**, senza pubblicità e senza account
 - **Offline**: dopo il primo avvio funziona anche senza rete
@@ -244,8 +258,8 @@ Il cerchio si chiude: i nonni che imparano diventano i nonni che insegnano.
 
 - 0–3′ · «La fenice come metodo»
 - 3–8′ · «Il problema» e «L'idea»
-- 8–12′ · «Lo schema» e «I dieci progetti»
-- 12–22′ · Le dieci schede: **tre, non dieci**
+- 8–12′ · «Lo schema» e «Gli undici progetti»
+- 12–22′ · Le undici schede: **tre, non undici**
 - 22–26′ · «Il patto», «A chi parla», «Come si comincia»
 - 26–30′ · «La frase da portarsi a casa»
 
@@ -259,11 +273,11 @@ Il cerchio si chiude: i nonni che imparano diventano i nonni che insegnano.
 
 *Materiali: lavagna per i nomi dei progetti, foglietti, il sito aperto su almeno un telefono.*
 
-> Relatore: Le tre schede da fermare si scelgono sul pubblico: nonni e famiglie → Professore, Portatile, Nonni Teach; scuola → Tutor, Grande Quiz, Artigianato; tecnici e associazioni → FeniceOS, Consulente, Portatile. Se resta poco tempo, si saltano le schede non scelte e si tiene la mappa: la mappa spiega la famiglia meglio di dieci schede lette in fretta.
+> Relatore: Le tre schede da fermare si scelgono sul pubblico: nonni e famiglie → Professore, Portatile, Nonni Teach; scuola → Tutor, Grande Quiz, Artigianato; tecnici e associazioni → FeniceOS, Consulente, Portatile. Se resta poco tempo, si saltano le schede non scelte e si tiene la mappa: la mappa spiega la famiglia meglio di undici schede lette in fretta.
 
 ## La frase da portarsi a casa
 *Danilo D'Auria · Tecnologia Gentile*
 
-> «La fenice non è un logo: è il gesto di far rinascere quello che il mercato chiama vecchio. Dieci progetti, una sola promessa: nessuno resta fuori.»
+> «La fenice non è un logo: è il gesto di far rinascere quello che il mercato chiama vecchio. Undici progetti, una sola promessa: nessuno resta fuori.»
 
 > Relatore: Ultima slide lasciata a schermo: contiene la promessa e l'indirizzo del sito.

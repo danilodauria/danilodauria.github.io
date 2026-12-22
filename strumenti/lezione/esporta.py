@@ -32,15 +32,15 @@ from slide import pagina, rendi_barra, rendi_slide  # noqa: E402
 RADICE = pathlib.Path(__file__).resolve().parents[2]
 SORGENTE = RADICE / "lezione" / "lezione.md"
 
-TITOLO = "Una sola visione, dieci progetti"
+TITOLO = "Una sola visione, undici progetti"
 # I meta e la carta social dicono le stesse parole della pagina. Le carte le disegna
 # strumenti/social/anteprime.py (voci "lezione-<lingua>" in PAGINE): se cambia qui,
 # cambia anche là.
 PAGINA = "https://danilodauria.github.io/lezione/"
 # La carta social è una per lingua: anteprime/lezione-<lingua>.jpg, disegnata da
 # strumenti/social/anteprime.py (voce "lezione-<lingua>" in PAGINE).
-DESCRIZIONE = ("Tecnologia Gentile: dieci progetti, un solo patto. "
-               "La lezione in 21 slide, da proiettare o stampare.")
+DESCRIZIONE = ("Tecnologia Gentile: undici progetti, un solo patto. "
+               "La lezione in 22 slide, da proiettare o stampare.")
 
 # Le sei pagine: l'italiano nella cartella della lezione, le altre in una sottocartella.
 LINGUE = ["it", "en", "fr", "es", "de", "ro"]
@@ -54,24 +54,24 @@ ETICHETTE = {
            "descrizione": DESCRIZIONE},
     "en": {"sito": "← The site", "scaletta": "Running order", "pdf": "Download PDF", "stampa": "Print",
            "schermo": "Full screen", "relatore": "Speaker", "lingua": "Language",
-           "descrizione": "Gentle Technology: ten projects, one promise. "
-                          "The lesson in 21 slides, to project or to print."},
+           "descrizione": "Gentle Technology: eleven projects, one promise. "
+                          "The lesson in 22 slides, to project or to print."},
     "fr": {"sito": "← Le site", "scaletta": "Déroulé", "pdf": "Télécharger le PDF", "stampa": "Imprimer",
            "schermo": "Plein écran", "relatore": "Intervenant", "lingua": "Langue",
-           "descrizione": "Technologie bienveillante : dix projets, une seule promesse. "
-                          "La leçon en 21 diapositives, à projeter ou à imprimer."},
+           "descrizione": "Technologie bienveillante : onze projets, une seule promesse. "
+                          "La leçon en 22 diapositives, à projeter ou à imprimer."},
     "es": {"sito": "← El sitio", "scaletta": "Guion", "pdf": "Descargar el PDF", "stampa": "Imprimir",
            "schermo": "Pantalla completa", "relatore": "Ponente", "lingua": "Idioma",
-           "descrizione": "Tecnología amable: diez proyectos, una sola promesa. "
-                          "La lección en 21 diapositivas, para proyectar o imprimir."},
+           "descrizione": "Tecnología amable: once proyectos, una sola promesa. "
+                          "La lección en 22 diapositivas, para proyectar o imprimir."},
     "de": {"sito": "← Die Website", "scaletta": "Ablauf", "pdf": "PDF herunterladen", "stampa": "Drucken",
            "schermo": "Vollbild", "relatore": "Referent", "lingua": "Sprache",
-           "descrizione": "Freundliche Technik: zehn Projekte, ein Versprechen. "
-                          "Die Lektion in 21 Folien, zum Projizieren oder Drucken."},
+           "descrizione": "Freundliche Technik: elf Projekte, ein Versprechen. "
+                          "Die Lektion in 22 Folien, zum Projizieren oder Drucken."},
     "ro": {"sito": "← Site-ul", "scaletta": "Scenariu", "pdf": "Descarcă PDF-ul", "stampa": "Imprimă",
            "schermo": "Ecran complet", "relatore": "Vorbitor", "lingua": "Limbă",
-           "descrizione": "Tehnologia blândă: zece proiecte, o singură promisiune. "
-                          "Lecția în 21 de diapozitive, de proiectat sau de tipărit."},
+           "descrizione": "Tehnologia blândă: unsprezece proiecte, o singură promisiune. "
+                          "Lecția în 22 de diapozitive, de proiectat sau de tipărit."},
 }
 
 
