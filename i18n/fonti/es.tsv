@@ -1,10 +1,14 @@
 # Español · traducido a mano · código<TAB>traducción · «=» igual que en italiano
+# parte F · prenotazione, materiali da stampare, novità
+# 11/11/2026 · descrizioni dei progetti aggiornate
+# 12/11/2026 · bandi e offerte ricontrollati ogni giorno
+# 12/11/2026 · Voucher Digitalizzazione PMI 2026 (Lazio)
+# 12/11/2026 · sito in casa (GitHub di casa)
+# 13/11/2026 · nuovo progetto Tutor Digitale
+# 13/11/2026 · lezioni individuali
 c60e7a	(Frosinone-Latina {n0}/{n1}/{n2} · Arezzo-Siena {n3}/{n4}/{n5} · Lombardía hasta agotar fondos: consulte su Cámara de Comercio)
 8f02e9	(HeyGen). Idea y textos de Danilo D'Auria. Música: «Social Network» de Aylex, libre de derechos.
-82b25d	(fecha de fin de las actividades)
-aa3ce9	(la convocatoria suele salir a mediados de noviembre: la de {n0} salió el {n1}/{n2}/{n3} con plazo hasta el {n4}/{n5}/{n6}. Las fechas de {n7} aún no son oficiales)
 f3a8c7	(salvo agotamiento anticipado de los fondos)
-75030b	(plazo por verificar en la web del Fondo)
 f1332c	+ Añadir otro ordenador o teléfono
 c22626	, experto en
 ed19f8	, creador y desarrollador de
@@ -51,7 +55,6 @@ c0a590	Aplicación web instalable
 476432	=
 6c9093	Apple y alternativas gratuitas
 965f55	Apple reacondicionados
-fbb92f	Abrir
 d0ed38	Abrir el quiz
 18da81	Abrir la aplicación
 62d8e4	Abrir el herbario
@@ -71,7 +74,6 @@ ae4f28	=
 63d2d7	Convocatorias y financiación
 76737b	Convocatorias para usted
 cc8de7	Convocatoria Polaris+
-41fb82	Convocatoria Prospettive+
 1a7ca8	Convocatoria Zenit
 45b697	Batería, limpieza, SSD y RAM donde se pueden sustituir. Piezas originales con el programa Self Service Repair de Apple, activo también en Italia, o piezas de calidad de reparadores independientes.
 77b331	Black Friday y Cyber Monday
@@ -89,7 +91,6 @@ c99dc9	CONTIENE
 fdf347	Calcule el presupuesto
 18cdfb	Calcule usted
 26355e	Calculadoras
-1b45d3	Calendario informativo elaborado por Danilo D'Auria. Las fechas marcadas como «estimada» siguen los años anteriores: las tiendas las confirman pocas semanas antes. No recibo comisiones de las tiendas. Calendario actualizado el {d0}.
 7d01b7	Convocatoria de socios «IdeA»
 8d96f9	Cámaras de Comercio · Puntos Empresa Digital
 5cc6ab	Canal de cofinanciación para la inclusión digital ({n0}.ª edición)
@@ -119,7 +120,6 @@ c13eae	¿Cómo sé si mi ordenador se puede recuperar?
 2ab4b0	Cómo puedo ayudarle:
 2e2b0d	Comisión Europea · Agencia Nacional Erasmus+
 570cbd	Compatibilidad con Windows {n0}, sistema recomendado, mejoras convenientes y ficha técnica de cada puesto.
-677ee9	Competencias digitales para personas desempleadas e inactivas de {n0} a {n1} años, para la recualificación y el empleo.
 31d3c7	Competencias digitales para la inclusión social y laboral de las personas con discapacidad de {n0} a {n1} años. Entidad principal sin ánimo de lucro, de {n2} a {n3} socios.
 cc5932	Comprar bien
 bb9b24	Ordenadores que parecían para tirar y hoy siguen trabajando. Tiempos de arranque medidos antes y después, trabajos realizados y coste real.
@@ -177,7 +177,6 @@ ffbd0f	Diagnóstico e inventario
 d45646	Diagnóstico y optimización
 08979a	Diagnóstico, limpieza, actualizaciones o una segunda vida con FeniceOS.
 57a454	Defenderse de la economía de la atención
-1e1a02	Diploma de Maestro de Arte (dibujo técnico y ebanistería): de ahí viene la costumbre de trabajar con las manos y con cuidado. Formación en regeneración de cartuchos, marketing digital (certificado de Google) y prompt engineering para la inteligencia artificial.
 af411c	Derechos digitales y ciudadanía activa
 8dae21	Desactivar «Buscar» y cerrar sesión en iCloud antes de vender o donar. Lo que no se recupera va al reciclaje de RAEE o al programa de reciclaje de Apple.
 1ab174	Pregunta {n0} de {n1}
@@ -194,7 +193,6 @@ e0184a	=
 c411b9	Y enseño a usarlos
 f86f23	=
 c703b8	La economía de la regeneración de hardware
-20ef2d	Lista informativa elaborada para Danilo D'Auria. Compruebe siempre requisitos, importes y fechas en la web oficial antes de presentar la solicitud. Lista actualizada el {d0}.
 47929d	Lista de proyectos a {d0}.
 84add5	Correo electrónico
 5a5c36	En los próximos dos meses
@@ -234,11 +232,8 @@ c3ff09	=
 487424	=
 bf073f	Guías
 249008	Guías gratuitas
-ceeb68	HTML · actualizado el {d0}
-8ef4b3	Prorrogó hasta el {d0} la apertura de hasta {n0} centros de facilitación digital de los ayuntamientos que habían alcanzado los objetivos. Útil saber que en el territorio ya existe una red de centros.
 7df49f	He preparado {n0} respuestas: compruébelas a medida que avanza.
 677b54	Hub Green-Tech en Roma Este
-e30c30	Los centros ya creados pueden continuar con programas gratuitos y sin conexión, sin licencias que renovar.
 93c2d9	Los ordenadores
 f567bf	Los abuelos enseñan: recuerdos, oficios, recetas, palabras y consejos contados con su voz.
 4d4b33	Los precios de la tarifa valen para un ordenador; para un aula o una oficina entera hago un presupuesto aparte.
@@ -255,7 +250,6 @@ d486b9	Ideal para navegar, estudiar y trabajar sin ralentizaciones.
 c9797a	La nube amable
 b1c0b3	El Gran Quiz
 e73f47	Il Grande Quiz dell'Informatica
-df0ba0	El Gran Quiz de la Informática: páginas web autónomas, pensadas para funcionar incluso sin conexión a Internet, en Windows, Mac y Linux, con cualquier navegador reciente (Chrome, Firefox, Edge o Safari).
 04cbdd	El Gran Quiz para repasar jugando.
 ffad65	El Mac antiguo que vuelve a responder y dura todo el día.
 145dbc	El Manifiesto de la Ecoinformática
@@ -325,7 +319,6 @@ f63e80	La elección del sistema adecuado
 a9db18	La escuela de la conciencia digital
 e07d20	La lucha contra la obsolescencia programada empieza por el software libre: un ordenador que funciona se puede actualizar, mejorar y mantener vivo, en lugar de acabar entre los residuos electrónicos.
 9a7287	La sala de escucha: ayuda a preparar la primera cita con un psicólogo, ordenando lo que se quiere decir. No es una terapia y no sustituye al profesional.
-983ab3	La convocatoria de {n0}, para proyectos que empiezan entre septiembre y diciembre de {n1}.
 c4f3bc	La «cátedra digital portátil»: una plataforma de alfabetización informática que funciona sin Internet, pensada para el aula y para quien aprende solo.
 0fb152	Talleres de ciudadanía digital
 9ca20f	Talleres de informática, Linux e inteligencia artificial con el Profesor Digital, FeniceOS y el Gran Quiz.
@@ -441,7 +434,6 @@ ad9781	PC dados de baja con valor social
 9dab07	PC no compatible, pero hace falta Windows
 7cae33	PC retirados de las oficinas, regenerados con FeniceOS y donados a quien los necesita.
 da9a5a	PDF para imprimir
-a259da	PNRR {n0} · Convocatoria de premios {n1} para los centros de facilitación digital del Lacio
 11b050	Paquetes de preguntas y lecciones dedicados a su realidad, para añadir al Profesor Digital sin reinstalar nada.
 ec3f3b	Pages, Numbers y Keynote
 cc2527	Gimnasio
@@ -477,7 +469,6 @@ cc60e0	Para una escuela o una biblioteca
 74dc67	Para comprobar lo aprendido, en clase o por equipos. Funciona en el navegador, incluso sin Internet.
 95a433	Para vídeo, diseño gráfico y juegos, un ordenador de más de {n0} años sufre aunque esté regenerado.
 4e1129	Para usted y su familia
-522bdb	Recorridos básicos y avanzados con el Profesor Digital, también en PC regenerados.
 213802	Recorridos para ciudadanos, voluntarios y profesionales de los servicios sociales.
 47ec53	Un recorrido en ocho etapas, doce ejercicios guiados y un diario del ánimo y del sueño.
 abd289	Personas, ordenadores y objetivos.
@@ -536,7 +527,6 @@ fc74ee	Limpieza interna, borrado seguro, el macOS más reciente compatible (o Li
 0f131c	Cuánto cuestan las licencias
 417598	Cuánto ahorro
 67a6bb	¿Cuánto ahorro?
-568d5b	Quiz interactivo del terminal de FeniceOS
 e23717	Quiz por equipos
 0a6924	Quiz con tiempo (de {n0} segundos a {n1} minutos por pregunta), hoja de respuestas como en papel, pantalla para proyectar.
 dbfe58	Recuperación de datos
@@ -544,7 +534,6 @@ dbfe58	Recuperación de datos
 9e6bf0	Recuperación de ordenadores usados o donados con FeniceOS: un aula entera de PC que funcionan en lugar de residuos electrónicos.
 139cd8	Regalos de Navidad
 cb5dd9	=
-38b36d	Región del Lacio
 31bda0	Reglas y precios de las licencias comprobados el {d0}. Microsoft y Apple cambian a menudo plazos y requisitos: antes de cada intervención compruebo las condiciones actualizadas. El derecho europeo a la reparación está en vigor desde el {d1}; en Italia la transposición sigue en curso.
 0bb95c	Requisitos de Windows {n0}, salud del disco y de la batería, licencia ya presente en el ordenador.
 f71248	Se quedan en el ordenador. Los programas no tienen telemetría y no envían datos a la red sin consentimiento. También la inteligencia artificial, cuando la hay, trabaja en el PC.
@@ -628,7 +617,6 @@ e30795	Servicio
 cea118	Servicio estrella: ChromeOS Flex de Google
 d24d24	Siete preguntas sencillas. Al final le digo qué camino recomiendo, cuánto cuesta y qué hacer ahora. Si no sabe una respuesta, elija «No lo sé»: lo compruebo yo en la revisión gratuita.
 57ce72	Secciones
-9db1d1	Se prepara el proyecto para la convocatoria de {n0}.
 d053da	Se publica solo con el consentimiento escrito de las personas entrevistadas.
 4b3776	Seguridad informática y autodefensa digital
 d8809c	=
@@ -691,7 +679,6 @@ e9087c	Todos los plazos en su calendario
 c2f3e1	Todo el paquete «Segunda vida» más SSD o batería nueva, en los modelos donde se pueden sustituir. La pieza depende del modelo y la acordamos antes.
 ef1395	Todo el paquete «Segunda vida» más la sustitución del disco viejo por un SSD nuevo, con la transferencia de los datos.
 b18742	Todo el año
-eac485	Todo parte de una idea escrita en el libro: un ordenador que funciona no se tira, y quien empieza de cero merece paciencia. De ahí nacen un sistema operativo, un profesor digital, un consultor, dos guías de bienestar, un quiz y un pódcast.
 b9d94d	Oficina: documentos, hojas de cálculo, programas de gestión
 42d4bc	Último día
 06287f	Un Mac de Apple
@@ -829,7 +816,6 @@ f6e1fd	{n0} × Segunda vida Mac (Mac)
 4ec125	{n0} × Segunda vida Windows (Windows)
 2c5781	=
 99d316	=
-1c5b27	{n0} € en total, hasta {n1} € por centro
 ceae07	{n0} € al año
 f51c83	{n0} € para los socios operativos
 b113ed	{n0} € · un año
@@ -841,10 +827,8 @@ b4d1f2	=
 d746b9	=
 11b88a	Es una estimación: el precio definitivo llega después de la revisión gratuita.
 56848e	← Atrás
-# parte F · prenotazione, materiali da stampare, novità
 c9b1b6	A domicilio
 84ccb5	¿Habéis encontrado la convocatoria adecuada? Descargad el kit con la ficha de proyecto lista →
-755fc2	Copias de seguridad, estafas, contraseñas y las demás guías, ahora también en inglés, francés, español, alemán y rumano.
 97cdc1	Tarjetas de visita
 119a01	Comando de instalación
 bd037e	Municipio o zona (opcional)
@@ -858,16 +842,13 @@ a3c6ce	Franja
 31f05e	Franja horaria
 c36bd3	Días
 b2b47a	Días que preferís (hasta tres)
-c36c9c	La web en seis idiomas y como app
 74537d	La web no guarda nada: la solicitud sale de vuestro correo. Os respondo para confirmar día y hora.
 f68461	Por videollamada
 18466e	Kit para convocatorias
 e96c13	La versión más reciente, con las novedades descritas en GitHub.
 6c3051	Vuestra solicitud
-f5ab17	Las guías gratuitas en seis idiomas
 b4d9ff	Las últimas novedades
 f8a0fc	Tarifas, revisión gratuita y código QR para el test. Abajo, las lengüetas para arrancar: ideal para los tablones de centros de mayores, bibliotecas y tiendas.
-46867e	Materiales listos para imprimir y una ficha de proyecto para adaptar a ayuntamientos, escuelas y asociaciones.
 381977	Mañana
 b3c551	Mostrar todas las novedades
 f67b9d	Nombre (opcional)
@@ -879,7 +860,6 @@ f6604e	Para
 cf985c	Varios ordenadores (oficina, aula, asociación)
 ffb9d9	Tarde
 61fa41	Reservar
-72e4dd	Reservad la revisión gratuita desde la web
 1a1619	Reservad la revisión gratuita.
 52d2fa	Reserva
 436e9d	Perfil completo en PDF, {n0} páginas A{n1}
@@ -888,11 +868,9 @@ f27b27	Resumen del presupuesto
 b8dcf2	Descargar las tarjetas (PDF)
 f18eb4	Descargar el folleto (PDF)
 6d4a2e	Elegid los días y la franja horaria que prefiráis: os respondo para confirmar. La revisión es gratuita y sin compromiso.
-a836d7	Elegid los días y la franja horaria: la solicitud sale de vuestro correo.
 5a2c8a	Ficha de proyecto lista para adaptar a ayuntamientos, escuelas y asociaciones: objetivos, actividades, cronograma, indicadores, presupuesto y carta de adhesión.
 93e8a5	Seguid las novedades (feed)
 8c7584	Noche
-faf985	El test del PC, el presupuesto, el cálculo del ahorro y las guías funcionan también sin Internet.
 bb6479	Un Mac
 ede172	Un ordenador Windows
 4f2729	Un ordenador con Linux
@@ -900,7 +878,6 @@ ede172	Un ordenador Windows
 2e3ccf	Un iPhone o un iPad
 e17894	Un teléfono Android
 12a839	Folleto A{n0}
-46ee3b	Folleto, tarjetas de visita y kit para convocatorias
 b28aa9	Word editable
 f2b6ff	a convenir
 7ee527	Menú de secciones
@@ -949,56 +926,35 @@ ceccb7	He leído la información de abajo y consiento el uso de mis datos para q
 a35629	Quién los trata: Danilo D'Auria, danilodauria.site@gmail.com. Qué datos: nombre, correo, zona, tipo de socio y el texto que escribes. Para qué: solo para responderte sobre esta propuesta y llevar un registro de las adhesiones. El sitio no los guarda: se quedan en tu navegador hasta que pulsas «Abrir el correo» o «Copiar el mensaje», y me llegan con tu correo. No los doy a nadie ni los uso para publicidad. Puedes pedirme en cualquier momento verlos o borrarlos escribiendo a la dirección de arriba. Base jurídica: tu consentimiento, tal como prevé el RGPD.
 a94e04	Preparar la solicitud
 183876	Abrir el correo
-0fcb83	Faltan datos: hacen falta el nombre, un correo válido y el consentimiento.
-a2603f	La solicitud está lista: ábrela en tu correo o cópiala.
-367f80	Copiado: ahora pégalo en un correo a danilodauria.site@gmail.com.
-3a757e	No puedo copiar desde aquí: selecciona el texto y cópialo.
 e89dbe	Diploma de Maestro de Arte (dibujo técnico y ebanistería), formación en regeneración de cartuchos, marketing digital (certificado de Google) y prompt engineering para la Inteligencia Artificial.
-# 11/11/2026 · descrizioni dei progetti aggiornate
 d50ba4	Biblioteca histórica sobre los «Discursos» de Mattioli, {n0} preguntas de quiz en {n1} categorías y Neura, que comprueba las interacciones con fármacos, embarazo, lactancia y edad y remite al médico cuando hace falta.
 a21515	Ya incluye el Profesor Digital, LibreOffice, Thunderbird, Firefox, la Tienda de programas (Debian y Flathub), el Centro FeniceOS y Fenice Ottimizza.
 176da2	Fitoalimurgia con {n0} plantas comestibles y {n1} tóxicas que reconocer, supervivencia en tres niveles con {n2} fichas prácticas, {n3} fichas de bienestar y calendario de los {n4} meses.
 e29f2b	Informe en PDF para entregar al profesional, creado en el dispositivo. Manual en doce capítulos y números de ayuda siempre a la vista.
 30c482	Salvadatos (recuperación de archivos), antivirus, kit de emergencia con memoria USB de arranque, sensores del hardware, fichas de diagnóstico y de trabajos realizados para imprimir. Seis idiomas.
 9f2017	{n0} fichas de plantas medicinales, aromáticas y alimentarias con usos, preparaciones, plantas parecidas peligrosas, evidencia y fuentes; manual en {n1} capítulos y glosario de {n2} términos.
-# 12/11/2026 · bandi e offerte ricontrollati ogni giorno
 82dd21	Lista informativa elaborada para Danilo D'Auria. Compruebe siempre requisitos, importes y fechas en la web oficial antes de presentar la solicitud. Lista actualizada el {d0}, revisada de nuevo el {d1}.
 979345	Calendario informativo elaborado por Danilo D'Auria. Las fechas marcadas como «estimada» siguen los años anteriores: las tiendas las confirman pocas semanas antes. No recibo comisiones de las tiendas. Calendario actualizado el {d0}, revisado de nuevo el {d1}.
 e48273	En línea: lista revisada de nuevo el {d0}.
 a392e5	En línea: calendario revisado de nuevo el {d0}, precios de hoy a un clic.
-7cd0f9	Señalado
-798f65	Encontrado automáticamente el {d0}: comprobad los detalles en la fuente.
-ee82f7	Nueva convocatoria, encontrada automáticamente entre las fuentes oficiales: leed requisitos, importes y fechas en la web de la fuente.
-9e874c	consultar en la fuente
-14f26e	Si os conviene, escribidme: preparamos juntos el proyecto con el kit para convocatorias.
-389c7b	fecha leída automáticamente de la fuente: comprobadla
-# 12/11/2026 · Voucher Digitalizzazione PMI 2026 (Lazio)
 ae8354	(solicitudes desde el {n0}/{n1}/{n2} en la plataforma GeCoWEB Plus: la fecha de cierre figura en la convocatoria de Lazio Innova)
 2b6c7c	Ayudas para micro, pequeñas y medianas empresas con sede operativa en el Lacio para diagnóstico digital, puestos de trabajo, comercio electrónico, nube y ciberseguridad. Clasificación por criterios objetivos, no por orden de llegada.
 f63dea	Para la parte «Digital Workplace» y el diagnóstico: análisis de los PC, regeneración con SSD, sistema y programas adecuados, fichas técnicas para adjuntar.
 e2c8a8	Región del Lacio · Lazio Innova (FEDER {n0}-{n1})
 13c38d	Bono de digitalización pymes {n0}
 b21fb1	{n0} millones € en total; hasta {n1} € (micro), {n2} € (pequeñas), {n3} € (medianas); proyectos de al menos {n4} €
-# 12/11/2026 · sito in casa (GitHub di casa)
-a3be8a	Cerrar
-421703	Este enlace lleva fuera de la web y necesita Internet. Todo lo demás de la web funciona igualmente.
 b05b63	En casa: funciona también sin Internet
-# 13/11/2026 · nuovo progetto Tutor Digitale
 6155cf	En su casa, con el Tutor Digital: ordenador, tableta, smartphone y Smart TV, y el Profesor Digital instalado para seguir por su cuenta.
 0e87e2	App Alumno
 d1e081	App Alumno para los deberes a distancia con corrección automática, códigos QR y asistencia remota con contraseña que cambia.
 4a92e9	Ordenador, tableta y teléfono
 1c3789	ENSEÑA
 e54468	La herramienta para clases individuales y en grupo sobre ordenador, tableta, smartphone, Smart TV e Internet, de los primeros pasos a experto: en casa, en el trabajo y en las asociaciones.
-ccb1b2	Mapa de los proyectos: del libro Tecnologia Gentile nacen FeniceOS, el Consultor Digital, el Gran Quiz y, para el bienestar, el Naturópata Digital y el Psicólogo Digital; FeniceOS contiene el Profesor Digital, que alberga Nonni Teach; con el Profesor nace el Tutor Digital para clases a medida.
-34b679	Proyecto nuevo: un programa libre y gratuito, para probar.
-cdc9af	Ocho proyectos, una familia.
 df895f	Fichas de clientes con registro de clases, autorización firmable en la pantalla, presupuestos, recibos y certificado final en PDF con código verificable.
 b6d409	Captura del Tutor Digital, versión {n0}: la página de inicio con clases, quiz, ejercicios y app de alumnos
 23b846	Tutor Digitale
 86d9b8	clases a medida, en casa
 18d22a	{n0} clases en {n1} niveles y {n2} recorridos, modo pizarra para la TV, {n3} ejercicios prácticos y quiz que nunca son iguales.
-# 13/11/2026 · lezioni individuali
 42ae58	. Desplazamiento incluido hasta
 197bd7	: recorrido a medida, ejercicios, deberes con la App Alumno y certificado final.
 025ff0	En vuestra casa o en el trabajo, en vuestro ordenador, tableta, smartphone o Smart TV.
@@ -1026,13 +982,6 @@ d865cc	€ la hora.
 33179f	Buscar
 940d24	Buscar en el sitio
 0888d1	Buscar en el sitio (Ctrl K)
-4e1cf3	Cerrar la búsqueda
-18043b	Cerrar la búsqueda (Esc)
-1e796c	Sección, guía, PDF…
-c23049	Escriba una palabra: la búsqueda recorre las secciones del sitio, las guías y los PDF.
-30856b	Sin resultados. Pruebe con otra palabra.
-a166c9	Resultados de la búsqueda
-33c7dd	Ir al contenido
 593790	Declaración de accesibilidad
 6143ca	¿Querías decir?
 07b143	Elegid día y hora
@@ -1041,154 +990,10 @@ b02398	El calendario se abre en una pestaña nueva, en el sitio del servicio de 
 b5f5fd	Política de privacidad
 cc52d9	SPID, CIE, IO, PEC y firma digital, explicados con calma
 0eb466	Qué son, para qué sirven, cuánto cuestan y cómo se usan, sin jerga: la guía para quienes tienen más de sesenta años.
-559b92	Una sola visión, diez proyectos
-5e542c	El fénix como método
-271ef3	El problema que nos puso en marcha
-cf0021	La idea: tecnología amable
-b6dd27	El esquema: una raíz, tres familias
-370a25	Los diez proyectos
-4612e4	El pacto que vale para los diez
-031632	A quién le habla, de verdad
-a8c80c	Cómo empezar, en cinco pasos
-52dc5e	Usarla en el aula: tiempos, pausas y tareas
-3f3672	La frase para llevarse a casa
-0934df	Apertura: no presento diez programas, presento una manera de pensar la informática. Diez proyectos son diez puertas del mismo edificio.
-61def7	El fénix como gesto, no como marca. Dejarlo en pantalla mientras se cuenta por qué renacer es el tema de todos los proyectos.
-8f824f	Detenerse en un punto: la obsolescencia es una decisión comercial. Quien tiene un ordenador de {n0} no es antiguo: lo dejaron fuera.
-424138	La palabra clave es amable: no humilla a quien aprende, no desperdicia lo que funciona, no trafica con los datos.
-5eb99e	Un esquema para explicar en voz alta: la raíz sostiene todo, las tres familias son las necesidades reales (aprender, entender, hacer), el pacto de abajo es lo que hace de los diez proyectos una sola familia. Tocar cada recuadro mientras se dice el nombre de los proyectos que contiene.
-b15553	FeniceOS no es un curso: es la condición que hace posible todo lo demás. Un ordenador de {n0} vuelve a escribir, a imprimir y a navegar.
-ca5d42	Lo que cuenta aquí es el tono: sin prisas, sin vergüenza. Cada lección cabe en una pantalla, con letra grande.
-659154	La diferencia con el Professore es el registro y el certificado: es para quien enseña como profesión, con clientes reales.
-f896e3	Insistir en la pantalla de preguntas: está pensada para proyectar en el aula, no para el teléfono.
-4ad134	Aquí el límite hay que decirlo sin rodeos: sirve para preparar el encuentro, no para sustituirlo.
-38f470	Contar una ficha entera: así se muestra la calidad, no solo el número.
-2fa2e9	El valor es la independencia: ninguna marca patrocinada, ningún enlace que pague.
-15ebf2	Es el proyecto más cercano a la idea de renacer: el oficio que se transmite en lugar de desaparecer.
-6be57f	Vínculo directo con la conversación sobre trabajar desde varios PC: el repositorio es la copia que no se pierde.
-6ca0b7	Cerrar el repaso con esta ficha: es la única en la que el testigo pasa de mano en mano de verdad.
-25356b	Si un proyecto nuevo no respeta estos cinco puntos, no entra en la familia. El pacto es el filtro.
-791c9d	Cada proyecto nace de una persona real conocida en un aula, en un centro de mayores o en un taller de reparación.
-b86985	Cerrar con una prueba práctica: abrir el sitio ahora, en el teléfono, y mostrar que funciona también en modo avión.
-e91e9a	Las tres fichas en las que detenerse se eligen según el público: abuelos y familias → Professore, Portatile, Nonni Teach; escuelas → Tutor, Grande Quiz, Artigianato; técnicos y asociaciones → FeniceOS, Consulente, Portatile. Si queda poco tiempo, se saltan las fichas no elegidas y se mantiene el esquema: el esquema explica la familia mejor que diez fichas leídas con prisa.
-2734ae	Última diapositiva que se deja en pantalla: contiene la promesa y la dirección del sitio.
-078a97	Qué hace
-e366de	Para quién es
-643ebc	Un sistema libre (Debian 12 con entorno MATE) en italiano, pensado para volver a hacer usables los ordenadores que el mercado considera obsoletos: se instala, se actualiza y se repara sin licencias.
-12eac3	El aula digital portátil para la alfabetización informática: lecciones sobre ordenador, teléfono e Internet, con repaso, cuestionarios y guías para imprimir, incluso sin conexión.
-9c0dd6	Lecciones de tecnología a medida, de los primeros pasos al nivel experto: itinerarios personalizados, cuestionarios aleatorios, ejercicios, registro de clientes, autorización y certificado en PDF.
-b72bee	264 preguntas para la alfabetización digital: cuestionarios con temporizador, hoja de respuestas, pantalla de preguntas para proyectar, además de manual y guía interactivos. Funciona sin conexión.
-651150	Una entrevista preliminar con Neura, seis cuestionarios de autoevaluación, un itinerario en ocho etapas y un informe para entregar al profesional. Nada sale del dispositivo.
-aaee5c	El saber amable de las plantas: 70 fichas, manual interactivo, plantas silvestres comestibles, supervivencia, los Discursos de Mattioli y el asistente local Neura.
-0d41ce	El cerebro que elige, actualiza y optimiza los dispositivos: Windows, Linux y macOS, desde la decisión de compra hasta la intervención en casa, con fichas y cuestionarios.
-6e3991	Ocho talleres para estudiar con calma: madera, hierro, fontanería, electricidad, albañilería, restauración, cerámica y laboratorio digital, con fichas, repaso, cuestionarios y certificado.
-6f52a0	Un clon completo del sitio en Hdd, Ssd o memoria USB: se abre sin Internet, se actualiza desde GitHub con las credenciales del ordenador, verifica las huellas y genera el cuadernillo en PDF.
-0904e1	Un podcast donde los abuelos enseñan: recuerdos, oficios, recetas, palabras y consejos contados con su voz, con entrevistas conducidas por Neura.
-a124cf	Quien tiene un ordenador lento o viejo, escuelas y asociaciones con pocos medios, técnicos que prefieren reparar en lugar de tirar.
-f9bacc	Quien parte de cero o casi: abuelos, familias, aulas de alfabetización inicial, voluntarios que enseñan.
-d8b88e	Formadores y tutores que acompañan a personas solas o a grupos pequeños, también a distancia; quien enseña por oficio y quiere tenerlo todo en orden.
-0e6834	Docentes que quieren evaluar en el aula, estudiantes que practican, autodidactas que se ponen a prueba.
-f1c8da	Quien quiere entenderse mejor antes de acudir a un profesional, y los profesionales que desean un primer encuadre ordenado.
-8fe6ad	Aficionados a las hierbas y la naturaleza, huertos y jardines, quien busca una referencia seria y prudente en lugar de un consejo improvisado.
-ca6db3	Familias, escuelas, centros de mayores y pequeñas empresas que quieren una referencia técnica clara, libre y sin intereses que vender.
-c5a494	Quien aprende un oficio, quien lo enseña en un centro de formación y quien quiere entender qué hay detrás de un trabajo bien hecho.
-a6a745	Quien trabaja donde no hay red, quien quiere un archivo que sobreviva a una avería, quien lleva los contenidos al aula o de visita.
-0ad8da	Escuelas y familias que quieren escuchar la memoria, y cualquiera que crea que el saber pasa también por la voz de quien lo vivió.
-9bf8bf	La raíz de la familia: sin una máquina que funcione, ningún curso se sostiene.
-3e1ce4	El primer peldaño: se aprende el gesto, luego la palabra, luego la seguridad.
-4efbfd	El segundo peldaño: del itinerario igual para todos al itinerario hecho a la medida de la persona.
-9bfe4c	El tercer peldaño: la comprobación, hecha con calma y sin publicidad.
-de3b72	No es una terapia y no sustituye a un médico o psicólogo: lo dice la propia página, con claridad.
-d9e775	Contenidos informativos y fuentes citadas: ningún consejo médico, ninguna promesa de curación.
-f77237	El puente entre el saber y el hacer: aquí se decide qué comprar y qué reparar.
-38bd97	Las manos conocen el oficio, la cabeza lo hace durar: es el lema del proyecto.
-f4a8a1	El proyecto que pone a salvo a los otros nueve: si el ordenador se rompe, la copia queda.
-125421	El círculo se cierra: los abuelos que aprenden se convierten en los abuelos que enseñan.
-f0179a	El software envejece **por decisión**, no por casualidad
-97ef84	Quien no nació digital se queda atrás, y le da vergüenza preguntar
-a301ae	Cada servicio exige una cuenta y deja datos por ahí
-0c42f4	Reparar cuesta menos que volver a comprar, pero nadie lo enseña
-aa6392	La escuela y las oficinas tienen herramientas pensadas para otros
-b908b7	Qué es
-9b33ad	Qué no es
-613d8c	Un método, no un producto
-b9b617	Programas que funcionan **sin conexión**
-b4b027	Textos en italiano sencillo, contraste alto
-b56a10	Ninguna cuenta, ningún rastreo
-f36854	Gratis, con el código abierto
-bd7418	No es un curso de pago
-8a43ad	No es una app que pide tus datos
-43d0bc	No es una marca que comprar
-824d22	No es un experimento: diez proyectos ya están publicados y se pueden usar hoy
-611a00	Del sistema que hace revivir los ordenadores, a los saberes que se transmiten.
-091d64	La raíz
-c2a7f0	Aprender
-2df1e9	Entender y cuidarse
-3378af	Hacer y conservar
-a0dacd	El pacto
-62bca0	**FeniceOS** — el sistema que vuelve a hacer usable un ordenador viejo
-b4e2c9	=
-30154b	=
-78ef7c	=
-7389c5	Un solo pacto: gratis, sin conexión, sin cuenta
-e8a046	Diez proyectos, una sola promesa: nadie se queda fuera.
-687cbb	Tres familias, un solo pacto
-614935	**Gratis**, sin publicidad y sin cuenta
-5eb0ad	**Sin conexión**: tras el primer arranque funciona también sin red
-16ec94	**Italiano sencillo**, frases breves, contraste alto, textos ampliables
-924f61	**Código MIT** y contenidos **CC BY-NC-SA 4.0**
-092c5d	Ningún dato sale del dispositivo
-7c4c19	Abuelos y familias que empiezan, que preguntan sin querer molestar
-f45a65	Docentes y aulas con pocos medios y sin departamento informático
-4a2f59	Centros de mayores, bibliotecas, asociaciones de barrio
-4dac1c	Técnicos que reparan en lugar de tirar
-52ee27	Profesionales que buscan una herramienta sobria, no otra plataforma
-625adb	Elige el proyecto que necesitas, no el que parece más nuevo
-fc7984	Ábrelo desde el teléfono o el ordenador: no hace falta instalar nada
-5bf2ad	Si lo necesitas, instálalo como app: seguirá funcionando sin conexión
-d66cde	En un ordenador lento o viejo, prueba **FeniceOS**
-e1bc43	Llévate todo con **Portatile**, en una memoria USB
-0bf011	Tiempos y pausas
-595ec0	25–30 minutos, o 12 en la versión breve.
-aa8153	0–3′ · «El fénix como método»
-35293a	3–8′ · «El problema» y «La idea»
-008830	8–12′ · «El esquema» y «Los diez proyectos»
-4702dd	12–22′ · Las diez fichas: **tres, no diez**
-16c08b	22–26′ · «El pacto», «A quién le habla», «Cómo empezar»
-461430	26–30′ · «La frase para llevarse a casa»
-7c13f4	Qué hacer al público
-e9eab2	Manos arriba: ¿quién tiene un ordenador parado en casa?
-11be89	El sitio abierto en el teléfono, probado en **modo avión**
-8426aa	Un solo cuestionario, hecho todos juntos
-7dadee	Un papelito: a quién se lo mostraría mañana
-9792df	Al cerrar: una pregunta cada uno, no un resumen
-78aaba	Materiales: pizarra para los nombres de los proyectos, papelitos, el sitio abierto en al menos un teléfono.
-d40de0	=
-70d8e2	«El fénix no es un logo: es el gesto de hacer renacer lo que el mercado llama viejo. Diez proyectos, una sola promesa: nadie se queda fuera.»
-00c7ab	Usarla en el aula — guion
-9bcb30	«Una sola visión, diez proyectos» · tecnología amable · Danilo D'Auria
-5e1d8b	25–30 minutos. Versión breve: 12 minutos, manteniendo el esquema y saltando las fichas no elegidas.
-899658	Tiempo
-f6e564	Dónde estamos, y qué decir
-5be9f4	0–3′ · «El fénix como método» — detenerse en «hacer renacer»
-8b416e	3–8′ · «El problema» y «La idea» — la obsolescencia es una elección
-266405	8–12′ · «El esquema» y «Los diez proyectos» — tocar los recuadros
-ca9fc8	12–22′ · Las diez fichas — tres, no diez: elegirlas antes
-3f1823	22–26′ · «El pacto», «A quién le habla», «Cómo empezar» — los cinco puntos y los cinco pasos
-fa7a16	26–30′ · «La frase para llevarse a casa» — luego las preguntas
-b8aed6	Tarea
-043bbe	Las tres fichas en las que detenerse, según el público
-f41f3c	Abuelos y familias → Professore, Portatile, Nonni Teach
-fe5ff8	Escuelas → Tutor, Grande Quiz, Artigianato
-d706b0	Técnicos y asociaciones → FeniceOS, Consulente, Portatile
-53fa00	Con poco tiempo se saltan las fichas no elegidas y se mantiene el esquema: el esquema explica la familia mejor que diez fichas leídas con prisa.
-619a5e	Materiales: pizarra para los nombres de los proyectos · papelitos · el sitio abierto en al menos un teléfono.
 baa7ee	Artigianato Digitale
 126335	Portatile
 8602b4	Ver la lección
 53f525	{n0} diapositivas · funciona sin conexión
-014e10	Tecnología amable: la informática que respeta a las personas · videolección
-f2b989	Hacer renacer lo que todavía funciona: el gesto que mantiene unidos los diez proyectos.
 51afd4	Presentación del sitio
 923ea3	Catena d'Oro
 cdc368	El concurso multijugador para el salón: la TV hace de presentador, los smartphones son los pulsadores del equipo. Cinco fases inspiradas en los grandes programas, todo sin conexión.
@@ -1202,3 +1007,9 @@ f94fe0	se actualizan uno a uno. Funciona sin Internet, sin cuenta y sin seguimie
 a17484	Abrir el juego
 8ac3a2	Guía PDF
 3baaee	Captura de pantalla de Catena d'Oro: la página inicial con el título, las cinco fases y las tres formas de jugar
+a2a641	Diez proyectos, una familia.
+727359	Mapa de los proyectos: del libro Tecnologia Gentile nacen FeniceOS, el Consultor Digital, el Gran Quiz, la Artesanía Digital y, para el bienestar, el Naturópata Digital y el Psicólogo Digital; FeniceOS contiene el Profesor Digital, que enseña Artesanía Digital; Artesanía Digital y el Tutor Digital son hermanos, y el Profesor alberga Nonni Teach; Portátil recoge todo el sitio en un disco, incluso sin red.
+131fce	RECOGE
+6d28f6	Todo parte de una idea escrita en el libro: un ordenador que funciona no se tira, y quien empieza de cero merece paciencia. De ahí nacen un sistema operativo, un profesor digital, un consultor, dos guías de bienestar, un taller para las manos, un quiz, un pódcast y un programa que lleva todo el sitio a casa, en un disco.
+24da0d	el sitio en el bolsillo, sin red
+13c578	ocho talleres, a mano
