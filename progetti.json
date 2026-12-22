@@ -3,12 +3,12 @@
   "controllato": "2026-12-22",
   "progetti": [
     {
-      "nome": "catena-doro",
+      "nome": "catena-doro-tv",
       "titolo": "Catena d'Oro",
-      "descrizione": "Catena d'Oro: TV Party Edition · Quiz multiplayer da salotto per TV e smartphone, 100% offline, PWA in italiano senza account e senza tracciamento.",
-      "versione": "1.4.5",
-      "sito": "https://danilodauria.github.io/catena-doro/",
-      "github": "https://github.com/danilodauria/catena-doro",
+      "descrizione": "Catena d'Oro: TV Party Edition - quiz multiplayer da salotto per TV e telefoni (Motore 1.7.0)",
+      "versione": "1.7.0",
+      "sito": "https://danilodauria.github.io/catena-doro-tv/",
+      "github": "https://github.com/danilodauria/catena-doro-tv",
       "linguaggio": "JavaScript",
       "creato": "2026-12-21",
       "aggiornato": "2026-12-22"
