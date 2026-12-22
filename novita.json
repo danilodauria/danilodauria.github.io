@@ -1,6 +1,8 @@
 {
  "versioni": {
   "artigianato-digitale": "1.0.2",
+  "catena-doro": "1.4.5",
+  "catena-doro-tv": "",
   "consulente-digitale": "1.5.2",
   "feniceos": "2.2",
   "fioridiluce": "1.0.5",
@@ -13,6 +15,22 @@
   "tutor-digitale": "1.22.1"
  },
  "voci": [
+  {
+   "data": "2026-12-21",
+   "titolo": "Catena Doro",
+   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "nome": true,
+   "link": "https://danilodauria.github.io/catena-doro/",
+   "id": "catena-doro@nuovo"
+  },
+  {
+   "data": "2026-12-21",
+   "titolo": "Catena Doro Tv",
+   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "nome": true,
+   "link": "https://danilodauria.github.io/catena-doro-tv/",
+   "id": "catena-doro-tv@nuovo"
+  },
   {
    "data": "2026-12-17",
    "titolo": "Tutor Digitale 1.22.1",
@@ -126,5 +144,5 @@
    "id": "consulente-digitale@1.5.2"
   }
  ],
- "aggiornato": "2026-12-17"
+ "aggiornato": "2026-12-22"
 }

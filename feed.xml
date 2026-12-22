@@ -5,8 +5,22 @@
   <link href="https://danilodauria.github.io/"/>
   <link rel="self" href="https://danilodauria.github.io/feed.xml"/>
   <id>https://danilodauria.github.io/</id>
-  <updated>2026-12-17T06:00:00Z</updated>
+  <updated>2026-12-22T06:00:00Z</updated>
   <author><name>Danilo D'Auria</name></author>
+  <entry>
+    <title>Catena Doro</title>
+    <link href="https://danilodauria.github.io/catena-doro/"/>
+    <id>https://danilodauria.github.io/#novita-catena-doro@nuovo</id>
+    <updated>2026-12-21T06:00:00Z</updated>
+    <summary>Nuovo progetto: un programma libero e gratuito, da provare.</summary>
+  </entry>
+  <entry>
+    <title>Catena Doro Tv</title>
+    <link href="https://danilodauria.github.io/catena-doro-tv/"/>
+    <id>https://danilodauria.github.io/#novita-catena-doro-tv@nuovo</id>
+    <updated>2026-12-21T06:00:00Z</updated>
+    <summary>Nuovo progetto: un programma libero e gratuito, da provare.</summary>
+  </entry>
   <entry>
     <title>Tutor Digitale 1.22.1</title>
     <link href="https://danilodauria.github.io/tutor-digitale/"/>
