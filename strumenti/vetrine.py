@@ -10,10 +10,10 @@ Per ogni scheda della home con data-repo="…":
    riga «Novità della 1.3.38: …». C'è al massimo una riga di novità per scheda: la nuova sostituisce
    la vecchia, e dopo 90 giorni sparisce da sola. Così la scheda non si allunga mai.
 3. IMMAGINE. Quando cambia la versione, rifà la fotografia della pagina del programma (1280×800,
-   ridotta a 960×600), la salva in `vetrine/<nome>.jpg` e mette quel file nella scheda; aggiorna
-   anche il numero di versione nel testo alternativo. Le fotografie richiedono Playwright: il primo
-   passaggio scrive in .scatti-da-fare quali servono, il workflow installa Playwright solo se serve
-   e rilancia con --scatti.
+   ridotta a 960×600), la salva in `vetrine/<nome>.jpg`, `.webp` e `.avif` e mette quei file nella
+   scheda: aggiorna srcset di avif e webp, src del jpg e il numero di versione nel testo alternativo.
+   Le fotografie richiedono Playwright: il primo passaggio scrive in .scatti-da-fare quali servono,
+   il workflow installa Playwright solo se serve e rilancia con --scatti.
 
 Lo stato (sezioni viste, versione fotografata) sta in vetrine.json.
 Uso: python3 strumenti/vetrine.py [--scatti] [--tutti-gli-scatti] [--readme-da CARTELLA]
@@ -245,19 +245,38 @@ def fotografa(s, nomi, progetti, stato, resoconto):
                 continue                      # una pagina bianca o di errore non sostituisce la foto buona
             cartella = os.path.join(REPO, "vetrine")
             os.makedirs(cartella, exist_ok=True)
-            with open(os.path.join(cartella, nome + ".jpg"), "wb") as f:
-                f.write(buf.getvalue())
+            # Gli stessi tre formati del <picture> della scheda: jpg, webp e avif.
+            formati = {"jpg": buf.getvalue()}
+            for est, formato, opzioni in (("webp", "WEBP", {"quality": 80, "method": 6}),
+                                          ("avif", "AVIF", {"quality": 62})):
+                b = io.BytesIO()
+                try:
+                    im.save(b, formato, **opzioni)
+                    formati[est] = b.getvalue()
+                except Exception as e:
+                    resoconto.append("%s: %s non rifatto (%s)" % (nome, est, str(e)[:50]))
+            for est, dati in formati.items():
+                with open(os.path.join(cartella, nome + "." + est), "wb") as f:
+                    f.write(dati)
             versione = progetti[nome].get("versione") or ""
 
             def cambia(m):
-                art = re.sub(r'(<figure class="scatto"><img src=")[^"]+"',
-                             lambda x: x.group(1) + 'vetrine/' + nome + '.jpg"', m.group(0), count=1)
+                art = m.group(0)
+                for est in ("avif", "webp", "jpg"):
+                    if est not in formati:
+                        continue
+                    if est == "jpg":
+                        art = re.sub(r'(<img src=")[^"]+"', lambda x: x.group(1) + 'vetrine/' + nome + '.jpg"', art, count=1)
+                    else:
+                        art = re.sub(r'(<source type="image/' + est + r'" srcset=")[^"]+"',
+                                     lambda x: x.group(1) + 'vetrine/' + nome + '.' + est + '"', art, count=1)
                 if versione:
                     art = re.sub(r'(alt="[^"]*?versione )\d+(?:\.\d+)+', lambda x: x.group(1) + versione, art, count=1)
                 return art
             s = re.sub(r'<article class="prog[^"]*" id="p-[a-z]+" data-repo="%s">.*?</article>' % re.escape(nome), cambia, s, count=1, flags=re.S)
             stato[nome]["versione_foto"] = versione
-            resoconto.append("%s: fotografia rifatta (v%s, %d KB)" % (nome, versione, len(buf.getvalue()) // 1024))
+            resoconto.append("%s: fotografia rifatta (v%s, jpg %d KB, %s)" % (
+                nome, versione, len(formati["jpg"]) // 1024, ", ".join(k for k in formati if k != "jpg") or "solo jpg"))
         br.close()
     return s
 

@@ -1,7 +1,7 @@
 {
  "versioni": {
   "artigianato-digitale": "1.0.2",
-  "catena-doro-tv": "1.7.0",
+  "catena-doro-tv": "1.8.0",
   "consulente-digitale": "1.5.2",
   "feniceos": "2.2",
   "fioridiluce": "1.0.5",
@@ -16,11 +16,11 @@
  "voci": [
   {
    "data": "2026-12-22",
-   "titolo": "Catena d'Oro 1.7.0",
+   "titolo": "Catena d'Oro 1.8.0",
    "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://danilodauria.github.io/catena-doro-tv/",
-   "id": "catena-doro-tv@1.7.0"
+   "id": "catena-doro-tv@1.8.0"
   },
   {
    "data": "2026-12-17",
