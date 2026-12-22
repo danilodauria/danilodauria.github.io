@@ -14,6 +14,9 @@ ESCLUSI = {
     # quindi non va contata due volte (la pagina resta online, ma il sito elenca solo grande-quiz).
     # Per farla ricomparire basta togliere questa riga.
     "Quiz-Interattivo-Terminale-Fenice-OS",
+    # Copia dello stesso programma di «catena-doro» (creata dopo, senza release): il sito elenca
+    # solo il progetto principale. Per farla ricomparire basta togliere questa riga.
+    "catena-doro-tv",
 }
 QUI = os.path.dirname(os.path.abspath(__file__))
 USCITA = os.path.join(os.path.dirname(QUI), "progetti.json")
@@ -23,6 +26,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 TITOLI = {
     "feniceos": "FeniceOS",
     "grande-quiz": "Il Grande Quiz dell'Informatica",
+    "catena-doro": "Catena d'Oro",
     "nonni-teach": "Nonni Teach",
 }
 
