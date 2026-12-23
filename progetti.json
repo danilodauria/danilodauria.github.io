@@ -1,7 +1,18 @@
 {
-  "aggiornato": "2026-12-22",
-  "controllato": "2026-12-22",
+  "aggiornato": "2026-12-23",
+  "controllato": "2026-12-23",
   "progetti": [
+    {
+      "nome": "musica-free",
+      "titolo": "Musica Free",
+      "descrizione": "Musica Free — raccolta musicale gratuita e indipendente di Danilo D'Auria. Testi originali CC BY-NC-ND 4.0, musica con Suno AI (uso non commerciale).",
+      "versione": "",
+      "sito": "https://danilodauria.github.io/musica-free/",
+      "github": "https://github.com/danilodauria/musica-free",
+      "linguaggio": "HTML",
+      "creato": "2026-12-23",
+      "aggiornato": "2026-12-23"
+    },
     {
       "nome": "catena-doro-tv",
       "titolo": "Catena d'Oro",

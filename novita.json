@@ -6,6 +6,7 @@
   "feniceos": "2.2",
   "fioridiluce": "1.0.5",
   "grande-quiz": "1.1.0",
+  "musica-free": "",
   "naturopata-digitale": "1.3.53",
   "nonni-teach": "",
   "portatile": "1.2.1",
@@ -14,6 +15,14 @@
   "tutor-digitale": "1.22.1"
  },
  "voci": [
+  {
+   "data": "2026-12-23",
+   "titolo": "Musica Free",
+   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "nome": true,
+   "link": "https://danilodauria.github.io/musica-free/",
+   "id": "musica-free@nuovo"
+  },
   {
    "data": "2026-12-22",
    "titolo": "Catena d'Oro 1.8.0",
@@ -135,5 +144,5 @@
    "id": "consulente-digitale@1.5.2"
   }
  ],
- "aggiornato": "2026-12-22"
+ "aggiornato": "2026-12-23"
 }
