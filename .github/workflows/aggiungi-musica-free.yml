@@ -1,0 +1,55 @@
+name: Aggiungi la scheda Musica Free
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aggiungi-musica-free.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inserisce la scheda nel portfolio
+        run: |
+          python3 - <<'PY'
+          import io, re
+          p = 'index.html'
+          h = io.open(p, encoding='utf-8').read()
+          if 'id="p-musica-free"' in h:
+              print('Scheda già presente, non cambio nulla.')
+              raise SystemExit(0)
+          card = '''
+      <article class="prog" id="p-musica-free" data-repo="musica-free">
+        <div class="cima"><h3>Musica Free</h3><span class="versione">2026</span></div>
+        <p class="ruolo">Le mie canzoni, gratis e senza pubblicità: si ascoltano nel browser, si scaricano in MP3 e con il PDF del testo ufficiale.</p>
+        <ul>
+          <li><b>Otto brani del 2026</b> fra riflessioni, formazione, dediche, satira sociale e impegno civile, con il testo integrale da leggere.</li>
+          <li><b>Filtri per anno e tipologia</b>, ricerca per parola e download singolo o di tutto il catalogo in un file ZIP, senza server.</li>
+          <li><b>Testi originali miei</b>, musica con Suno AI in uso non commerciale. Licenza CC BY-NC-ND 4.0: condivisione libera citandomi, vietato l'uso commerciale.</li>
+          <li>Si aggiungono brani nuovi dall'Area autore, direttamente dal browser.</li>
+        </ul>
+        <div class="piattaforme"><span>Sito statico</span><span>Download gratuito</span><span>CC BY-NC-ND 4.0</span></div>
+        <div class="collegamenti"><a href="https://danilodauria.github.io/musica-free/" target="_blank" rel="noopener">Ascolta e scarica</a><a href="https://github.com/danilodauria/musica-free" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+
+          '''
+          m = re.search(r'(<article class="prog" id="p-nonni".*?</article>\n)', h, re.S)
+          if not m:
+              print('Articolo di Nonni Teach non trovato: non cambio nulla.')
+              raise SystemExit(1)
+          h = h[:m.end()] + card + h[m.end():]
+          h = re.sub(r'<b id="n-progetti">\d+</b>', '<b id="n-progetti">10</b>', h)
+          io.open(p, 'w', encoding='utf-8').write(h)
+          print('Scheda Musica Free inserita.')
+          PY
+      - name: Salva nel repository
+        run: |
+          set -euo pipefail
+          git config user.name "Musica Free"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nessuna modifica."; exit 0; fi
+          git commit -m "Aggiungo la scheda di Musica Free al portfolio"
+          git push
