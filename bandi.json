@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-01",
+  "aggiornato": "2026-12-24",
   "nota": "Elenco informativo curato per Danilo D'Auria. Verificate sempre requisiti, importi e date sul sito ufficiale prima di candidarvi.",
   "bandi": [
     {
@@ -85,7 +85,20 @@
       "scadenza": "2026-09-18",
       "aiuto": "Programmi accessibili: testo grande, alto contrasto, lettura ad alta voce.",
       "fonte": "https://www.dire.it/18-05-2026/1240864-sei-milioni-di-euro-da-fondo-repubblica-digitale-ministero-per-le-disabilita-per-inclusione-sociale-e-lavorativa/"
+    },
+    {
+      "id": "auto-8744f7df26b6",
+      "auto": true,
+      "trovato": "2026-12-24",
+      "titolo": "Erasmus+ 2027: le opportunità e le novità per l’Educazione degli adulti nella nuova Call",
+      "ente": "Agenzia Erasmus+ INDIRE",
+      "per": ["terzo-settore", "enti", "scuole"],
+      "cosa": "Avviso nuovo, trovato in automatico tra le fonti ufficiali: leggete requisiti, importi e date sul sito della fonte.",
+      "importo": "da leggere sulla fonte",
+      "scadenza": null,
+      "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.",
+      "fonte": "https://www.erasmusplus.it/news/adulti/erasmus-2027-le-opportunita-e-le-novita-per-leducazione-degli-adulti-nella-nuova-call/"
     }
   ],
-  "controllato": "2026-12-23"
+  "controllato": "2026-12-24"
 }
