@@ -176,6 +176,27 @@ def controlla_dati_strutturati(radice, pagine):
     return illeggibili, doppioni, pagine_con_offerte, offerte_totali
 
 
+def controlla_testa(radice, pagine):
+    """I meta di verifica di Google e Bing devono stare dentro <head>, prima del <body>."""
+    problemi = []
+    for pagina, testo in testi(pagine):
+        basso = testo.lower()
+        presenti = [tag for tag in ("google-site-verification", "msvalidate.01") if basso.find(tag) != -1]
+        if not presenti:
+            continue
+        inizio = basso.find("<head")
+        fine = basso.find("</head>")
+        nome = relativo(pagina, radice)
+        if inizio == -1 or fine == -1 or fine < inizio:
+            problemi.append("%s: manca <head>…</head>" % nome)
+            continue
+        for tag in presenti:
+            pos = basso.find(tag)
+            if not (inizio < pos < fine):
+                problemi.append("%s: il meta «%s» non è dentro <head>" % (nome, tag))
+    return problemi
+
+
 def controlla_titoli(radice, pagine):
     """Titoli piu' lunghi del limite e pagine senza titolo."""
     lunghi, senza = [], []
@@ -676,6 +697,13 @@ def controlla(radice=None):
     else:
         info.append("Caratteri: nessun riferimento a Google in %d pagine e %d fogli di stile."
                     % (quante_pagine, quanti_fogli))
+
+    testa = controlla_testa(radice, pagine)
+    if testa:
+        problemi.append("Meta di verifica fuori da <head>: %d" % len(testa))
+        problemi += testa[:DETTAGLI_MAX]
+    else:
+        info.append("Intestazione: i meta di verifica stanno dentro <head>.")
 
     lunghi, senza = controlla_titoli(radice, pagine)
     if senza:
