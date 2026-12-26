@@ -16,13 +16,13 @@
     {
       "nome": "musica-free-video",
       "titolo": "Musica Free Video",
-      "descrizione": "Musica Free · Video — video musicali con scene generate dal testo, testo sincronizzato e materiali per YouTube. Testi originali CC BY-NC-ND 4.0, musica Suno AI (uso non commerciale).",
+      "descrizione": "Repository solo video: video musicali (Lyric Video) generati dai brani di Musica Free. Primo video: La ferita del rifiuto.",
       "versione": "",
-      "sito": "",
+      "sito": "https://danilodauria.github.io/musica-free-video/",
       "github": "https://github.com/danilodauria/musica-free-video",
       "linguaggio": "Python",
       "creato": "2026-12-23",
-      "aggiornato": "2026-12-23"
+      "aggiornato": "2026-12-26"
     },
     {
       "nome": "catena-doro-tv",
