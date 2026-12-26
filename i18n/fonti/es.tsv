@@ -1162,3 +1162,43 @@ f41f3c	Abuelos y familias → Professore, Portatile, Nonni Teach
 fe5ff8	Escuelas → Tutor, Grande Quiz, Artigianato
 d706b0	Técnicos y asociaciones → FeniceOS, Consulente, Portatile
 619a5e	Materiales: pizarra para los nombres de los proyectos · papelitos · el sitio abierto en al menos un teléfono.
+825a7c	(horas {n0}:{n1}, preguntas en el portal Re@dy del Fondo)
+b2e303	(horas {n0}:{n1}, hora de Bruselas. La Agencia nacional puede abrir una segunda convocatoria el {d0}: si lo hace, lo escribe en su sitio)
+e167c9	, como cuando se clona desde la terminal: Windows Credential Manager, libsecret en Debian, Keychain en macOS. Ninguna contraseña en el programa ni en el disco.
+58d0ff	, el asistente local que responde solo con las páginas del programa: funciona en italiano, incluso sin Internet.
+141cc0	=
+46b193	: en el disco queda una copia desnuda del repositorio con todas las ramas y etiquetas, para clonar con
+706d78	: un servidor local en {n0} abre búsqueda y guías como en línea; cada día un archivo zip con su huella SHA-{n1}.
+86775f	Abre la academia
+ad9ad4	Credenciales del ordenador
+a784e3	=
+ed638b	=
+4c4a2e	Aviso legal
+a479c9	Descargar
+c3ef21	=
+af81dc	GitHub sin conexión
+1d3cb3	El sitio se abre de verdad
+8a81d4	Tu GitHub en casa: un clon de Git completo del sitio en HDD, SSD o memoria USB. Se abre sin Internet, se actualiza desde GitHub y se lleva en el bolsillo.
+26607d	Las manos conocen el oficio, la cabeza lo hace durar: una academia de talleres artesanos con recorridos, fichas, repaso, quiz y certificado. PWA sin conexión, sin cuenta y sin rastreo.
+1ad1d4	=
+783da3	Novedades de la {n0}:
+90c572	Ocho talleres
+cf8b32	PWA instalable
+8bc7b4	Quiz desde el teléfono
+2b45ef	Captura de Artigianato Digitale: la página inicial con «Le mani conoscono il mestiere» y el taller del día
+21d22d	Captura de Portatile, versión {n0}: la página inicial con las descargas para Windows, Linux y macOS y las tres fichas del programa
+8dd11f	Sitio y PWA
+3d8bce	Sitio y tema WordPress de la Associazione Fiori di Luce ODV — tema {n0} con eventos, reservas, boletín y página Apóyanos
+959ea0	Cuaderno
+a8f86f	Verificación y reparación, historial y vuelta a una versión, librito en PDF, actualización automática y una ventana con diez botones (
+a46f1f	=
+fa66e5	también sin red, más un paquete .bundle con toda la historia.
+4da705	por explorar — herrero, carpintero, sastre, ceramista y los demás — con fichas de historia, materiales, trabajos, restauración y herramientas digitales.
+350e48	de quiz, repaso a intervalos y certificado final al {n0}% de las respuestas.
+13232f	=
+85875e	=
+d06356	v{n0} · HTML · actualizado el {d0}
+ed62fc	{n0} preguntas
+50fe07	{n0} fichas
+b7fce8	— Las preguntas que quieres hacer al clínico, escritas mientras lees el manual, hablas con Neura o preparas la ficha.
+774cb9	— Para una sola persona o hasta cuatro, incluso sin televisor.

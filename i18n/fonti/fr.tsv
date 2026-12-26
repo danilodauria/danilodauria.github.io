@@ -1162,3 +1162,43 @@ f41f3c	Grands-parents et familles → Professore, Portatile, Nonni Teach
 fe5ff8	Écoles → Tutor, Grande Quiz, Artigianato
 d706b0	Techniciens et associations → FeniceOS, Consulente, Portatile
 619a5e	Matériel : tableau pour les noms des projets · papiers · le site ouvert sur au moins un téléphone.
+825a7c	(heures {n0}:{n1}, questions sur le portail Re@dy du Fonds)
+b2e303	(heures {n0}:{n1}, heure de Bruxelles. L'Agence nationale peut ouvrir une deuxième session le {d0} : si elle le fait, elle l'écrit sur son site)
+e167c9	, comme quand on clone depuis le terminal : Windows Credential Manager, libsecret sur Debian, Keychain sur macOS. Aucun mot de passe dans le programme ni sur le disque.
+58d0ff	, l'assistant local qui répond seulement avec les pages du programme : il fonctionne en italien, même sans Internet.
+141cc0	=
+46b193	: sur le disque reste une copie nue du dépôt avec toutes les branches et les étiquettes, à cloner avec
+706d78	: un serveur local sur {n0} ouvre la recherche et les guides comme en ligne ; chaque jour une archive zip avec son empreinte SHA-{n1}.
+86775f	Ouvre l'académie
+ad9ad4	Informations d'identification de l'ordinateur
+a784e3	=
+ed638b	=
+4c4a2e	Avertissement
+a479c9	Télécharger
+c3ef21	=
+af81dc	GitHub hors ligne
+1d3cb3	Le site s'ouvre vraiment
+8a81d4	Ton GitHub à la maison : un clone Git complet du site sur HDD, SSD ou clé USB. Il s'ouvre sans Internet, se met à jour depuis GitHub et se transporte dans la poche.
+26607d	Les mains connaissent le métier, la tête le fait durer : une académie des ateliers artisanaux avec parcours, fiches, révision, quiz et attestation. PWA hors ligne, sans compte et sans suivi.
+1ad1d4	=
+783da3	Nouveautés de la {n0} :
+90c572	Huit ateliers
+cf8b32	PWA installable
+8bc7b4	Quiz depuis le téléphone
+2b45ef	Capture d'écran d'Artigianato Digitale : la page d'accueil avec « Le mani conoscono il mestiere » et l'atelier du jour
+21d22d	Capture d'écran de Portatile, version {n0} : la page d'accueil avec les téléchargements pour Windows, Linux et macOS et les trois onglets du programme
+8dd11f	Site et PWA
+3d8bce	Site et thème WordPress de l’Associazione Fiori di Luce ODV — thème {n0} avec événements, réservations, newsletter et page Nous soutenir
+959ea0	Carnet
+a8f86f	Vérification et réparation, historique et retour à une version, livret en PDF, mise à jour automatique et une fenêtre avec dix boutons (
+a46f1f	=
+fa66e5	aussi sans réseau, plus un paquet .bundle avec toute l'histoire.
+4da705	à explorer — forgeron, menuisier, tailleur, céramiste et les autres — avec fiches sur l'histoire, les matériaux, les travaux, la restauration et les outils numériques.
+350e48	de quiz, de révision espacée et d'attestation finale à {n0} % des réponses.
+13232f	=
+85875e	=
+d06356	v{n0} · HTML · mis à jour le {d0}
+ed62fc	{n0} questions
+50fe07	{n0} fiches
+b7fce8	— Les questions que tu veux poser au clinicien, écrites pendant que tu lis le manuel, parles avec Neura ou prépares la fiche.
+774cb9	— Pour une seule personne ou jusqu'à quatre, même sans télévision.

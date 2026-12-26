@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Controlla che nessuna slide della presentazione esca dallo schermo.
+"""Controlla che nessuna slide della presentazione o della lezione esca dallo schermo.
 
     py -3 strumenti/presentazione/sfori.py      (dalla radice del sito g3)
 
-Apre presentazione/index.html e presentazione/en/index.html in Chromium a 1280×900,
-con le note del relatore nascoste e visibili, e misura l'altezza di ogni slide.
+Apre presentazione/index.html e presentazione/en/index.html e le sei pagine della
+lezione (it, en, fr, es, de, ro) in Chromium a 1280×900, con le note del relatore
+nascoste e visibili, e misura l'altezza di ogni slide.
 Una slide più alta dello schermo è uno sforo: esce con 1 e dice quale.
 
 Autore: Danilo D'Auria · licenza MIT.
@@ -18,7 +19,9 @@ import sys
 from playwright.sync_api import sync_playwright
 
 RADICE = pathlib.Path(__file__).resolve().parents[2]
-PAGINE = ["presentazione/index.html", "presentazione/en/index.html"]
+PAGINE = ["presentazione/index.html", "presentazione/en/index.html",
+          "lezione/index.html", "lezione/en/index.html", "lezione/fr/index.html",
+          "lezione/es/index.html", "lezione/de/index.html", "lezione/ro/index.html"]
 LARGHEZZA, ALTEZZA = 1280, 900
 
 
