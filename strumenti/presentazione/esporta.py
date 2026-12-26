@@ -428,9 +428,17 @@ def leggi_json(relativo):
     return json.loads((RADICE / relativo).read_text(encoding="utf-8"))
 
 
+def codice_della_pagina():
+    """index.html più il codice esterno (script.<impronta>.js): il listino vive lì."""
+    codice = (RADICE / "index.html").read_text(encoding="utf-8")
+    for percorso in sorted(RADICE.glob("script.*.js")):
+        codice += percorso.read_text(encoding="utf-8")
+    return codice
+
+
 def leggi_listino():
     """Il listino dei servizi, preso dalla stessa LISTINO che usa la home."""
-    codice = (RADICE / "index.html").read_text(encoding="utf-8")
+    codice = codice_della_pagina()
     sistemi = []
     for nome, pacc in re.findall(r'\w+:\s*\{ nome: "([^"]+)", pacc: \[(.*?)\] \}', codice):
         voci = [(titolo, int(prezzo), bool(da)) for titolo, prezzo, da in
@@ -443,7 +451,7 @@ def leggi_listino():
 
 def leggi_licenze():
     """Le licenze a pagamento, con gli stessi prezzi del listino della home."""
-    codice = (RADICE / "index.html").read_text(encoding="utf-8")
+    codice = codice_della_pagina()
     return [(nome, tipo, int(valore)) for nome, tipo, valore in
             re.findall(r'\["\w+", "([^"]+)", "([^"]+)", (\d+)\]', codice)]
 
@@ -451,9 +459,10 @@ def leggi_licenze():
 def data_dati():
     """La data dell'ultima modifica ai dati da cui nasce la presentazione."""
     try:
+        sorgenti = ["progetti.json", "guide/elenco.json", "lezioni.json", "index.html"]
+        sorgenti += [p.name for p in sorted(RADICE.glob("script.*.js"))]
         esito = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", "progetti.json",
-             "guide/elenco.json", "lezioni.json", "index.html"],
+            ["git", "log", "-1", "--format=%cs", "--"] + sorgenti,
             cwd=str(RADICE), capture_output=True, text=True, timeout=10)
         if esito.returncode == 0 and esito.stdout.strip():
             return esito.stdout.strip()
