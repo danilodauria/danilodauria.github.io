@@ -66,6 +66,9 @@ def pagine_html(radice):
         sottocartelle[:] = [s for s in sottocartelle if s not in SALTA]
         for nome in nomi:
             if nome.lower().endswith(".html"):
+                # Il file di verifica di Google (google…html) non è una pagina del sito.
+                if re.match(r"google[A-Za-z0-9_-]+\.html$", nome):
+                    continue
                 fuori.append(os.path.join(cartella, nome))
     return sorted(fuori)
 
