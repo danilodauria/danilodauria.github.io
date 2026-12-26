@@ -277,14 +277,6 @@ if modulo:
     pubblicato += ["**Da guardare:** " + riga.replace("Sito pubblicato: ", "") for riga in o_attenzione]
     pubblicato += [riga.replace("Sito pubblicato: ", "") for riga in o_info]
 
-# ---- pagina pubblica «Stato del sito»: la riscrive questo controllo a ogni giro
-# (data dell'ultimo controllo, versione, migliorie aperte, traduzioni mancanti, cose da fare)
-try:
-    from stato import scrivi as scrivi_stato
-    scrivi_stato(REPO, OGGI, da_fare, attenzione, pubblicazione, sito_online, pubblicato_avvisi)
-except Exception as e:
-    da_fare.append("La pagina «Stato del sito» (stato.html) non si è potuta aggiornare: %s" % e)
-
 # ---- resoconto
 # La differenza tra il sitemap del repository e il sito vero non e' un problema dei file: e'
 # una pubblicazione che non e' arrivata. Per questo ha un blocco «Da fare» suo, con le pagine
@@ -300,6 +292,14 @@ if o_mancanti:
                          "serve (mai pubblicate, o pubblicazione non arrivata): %s. Se avete appena pubblicato, "
                          "GitHub Pages puo' impiegare qualche minuto: rilanciate il controllo."
                          % (len(o_mancanti), elenco))
+
+# ---- pagina pubblica «Stato del sito»: la riscrive questo controllo a ogni giro
+# (data dell'ultimo controllo, versione, migliorie aperte, traduzioni mancanti, cose da fare)
+try:
+    from stato import scrivi as scrivi_stato
+    scrivi_stato(REPO, OGGI, da_fare, attenzione, pubblicazione, sito_online, pubblicato_avvisi)
+except Exception as e:
+    da_fare.append("La pagina «Stato del sito» (stato.html) non si è potuta aggiornare: %s" % e)
 
 def blocco(titolo, voci): return ("### %s\n\n" % titolo + "\n".join("- [ ] " + v if titolo.startswith("Da fare") else "- " + v for v in voci) + "\n\n") if voci else ""
 def blocco_pubblicato(voci):
