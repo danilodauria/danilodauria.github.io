@@ -27,6 +27,7 @@ The list of things that can still be improved, in order of priority. It is not a
 - [x] A02 **Google Search Console** and **Bing Webmaster Tools** verified with `strumenti/seo/verifica.py` (meta tags in `index.html`, files `google….html` and `BingSiteAuth.xml`), after adding explicit `<head>` and `<body>` tags to the home page (`6fe869c`).
 - [x] M02 English documentation: `README.en.md`, `CONTRIBUTING.en.md` and `PROPOSTE.en.md`, with the numbers of the English README updated by `strumenti/numeri-readme.py` (this handover).
 - [x] M03 Public «Stato del sito» (Site status) page (`stato.html`): date and result of the last check, version, published projects, open proposed improvements, phrases to translate and things to fix or watch; the weekly check rewrites it with `strumenti/stato.py` and the robot saves it (this handover).
+- [x] M04 Lightened `index.html` and the offline copy: CSS and large code moved out of `index.html` into `stile.<fingerprint>.css` and `script.<fingerprint>.js` (from 269 KB to 111 KB), duplicated fonts removed (it uses `fonti/fonti.css`), print-only fonts and the two old unused files removed from the offline copy; offline copy from 885 KB to 751 KB in 30 entries; the backup copy of `notizie.py` inside `script.<fingerprint>.js` works again (this handover).
 
 ## Priorità alta
 
@@ -34,7 +35,6 @@ The list of things that can still be improved, in order of priority. It is not a
 
 ## Priorità media
 
-- [ ] M04 Reduce the weight of `index.html` (about 142 KB) and of the offline copy (about 1.03 MB): they are under the caps, but the first visit from a phone can still be lightened.
 - [ ] M05 **PDF** accessibility: today the statement mentions the limits; PDF/UA can be checked and the documents corrected one by one.
 - [ ] M06 Show the closed calls of `bandi-archivio.json` in a «Bandi conclusi» (Closed calls) section, instead of keeping them only in the file.
 - [ ] M07 Replace or flank the Amazon link (it answers 503 to automatic checks) with a verifiable address, or accept that it remains the only excluded one.

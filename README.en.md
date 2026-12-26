@@ -17,7 +17,7 @@ The page is a single file, `index.html`, and everything it needs is in here: fon
 | Free guides | 6, in 6 languages |
 | Site phrases | 1202, translated per language: 1202 · 1202 · 1202 · 1202 · 1202 |
 | Public projects | 14 |
-| Weight of `index.html` | 270 KB |
+| Weight of `index.html` | 111 KB |
 | Scripts in `strumenti/` | 44 |
 | GitHub Actions robots | 9 |
 | Files in the repository | 355 |

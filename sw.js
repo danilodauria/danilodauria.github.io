@@ -2,15 +2,15 @@
    - pagine e dati del sito: prima la rete (sempre aggiornati), se manca Internet la copia salvata;
    - tutto il resto (GitHub, comparatori…): solo rete.
    Autore: Danilo D'Auria · licenza MIT */
-var VERSIONE = "dd-597a91c7";
+var VERSIONE = "dd-f0a93c82";
 var BASE = [
-  "./", "fenice.svg", "manifest.webmanifest", "bandi.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
+  "./", "stile.50f95e9a2a.css", "script.9789c176a2.js", "fenice.svg", "manifest.webmanifest", "bandi.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
   "icone/icona-192.png", "icone/icona-512.png", "icone/apple-touch-icon.png",
   "fonti/fonti.css", "fonti/atkinson-400.woff2", "fonti/atkinson-400-ext.woff2", "fonti/atkinson-700.woff2", "fonti/atkinson-700-ext.woff2", "fonti/atkinson-400i.woff2", "fonti/atkinson-400i-ext.woff2",
-  "fonti/youngserif-400.woff2", "fonti/youngserif-400-ext.woff2", "fonti/jetbrains-400.woff2", "fonti/jetbrains-400-ext.woff2", "fonti/jetbrains-600.woff2", "fonti/jetbrains-600-ext.woff2",
   "lezione/", "lezione/en/", "lezione/fr/", "lezione/es/", "lezione/de/", "lezione/ro/",
   "presentazione/"
-  /* Tutto il resto (emblema, guide, i dizionari di lingua, scheda, vista, torna.js, PDF.js)
+  /* Young Serif e JetBrains Mono servono solo in stampa: si scaricano quando servono, non nella
+     copia offline. Tutto il resto (emblema, guide, dizionari, scheda, vista, torna.js, PDF.js)
      si scarica e si salva in cache solo quando serve: la prima visita non li tocca. */
 ];
 /* L'installazione non scarica niente: prepara solo la copia nuova.

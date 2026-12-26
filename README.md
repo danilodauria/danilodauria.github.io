@@ -17,7 +17,7 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 | Guide gratuite | 6, in 6 lingue |
 | Frasi del sito | 1202, tradotte per lingua: 1202 · 1202 · 1202 · 1202 · 1202 |
 | Progetti pubblici | 14 |
-| Peso di `index.html` | 270 KB |
+| Peso di `index.html` | 111 KB |
 | Script in `strumenti/` | 44 |
 | Robot di GitHub Actions | 9 |
 | File nel repository | 355 |

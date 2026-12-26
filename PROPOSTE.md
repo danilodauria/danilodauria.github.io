@@ -56,6 +56,11 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   versione, progetti pubblicati, migliorie proposte aperte, frasi da tradurre e cose da sistemare o
   tenere d'occhio; la riscrive il controllo settimanale con `strumenti/stato.py` e il robot la salva
   (questa consegna).
+- [x] M04 Alleggeriti `index.html` e la copia offline: CSS e codice grande tolti da `index.html` e
+  messi in `stile.<impronta>.css` e `script.<impronta>.js` (da 269 KB a 111 KB), caratteri duplicati
+  tolti (si usa `fonti/fonti.css`), tolti dalla copia offline i caratteri usati solo in stampa e i
+  due file vecchi non più usati; copia offline da 885 KB a 751 KB in 30 voci; rimessa in funzione
+  la copia di riserva di `notizie.py` dentro `script.<impronta>.js` (questa consegna).
 
 ## Priorità alta
 
@@ -64,8 +69,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità media
 
-- [ ] M04 Ridurre il peso di `index.html` (circa 142 KB) e della copia offline (circa 1,03 MB):
-  sono sotto i tetti, ma la prima visita da telefono si può ancora alleggerire.
 - [ ] M05 Accessibilità dei **PDF**: oggi la dichiarazione cita i limiti; si può verificare il
   PDF/UA e correggere i documenti uno per uno.
 - [ ] M06 Mostrare i bandi chiusi di `bandi-archivio.json` in una sezione «Bandi conclusi»,

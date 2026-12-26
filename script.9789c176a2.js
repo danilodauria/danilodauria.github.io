@@ -2,6 +2,7 @@
    Sta fuori da index.html per non farla pesare a ogni visita; il nome porta l'impronta
    del contenuto, così il browser può tenerlo in cache per sempre.
    Autore: Danilo D'Auria · licenza MIT */
+
 (function () {
   var P = {
     "p-professore": "Professore Digitale", "p-fenice": "FeniceOS", "p-consulente": "Consulente Digitale",
@@ -113,7 +114,7 @@
   });
 
   /* ---- Bandi ---- */
-  var SALVATI = {"aggiornato": "2026-12-01", "nota": "Elenco informativo curato per Danilo D'Auria. Verificate sempre requisiti, importi e date sul sito ufficiale prima di candidarvi.", "bandi": [{"id": "frd-cofinanziamento", "titolo": "Canale di cofinanziamento per l'inclusione digitale (2ª edizione)", "ente": "Fondo per la Repubblica Digitale", "per": ["terzo-settore", "aziende"], "cosa": "Progetti di formazione e inclusione digitale realizzati da enti non profit e sostenuti almeno per metà da aziende o altri cofinanziatori privati.", "importo": "circa 9,5 milioni € in totale", "scadenza": "2026-12-31", "nota_scadenza": "salvo esaurimento anticipato delle risorse", "aiuto": "Un'azienda può cofinanziare un corso in un centro anziani o in una scuola: io curo la formazione, i programmi e i PC rigenerati.", "fonte": "https://www.fondorepubblicadigitale.it/iniziative-cofinanziamento/"}, {"id": "frd-idea", "titolo": "Call for Partnerships «IdeA»", "ente": "Fondo per la Repubblica Digitale con Google.org", "per": ["terzo-settore"], "cosa": "Seleziona da 2 a 4 enti non profit per un programma di formazione sull'Intelligenza Artificiale rivolto a professionisti di cinema, musica e giornalismo, nel 2027 e 2028.", "importo": "870.000 € per i partner operativi", "scadenza": "2026-11-12", "aiuto": "Formazione sull'IA spiegata in modo semplice, con strumenti che girano sul computer e rispettano la privacy.", "fonte": "https://www.ueam.it/2026/10/20/call-for-partnerships-idea/"}, {"id": "frd-polaris-plus", "titolo": "Bando Polaris+", "ente": "Fondo per la Repubblica Digitale", "per": ["scuole", "terzo-settore"], "cosa": "Formazione e orientamento STEM e informatica per studenti delle scuole medie e superiori. Finanzia meno progetti, ma più grandi, rispetto alla prima edizione.", "importo": "25 milioni € in totale", "scadenza": null, "pubblicato": "2026-09-30", "nota_scadenza": "scadenza da verificare sul sito del Fondo", "aiuto": "Laboratori di informatica, Linux e Intelligenza Artificiale con il Professore Digitale, FeniceOS e Il Grande Quiz.", "fonte": "https://www.soldionline.it/notizie/economia-politica/polaris-mette-25-milioni-sulle-competenze-digitali-cosa-prevede"}, {"id": "pid-doppia-transizione", "titolo": "Voucher Doppia Transizione 2026", "ente": "Camere di commercio · Punti Impresa Digitale", "per": ["aziende"], "cosa": "Voucher per progetti di digitalizzazione e sostenibilità delle imprese. Ogni Camera di commercio pubblica il proprio bando con date e importi propri.", "importo": "variabile, secondo la Camera di commercio", "scadenza": "2026-12-15", "nota_scadenza": "Frosinone-Latina 10/11/2026 · Arezzo-Siena 15/12/2026 · Lombardia fino a esaurimento fondi: controllate la vostra Camera di commercio", "aiuto": "Analisi dei PC, ottimizzazione e riuso dei computer non compatibili con Windows 11: verificate con la vostra Camera di commercio se rientrano tra le spese ammesse.", "fonte": "https://www.puntoimpresadigitale.camcom.it/bandi-nazionali/bando-doppia-transizione-2026"}, {"id": "lazio-voucher-digitalizzazione-2026", "titolo": "Voucher Digitalizzazione PMI 2026", "ente": "Regione Lazio · Lazio Innova (FESR 2021-2027)", "per": ["aziende"], "cosa": "Contributi alle micro, piccole e medie imprese con sede operativa nel Lazio per diagnosi digitale, postazioni di lavoro, commercio elettronico, cloud e sicurezza informatica. Graduatoria su criteri oggettivi, non in ordine di arrivo.", "importo": "15 milioni € in totale; fino a 50.000 € (micro), 100.000 € (piccole), 150.000 € (medie); progetti da almeno 14.000 €", "scadenza": null, "nota_scadenza": "domande dal 29/09/2026 sulla piattaforma GeCoWEB Plus: la data di chiusura è nel bando di Lazio Innova", "aiuto": "Per la parte «Digital Workplace» e la diagnosi: analisi dei PC, rigenerazione con SSD, sistema e programmi adatti, schede tecniche da allegare.", "fonte": "https://fesr.regione.lazio.it/2026/09/voucher-digitalizzazione-2026/"}, {"id": "erasmus-2027-ka210", "titolo": "Erasmus+ 2027 · Partenariati su piccola scala per l'educazione degli adulti", "ente": "Commissione europea · Agenzia nazionale Erasmus+", "per": ["terzo-settore", "enti", "scuole"], "cosa": "Piccoli progetti europei con partner di altri Paesi per la formazione degli adulti: adatti a corsi di alfabetizzazione digitale per anziani e cittadini.", "importo": "30.000 € o 60.000 € forfettari, per progetti da 6 a 24 mesi", "scadenza": "2027-03-09", "nota_scadenza": "9 marzo 2027 alle 12:00 (ora di Bruxelles), per progetti in partenza tra settembre e dicembre 2027; se l'Agenzia apre una seconda tornata, 5 ottobre 2027", "aiuto": "Contenuti già pronti in sei lingue nel Professore Digitale, utili per lavorare con partner europei.", "fonte": "https://www.erasmusplus.it/wp-content/uploads/2026/11/OJ_C_202606148_IT_TXT.pdf"}, {"id": "frd-zenit", "titolo": "Bando Zenit", "ente": "Fondo per la Repubblica Digitale e Ministra per le Disabilità", "per": ["terzo-settore", "enti"], "cosa": "Competenze digitali per l'inclusione sociale e lavorativa delle persone con disabilità tra 16 e 67 anni. Capofila non profit, da 2 a 5 partner.", "importo": "6 milioni €, da 250.000 a 500.000 € a progetto", "scadenza": "2026-09-18", "aiuto": "Programmi accessibili: testo grande, alto contrasto, lettura ad alta voce.", "fonte": "https://www.dire.it/18-05-2026/1240864-sei-milioni-di-euro-da-fondo-repubblica-digitale-ministero-per-le-disabilita-per-inclusione-sociale-e-lavorativa/"}], "controllato": "2026-12-01"};
+  var SALVATI = {"aggiornato": "2026-12-24", "nota": "Elenco informativo curato per Danilo D'Auria. Verificate sempre requisiti, importi e date sul sito ufficiale prima di candidarvi.", "bandi": [{"id": "frd-cofinanziamento", "titolo": "Canale di cofinanziamento per l'inclusione digitale (2ª edizione)", "ente": "Fondo per la Repubblica Digitale", "per": ["terzo-settore", "aziende"], "cosa": "Progetti di formazione e inclusione digitale realizzati da enti non profit e sostenuti almeno per metà da aziende o altri cofinanziatori privati.", "importo": "circa 9,5 milioni € in totale", "scadenza": "2026-12-31", "nota_scadenza": "salvo esaurimento anticipato delle risorse", "aiuto": "Un'azienda può cofinanziare un corso in un centro anziani o in una scuola: io curo la formazione, i programmi e i PC rigenerati.", "fonte": "https://www.fondorepubblicadigitale.it/iniziative-cofinanziamento/"}, {"id": "frd-idea", "titolo": "Call for Partnerships «IdeA»", "ente": "Fondo per la Repubblica Digitale con Google.org", "per": ["terzo-settore"], "cosa": "Seleziona da 2 a 4 enti non profit per un programma di formazione sull'Intelligenza Artificiale rivolto a professionisti di cinema, musica e giornalismo, nel 2027 e 2028.", "importo": "870.000 € per i partner operativi", "scadenza": "2026-11-12", "aiuto": "Formazione sull'IA spiegata in modo semplice, con strumenti che girano sul computer e rispettano la privacy.", "fonte": "https://www.ueam.it/2026/10/20/call-for-partnerships-idea/"}, {"id": "frd-polaris-plus", "titolo": "Bando Polaris+", "ente": "Fondo per la Repubblica Digitale", "per": ["scuole", "terzo-settore"], "cosa": "Formazione e orientamento STEM e informatica per studenti delle scuole medie e superiori. Finanzia meno progetti, ma più grandi, rispetto alla prima edizione.", "importo": "25 milioni € in totale", "scadenza": "2027-01-21", "pubblicato": "2026-09-30", "nota_scadenza": "ore 13:00, domande sul portale Re@dy del Fondo", "aiuto": "Laboratori di informatica, Linux e Intelligenza Artificiale con il Professore Digitale, FeniceOS e Il Grande Quiz.", "fonte": "https://www.soldionline.it/notizie/economia-politica/polaris-mette-25-milioni-sulle-competenze-digitali-cosa-prevede"}, {"id": "pid-doppia-transizione", "titolo": "Voucher Doppia Transizione 2026", "ente": "Camere di commercio · Punti Impresa Digitale", "per": ["aziende"], "cosa": "Voucher per progetti di digitalizzazione e sostenibilità delle imprese. Ogni Camera di commercio pubblica il proprio bando con date e importi propri.", "importo": "variabile, secondo la Camera di commercio", "scadenza": "2026-12-15", "nota_scadenza": "Frosinone-Latina 10/11/2026 · Arezzo-Siena 15/12/2026 · Lombardia fino a esaurimento fondi: controllate la vostra Camera di commercio", "aiuto": "Analisi dei PC, ottimizzazione e riuso dei computer non compatibili con Windows 11: verificate con la vostra Camera di commercio se rientrano tra le spese ammesse.", "fonte": "https://www.puntoimpresadigitale.camcom.it/bandi-nazionali/bando-doppia-transizione-2026"}, {"id": "lazio-voucher-digitalizzazione-2026", "titolo": "Voucher Digitalizzazione PMI 2026", "ente": "Regione Lazio · Lazio Innova (FESR 2021-2027)", "per": ["aziende"], "cosa": "Contributi alle micro, piccole e medie imprese con sede operativa nel Lazio per diagnosi digitale, postazioni di lavoro, commercio elettronico, cloud e sicurezza informatica. Graduatoria su criteri oggettivi, non in ordine di arrivo.", "importo": "15 milioni € in totale; fino a 50.000 € (micro), 100.000 € (piccole), 150.000 € (medie); progetti da almeno 14.000 €", "scadenza": null, "nota_scadenza": "domande dal 29/09/2026 sulla piattaforma GeCoWEB Plus: la data di chiusura è nel bando di Lazio Innova", "aiuto": "Per la parte «Digital Workplace» e la diagnosi: analisi dei PC, rigenerazione con SSD, sistema e programmi adatti, schede tecniche da allegare.", "fonte": "https://fesr.regione.lazio.it/2026/09/voucher-digitalizzazione-2026/"}, {"id": "erasmus-2027-ka210", "titolo": "Erasmus+ 2027 · Partenariati su piccola scala per l'educazione degli adulti", "ente": "Commissione europea · Agenzia nazionale Erasmus+", "per": ["terzo-settore", "enti", "scuole"], "cosa": "Piccoli progetti europei con partner di altri Paesi per la formazione degli adulti: adatti a corsi di alfabetizzazione digitale per anziani e cittadini.", "importo": "secondo la Guida al programma 2027", "scadenza": "2027-03-09", "pubblicato": "2026-11-18", "nota_scadenza": "ore 12:00, ora di Bruxelles. L'Agenzia nazionale può aprire una seconda tornata il 5 ottobre 2027: se lo fa, lo scrive sul suo sito", "aiuto": "Contenuti già pronti in sei lingue nel Professore Digitale, utili per lavorare con partner europei.", "fonte": "https://www.erasmusplus.it/news/programma/call-2027/"}, {"id": "frd-zenit", "titolo": "Bando Zenit", "ente": "Fondo per la Repubblica Digitale e Ministra per le Disabilità", "per": ["terzo-settore", "enti"], "cosa": "Competenze digitali per l'inclusione sociale e lavorativa delle persone con disabilità tra 16 e 67 anni. Capofila non profit, da 2 a 5 partner.", "importo": "6 milioni €, da 250.000 a 500.000 € a progetto", "scadenza": "2026-09-18", "aiuto": "Programmi accessibili: testo grande, alto contrasto, lettura ad alta voce.", "fonte": "https://www.dire.it/18-05-2026/1240864-sei-milioni-di-euro-da-fondo-repubblica-digitale-ministero-per-le-disabilita-per-inclusione-sociale-e-lavorativa/"}, {"id": "auto-8744f7df26b6", "auto": true, "trovato": "2026-12-24", "titolo": "Erasmus+ 2027: le opportunità e le novità per l’Educazione degli adulti nella nuova Call", "ente": "Agenzia Erasmus+ INDIRE", "per": ["terzo-settore", "enti", "scuole"], "cosa": "Avviso nuovo, trovato in automatico tra le fonti ufficiali: leggete requisiti, importi e date sul sito della fonte.", "importo": "da leggere sulla fonte", "scadenza": null, "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.", "fonte": "https://www.erasmusplus.it/news/adulti/erasmus-2027-le-opportunita-e-le-novita-per-leducazione-degli-adulti-nella-nuova-call/"}], "controllato": "2026-12-26"};
   var dati = SALVATI, filtroStato = "attivi", filtroChi = "tutti";
   var CHI = [["tutti", "Per tutti"], ["enti", "Comuni ed enti"], ["terzo-settore", "Terzo settore"], ["scuole", "Scuole"], ["aziende", "Aziende"]];
   var STATI = [["attivi", "Aperti e in arrivo"], ["aperto", "Aperti"], ["arrivo", "In arrivo"], ["chiuso", "Chiusi"], ["tutti", "Tutti"]];
@@ -197,19 +198,18 @@
   });
 
 
-  /* ---- Progetti letti da GitHub: versioni e nuovi progetti, senza toccare la pagina ---- */
-  var PROGETTI_SALVATI = {"aggiornato":"2026-11-25","controllato":"2026-11-25","progetti":[{"nome":"tutor-digitale","titolo":"Tutor Digitale","descrizione":"Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto · quiz casuali, esercizi, clienti, liberatoria e attestato PDF · PWA anche offline","versione":"1.13.0","sito":"https://danilodauria.github.io/tutor-digitale/","github":"https://github.com/danilodauria/tutor-digitale","linguaggio":"JavaScript","creato":"2026-11-13","aggiornato":"2026-11-25"},{"nome":"psicologo-digitale","titolo":"Psicologo Digitale","descrizione":"Psicologo Digitale · La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.","versione":"1.7.18","sito":"https://danilodauria.github.io/psicologo-digitale/","github":"https://github.com/danilodauria/psicologo-digitale","linguaggio":"JavaScript","creato":"2026-10-30","aggiornato":"2026-11-25"},{"nome":"naturopata-digitale","titolo":"Naturopata Digitale","descrizione":"","versione":"1.3.42","sito":"https://danilodauria.github.io/naturopata-digitale/","github":"https://github.com/danilodauria/naturopata-digitale","linguaggio":"JavaScript","creato":"2026-10-23","aggiornato":"2026-11-25"},{"nome":"consulente-digitale","titolo":"Consulente Digitale","descrizione":"Consulente Digitale: Il cervello che sceglie, aggiorna e ottimizza i vostri dispositivi · Windows · Linux · macOS","versione":"1.5.2","sito":"https://danilodauria.github.io/consulente-digitale/","github":"https://github.com/danilodauria/consulente-digitale","linguaggio":"JavaScript","creato":"2026-10-15","aggiornato":"2026-11-04"},{"nome":"nonni-teach","titolo":"Nonni Teach","descrizione":"","versione":"","sito":"https://danilodauria.github.io/nonni-teach/","github":"https://github.com/danilodauria/nonni-teach","linguaggio":"HTML","creato":"2026-10-15","aggiornato":"2026-10-20"},{"nome":"feniceos","titolo":"FeniceOS","descrizione":"","versione":"2.2","sito":"https://danilodauria.github.io/feniceos/","github":"https://github.com/danilodauria/feniceos","linguaggio":"Shell","creato":"2026-10-13","aggiornato":"2026-11-04"},{"nome":"grande-quiz","titolo":"Il Grande Quiz dell'Informatica","descrizione":"","versione":"1.0.0","sito":"https://danilodauria.github.io/grande-quiz/","github":"https://github.com/danilodauria/grande-quiz","linguaggio":"HTML","creato":"2026-10-12","aggiornato":"2026-11-04"},{"nome":"professore-digitale","titolo":"Professore Digitale","descrizione":"Cattedra Digitale Portatile – alfabetizzazione digitale offline","versione":"3.8.0","sito":"https://danilodauria.github.io/professore-digitale/","github":"https://github.com/danilodauria/professore-digitale","linguaggio":"JavaScript","creato":"2026-10-11","aggiornato":"2026-11-04"}]};
-  var UTENTE = "danilodauria";
+  /* ---- Progetti: le versioni arrivano da progetti.json, che il robot riscrive ogni ora ---- */
+  var PROGETTI_SALVATI = {"aggiornato":"2026-12-26","controllato":"2026-12-26","progetti":[{"nome":"musica-free","titolo":"Musica Free","descrizione":"Musica Free — raccolta musicale gratuita e indipendente di Danilo D'Auria. Testi originali CC BY-NC-ND 4.0, musica con Suno AI (uso non commerciale).","versione":"","sito":"https://danilodauria.github.io/musica-free/","github":"https://github.com/danilodauria/musica-free","linguaggio":"HTML","creato":"2026-12-23","aggiornato":"2026-12-23"},{"nome":"musica-free-video","titolo":"Musica Free Video","descrizione":"Musica Free · Video — video musicali con scene generate dal testo, testo sincronizzato e materiali per YouTube. Testi originali CC BY-NC-ND 4.0, musica Suno AI (uso non commerciale).","versione":"","sito":"","github":"https://github.com/danilodauria/musica-free-video","linguaggio":"Python","creato":"2026-12-23","aggiornato":"2026-12-23"},{"nome":"catena-doro-tv","titolo":"Catena d'Oro","descrizione":"Catena d'Oro: TV Party Edition - quiz multiplayer da salotto per TV e telefoni (Motore 1.9.0)","versione":"1.9.0","sito":"https://danilodauria.github.io/catena-doro-tv/","github":"https://github.com/danilodauria/catena-doro-tv","linguaggio":"JavaScript","creato":"2026-12-21","aggiornato":"2026-12-26"},{"nome":"fioridiluce","titolo":"Fioridiluce","descrizione":"Sito e tema WordPress dell’Associazione Fiori di Luce ODV — tema 1.0.5 con eventi, prenotazioni, newsletter e pagina Sostienici","versione":"1.0.5","sito":"","github":"https://github.com/danilodauria/fioridiluce","linguaggio":"HTML","creato":"2026-12-17","aggiornato":"2026-12-17"},{"nome":"artigianato-digitale","titolo":"Artigianato Digitale","descrizione":"Artigianato Digitale · Le mani conoscono il mestiere, la testa lo fa durare: otto botteghe, schede, ripasso, quiz e attestato · PWA offline in italiano, senza account e senza tracciamento.","versione":"1.0.2","sito":"https://danilodauria.github.io/artigianato-digitale/","github":"https://github.com/danilodauria/artigianato-digitale","linguaggio":"JavaScript","creato":"2026-12-03","aggiornato":"2026-12-03"},{"nome":"portatile","titolo":"Portatile","descrizione":"Portatile · Il tuo GitHub a casa: clone di Git del sito su Hdd, Ssd o pendrive, GitHub offline con le credenziali del computer, verifica, cronologia e libretto PDF. Programma Python senza dipendenze, PWA installabile.","versione":"1.2.1","sito":"https://danilodauria.github.io/portatile/","github":"https://github.com/danilodauria/portatile","linguaggio":"Python","creato":"2026-12-02","aggiornato":"2026-12-04"},{"nome":"tutor-digitale","titolo":"Tutor Digitale","descrizione":"Tutor Digitale: lezioni di tecnologia su misura dai primi passi a esperto · quiz casuali, esercizi, clienti, liberatoria e attestato PDF · PWA anche offline","versione":"1.22.1","sito":"https://danilodauria.github.io/tutor-digitale/","github":"https://github.com/danilodauria/tutor-digitale","linguaggio":"JavaScript","creato":"2026-11-13","aggiornato":"2026-12-21"},{"nome":"psicologo-digitale","titolo":"Psicologo Digitale","descrizione":"Psicologo Digitale · La stanza d'ascolto — colloquio con Neura, sei questionari, percorso in otto tappe e relazione PDF per il professionista. PWA statica, offline, in italiano.","versione":"1.8.0","sito":"https://danilodauria.github.io/psicologo-digitale/","github":"https://github.com/danilodauria/psicologo-digitale","linguaggio":"JavaScript","creato":"2026-10-30","aggiornato":"2026-12-21"},{"nome":"naturopata-digitale","titolo":"Naturopata Digitale","descrizione":"Naturopata Digitale · L'erbario: piante, rimedi e benessere naturale · PWA offline in italiano, senza account e senza tracciamento.","versione":"1.3.53","sito":"https://danilodauria.github.io/naturopata-digitale/","github":"https://github.com/danilodauria/naturopata-digitale","linguaggio":"JavaScript","creato":"2026-10-23","aggiornato":"2026-12-02"},{"nome":"consulente-digitale","titolo":"Consulente Digitale","descrizione":"Consulente Digitale: Il cervello che sceglie, aggiorna e ottimizza i vostri dispositivi · Windows · Linux · macOS","versione":"1.5.2","sito":"https://danilodauria.github.io/consulente-digitale/","github":"https://github.com/danilodauria/consulente-digitale","linguaggio":"JavaScript","creato":"2026-10-15","aggiornato":"2026-11-04"},{"nome":"nonni-teach","titolo":"Nonni Teach","descrizione":"Nonni Teach · La tecnologia raccontata con calma, una puntata alla volta: podcast e sito statico con feed, senza account.","versione":"","sito":"https://danilodauria.github.io/nonni-teach/","github":"https://github.com/danilodauria/nonni-teach","linguaggio":"HTML","creato":"2026-10-15","aggiornato":"2026-11-26"},{"nome":"feniceos","titolo":"FeniceOS","descrizione":"FeniceOS · Distribuzione Linux live basata su Debian, leggera e pronta all'uso: per computer vecchi e nuovi.","versione":"2.2","sito":"https://danilodauria.github.io/feniceos/","github":"https://github.com/danilodauria/feniceos","linguaggio":"Shell","creato":"2026-10-13","aggiornato":"2026-11-28"},{"nome":"grande-quiz","titolo":"Il Grande Quiz dell'Informatica","descrizione":"Il Grande Quiz dell'Informatica · Domande e manuali interattivi per imparare l'informatica giocando · offline, senza account.","versione":"1.1.0","sito":"https://danilodauria.github.io/grande-quiz/","github":"https://github.com/danilodauria/grande-quiz","linguaggio":"HTML","creato":"2026-10-12","aggiornato":"2026-12-11"},{"nome":"professore-digitale","titolo":"Professore Digitale","descrizione":"Cattedra Digitale Portatile – alfabetizzazione digitale offline","versione":"3.9.1","sito":"https://danilodauria.github.io/professore-digitale/","github":"https://github.com/danilodauria/professore-digitale","linguaggio":"JavaScript","creato":"2026-10-11","aggiornato":"2026-12-02"}]};
   /* Repository che non sono progetti a se': il sito stesso e la vecchia copia
      di «Il Grande Quiz dell'Informatica» (lo stesso programma di grande-quiz).
      Deve restare uguale a ESCLUSI in strumenti/aggiorna-progetti.py. */
   var ESCLUSI = { "danilodauria.github.io": 1, "Quiz-Interattivo-Terminale-Fenice-OS": 1 };
   function dataIt(iso) { return iso ? data(iso) : ""; }
-  function disegnaProgetti(elenco, fonte, quando) {
+  function disegnaProgetti(dati) {
     var vetrina = {};
     document.querySelectorAll("[data-repo]").forEach(function (a) { vetrina[a.getAttribute("data-repo")] = a; });
     var altri = [];
-    elenco.forEach(function (pr) {
+    dati.progetti.forEach(function (pr) {
       var card = vetrina[pr.nome];
       if (card) {
         var v = card.querySelector(".versione");
@@ -228,77 +228,22 @@
         '<a href="' + esc(indirizzo(pr.github)) + '" target="_blank" rel="noopener">GitHub</a></div></article>';
     }).join("");
     $("lab-vuoto").hidden = altri.length > 0;
-    $("lab-stato").textContent = fonte === "vivo" ? "Aggiornato in tempo reale da GitHub." : "Elenco dei progetti al " + dataIt(quando) + ".";
+    $("lab-stato").textContent = dati.aggiornato ? "Elenco dei progetti al " + data(dati.aggiornato) + "." : "";
   }
-  function titoloDa(nome) { return nome.split(/[-_]/).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(" "); }
   function leggi(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  /* Versione più alta tra etichette (tag) e package.json di ogni progetto, letta da GitHub mentre si guarda il sito.
-     Risultato tenuto 20 minuti nel browser, per non chiedere troppo a GitHub. Senza linea resta la versione salvata. */
-  function numVer(t) { var m = String(t || "").match(/\d+(?:\.\d+)+/); return m ? m[0] : ""; }
-  function piuAlta(a, b) {
-    var x = a.split("."), y = b.split(".");
-    for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0 ? a : b; }
-    return a;
-  }
-  function versioniVive(elenco, fatto) {
-    var CHIAVE = "dd-versioni-vive", cache = null, adesso = Date.now();
-    try { cache = JSON.parse(localStorage.getItem(CHIAVE) || "null"); } catch (e) {}
-    function applica(mappa) {
-      var cambiato = false;
-      elenco.forEach(function (pr) {
-        var nv = mappa[pr.nome]; if (!nv) return;
-        var vecchia = numVer(pr.versione);
-        if (!vecchia || (piuAlta(nv, vecchia) === nv && nv !== vecchia)) { pr.versione = nv; cambiato = true; }
-      });
-      if (cambiato) fatto();
-    }
-    if (cache && adesso - cache.t < 20 * 60 * 1000) { applica(cache.v || {}); return; }
-    var mappa = {}, attese = [];
-    elenco.forEach(function (pr) {
-      if (!pr.github || ESCLUSI[pr.nome]) return;
-      attese.push(leggi("https://api.github.com/repos/" + UTENTE + "/" + pr.nome + "/tags?per_page=100").then(function (tag) {
-        tag.forEach(function (t) { var n = numVer(t.name); if (n) mappa[pr.nome] = mappa[pr.nome] ? piuAlta(mappa[pr.nome], n) : n; });
-      }).catch(function () {}));
-      attese.push(leggi("https://raw.githubusercontent.com/" + UTENTE + "/" + pr.nome + "/HEAD/package.json").then(function (p) {
-        var n = numVer(p && p.version); if (n) mappa[pr.nome] = mappa[pr.nome] ? piuAlta(mappa[pr.nome], n) : n;
-      }).catch(function () {}));
-    });
-    Promise.all(attese).then(function () {
-      if (!Object.keys(mappa).length) return;
-      try { localStorage.setItem(CHIAVE, JSON.stringify({ t: adesso, v: mappa })); } catch (e) {}
-      applica(mappa);
-    });
-  }
+  /* Le versioni arrivano solo da progetti.json, che il robot riscrive ogni ora: la pagina non interroga
+     l'API di GitHub mentre la si guarda. Senza linea restano i dati salvati dentro la pagina. */
   function caricaProgetti() {
-    disegnaProgetti(PROGETTI_SALVATI.progetti, "salvato", PROGETTI_SALVATI.aggiornato);
-    if (!window.fetch || navigator.onLine === false) return;
-    /* 1) elenco con le versioni, scritto ogni giorno dall'azione su GitHub */
-    leggi("https://raw.githubusercontent.com/" + UTENTE + "/" + UTENTE + ".github.io/main/progetti.json")
-      .catch(function () { return leggi("progetti.json"); })
-      .then(function (j) {
-        if (!j || !j.progetti) throw 0;
-        disegnaProgetti(j.progetti, "salvato", j.aggiornato);
-        /* 1b) versioni appena uscite: il robot passa ogni ora, qui si guarda GitHub subito */
-        versioniVive(j.progetti, function () { disegnaProgetti(j.progetti, "salvato", j.aggiornato); });
-        /* 2) i progetti creati da poche ore, direttamente da GitHub */
-        return leggi("https://api.github.com/users/" + UTENTE + "/repos?per_page=100&type=owner&sort=created").then(function (repos) {
-          var noti = {}; j.progetti.forEach(function (pr) { noti[pr.nome] = true; });
-          var tutti = j.progetti.slice();
-          repos.forEach(function (r) {
-            if (noti[r.name] || ESCLUSI[r.name] || r.fork || r.archived || r.private) return;
-            tutti.unshift({ nome: r.name, titolo: titoloDa(r.name), descrizione: r.description || "", versione: "",
-              sito: r.homepage || (r.has_pages ? "https://" + UTENTE + ".github.io/" + r.name + "/" : ""),
-              github: r.html_url, linguaggio: r.language || "", creato: (r.created_at || "").slice(0, 10), aggiornato: (r.pushed_at || "").slice(0, 10) });
-          });
-          disegnaProgetti(tutti, "vivo");
-        });
-      })
+    disegnaProgetti(PROGETTI_SALVATI);
+    /* L'elenco con le versioni lo riscrive ogni ora l'azione su GitHub. */
+    leggi("progetti.json")
+      .then(function (j) { if (j && j.progetti) disegnaProgetti(j); })
       .catch(function () { /* resta l'elenco gia' mostrato */ });
   }
   caricaProgetti();
 
   /* ---- Offerte: calendario che si ricalcola da solo + prezzi di oggi nei comparatori ---- */
-  var OFF_SALVATE = {"aggiornato": "2026-11-05", "nota": "Calendario informativo curato da Danilo D'Auria. Le date con la dicitura «stimata» seguono gli anni passati: i negozi le confermano poche settimane prima. Non ricevo commissioni dai negozi.", "eventi": [{"id": "esu", "titolo": "Windows 10: aggiornamenti di sicurezza gratuiti", "dal": "2025-10-14", "al": "2027-10-12", "testo": "Per i PC di casa con Windows 10 gli aggiornamenti estesi (ESU) sono gratuiti fino al 12 ottobre 2027.", "consiglio": "Iscrivete il PC da Impostazioni › Windows Update: è il tempo giusto per decidere con calma tra Windows 11, Linux o ChromeOS Flex.", "fonte": "https://bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027"}, {"id": "scuola", "titolo": "Prezzi scuola Apple e Microsoft", "sempre": true, "testo": "Studenti, docenti e personale della scuola hanno sconti tutto l'anno su Mac, iPad e Microsoft 365.", "consiglio": "Prima di comprare un Mac nuovo confrontatelo con un ricondizionato Apple: stessa garanzia di un anno."}, {"id": "singles", "titolo": "Singles Day", "regola": "singles-day", "testo": "Giornata di sconti nata in Cina e ripresa da molti negozi online, anche in Italia.", "consiglio": "Buona per accessori, SSD e memorie; per le licenze comprate solo da rivenditori autorizzati."}, {"id": "black-friday", "titolo": "Black Friday e Cyber Monday", "regola": "black-friday", "testo": "Le offerte più forti dell'anno su SSD, memorie, portatili e abbonamenti Microsoft 365. Molti negozi partono già una settimana prima.", "consiglio": "Segnatevi oggi il prezzo di ciò che vi serve: così vedete se lo sconto è vero."}, {"id": "natale", "titolo": "Regali di Natale", "regola": "natale", "testo": "Dopo il Cyber Monday molti prezzi risalgono; a ridosso di Natale tornano offerte mirate.", "consiglio": "Un PC rigenerato con un SSD nuovo è un regalo utile e sostenibile."}, {"id": "saldi-inverno", "titolo": "Saldi invernali", "regola": "saldi-invernali", "stimato": true, "testo": "Nei negozi, di solito dal primo sabato di gennaio per circa due mesi. La data la fissa ogni Regione.", "consiglio": "Buon momento per i portatili dell'anno precedente."}, {"id": "scuola-apple", "titolo": "Promozione Apple per la scuola", "regola": "apple-scuola", "stimato": true, "testo": "In estate Apple aggiunge di solito un regalo all'acquisto di Mac e iPad con i prezzi scuola.", "consiglio": "Conviene a chi deve comprare comunque un Mac per studiare."}, {"id": "saldi-estate", "titolo": "Saldi estivi", "regola": "saldi-estivi", "stimato": true, "testo": "Nei negozi, di solito dal primo sabato di luglio per circa due mesi. La data la fissa ogni Regione.", "consiglio": ""}, {"id": "prime-day", "titolo": "Prime Day", "regola": "prime-day", "stimato": true, "testo": "Giornate di offerte Amazon per gli iscritti a Prime, di solito a metà luglio.", "consiglio": "Ottimo per SSD e memorie; Amazon annuncia le date qualche settimana prima."}, {"id": "nuovi-iphone", "titolo": "Nuovi iPhone: calano i modelli precedenti", "regola": "nuovi-iphone", "stimato": true, "testo": "A settembre Apple presenta i nuovi iPhone: i modelli precedenti e i ricondizionati diventano più convenienti.", "consiglio": "Per un nonno o un ragazzo, un iPhone dell'anno prima basta e avanza."}, {"id": "festa-prime", "titolo": "Festa delle Offerte Prime", "regola": "festa-prime", "stimato": true, "testo": "Seconda tornata di offerte Amazon, di solito nella prima metà di ottobre.", "consiglio": ""}, {"id": "fine-esu", "titolo": "Finiscono gli aggiornamenti gratuiti di Windows 10", "dal": "2027-10-12", "al": "2027-10-12", "scadenza": true, "testo": "Dopo il 12 ottobre 2027 un PC con Windows 10 non riceve più correzioni di sicurezza.", "consiglio": "Pianifichiamo prima il passaggio: Windows 11, Linux o ChromeOS Flex, secondo il computer."}], "cerca": [{"nome": "Windows 11 Home", "listino": "145 €", "q": "Windows 11 Home", "ufficiale": ["Microsoft Store", "https://www.microsoft.com/it-it/d/windows-11-home/dg7gmgf0krt0"]}, {"nome": "Windows 11 Pro", "listino": "259 €", "q": "Windows 11 Pro", "ufficiale": ["Microsoft Store", "https://www.microsoft.com/it-it/d/windows-11-pro/dg7gmgf0d8h4"]}, {"nome": "Microsoft 365 Family", "listino": "129 € l'anno", "q": "Microsoft 365 Family 12 mesi", "ufficiale": ["Microsoft", "https://www.microsoft.com/it-it/microsoft-365/buy/compare-all-microsoft-365-products"]}, {"nome": "Office Home 2024", "listino": "149 €", "q": "Office Home 2024", "ufficiale": ["Microsoft", "https://www.microsoft.com/it-it/microsoft-365/buy/compare-all-microsoft-365-products"]}, {"nome": "SSD 500 GB per il «Turbo»", "listino": "il pezzo che rende veloce un vecchio PC", "q": "SSD 500GB SATA 2,5", "ufficiale": null}, {"nome": "Mac ricondizionato", "listino": "garanzia di un anno dal ricondizionato Apple", "q": "MacBook Air M1 ricondizionato", "ufficiale": ["Apple ricondizionati", "https://www.apple.com/it/shop/refurbished/mac"], "usato": true}], "controllato": "2026-12-01"};
+  var OFF_SALVATE = {"aggiornato": "2026-11-05", "nota": "Calendario informativo curato da Danilo D'Auria. Le date con la dicitura «stimata» seguono gli anni passati: i negozi le confermano poche settimane prima. Non ricevo commissioni dai negozi.", "eventi": [{"id": "esu", "titolo": "Windows 10: aggiornamenti di sicurezza gratuiti", "dal": "2025-10-14", "al": "2027-10-12", "testo": "Per i PC di casa con Windows 10 gli aggiornamenti estesi (ESU) sono gratuiti fino al 12 ottobre 2027.", "consiglio": "Iscrivete il PC da Impostazioni › Windows Update: è il tempo giusto per decidere con calma tra Windows 11, Linux o ChromeOS Flex.", "fonte": "https://bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027"}, {"id": "scuola", "titolo": "Prezzi scuola Apple e Microsoft", "sempre": true, "testo": "Studenti, docenti e personale della scuola hanno sconti tutto l'anno su Mac, iPad e Microsoft 365.", "consiglio": "Prima di comprare un Mac nuovo confrontatelo con un ricondizionato Apple: stessa garanzia di un anno."}, {"id": "singles", "titolo": "Singles Day", "regola": "singles-day", "testo": "Giornata di sconti nata in Cina e ripresa da molti negozi online, anche in Italia.", "consiglio": "Buona per accessori, SSD e memorie; per le licenze comprate solo da rivenditori autorizzati."}, {"id": "black-friday", "titolo": "Black Friday e Cyber Monday", "regola": "black-friday", "testo": "Le offerte più forti dell'anno su SSD, memorie, portatili e abbonamenti Microsoft 365. Molti negozi partono già una settimana prima.", "consiglio": "Segnatevi oggi il prezzo di ciò che vi serve: così vedete se lo sconto è vero."}, {"id": "natale", "titolo": "Regali di Natale", "regola": "natale", "testo": "Dopo il Cyber Monday molti prezzi risalgono; a ridosso di Natale tornano offerte mirate.", "consiglio": "Un PC rigenerato con un SSD nuovo è un regalo utile e sostenibile."}, {"id": "saldi-inverno", "titolo": "Saldi invernali", "regola": "saldi-invernali", "stimato": true, "testo": "Nei negozi, di solito dal primo sabato di gennaio per circa due mesi. La data la fissa ogni Regione.", "consiglio": "Buon momento per i portatili dell'anno precedente."}, {"id": "scuola-apple", "titolo": "Promozione Apple per la scuola", "regola": "apple-scuola", "stimato": true, "testo": "In estate Apple aggiunge di solito un regalo all'acquisto di Mac e iPad con i prezzi scuola.", "consiglio": "Conviene a chi deve comprare comunque un Mac per studiare."}, {"id": "saldi-estate", "titolo": "Saldi estivi", "regola": "saldi-estivi", "stimato": true, "testo": "Nei negozi, di solito dal primo sabato di luglio per circa due mesi. La data la fissa ogni Regione.", "consiglio": ""}, {"id": "prime-day", "titolo": "Prime Day", "regola": "prime-day", "stimato": true, "testo": "Giornate di offerte Amazon per gli iscritti a Prime, di solito a metà luglio.", "consiglio": "Ottimo per SSD e memorie; Amazon annuncia le date qualche settimana prima."}, {"id": "nuovi-iphone", "titolo": "Nuovi iPhone: calano i modelli precedenti", "regola": "nuovi-iphone", "stimato": true, "testo": "A settembre Apple presenta i nuovi iPhone: i modelli precedenti e i ricondizionati diventano più convenienti.", "consiglio": "Per un nonno o un ragazzo, un iPhone dell'anno prima basta e avanza."}, {"id": "festa-prime", "titolo": "Festa delle Offerte Prime", "regola": "festa-prime", "stimato": true, "testo": "Seconda tornata di offerte Amazon, di solito nella prima metà di ottobre.", "consiglio": ""}, {"id": "fine-esu", "titolo": "Finiscono gli aggiornamenti gratuiti di Windows 10", "dal": "2027-10-12", "al": "2027-10-12", "scadenza": true, "testo": "Dopo il 12 ottobre 2027 un PC con Windows 10 non riceve più correzioni di sicurezza.", "consiglio": "Pianifichiamo prima il passaggio: Windows 11, Linux o ChromeOS Flex, secondo il computer."}], "cerca": [{"nome": "Windows 11 Home", "listino": "145 €", "q": "Windows 11 Home", "ufficiale": ["Microsoft Store", "https://www.microsoft.com/it-it/d/windows-11-home/dg7gmgf0krt0"]}, {"nome": "Windows 11 Pro", "listino": "259 €", "q": "Windows 11 Pro", "ufficiale": ["Microsoft Store", "https://www.microsoft.com/it-it/d/windows-11-pro/dg7gmgf0d8h4"]}, {"nome": "Microsoft 365 Family", "listino": "129 € l'anno", "q": "Microsoft 365 Family 12 mesi", "ufficiale": ["Microsoft", "https://www.microsoft.com/it-it/microsoft-365/buy/compare-all-microsoft-365-products"]}, {"nome": "Office Home 2024", "listino": "149 €", "q": "Office Home 2024", "ufficiale": ["Microsoft", "https://www.microsoft.com/it-it/microsoft-365/buy/compare-all-microsoft-365-products"]}, {"nome": "SSD 500 GB per il «Turbo»", "listino": "il pezzo che rende veloce un vecchio PC", "q": "SSD 500GB SATA 2,5", "ufficiale": null}, {"nome": "Mac ricondizionato", "listino": "garanzia di un anno dal ricondizionato Apple", "q": "MacBook Air M1 ricondizionato", "ufficiale": ["Apple ricondizionati", "https://www.apple.com/it/shop/refurbished/mac"], "usato": true}], "controllato": "2026-12-26"};
   var off = OFF_SALVATE, offOnline = false;
   function piu(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function ennesimo(a, m, gs, n) { var d = new Date(a, m, 1); return new Date(a, m, 1 + (gs - d.getDay() + 7) % 7 + 7 * (n - 1)); }
@@ -666,7 +611,18 @@
 
   /* ---- Sito installabile come app, che funziona anche senza Internet ---- */
   var sitoVero = /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  if (sitoVero && "serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+  if (sitoVero && "serviceWorker" in navigator) { try {
+    navigator.serviceWorker.register("sw.js").then(function () {
+      navigator.serviceWorker.ready.then(function (reg) {
+        /* La copia offline si prepara dopo il caricamento, quando la pagina ha gia' tutto: cosi' non si rubano banda e tempo alla prima schermata. */
+        var chiedi = function () { if (reg.active) reg.active.postMessage({ tipo: "precache" }); };
+        var quando = function () {
+          if ("requestIdleCallback" in window) { requestIdleCallback(chiedi, { timeout: 3000 }); } else { setTimeout(chiedi, 1500); }
+        };
+        if (document.readyState === "complete") { quando(); } else { window.addEventListener("load", quando); }
+      });
+    }).catch(function () {});
+  } catch (e) {} }
   var richiestaInstalla = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); richiestaInstalla = e; $("installa").hidden = false; });
   $("installa").addEventListener("click", function () {
@@ -794,11 +750,6 @@
       carica(l, function (ok) {
         lingua = ok ? l : "it"; applica();
         if (salva) { try { localStorage.setItem("dd-lingua", lingua); } catch (e) {} conta("lingua-" + lingua); }
-        /* la lingua resta nell'indirizzo: /en/ è la pagina che porta i meta e la carta di quella lingua */
-        if (ok) { try {
-          if (/^\/(index\.html)?$/.test(location.pathname))
-            history.replaceState(null, "", (lingua === "it" ? "/" : "/" + lingua + "/") + location.hash);
-        } catch (e) {} }
       });
     }
     (function () {
@@ -808,7 +759,7 @@
         e.stopPropagation(); var su = ms.hidden; ms.hidden = !su; bm.setAttribute("aria-expanded", String(su));
         if (su) { var l = $("menu-lingue"); if (!l.hidden) { l.hidden = true; $("btn-lingua").setAttribute("aria-expanded", "false"); } ms.querySelector("a").focus(); }
       });
-      ms.addEventListener("click", function (e) { if (e.target.closest("a, button")) chiudiMenu(false); });
+      ms.addEventListener("click", function (e) { if (e.target.closest("a")) chiudiMenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudiMenu(true); });
       document.addEventListener("click", function (e) { if (!e.target.closest("#menu-sezioni") && !e.target.closest("#btn-menu")) chiudiMenu(false); });
       window.addEventListener("resize", function () { if (window.innerWidth > 760) chiudiMenu(false); });
@@ -830,19 +781,11 @@
     if (q) iniziale = q[1];
     if (!iniziale) { try { iniziale = localStorage.getItem("dd-lingua"); } catch (e) {} }
     if (iniziale && iniziale !== "it") scegli(iniziale, false);
-    else if (!iniziale) {
-      /* nessuna scelta salvata: se il browser parla un'altra delle nostre lingue, lo proponiamo (senza cambiare da soli) */
-      var INVITO = { en: ["This site is also available in English.", "Read in English"], fr: ["Ce site existe aussi en français.", "Lire en français"],
-        es: ["Este sitio también está en español.", "Leer en español"], de: ["Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch lesen"], ro: ["Acest site este disponibil și în limba română.", "Citește în română"] };
-      var proposta = null;
-      (navigator.languages || [navigator.language || "it"]).some(function (x) { var c = String(x).slice(0, 2).toLowerCase(); if (c === "it") return true; if (INVITO[c]) { proposta = c; return true; } return false; });
-      if (proposta) {
-        var bar = document.createElement("div"); bar.className = "invito-lingua notranslate"; bar.setAttribute("translate", "no"); bar.lang = proposta;
-        bar.innerHTML = '<span>' + INVITO[proposta][0] + '</span><button type="button" data-si>' + INVITO[proposta][1] + '</button><button type="button" data-no aria-label="Chiudi · Close">×</button>';
-        var barra = document.querySelector(".barra"); barra.parentNode.insertBefore(bar, barra.nextSibling);
-        bar.querySelector("[data-si]").addEventListener("click", function () { bar.remove(); scegli(proposta, true); });
-        bar.querySelector("[data-no]").addEventListener("click", function () { bar.remove(); try { localStorage.setItem("dd-lingua", "it"); } catch (e) {} });
-      }
+    /* L'invito in lingua e' gia' nel documento, messo dallo script subito dopo </header>: qui si collegano i pulsanti. */
+    var barInvito = document.querySelector(".invito-lingua"), propostaInvito = window.__invitoLingua;
+    if (barInvito && propostaInvito) {
+      barInvito.querySelector("[data-si]").addEventListener("click", function () { barInvito.remove(); scegli(propostaInvito, true); });
+      barInvito.querySelector("[data-no]").addEventListener("click", function () { barInvito.remove(); try { localStorage.setItem("dd-lingua", "it"); } catch (e) {} });
     }
   })();
 
@@ -922,12 +865,6 @@
   ["pr-cosa", "pr-nome", "pr-zona", "pr-note"].forEach(function (id) { $(id).addEventListener("input", riepPren); $(id).addEventListener("change", riepPren); });
   $("pr-invia").addEventListener("click", function () { conta("prenotazione-email"); });
   $("pr-copia").addEventListener("click", function () { copiaTesto(testoPren, $("pr-esito")); conta("prenotazione-copiata"); });
-  /* Prenotazione online vera: il pulsante compare solo se prenota.json ha un indirizzo https. */
-  function prenotazioneOnline(link) {
-    var blocco = $("pr-online"), a = $("pr-online-link");
-    if (!blocco || !a || !/^https:\/\/\S+$/i.test(link || "")) return;
-    a.href = link; blocco.hidden = false;
-  }
   function prenotaDa(cosa, note) {
     $("pr-cosa").value = cosa; $("pr-note").value = note; riepPren();
     $("prenota").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -938,7 +875,6 @@
       if (!j) return; ["giorni_settimana", "preavviso", "quanti", "fasce", "dove", "chiusure"].forEach(function (k) { if (j[k]) PREN[k] = j[k]; });
       if (PREN.dove.every(function (x) { return x[0] !== scelte.dove; })) scelte.dove = PREN.dove[0][0];
       disegnaPren();
-      prenotazioneOnline(j.link_prenotazione);
     }).catch(function () {});
   } catch (e) {}
 
@@ -1048,322 +984,4 @@
     function vai() { var el = document.getElementById(g.getAttribute("data-vai")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
     g.addEventListener("click", vai); g.addEventListener("keydown", function (ev) { if (ev.key === "Enter") vai(); });
   });
-})();
-
-(function () {
-  var f = document.getElementById("adesioni"); if (!f) return;
-  var nome = document.getElementById("ad-nome"), email = document.getElementById("ad-email"),
-      dove = document.getElementById("ad-dove"), tipo = document.getElementById("ad-tipo"),
-      nota = document.getElementById("ad-nota"), consenso = document.getElementById("ad-consenso"),
-      scatola = document.getElementById("ad-messaggio"), copia = document.getElementById("ad-copia"),
-      invia = document.getElementById("ad-invia"), esito = document.getElementById("ad-esito");
-  var INDIRIZZO = "danilodauria.site@gmail.com", OGGETTO = "Hub Green-Tech a Roma Est · adesione", pronta = "";
-  function scrivi(x) { esito.textContent = x; }
-  function valida(x) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim()); }
-  function componi() {
-    var r = [OGGETTO, "", "Nome: " + nome.value.trim(), "Email: " + email.value.trim()];
-    if (dove.value.trim()) r.push("Dove: " + dove.value.trim());
-    if (tipo.value) r.push("Tipo di partner: " + tipo.value);
-    if (nota.value.trim()) r.push("", "Cosa posso offrire o cosa mi interessa:", nota.value.trim());
-    r.push("", "Consenso al trattamento dei dati per essere ricontattato: sì.");
-    return r.join("\n");
-  }
-  function nascondi() { pronta = ""; scatola.textContent = ""; scatola.hidden = true; copia.hidden = true; invia.hidden = true; }
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!nome.value.trim() || !valida(email.value) || !consenso.checked) {
-      nascondi(); scrivi("Mancano alcuni dati: servono il nome, un'email valida e il consenso.");
-      (!nome.value.trim() ? nome : (!valida(email.value) ? email : consenso)).focus();
-      return;
-    }
-    pronta = componi();
-    scatola.textContent = pronta; scatola.hidden = false;
-    invia.href = "mailto:" + INDIRIZZO + "?subject=" + encodeURIComponent(OGGETTO) + "&body=" + encodeURIComponent(pronta);
-    invia.hidden = false; copia.hidden = false;
-    scrivi("Richiesta pronta: aprila nella tua email oppure copiala.");
-  });
-  copia.addEventListener("click", function () {
-    if (!pronta) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(pronta).then(function () { scrivi("Copiato: ora incollalo nella tua email a " + INDIRIZZO + "."); },
-        function () { scrivi("Non riesco a copiare da qui: seleziona il testo e copialo."); });
-    } else { scrivi("Non riesco a copiare da qui: seleziona il testo e copialo."); }
-  });
-
-  /* ---- Cerca nel sito: pulsante nella barra, finestra con i risultati (Ctrl K) ---- */
-  (function () {
-    var btn = document.getElementById("btn-cerca"), fin = document.getElementById("ricerca"),
-        campo = document.getElementById("ricerca-campo"), esiti = document.getElementById("ricerca-esiti"),
-        aiuto = document.getElementById("ricerca-aiuto"), vuoto = document.getElementById("ricerca-vuoto"),
-        x = document.getElementById("ricerca-chiudi");
-    if (!btn || !fin || !campo || !esiti) return;
-    var voci = [], opzioni = [], attivo = -1, prima = null, guide = {},
-        testoVuoto = vuoto ? vuoto.firstChild : null;   // il nodo della pagina: se cambia lingua, cambia con lei
-
-    function piano(s) {
-      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-    }
-
-    /* Il testo delle guide non sta nella pagina: si scarica alla prima apertura della ricerca,
-       una volta sola, e da lì in poi resta in memoria (e nella copia offline del service worker). */
-    function caricaGuide() {
-      document.querySelectorAll("a[data-guida]").forEach(function (a) {
-        var href = a.getAttribute("href");
-        if (!href || href in guide) return;
-        guide[href] = "";                      // segnato subito: non si chiede due volte
-        fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
-          var doc = html ? new DOMParser().parseFromString(html, "text/html") : null;
-          var corpo = doc ? doc.querySelector("main") : null;
-          if (!corpo) return;
-          corpo.querySelectorAll(".lingue, .piede").forEach(function (el) { el.remove(); });
-          var testo = String(corpo.textContent || "").replace(/\s+/g, " ").trim();
-          if (!testo) return;
-          guide[href] = testo;
-          raccogli();
-          if (!fin.hidden) mostra(trova(campo.value), campo.value.trim());
-        }).catch(function () {});
-      });
-    }
-
-    function raccogli() {
-      voci = [];
-      var visti = {};
-      function aggiungi(titolo, testo, vai) {
-        titolo = String(titolo || "").replace(/\s+/g, " ").trim();
-        if (titolo.length < 2) return;
-        var k = titolo + "|" + vai;
-        if (visti[k]) return;
-        visti[k] = 1;
-        testo = String(testo || "").replace(/\s+/g, " ").trim();
-        voci.push({ titolo: titolo, testo: piano(testo).slice(0, 4000), originale: testo.slice(0, 4000), pezzo: testo.slice(0, 140), cerca: piano(titolo), vai: vai });
-      }
-      var main = document.querySelector("main") || document.body;
-      main.querySelectorAll("[id]").forEach(function (el) {
-        if (el.closest(".ricerca-finestra")) return;
-        var t = el.querySelector("h1, h2, h3, h4");
-        if (t) aggiungi(t.textContent, el.textContent, "#" + el.id);
-      });
-      main.querySelectorAll("a[data-guida], a[data-guida-pdf], a[href^='pdf/']").forEach(function (a) {
-        var href = a.getAttribute("href");
-        if (!href) return;
-        var scheda = a.closest("article, li, .guida, .corsia, div");
-        var testa = scheda ? scheda.querySelector("h2, h3, h4") : null;
-        var etichetta = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("title") || "";
-        var titolo = testa ? testa.textContent : etichetta;
-        if (testa && /\.pdf$/i.test(href)) titolo += " · PDF";
-        aggiungi(titolo, etichetta + " " + (scheda ? scheda.textContent : ""), href);
-      });
-      Object.keys(guide).forEach(function (href) {
-        var corpo = guide[href];
-        if (!corpo) return;
-        var voce = null;
-        voci.forEach(function (v) { if (v.vai === href) voce = v; });
-        if (voce) {
-          voce.testo = (voce.testo + " " + piano(corpo)).slice(0, 4000);
-          voce.originale = (voce.originale + " " + corpo).slice(0, 4000);
-        } else aggiungi(href, corpo, href);
-      });
-      caricaGuide();
-    }
-
-    function conta(dove, ago) { return dove.split(ago).length - 1; }
-
-    function trova(q) {
-      var pezzi = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
-      if (!pezzi.length) return null;
-      var out = [];
-      voci.forEach(function (v) {
-        var punti = 0;
-        var ok = pezzi.every(function (w) {
-          var nelTitolo = conta(v.cerca, w), nelTesto = conta(v.testo, w);
-          if (!nelTitolo && !nelTesto) return false;
-          punti += nelTitolo * 9 + Math.min(nelTesto, 4) * 2;
-          return true;
-        });
-        if (ok) out.push({ v: v, punti: punti });
-      });
-      out.sort(function (a, b) { return b.punti - a.punti; });
-      return out.slice(0, 8);
-    }
-
-    function conEvidenza(b, titolo, q) {
-      var ago = String(q || "").trim(), i = ago ? titolo.toLowerCase().indexOf(ago.toLowerCase()) : -1;
-      if (i === -1) { b.textContent = titolo; return; }
-      b.appendChild(document.createTextNode(titolo.slice(0, i)));
-      var m = document.createElement("mark");
-      m.textContent = titolo.slice(i, i + ago.length);
-      b.appendChild(m);
-      b.appendChild(document.createTextNode(titolo.slice(i + ago.length)));
-    }
-
-    /* Il pezzo sotto il titolo: il testo attorno alla parola cercata, non l'inizio della scheda.
-       Vale anche per il corpo delle guide, che si aggiunge a voce.testo e voce.originale. */
-    function estratto(v, q) {
-      var orig = v.originale || "",
-          parole = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
-      var pos = -1, lunga = 0;
-      parole.forEach(function (w) {
-        var p = v.testo.indexOf(w);
-        if (p !== -1 && (!lunga || w.length > lunga)) { pos = p; lunga = w.length; }
-      });
-      if (pos === -1) return (v.pezzo || "") + (v.pezzo && v.pezzo.length >= 140 ? "…" : "");
-      var inizio = Math.max(0, pos - 60), fine = Math.min(orig.length, pos + lunga + 80);
-      var pezzo = orig.slice(inizio, fine).trim();
-      return (inizio > 0 ? "…" : "") + pezzo + (fine < orig.length ? "…" : "");
-    }
-
-    /* Quando non si trova niente: le voci più vicine alla parola scritta, invece del solo
-       «Nessun risultato». Si confrontano parole intere a una o due lettere di distanza
-       («bitwardn» trova «Bitwarden»), non lettere sparse: «zzzqqq» non trova niente. */
-    function distanza(a, b, tetto) {
-      if (Math.abs(a.length - b.length) > tetto) return tetto + 1;
-      var prec = [], cur, i, j;
-      for (j = 0; j <= b.length; j++) prec[j] = j;
-      for (i = 1; i <= a.length; i++) {
-        cur = [i];
-        for (j = 1; j <= b.length; j++) {
-          cur[j] = Math.min(prec[j] + 1, cur[j - 1] + 1, prec[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
-        }
-        prec = cur;
-      }
-      return prec[b.length];
-    }
-
-    function vicina(parola, parole) {
-      var tetto = parola.length > 5 ? 2 : 1;
-      for (var i = 0; i < parole.length; i++) {
-        var p = parole[i];
-        if (!p) continue;
-        if (p === parola) return true;
-        if (distanza(parola, p, tetto) <= tetto) return true;
-      }
-      return false;
-    }
-
-    function simili(q) {
-      var parole = piano(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }), out = [];
-      if (!parole.length) return out;
-      voci.forEach(function (v) {
-        if (!v.parole) v.parole = v.testo.split(/[^a-z0-9]+/).filter(Boolean);
-        if (!v.titoloParole) v.titoloParole = v.cerca.split(/[^a-z0-9]+/).filter(Boolean);
-        var punti = 0, nelTitolo = false;
-        parole.forEach(function (w) {
-          if (vicina(w, v.titoloParole)) { punti += 30; nelTitolo = true; }
-          else if (vicina(w, v.parole)) punti += 6;
-        });
-        if (punti >= 6) out.push({ v: v, punti: punti, titolo: nelTitolo ? 1 : 0 });
-      });
-      out.sort(function (a, b) { return (b.titolo - a.titolo) || (b.punti - a.punti); });
-      return out.slice(0, 3);
-    }
-
-    function mostra(lista, q) {
-      esiti.textContent = ""; opzioni = []; attivo = -1;
-      campo.removeAttribute("aria-activedescendant");
-      if (lista === null) { esiti.hidden = true; aiuto.hidden = false; vuoto.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
-      aiuto.hidden = true;
-      vuoto.textContent = "";
-      if (!lista.length) {
-        var proposte = simili(q);
-        esiti.hidden = true; vuoto.hidden = false;
-        campo.setAttribute("aria-expanded", "false");   // la lista è vuota: niente da annunciare come elenco
-        if (!proposte.length) { if (testoVuoto) vuoto.appendChild(testoVuoto); return; }
-        vuoto.appendChild(document.createTextNode("Forse cercavi: "));
-        proposte.forEach(function (r) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "suggerimento";
-          b.textContent = r.v.titolo;
-          b.addEventListener("click", function () { vaiA(r.v); });
-          vuoto.appendChild(b);
-        });
-        return;
-      }
-      esiti.hidden = false; vuoto.hidden = true;
-      campo.setAttribute("aria-expanded", "true");
-      lista.forEach(function (r, i) {
-        var b = document.createElement("button");
-        b.type = "button"; b.id = "ricerca-esito-" + i;
-        b.setAttribute("role", "option"); b.setAttribute("aria-selected", "false");
-        var t = document.createElement("b");
-        conEvidenza(t, r.v.titolo, q);
-        b.appendChild(t);
-        var pezzo = estratto(r.v, q);
-        if (pezzo && pezzo !== r.v.titolo) {
-          var s = document.createElement("small");
-          s.textContent = pezzo;
-          b.appendChild(s);
-        }
-        b.addEventListener("click", function () { vaiA(r.v); });
-        esiti.appendChild(b); opzioni.push(b);
-      });
-    }
-
-    function attiva(i) {
-      if (!opzioni.length) return;
-      attivo = (i + opzioni.length) % opzioni.length;
-      opzioni.forEach(function (b, j) { b.setAttribute("aria-selected", String(j === attivo)); });
-      campo.setAttribute("aria-activedescendant", opzioni[attivo].id);
-      opzioni[attivo].scrollIntoView({ block: "nearest" });
-    }
-
-    function vaiA(voce) {
-      chiudi(false);
-      if (voce.vai.charAt(0) === "#") {
-        var el = document.getElementById(voce.vai.slice(1));
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-          try { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } catch (e) {}
-        }
-        return;
-      }
-      window.open(voce.vai, "_blank", "noopener");
-    }
-
-    function apri(tornaA) {
-      prima = tornaA || document.activeElement;
-      raccogli(); campo.value = ""; mostra(null, "");
-      fin.hidden = false; btn.setAttribute("aria-expanded", "true");
-      try { campo.focus(); } catch (e) {}
-    }
-
-    function chiudi(riporta) {
-      if (fin.hidden) return;
-      fin.hidden = true; btn.setAttribute("aria-expanded", "false");
-      mostra(null, "");
-      if (riporta !== false && prima && prima.focus) { try { prima.focus(); } catch (e) {} }
-    }
-
-    btn.addEventListener("click", function () { apri(); });
-    var voceMenu = document.getElementById("ms-cerca");
-    if (voceMenu) voceMenu.addEventListener("click", function () { apri(document.getElementById("btn-menu")); });
-    if (x) x.addEventListener("click", function () { chiudi(); });
-    fin.addEventListener("click", function (e) { if (e.target === fin) chiudi(); });
-    campo.addEventListener("input", function () { mostra(trova(campo.value), campo.value.trim()); });
-    fin.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { e.preventDefault(); chiudi(); return; }
-      if (e.key === "ArrowDown") { e.preventDefault(); attiva(attivo + 1); return; }
-      if (e.key === "ArrowUp") { e.preventDefault(); attiva(attivo - 1); return; }
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (attivo >= 0) opzioni[attivo].click(); else if (opzioni.length) opzioni[0].click();
-        return;
-      }
-      if (e.key === "Tab") {
-        var f = fin.querySelectorAll("button, input, a[href]");
-        if (!f.length) return;
-        var primo = f[0], ultimo = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === primo) { e.preventDefault(); ultimo.focus(); }
-        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primo.focus(); }
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
-        e.preventDefault();
-        if (fin.hidden) apri(); else chiudi();
-      }
-    });
-    document.addEventListener("lingua", function () {
-      if (!fin.hidden) { raccogli(); mostra(trova(campo.value), campo.value.trim()); }
-    });
-  })();
 })();
