@@ -14,6 +14,9 @@ Per ogni scheda della home con data-repo="…":
    scheda: aggiorna srcset di avif e webp, src del jpg e il numero di versione nel testo alternativo.
    Le fotografie richiedono Playwright: il primo passaggio scrive in .scatti-da-fare quali servono,
    il workflow installa Playwright solo se serve e rilancia con --scatti.
+   Per «catena-doro-tv» la fotografia si rifà solo quando la versione del Motore è stabile e
+   verificata: la pagina viva deve mostrare due volte di seguito la stessa versione attesa e
+   non deve cambiare durante lo scatto; altrimenti si rimanda al giro dopo.
 
 Lo stato (sezioni viste, versione fotografata) sta in vetrine.json.
 Uso: python3 strumenti/vetrine.py [--scatti] [--tutti-gli-scatti] [--readme-da CARTELLA]
@@ -39,7 +42,7 @@ SCATTI = {
     "tutor-digitale": {"url": "https://danilodauria.github.io/tutor-digitale/"},
     "artigianato-digitale": {"url": "https://danilodauria.github.io/artigianato-digitale/"},
     "portatile": {"url": "https://danilodauria.github.io/portatile/"},
-    "catena-doro-tv": {"url": "https://danilodauria.github.io/catena-doro-tv/"},
+    "catena-doro-tv": {"url": "https://danilodauria.github.io/catena-doro-tv/", "motore": True},
     "nonni-teach": {"salta": True},
 }
 # Sezioni del README che non sono argomenti da mostrare a chi visita il sito.
@@ -124,6 +127,27 @@ def aggiorna_numeri(li, fonte):
     return "".join(pezzi)
 
 
+def versione_motore(testo):
+    """La versione del Motore scritta nella pagina (es. «Motore v1.9.0»), o None se non c'è."""
+    m = re.search(r"Motore\s*(?:</?[^>]+>\s*)*v?(\d+\.\d+(?:\.\d+)*)", testo or "")
+    return m.group(1) if m else None
+
+
+def motore_stabile(url, versione, pausa=8):
+    """Vero se la pagina viva mostra lo stesso Motore due volte di seguito e pari a quello atteso.
+
+    Per la scheda di Catena d'Oro: la fotografia si rifà solo quando la versione del Motore è
+    stabile e verificata, così non resta indietro se il Motore cambia di nuovo durante il lavoro.
+    Restituisce (stabile, versione_vista).
+    """
+    a = versione_motore(scarica(url + ("&" if "?" in url else "?") + "v=" + str(int(time.time()))))
+    if a != versione:
+        return False, a
+    time.sleep(pausa)
+    b = versione_motore(scarica(url + ("&" if "?" in url else "?") + "v=" + str(int(time.time()))))
+    return b == versione, b
+
+
 def prima_frase(t, massimo=160):
     f = re.split(r"(?<=[.;:])\s", t, maxsplit=1)[0].rstrip(".;:")
     return f if len(f) <= massimo else f[:massimo].rsplit(" ", 1)[0] + "…"
@@ -176,6 +200,12 @@ def main():
         # 3) immagine da rifare?
         conf = SCATTI.get(nome, {})
         if not conf.get("salta") and conf.get("url") and versione and (TUTTI_GLI_SCATTI or st.get("versione_foto") not in (None, versione)):
+            if conf.get("motore"):
+                stabile, vista = motore_stabile(conf["url"], versione)
+                if not stabile:
+                    resoconto.append("%s: fotografia rimandata, Motore non stabile o non verificato (vista %s, attesa %s)" % (
+                        nome, vista or "?", versione))
+                    return m.group(1) + corpo + "</article>"
             scatti.append(nome)
         if st.get("versione_foto") is None and versione:
             st["versione_foto"] = versione        # primo passaggio: la foto attuale vale per questa versione
@@ -230,10 +260,20 @@ def fotografa(s, nomi, progetti, stato, resoconto):
                 if not risposta or not risposta.ok:
                     raise RuntimeError("la pagina risponde %s" % (risposta.status if risposta else "niente"))
                 time.sleep(conf.get("attesa", 2.5))
+                if conf.get("motore"):
+                    vista = versione_motore(pg.content())
+                    if vista != (progetti[nome].get("versione") or ""):
+                        raise RuntimeError("il Motore è cambiato durante il lavoro (vista %s, attesa %s)" % (
+                            vista or "?", progetti[nome].get("versione") or "?"))
                 for sel in conf.get("clic", []):
                     pg.click(sel, timeout=5000); time.sleep(1)
                 chiudi_finestrelle(pg)
                 png = pg.screenshot()
+                if conf.get("motore"):
+                    dopo = versione_motore(scarica(conf["url"] + ("&" if "?" in conf["url"] else "?") + "v=" + str(int(time.time()))))
+                    if dopo != (progetti[nome].get("versione") or ""):
+                        raise RuntimeError("il Motore è cambiato durante lo scatto (vista %s, attesa %s)" % (
+                            dopo or "?", progetti[nome].get("versione") or "?"))
             except Exception as e:
                 resoconto.append("%s: fotografia non riuscita (%s)" % (nome, str(e)[:80]))
                 pg.close(); continue
