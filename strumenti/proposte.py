@@ -17,6 +17,7 @@ import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 LISTA = os.path.join(os.path.dirname(QUI), "PROPOSTE.md")
+LISTA_EN = os.path.join(os.path.dirname(QUI), "PROPOSTE.en.md")
 
 SEZIONE = re.compile(r"^## (.+?)\s*$")
 VOCE = re.compile(r"^- \[( |x|X)\] ([A-Z]\d{2})\s+(.+)$")
@@ -53,6 +54,27 @@ def leggi(percorso=LISTA):
             for titolo, voci in sezioni if voci]
 
 
+def confronta_en(sezioni):
+    """La copia inglese PROPOSTE.en.md deve avere gli stessi codici, fatti o aperti come l'italiana."""
+    if not os.path.isfile(LISTA_EN):
+        return []
+    en = leggi(LISTA_EN)
+    it_stato = {codice: fatta for _, voci in sezioni for codice, fatta, _ in voci}
+    en_stato = {codice: fatta for _, voci in en for codice, fatta, _ in voci}
+    fuori = []
+    for codice in sorted(set(it_stato) | set(en_stato)):
+        if codice not in en_stato:
+            fuori.append("%s manca da PROPOSTE.en.md" % codice)
+        elif codice not in it_stato:
+            fuori.append("%s è solo in PROPOSTE.en.md" % codice)
+        elif it_stato[codice] != en_stato[codice]:
+            fuori.append("%s: in italiano è %s, in inglese %s" % (
+                codice, "fatta" if it_stato[codice] else "aperta", "fatta" if en_stato[codice] else "aperta"))
+    for riga in fuori:
+        print("PROPOSTE.en.md: %s." % riga)
+    return fuori
+
+
 def controlla(sezioni, percorso=LISTA):
     """I codici devono essere unici e nessuna voce deve restare fuori dalle sezioni."""
     visti, doppi = {}, []
@@ -74,7 +96,8 @@ def controlla(sezioni, percorso=LISTA):
     if scritte != lette:
         print("Voci scritte: %d, voci lette: %d: una voce sta fuori da ogni sezione." % (scritte, lette))
         return 1
-    return 1 if doppi else 0
+    diverse = confronta_en(sezioni) if percorso == LISTA else []
+    return 1 if (doppi or diverse) else 0
 
 
 def main():

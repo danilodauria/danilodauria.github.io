@@ -1,5 +1,7 @@
 # Migliorie proposte
 
+English: [PROPOSTE.en.md](PROPOSTE.en.md)
+
 La lista delle cose che si possono ancora migliorare, in ordine di priorità. Non è un elenco di
 desideri: ogni voce ha un **codice fisso** (`A01`, `M01`, `B01`…), così si può citare in un
 commit, in un avviso o in una discussione senza confonderla con un'altra.
@@ -45,19 +47,19 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 - [x] P11 Pubblicate le **8 pagine** che rispondevano 404 (sei guide SPID, privacy, accessibilità) e
   i PDF con l'invito: prima le due storie del repository sono state fuse (56 commit locali sopra i
   37 che erano online), poi il push e la verifica sul sito vero (`5ffac98`).
+- [x] A02 Verificati **Google Search Console** e **Bing Webmaster Tools** con
+  `strumenti/seo/verifica.py` (meta tag in `index.html`, file `google….html` e `BingSiteAuth.xml`),
+  dopo aver aggiunto alla home i tag `<head>` e `<body>` espliciti (`6fe869c`).
+- [x] M02 Documentazione in inglese: `README.en.md`, `CONTRIBUTING.en.md` e `PROPOSTE.en.md`,
+  con i numeri del README in inglese aggiornati da `strumenti/numeri-readme.py` (questa consegna).
 
 ## Priorità alta
 
-- [ ] A02 Registrare i codici di verifica di **Google Search Console** e **Bing Webmaster Tools**
-  (`strumenti/seo/verifica.py --stato` dice che mancano): servono i due codici, poi lo script
-  scrive i meta tag e i file richiesti.
 - [ ] A03 Decidere se pubblicare un **numero di telefono** per la prenotazione: oggi il sito
   offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
 
 ## Priorità media
 
-- [ ] M02 Tradurre in inglese `README.md`, `CONTRIBUTING.md` e `PROPOSTE.md` per chi arriva da
-  fuori: il sito è già in sei lingue, la documentazione no.
 - [ ] M03 Pagina pubblica «Stato del sito» con ultimo controllo, versione e cose in sospeso,
   generata dal controllo settimanale.
 - [ ] M04 Ridurre il peso di `index.html` (circa 142 KB) e della copia offline (circa 1,03 MB):

@@ -1,5 +1,7 @@
 # Come contribuire
 
+English: [CONTRIBUTING.en.md](CONTRIBUTING.en.md)
+
 Grazie per l'interesse. Questo è il sito di **Danilo D'Auria — Tecnologia Gentile**: una pagina
 statica, senza database e senza server, che deve restare veloce, accessibile e leggibile anche
 senza Internet.

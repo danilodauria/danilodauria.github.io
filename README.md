@@ -1,5 +1,7 @@
 # danilodauria.github.io
 
+English: [README.en.md](README.en.md)
+
 Sito di presentazione di **Danilo D'Auria** — Tecnologia Gentile.
 
 La pagina è una sola, `index.html`, e qui dentro c'è tutto quello che le serve: caratteri, traduzioni, dati, PDF. La tabella dice a cosa serve ogni file, così si trova subito quello da toccare.
@@ -11,14 +13,14 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 <!--NUMERI-->
 | Cosa | Quanti |
 |---|---|
-| Pagine HTML | 63 |
+| Pagine HTML | 64 |
 | Guide gratuite | 6, in 6 lingue |
-| Frasi del sito | 1196, tradotte per lingua: 1156 · 1156 · 1156 · 1156 · 1156 |
-| Progetti pubblici | 12 |
-| Peso di `index.html` | 266 KB |
+| Frasi del sito | 1201, tradotte per lingua: 1201 · 1201 · 1201 · 1201 · 1201 |
+| Progetti pubblici | 14 |
+| Peso di `index.html` | 269 KB |
 | Script in `strumenti/` | 43 |
 | Robot di GitHub Actions | 9 |
-| File nel repository | 342 |
+| File nel repository | 352 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
@@ -28,9 +30,9 @@ Il sito è completo e verificato: una pagina in sei lingue, sei guide tradotte, 
 | Cosa | Dove |
 |---|---|
 | Cosa è cambiato in questa versione | `CHANGELOG.md` |
-| Come contribuire | `CONTRIBUTING.md` |
+| Come contribuire | `CONTRIBUTING.md` (italiano) · `CONTRIBUTING.en.md` (inglese) |
 | Segnalare un problema di sicurezza | `SECURITY.md` |
-| Migliorie proposte, con priorità e stato | `PROPOSTE.md` |
+| Migliorie proposte, con priorità e stato | `PROPOSTE.md` (italiano) · `PROPOSTE.en.md` (inglese) |
 
 Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer di Danilo: **pubblicare le 8 pagine** (sei guide SPID, privacy, accessibilità) che online rispondono ancora 404 (`pubblica.cmd`, voce A01 di `PROPOSTE.md`).
 

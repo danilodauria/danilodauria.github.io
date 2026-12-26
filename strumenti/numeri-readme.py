@@ -16,6 +16,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(REPO, "README.md")
+README_EN = os.path.join(REPO, "README.en.md")
 LINGUE = ["en", "fr", "es", "de", "ro"]
 SALTA = {".git", "node_modules", "__pycache__", "_carte", "_home"}   # _carte e _home: fogli di lavoro delle anteprime, in .gitignore
 INIZIO, FINE = "<!--NUMERI-->", "<!--/NUMERI-->"
@@ -69,65 +70,98 @@ def kb(byte):
     return "%d KB" % round(byte / 1000.0)
 
 
-def numeri():
-    righe = []
-    righe.append(("Pagine HTML", str(conta_pagine())))
-
+def dati():
     elenco = leggi_json("guide/elenco.json") or []
     lingue = max([len(g.get("lingue", [])) for g in elenco] or [0])
-    righe.append(("Guide gratuite", "%d, in %d lingue" % (len(elenco), lingue)))
-
     it = leggi_json("i18n/it.json") or []
     tradotte = []
     for l in LINGUE:
         diz = leggi_json("i18n/%s.json" % l) or {}
         tradotte.append("%d" % len(diz))
-    righe.append(("Frasi del sito", "%d, tradotte per lingua: %s" % (len(it), " · ".join(tradotte))))
-
     progetti = leggi_json("progetti.json") or []
     if isinstance(progetti, dict):              # il file ha una testa (date) e l'elenco dentro
         progetti = progetti.get("progetti") or []
-    righe.append(("Progetti pubblici", str(len(progetti))))
-
     try:
         peso = os.path.getsize(os.path.join(REPO, "index.html"))
     except OSError:
         peso = 0
-    righe.append(("Peso di `index.html`", kb(peso)))
-
     # Il peso della copia offline lo misura `controlla-pagine.py`, dove serve davvero
     # (il tetto): qui non si ripete lo stesso conteggio in due posti.
+    return {
+        "pagine": conta_pagine(),
+        "guide": len(elenco),
+        "lingue": lingue,
+        "frasi": len(it),
+        "tradotte": tradotte,
+        "progetti": len(progetti),
+        "peso": kb(peso),
+        "script": conta_file("strumenti", ".py"),
+        "robot": conta_file(".github/workflows", ".yml"),
+        "file": file_tracciati(),
+    }
 
-    righe.append(("Script in `strumenti/`", str(conta_file("strumenti", ".py"))))
-    righe.append(("Robot di GitHub Actions", str(conta_file(".github/workflows", ".yml"))))
-    righe.append(("File nel repository", str(file_tracciati())))
-    return righe
+
+def numeri():
+    d = dati()
+    return [
+        ("Pagine HTML", str(d["pagine"])),
+        ("Guide gratuite", "%d, in %d lingue" % (d["guide"], d["lingue"])),
+        ("Frasi del sito", "%d, tradotte per lingua: %s" % (d["frasi"], " · ".join(d["tradotte"]))),
+        ("Progetti pubblici", str(d["progetti"])),
+        ("Peso di `index.html`", d["peso"]),
+        ("Script in `strumenti/`", str(d["script"])),
+        ("Robot di GitHub Actions", str(d["robot"])),
+        ("File nel repository", str(d["file"])),
+    ]
 
 
-def blocco(righe):
-    fuori = [INIZIO, "| Cosa | Quanti |", "|---|---|"]
+def numeri_en():
+    d = dati()
+    return [
+        ("HTML pages", str(d["pagine"])),
+        ("Free guides", "%d, in %d languages" % (d["guide"], d["lingue"])),
+        ("Site phrases", "%d, translated per language: %s" % (d["frasi"], " · ".join(d["tradotte"]))),
+        ("Public projects", str(d["progetti"])),
+        ("Weight of `index.html`", d["peso"]),
+        ("Scripts in `strumenti/`", str(d["script"])),
+        ("GitHub Actions robots", str(d["robot"])),
+        ("Files in the repository", str(d["file"])),
+    ]
+
+
+def blocco(righe, lingua="it"):
+    fuori = [INIZIO, "| Item | Count |" if lingua == "en" else "| Cosa | Quanti |", "|---|---|"]
     fuori += ["| %s | %s |" % (a, b) for a, b in righe]
     fuori.append(FINE)
     return "\n".join(fuori)
 
 
-def main():
-    if not os.path.isfile(README):
-        print("README.md non trovato: niente da fare.")
+def aggiorna(percorso, lingua, righe):
+    nome = os.path.basename(percorso)
+    if not os.path.isfile(percorso):
+        print("%s non trovato: niente da fare." % nome)
         return 1
-    with open(README, encoding="utf-8") as f:
+    with open(percorso, encoding="utf-8") as f:
         testo = f.read()
     if INIZIO not in testo or FINE not in testo:
-        print("README.md: mancano i segnaposto %s … %s" % (INIZIO, FINE))
+        print("%s: mancano i segnaposto %s … %s" % (nome, INIZIO, FINE))
         return 1
-    nuovo = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE), lambda _: blocco(numeri()), testo, count=1, flags=re.S)
+    nuovo = re.sub(re.escape(INIZIO) + r".*?" + re.escape(FINE),
+                   lambda _: blocco(righe, lingua), testo, count=1, flags=re.S)
     if nuovo == testo:
-        print("Numeri del README: niente da cambiare.")
+        print("Numeri del %s: niente da cambiare." % nome)
         return 0
-    with open(README, "w", encoding="utf-8") as f:
+    with open(percorso, "w", encoding="utf-8") as f:
         f.write(nuovo)
-    print("Numeri del README aggiornati.")
+    print("Numeri del %s aggiornati." % nome)
     return 0
+
+
+def main():
+    esito = 0
+    esito = max(esito, aggiorna(README, "it", numeri()))
+    esito = max(esito, aggiorna(README_EN, "en", numeri_en()))
+    return esito
 
 
 if __name__ == "__main__":
