@@ -13,7 +13,7 @@ on:
   workflow_dispatch:        # pulsante «Run workflow» nella scheda Actions
   push:
     branches: [main]
-    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, README.md, README.en.md, "vetrine/**", "i18n/**"]
+    paths-ignore: [progetti.json, novita.json, feed.xml, index.html, vetrine.json, sw.js, README.md, README.en.md, stato.html, "vetrine/**", "i18n/**"]
 
 permissions:
   contents: write

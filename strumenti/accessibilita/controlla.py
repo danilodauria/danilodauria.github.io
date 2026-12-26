@@ -11,6 +11,7 @@ PAGINE = [("?lang=it", 1280, "light", "Pagina principale (computer, chiaro)"), (
           ("?lang=en", 375, "light", "Pagina principale in inglese (telefono)"), ("guide/truffe.html", 375, "light", "Guida «Truffe»"),
           ("guide/de/backup.html", 1280, "dark", "Guida in tedesco"), ("scheda/", 390, "light", "Scheda intervento"), ("pdf/leggi.html", 390, "light", "Lettore PDF"),
           ("accessibilita.html", 375, "dark", "Dichiarazione di accessibilità"),
+          ("stato.html", 375, "light", "Stato del sito"),
           ("lezione/", 1280, "light", "Lezione in italiano (computer)"),
           ("lezione/en/", 375, "light", "Lezione in inglese (telefono)"),
           ("presentazione/", 1280, "light", "Presentazione in italiano (computer)"),

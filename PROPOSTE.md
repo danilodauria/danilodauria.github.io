@@ -52,6 +52,10 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   dopo aver aggiunto alla home i tag `<head>` e `<body>` espliciti (`6fe869c`).
 - [x] M02 Documentazione in inglese: `README.en.md`, `CONTRIBUTING.en.md` e `PROPOSTE.en.md`,
   con i numeri del README in inglese aggiornati da `strumenti/numeri-readme.py` (questa consegna).
+- [x] M03 Pagina pubblica «Stato del sito» (`stato.html`): data ed esito dell'ultimo controllo,
+  versione, progetti pubblicati, migliorie proposte aperte, frasi da tradurre e cose da sistemare o
+  tenere d'occhio; la riscrive il controllo settimanale con `strumenti/stato.py` e il robot la salva
+  (questa consegna).
 
 ## Priorità alta
 
@@ -60,8 +64,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità media
 
-- [ ] M03 Pagina pubblica «Stato del sito» con ultimo controllo, versione e cose in sospeso,
-  generata dal controllo settimanale.
 - [ ] M04 Ridurre il peso di `index.html` (circa 142 KB) e della copia offline (circa 1,03 MB):
   sono sotto i tetti, ma la prima visita da telefono si può ancora alleggerire.
 - [ ] M05 Accessibilità dei **PDF**: oggi la dichiarazione cita i limiti; si può verificare il

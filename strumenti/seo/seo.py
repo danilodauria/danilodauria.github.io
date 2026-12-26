@@ -83,9 +83,9 @@ alt_lezione = [(l, SITO + ("lezione/" if l == "it" else "lezione/" + l + "/")) f
                if os.path.exists(os.path.join(REPO, "lezione" if l == "it" else os.path.join("lezione", l)))]
 for l, u in alt_lezione:
     urls.append(voce(u, alt_lezione, predefinito=SITO + "lezione/"))
-# La dichiarazione di accessibilità e l'informativa privacy sono pagine sole, in italiano:
-# nessun alternate. Anche la presentazione è una pagina sola, in italiano.
-for sola in ["accessibilita.html", "privacy.html", "presentazione/"]:
+# La dichiarazione di accessibilità, l'informativa privacy e lo stato del sito sono pagine
+# sole, in italiano: nessun alternate. Anche la presentazione è una pagina sola, in italiano.
+for sola in ["accessibilita.html", "privacy.html", "stato.html", "presentazione/"]:
     if os.path.exists(os.path.join(REPO, sola)):
         urls.append(f"  <url>\n    <loc>{SITO}{sola}</loc>\n    <lastmod>{oggi}</lastmod>\n  </url>")
 mappa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
