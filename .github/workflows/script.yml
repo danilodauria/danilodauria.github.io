@@ -25,3 +25,5 @@ jobs:
           python-version: "3.12"
       - name: Sintassi e funzioni chiave
         run: python3 strumenti/controllo-script.py
+      - name: Pagine e numeri dei progetti
+        run: python3 strumenti/controlla-pagine.py

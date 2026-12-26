@@ -546,6 +546,88 @@ def controlla_firme(radice):
     return senza
 
 
+NUMERI_IN_LETTERE = {
+    "un": 1, "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7,
+    "otto": 8, "nove": 9, "dieci": 10, "undici": 11, "dodici": 12, "tredici": 13,
+    "quattordici": 14, "quindici": 15, "sedici": 16, "diciassette": 17, "diciotto": 18,
+    "diciannove": 19, "venti": 20,
+}
+
+
+def controlla_numeri(radice):
+    """I numeri della famiglia devono tornare in home, presentazione e lezione.
+
+    La frase «Undici progetti, una famiglia.», i nodi della mappa, i progetti della
+    famiglia nella presentazione e le schede della lezione devono contare lo stesso
+    numero; ogni nodo della mappa deve avere la sua scheda e ogni scheda il suo
+    progetto in progetti.json. Così, quando arriva un progetto nuovo, un numero
+    dimenticato si vede subito invece di restare online.
+    """
+    problemi = []
+    try:
+        casa = open(os.path.join(radice, "index.html"), encoding="utf-8").read()
+        progetti = json.load(open(os.path.join(radice, "progetti.json"), encoding="utf-8"))["progetti"]
+    except Exception as e:
+        return ["Numeri dei progetti: non riesco a leggere i file (%s)." % e]
+    m = re.search(r"<h2>([A-Za-zÀ-ÿ]+) progetti, una famiglia\.</h2>", casa)
+    nodi_mappa = re.findall(r'<g class="nodo[^"]*" data-vai="(p-[^"]+)"', casa)
+    if not m:
+        problemi.append("Numeri: manca la frase «… progetti, una famiglia.» nella home.")
+    else:
+        numero = NUMERI_IN_LETTERE.get(m.group(1).lower())
+        if numero is None:
+            problemi.append("Numeri: «%s» non è un numero in lettere conosciuto (home)." % m.group(1))
+        elif numero != len(nodi_mappa):
+            problemi.append("Numeri: la home dice «%s progetti» (%d) ma la mappa ha %d nodi di progetto."
+                            % (m.group(1), numero, len(nodi_mappa)))
+    schede = dict((ident, repo) for ident, repo in re.findall(
+        r'<article class="prog[^"]*" id="([^"]+)" data-repo="([^"]+)"', casa))
+    for nodo in nodi_mappa:
+        if nodo not in schede:
+            problemi.append("Numeri: il nodo della mappa «%s» non ha una scheda." % nodo)
+    nomi = {p["nome"] for p in progetti}
+    for ident, repo in schede.items():
+        if repo not in nomi:
+            problemi.append("Numeri: la scheda %s (data-repo=%s) non è in progetti.json." % (ident, repo))
+    try:
+        import ast
+        albero = ast.parse(open(os.path.join(radice, "strumenti", "presentazione", "esporta.py"),
+                                encoding="utf-8").read())
+        famiglie = radice_nome = None
+        for n in albero.body:
+            if isinstance(n, ast.Assign):
+                for t in n.targets:
+                    if isinstance(t, ast.Name) and t.id == "FAMIGLIE":
+                        famiglie = ast.literal_eval(n.value)
+                    if isinstance(t, ast.Name) and t.id == "PROGETTO_RADICE":
+                        radice_nome = ast.literal_eval(n.value)
+        if famiglie is None:
+            problemi.append("Numeri: FAMIGLIE non trovato in strumenti/presentazione/esporta.py.")
+        else:
+            famiglia = {radice_nome} if radice_nome else set()
+            for _, nomi_fam in famiglie:
+                famiglia.update(nomi_fam)
+            if len(famiglia) != len(nodi_mappa):
+                problemi.append("Numeri: la presentazione ha %d progetti nella famiglia, la mappa della home ne ha %d."
+                                % (len(famiglia), len(nodi_mappa)))
+            for nome in sorted(famiglia):
+                if nome not in schede.values():
+                    problemi.append("Numeri: il progetto della famiglia «%s» non ha una scheda nella home." % nome)
+    except Exception as e:
+        problemi.append("Numeri: non riesco a leggere la presentazione (%s)." % e)
+    try:
+        lezione = open(os.path.join(radice, "lezione", "lezione.md"), encoding="utf-8").read()
+        titoli = {p["titolo"] for p in progetti}
+        quante = sum(1 for riga in lezione.splitlines()
+                     if riga.startswith("## ") and riga[3:].strip() in titoli)
+        if quante != len(nodi_mappa):
+            problemi.append("Numeri: la lezione ha %d schede di progetto, la mappa della home ne ha %d."
+                            % (quante, len(nodi_mappa)))
+    except Exception as e:
+        problemi.append("Numeri: non riesco a leggere la lezione (%s)." % e)
+    return problemi
+
+
 def controlla(radice=None):
     """Controlla tutto e restituisce tre elenchi di righe pronte: (problemi, attenzione, info)."""
     radice = os.path.abspath(radice or RADICE)
@@ -629,6 +711,12 @@ def controlla(radice=None):
         problemi += firma[:DETTAGLI_MAX]
     else:
         info.append("Firma dell'autore: presente in tutti gli script e in tutti i robot.")
+
+    numeri = controlla_numeri(radice)
+    if numeri:
+        problemi += numeri[:DETTAGLI_MAX]
+    else:
+        info.append("Numeri dei progetti: home, presentazione e lezione dicono lo stesso numero.")
 
     info.insert(0, "Pagine controllate: %d." % len(pagine))
     return problemi, attenzione, info
