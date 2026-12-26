@@ -65,7 +65,7 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   lezione, volantino, biglietti, kit) escono ora etichettati da Chromium con titolo, autore, lingua,
   struttura, testo alternativo per immagini e codici QR, collegamenti e segnalibri;
   `strumenti/pdf/accessibile.py` sistema i metadati e porta i PDF a 1.7, `strumenti/pdf/accessibilita.py`
-  controlla a ogni rigenerazione i requisiti PDF/UA di base e scrive `pdf/accessibilita.json`
+  controlla a ogni rigenerazione i requisiti PDF/UA di base e scrive `pdf/accessibilita-pdf.json`
   (49 su 49 a posto); non è la certificazione con veraPDF, i limiti sono scritti nella dichiarazione
   (questa consegna).
 

@@ -3,7 +3,7 @@
 Non è la certificazione PDF/UA (per quella serve un verificatore come veraPDF): controlla
 le cose che possiamo garantire e correggere qui: etichetta della struttura, lingua, titolo,
 autore, titolo visibile nella barra, versione PDF 1.7, font incorporati, testo alternativo
-delle figure e segnalibri. Scrive pdf/accessibilita.json e esce rosso se qualcosa manca.
+delle figure e segnalibri. Scrive pdf/accessibilita-pdf.json e esce rosso se qualcosa manca.
 Uso: python3 strumenti/pdf/accessibilita.py   · Lo esegue GitHub Actions (pdf.yml).
 Autore: Danilo D'Auria · licenza MIT.
 """
@@ -18,7 +18,7 @@ from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CARTELLA = os.path.join(REPO, "pdf")
-RAPPORTO = os.path.join(CARTELLA, "accessibilita.json")
+RAPPORTO = os.path.join(CARTELLA, "accessibilita-pdf.json")
 CRITERI = [
     "PDF 1.7 o successivo",
     "struttura etichettata (StructTreeRoot e MarkInfo /Marked)",
