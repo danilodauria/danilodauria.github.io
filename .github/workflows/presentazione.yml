@@ -38,7 +38,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rigenera la presentazione
-        run: python3 strumenti/presentazione/esporta.py
+        run: |
+          pip install --quiet segno
+          python3 strumenti/presentazione/esporta.py
       - name: Controlla il risultato
         run: |
           python3 strumenti/controlla-pagine.py

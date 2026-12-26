@@ -23,6 +23,8 @@ non va su GitHub).
 Autore: Danilo D'Auria · MIT.
 """
 
+import base64
+import io
 import json
 import pathlib
 import re
@@ -41,6 +43,7 @@ PRECEDENTE = RADICE / "presentazione" / "backup" / "precedente.html"
 
 PAGINA = "https://danilodauria.github.io/presentazione/"
 PAGINA_EN = PAGINA + "en/"
+PAGINA_LEZIONE = "https://danilodauria.github.io/lezione/"
 TITOLO = "Presentazione: tutto il sito, in aula"
 TITOLO_EN = "Presentation: the whole site, in class"
 DESCRIZIONE = ("Presentazione del sito Danilo D'Auria, Tecnologia Gentile: progetti, "
@@ -122,9 +125,11 @@ MESI_EN = ["January", "February", "March", "April", "May", "June",
 
 NUMERI = {
     "it": {1: "un", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei",
-           7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici"},
+           7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici",
+           13: "tredici", 14: "quattordici", 15: "quindici"},
     "en": {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
-           7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"},
+           7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+           13: "thirteen", 14: "fourteen", 15: "fifteen"},
 }
 
 # Tutti i testi fissi delle slide, lingua per lingua. I nomi dei progetti e i
@@ -151,28 +156,33 @@ TESTI = {
         "struttura_home": "Home",
         "struttura_home_voci": [
             "Listino della rigenerazione (computer, lezioni, licenze)",
-            "I {n} progetti con versione e link",
+            "Le schede dei progetti con versione e link",
             "Le {g} guide pratiche",
             "Calcolatori di preventivo e di risparmio",
             "Prenotazione del primo incontro",
         ],
         "struttura_progetti": "Progetti",
-        "struttura_progetti_testo": "{N} app, tutte PWA, tutte offline, tutte in italiano.",
+        "struttura_progetti_testo": "{T} progetti, ognuno con la sua scheda.",
         "struttura_guide": "Guide",
         "struttura_guide_testo": "{G} guide passo passo, anche in {l} lingue.",
         "struttura_nota": "Mostrare la home dal vivo: il sito è la presentazione.",
         "struttura_domanda": "Quale parte del sito vi sembra più utile per voi?",
 
-        "mappa_titolo": "I {n} progetti, in una mappa",
+        "mappa_titolo": "{N} progetti, in una mappa",
         "mappa_kicker": "Una radice, tre famiglie, un solo patto",
         "mappa_radice": "La radice",
         "mappa_radice_testo": "**{titolo}** — il sistema che fa tornare usabile un computer vecchio",
         "mappa_famiglie": FAMIGLIE,
-        "mappa_altri": "Altri progetti",
+        "mappa_altri": "Altri progetti (fuori dalla famiglia)",
         "mappa_patto": "Il patto",
         "mappa_patto_testo": "Gratis, offline, senza account: {n} progetti, una sola promessa: nessuno resta fuori.",
         "mappa_nota": "Fermarsi su ogni famiglia e dire il nome dei progetti che contiene.",
         "mappa_domanda": "Quale progetto vi incuriosisce di più?",
+
+        "qr_titolo": "I progetti, uno per uno",
+        "qr_kicker": "Un codice per aprire ogni progetto dal telefono",
+        "qr_nota": "Inquadrare il codice con la fotocamera del telefono: si apre il progetto, senza copiare indirizzi.",
+        "qr_domanda": "Quale progetto aprite per primo?",
 
         "progetto_kicker": "Progetto del sito",
         "progetto_versione": "Versione ",
@@ -254,6 +264,12 @@ TESTI = {
         "aula_nota": "Tre schede da fermare; se manca tempo, si tiene la mappa.",
         "aula_domanda": "Quale scheda fermiamo insieme oggi?",
 
+        "promessa_titolo": "Una sola promessa",
+        "promessa_kicker": "Tutti i progetti, in un elenco solo",
+        "promessa_testo": "Gratis, offline, senza account, in italiano: {T} progetti e un solo patto: nessuno resta fuori.",
+        "promessa_nota": "Lasciare a schermo durante le domande: c'è tutto il sito.",
+        "promessa_domanda": "Quale progetto portereste a casa oggi?",
+
         "chiusura_titolo": "La frase da portarsi a casa",
         "chiusura_kicker": "Danilo D'Auria · Tecnologia Gentile",
         "chiusura_citazione": "La fenice non è un logo: è il gesto di far rinascere "
@@ -282,13 +298,13 @@ TESTI = {
         "struttura_home": "Home",
         "struttura_home_voci": [
             "Price list for refurbishment (computers, lessons, licences)",
-            "The {n} projects with version and link",
+            "The project cards with version and link",
             "The {g} practical guides",
             "Quote and savings calculators",
             "Booking the first meeting",
         ],
         "struttura_progetti": "Projects",
-        "struttura_progetti_testo": "{N} apps, all PWAs, all offline, all in Italian.",
+        "struttura_progetti_testo": "{T} projects, each with its own card.",
         "struttura_guide": "Guides",
         "struttura_guide_testo": "{G} step-by-step guides, also in {l} languages.",
         "struttura_nota": "Show the home page live: the site is the presentation.",
@@ -299,11 +315,16 @@ TESTI = {
         "mappa_radice": "The root",
         "mappa_radice_testo": "**{titolo}** — the system that makes an old computer usable again",
         "mappa_famiglie": FAMIGLIE_EN,
-        "mappa_altri": "Other projects",
+        "mappa_altri": "Other projects (outside the family)",
         "mappa_patto": "The promise",
         "mappa_patto_testo": "Free, offline, no account: {n} projects, one promise: nobody is left out.",
         "mappa_nota": "Stop at each family and say the names of the projects in it.",
         "mappa_domanda": "Which project makes you most curious?",
+
+        "qr_titolo": "The projects, one by one",
+        "qr_kicker": "A code to open each project from your phone",
+        "qr_nota": "Point the phone camera at the code: the project opens, with no address to copy.",
+        "qr_domanda": "Which project will you open first?",
 
         "progetto_kicker": "Project on the site",
         "progetto_versione": "Version ",
@@ -385,6 +406,12 @@ TESTI = {
         "aula_nota": "Stop at three cards; if time is short, keep the map.",
         "aula_domanda": "Which card shall we look at together today?",
 
+        "promessa_titolo": "One promise",
+        "promessa_kicker": "All the projects, in one list",
+        "promessa_testo": "Free, offline, no account, in Italian: {T} projects and one promise: nobody is left out.",
+        "promessa_nota": "Leave it on screen during questions: the whole site is here.",
+        "promessa_domanda": "Which project would you take home today?",
+
         "chiusura_titolo": "The sentence to take home",
         "chiusura_kicker": "Danilo D'Auria · Tecnologia Gentile",
         "chiusura_citazione": "The phoenix is not a logo: it is the gesture of bringing back to life "
@@ -460,6 +487,18 @@ def in_parole(n, lingua="it"):
     return NUMERI[lingua].get(n, str(n))
 
 
+def qr_data_uri(testo):
+    """Un QR in SVG come data URI (stessa libreria di volantino e biglietti)."""
+    try:
+        import segno
+    except ImportError:
+        return ""
+    b = io.BytesIO()
+    segno.make(testo, error="m").save(b, kind="svg", scale=3, border=2,
+                                     dark="#14232e", light="#ffffff", xmldecl=False, omitsize=True)
+    return "data:image/svg+xml;base64," + base64.b64encode(b.getvalue()).decode("ascii")
+
+
 # --- slide ----------------------------------------------------------------
 
 def slide(titolo, kicker="", blocchi=None, note=None, domanda="", link=""):
@@ -511,13 +550,21 @@ def costruisci_slide(lingua="it"):
     listino = leggi_listino()
     licenze = leggi_licenze()
 
-    n_progetti = in_parole(len(progetti), lingua)
+    # «undici» sono i progetti della famiglia (radice + tre famiglie): gli altri,
+    # come Fioridiluce, restano in «Altri progetti (fuori dalla famiglia)». Così i
+    # numeri sono gli stessi della home e della lezione.
+    per_nome = {p["nome"]: p for p in progetti}
+    nomi_famiglia = [PROGETTO_RADICE] + [n for _, nomi in T["mappa_famiglie"] for n in nomi]
+    n_famiglia = len({n for n in nomi_famiglia if n in per_nome})
+    n_progetti = in_parole(n_famiglia, lingua)
+    n_tutti = in_parole(len(progetti), lingua)
     n_guide = in_parole(len(guide), lingua)
     n_lingue = in_parole(len({l for g in guide for l in g.get("lingue", ["it"])}), lingua)
     N = n_progetti.capitalize()
+    TUTTI = n_tutti.capitalize()
     G = n_guide.capitalize()
 
-    valori = {"n": n_progetti, "N": N, "g": n_guide, "G": G, "l": n_lingue}
+    valori = {"n": n_progetti, "N": N, "t": n_tutti, "T": TUTTI, "g": n_guide, "G": G, "l": n_lingue}
 
     def testo(chiave, **kw):
         return T[chiave].format(**{**valori, **kw})
@@ -587,6 +634,26 @@ def costruisci_slide(lingua="it"):
         note=[T["mappa_nota"]],
         domanda=T["mappa_domanda"],
     ))
+
+    # i QR dei progetti (famiglia prima, poi gli altri): per aprirli dal telefono
+    voci_qr = []
+    visti_qr = set()
+    for nome in nomi_famiglia + [p["nome"] for p in progetti]:
+        if nome in visti_qr or nome not in per_nome:
+            continue
+        visti_qr.add(nome)
+        p = per_nome[nome]
+        img = qr_data_uri(p.get("sito") or p.get("github") or "")
+        if img:
+            voci_qr.append((p["titolo"], img))
+    if voci_qr:
+        s.append(slide(
+            T["qr_titolo"],
+            T["qr_kicker"],
+            blocchi=[blocco("codici", voci=voci_qr)],
+            note=[T["qr_nota"]],
+            domanda=T["qr_domanda"],
+        ))
 
     # una slide per progetto
     for p in progetti:
@@ -714,6 +781,19 @@ def costruisci_slide(lingua="it"):
         ],
         note=[T["aula_nota"]],
         domanda=T["aula_domanda"],
+    ))
+
+    # una sola promessa: tutti i progetti in un elenco solo, con il link alla lezione
+    s.append(slide(
+        T["promessa_titolo"],
+        T["promessa_kicker"],
+        blocchi=[
+            blocco("paragrafo", testo=T["promessa_testo"].format(**valori)),
+            blocco("elenco", voci=[p["titolo"] for p in progetti], compatto=True),
+        ],
+        note=[T["promessa_nota"]],
+        domanda=T["promessa_domanda"],
+        link=PAGINA_LEZIONE,
     ))
 
     # chiusura

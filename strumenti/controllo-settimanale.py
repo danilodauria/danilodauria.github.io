@@ -192,6 +192,38 @@ if os.path.exists(f_trad):
         for frase, lingue in sorted(per_frase.items()):
             da_fare.append("Da tradurre in %s: «%s»" % ("/".join(lingue), frase))
 
+# ---- coerenza dei fonti delle traduzioni: ogni codice di i18n/fonti/<lingua>.tsv deve
+# corrispondere a una frase di i18n/it.json e comparire nel dizionario della lingua
+# (lo stesso controllo di strumenti/i18n/componi.py, qui senza riscrivere i file).
+try:
+    import hashlib
+    _chiavi = json.load(open(os.path.join(REPO, "i18n", "it.json"), encoding="utf-8"))
+    _per_codice = {hashlib.sha1(k.encode("utf-8")).hexdigest()[:6]: k for k in _chiavi}
+    for _lingua in ("en", "fr", "es", "de", "ro"):
+        _f = os.path.join(REPO, "i18n", "fonti", _lingua + ".tsv")
+        _dizionario = os.path.join(REPO, "i18n", _lingua + ".json")
+        if not os.path.exists(_f):
+            continue
+        _diz = json.load(open(_dizionario, encoding="utf-8")) if os.path.exists(_dizionario) else {}
+        _sconosciuti, _non_composti = [], []
+        for _numero, _riga in enumerate(open(_f, encoding="utf-8"), 1):
+            _riga = _riga.rstrip("\n")
+            if not _riga.strip() or _riga.startswith("#"):
+                continue
+            _cod = _riga.split("\t")[0].strip()
+            if _cod not in _per_codice:
+                _sconosciuti.append("%s (riga %d)" % (_cod, _numero))
+            elif _per_codice[_cod] not in _diz:
+                _non_composti.append(_cod)
+        if _sconosciuti:
+            da_fare.append("Traduzioni %s: %d codici in i18n/fonti/%s.tsv non corrispondono a nessuna frase di i18n/it.json (%s)."
+                           % (_lingua.upper(), len(_sconosciuti), _lingua, ", ".join(_sconosciuti[:5])))
+        if _non_composti:
+            da_fare.append("Traduzioni %s: %d frasi dei fonti non sono nel dizionario i18n/%s.json (lanciate componi.py): %s."
+                           % (_lingua.upper(), len(_non_composti), _lingua, ", ".join(_non_composti[:5])))
+except Exception as e:
+    info.append("Controllo dei fonti delle traduzioni non riuscito: %s" % e)
+
 # ---- accessibilità (la prepara strumenti/accessibilita/controlla.py con axe-core, se è stato eseguito prima)
 f_acc = os.path.join(REPO, "accessibilita.json")
 if os.path.exists(f_acc):

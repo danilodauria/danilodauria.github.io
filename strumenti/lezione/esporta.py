@@ -51,27 +51,39 @@ LOCALE = {"it": "it_IT", "en": "en_GB", "fr": "fr_FR",
 ETICHETTE = {
     "it": {"sito": "← Il sito", "scaletta": "Scaletta", "pdf": "Scarica il PDF", "stampa": "Stampa",
            "schermo": "Schermo intero", "relatore": "Relatore", "lingua": "Lingua",
-           "descrizione": DESCRIZIONE},
+           "descrizione": DESCRIZIONE,
+           "scarica_titolo": "Scarica la lezione",
+           "scarica_testo": "Le sei versioni della lezione, una per lingua: scegliete il PDF da stampare o da inviare a scuole e associazioni."},
     "en": {"sito": "← The site", "scaletta": "Running order", "pdf": "Download PDF", "stampa": "Print",
            "schermo": "Full screen", "relatore": "Speaker", "lingua": "Language",
            "descrizione": "Gentle Technology: eleven projects, one promise. "
-                          "The lesson in 22 slides, to project or to print."},
+                          "The lesson in 22 slides, to project or to print.",
+           "scarica_titolo": "Download the lesson",
+           "scarica_testo": "The six versions of the lesson, one per language: choose the PDF to print or send to schools and associations."},
     "fr": {"sito": "← Le site", "scaletta": "Déroulé", "pdf": "Télécharger le PDF", "stampa": "Imprimer",
            "schermo": "Plein écran", "relatore": "Intervenant", "lingua": "Langue",
            "descrizione": "Technologie bienveillante : onze projets, une seule promesse. "
-                          "La leçon en 22 diapositives, à projeter ou à imprimer."},
+                          "La leçon en 22 diapositives, à projeter ou à imprimer.",
+           "scarica_titolo": "Télécharger la leçon",
+           "scarica_testo": "Les six versions de la leçon, une par langue : choisissez le PDF à imprimer ou à envoyer aux écoles et associations."},
     "es": {"sito": "← El sitio", "scaletta": "Guion", "pdf": "Descargar el PDF", "stampa": "Imprimir",
            "schermo": "Pantalla completa", "relatore": "Ponente", "lingua": "Idioma",
            "descrizione": "Tecnología amable: once proyectos, una sola promesa. "
-                          "La lección en 22 diapositivas, para proyectar o imprimir."},
+                          "La lección en 22 diapositivas, para proyectar o imprimir.",
+           "scarica_titolo": "Descargar la lección",
+           "scarica_testo": "Las seis versiones de la lección, una por idioma: elige el PDF para imprimir o enviar a escuelas y asociaciones."},
     "de": {"sito": "← Die Website", "scaletta": "Ablauf", "pdf": "PDF herunterladen", "stampa": "Drucken",
            "schermo": "Vollbild", "relatore": "Referent", "lingua": "Sprache",
            "descrizione": "Freundliche Technik: elf Projekte, ein Versprechen. "
-                          "Die Lektion in 22 Folien, zum Projizieren oder Drucken."},
+                          "Die Lektion in 22 Folien, zum Projizieren oder Drucken.",
+           "scarica_titolo": "Die Lektion herunterladen",
+           "scarica_testo": "Die sechs Fassungen der Lektion, eine pro Sprache: wählen Sie das PDF zum Drucken oder für Schulen und Vereine."},
     "ro": {"sito": "← Site-ul", "scaletta": "Scenariu", "pdf": "Descarcă PDF-ul", "stampa": "Imprimă",
            "schermo": "Ecran complet", "relatore": "Vorbitor", "lingua": "Limbă",
            "descrizione": "Tehnologia blândă: unsprezece proiecte, o singură promisiune. "
-                          "Lecția în 22 de diapozitive, de proiectat sau de tipărit."},
+                          "Lecția în 22 de diapozitive, de proiectat sau de tipărit.",
+           "scarica_titolo": "Descarcă lecția",
+           "scarica_testo": "Cele șase versiuni ale lecției, una pe limbă: alege PDF-ul de tipărit sau de trimis la școli și asociații."},
 }
 
 
@@ -183,6 +195,21 @@ def traduttore(lingua, mancanti):
     return traduci
 
 
+def scarica(lingua, etichette):
+    """Il blocco «Scarica la lezione» con i PDF di tutte e sei le lingue."""
+    base = "" if lingua == "it" else "../"
+    nomi = {"it": "Italiano", "en": "English", "fr": "Français",
+             "es": "Español", "de": "Deutsch", "ro": "Română"}
+    voci = "".join(
+        '<li><a href="' + base + '../pdf/Danilo_DAuria_Lezione_' + codice.upper() + '.pdf" download>'
+        + nomi[codice] + " · PDF</a></li>" for codice in LINGUE)
+    return ('\n    <section class="scarica" aria-label="' + etichette["scarica_titolo"] + '">\n'
+            '      <h2>' + etichette["scarica_titolo"] + '</h2>\n'
+            '      <p>' + etichette["scarica_testo"] + '</p>\n'
+            '      <ul class="scarica-lingue">' + voci + '</ul>\n'
+            '    </section>')
+
+
 # --- scrittura -----------------------------------------------------------
 
 def costruisci(lingua, slide, totale, traduci):
@@ -192,6 +219,7 @@ def costruisci(lingua, slide, totale, traduci):
     descrizione = etichette["descrizione"]
     corpo = "\n    ".join(rendi_slide(s, i, totale, etichette, traduci)
                           for i, s in enumerate(slide, start=1))
+    corpo += scarica(lingua, etichette)
     barra = rendi_barra(etichette, totale, lingua=lingua, lingue=LINGUE,
                         scaletta="scaletta-aula.html",
                         pdf="../pdf/Danilo_DAuria_Lezione_" + lingua.upper() + ".pdf")

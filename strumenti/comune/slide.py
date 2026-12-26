@@ -45,7 +45,8 @@ def rendi_blocchi(blocchi, traduci=None):
             parti.append('<h2 class="sezione">' + inline(t(b["testo"])) + "</h2>")
         elif tipo == "elenco":
             voci = "".join("<li>" + inline(t(v)) + "</li>" for v in b["voci"])
-            parti.append("<ul>" + voci + "</ul>")
+            classe = ' class="compatto"' if b.get("compatto") else ""
+            parti.append("<ul" + classe + ">" + voci + "</ul>")
         elif tipo == "numerato":
             voci = "".join("<li>" + inline(t(v)) + "</li>" for v in b["voci"])
             parti.append("<ol>" + voci + "</ol>")
@@ -53,6 +54,12 @@ def rendi_blocchi(blocchi, traduci=None):
             parti.append("<blockquote>" + inline(t(b["testo"])) + "</blockquote>")
         elif tipo == "nota":
             parti.append('<p class="nota-testo">' + inline(t(b["testo"])) + "</p>")
+        elif tipo == "codici":
+            figure = "".join(
+                '<figure><img src="' + attributo(img) + '" alt="QR: ' + attributo(t(nome))
+                + '" width="70" height="70"><figcaption>' + inline(t(nome)) + "</figcaption></figure>"
+                for nome, img in b.get("voci") or [])
+            parti.append('<div class="codici">' + figure + "</div>")
         else:
             parti.append("<p>" + inline(t(b["testo"])) + "</p>")
     return "\n      ".join(parti)
@@ -148,6 +155,8 @@ p{margin:0;max-width:64ch}
 ul,ol{margin:0;padding-left:24px;max-width:64ch}
 li{margin:0 0 5px}
 li:last-child{margin-bottom:0}
+ul.compatto{columns:2;column-gap:32px;max-width:100%}
+ul.compatto li{break-inside:avoid}
 blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width:36ch}
 .nota-testo{color:var(--soft);font-style:italic}
 .relatore{margin-top:auto;padding-top:14px;border-top:1px solid var(--velo);color:var(--soft);font-size:15px;max-width:72ch}
@@ -158,6 +167,14 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
 .domanda-etichetta{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--domanda);margin-bottom:4px;font-weight:600}
 .domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
 .link-slide a{color:var(--domanda);font-weight:600}
+.codici{display:flex;flex-wrap:wrap;gap:8px 12px;max-width:100%}
+.codici figure{margin:0;width:88px;text-align:center;font-size:12px;line-height:1.2}
+.codici img{display:block;width:70px;height:70px;margin:0 auto 2px;background:#fff}
+.scarica{background:var(--carta);padding:84px 76px 56px;display:flex;flex-direction:column;gap:12px;scroll-snap-align:start}
+.scarica h2{font:600 32px/1.15 Georgia,"Times New Roman",serif;margin:0}
+.scarica-lingue{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 22px;max-width:100%}
+.scarica-lingue a{color:var(--domanda);font-weight:600;font-size:18px}
+@media (max-width:700px){.scarica{padding:76px 24px 56px}}
 /* note del relatore: nascoste quando la pagina lo chiede (body.note-nascoste), tasto n per mostrarle */
 .note-nascoste .relatore{display:none}
 body.note-visibili .relatore{display:block}
@@ -176,6 +193,7 @@ body.note-visibili .relatore{display:block}
   .numero{position:static;align-self:flex-end;margin-top:4px}
   .relatore{display:block;margin-top:8px;padding-top:8px;font-size:13px}
   .note-nascoste .relatore{display:block}
+  .scarica{display:none}
 }
 @media (max-width:700px){
   /* Sul telefono la barra resta su una riga: tasti più piccoli e niente

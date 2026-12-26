@@ -5,7 +5,7 @@ Lo esegue da solo GitHub Actions (ogni giorno e a ogni modifica del sito): legge
 repository, la versione di ognuno (la più alta tra ultima Release, etichette, file VERSION, VERSIONE,
 version.txt e package.json) e l'indirizzo del sito pubblicato. La pagina index.html legge poi progetti.json.
 Solo libreria standard di Python. Autore: Danilo D'Auria - licenza MIT."""
-import datetime, json, os, re, sys, urllib.error, urllib.request
+import datetime, json, os, re, sys, time, urllib.error, urllib.request
 
 UTENTE = "danilodauria"
 ESCLUSI = {
@@ -112,6 +112,35 @@ def controlla_elenco(progetti):
     return problemi
 
 
+def risponde(url, tentativi=2):
+    """Vero se l'indirizzo risponde (200-399); un errore di rete o un 4xx/5xx no."""
+    for n in range(tentativi):
+        req = urllib.request.Request(url, headers={"User-Agent": "aggiorna-progetti"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if r.status < 400:
+                    return True
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 405, 429, 503):
+                return True          # «non mi faccio guardare»: il link puo' essere vivo
+        except Exception:
+            pass
+        if n + 1 < tentativi:
+            time.sleep(3)
+    return False
+
+
+def controlla_collegamenti(progetti):
+    """I siti e i repository elencati devono rispondere: niente schede verso un sito vecchio."""
+    problemi = []
+    for p in progetti:
+        for campo in ("sito", "github"):
+            url = p.get(campo) or ""
+            if url and not risponde(url):
+                problemi.append("%s: il %s non risponde (%s)" % (p["nome"], campo, url))
+    return problemi
+
+
 def _ripetuti(progetti, campo, frase, taglia=0):
     """Progetti che ripetono lo stesso valore in `campo`, ignorando spazi e maiuscole.
 
@@ -160,10 +189,10 @@ def main():
             "aggiornato": (r.get("pushed_at") or "")[:10],
         })
     progetti.sort(key=lambda p: p["creato"], reverse=True)
-    problemi = controlla_elenco(progetti)
+    problemi = controlla_elenco(progetti) + controlla_collegamenti(progetti)
     if problemi:
         for problema in problemi:
-            print("Doppione nell'elenco: " + problema, file=sys.stderr)
+            print("Problema nell'elenco: " + problema, file=sys.stderr)
         print("progetti.json lasciato com'era: prima si sistema l'elenco.", file=sys.stderr)
         return 1
     oggi = datetime.date.today().isoformat()
