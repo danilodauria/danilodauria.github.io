@@ -10,6 +10,7 @@ Lo esegue da solo GitHub Actions (.github/workflows/pdf.yml). Autore: Danilo D'A
 import base64, hashlib, html, io, json, os, re, sys, tempfile, time
 import segno
 from playwright.sync_api import sync_playwright
+from accessibile import finisci
 
 URL, OUT = sys.argv[1], sys.argv[2]
 SEMPRE = "--sempre" in sys.argv
@@ -20,10 +21,13 @@ REPO = os.path.dirname(os.path.dirname(QUI))
 os.makedirs(OUT, exist_ok=True)
 E = html.escape
 
-def qr(testo, colore="#14232e"):
+def qr(testo, colore="#14232e", etichetta=None):
     b = io.BytesIO()
     segno.make(testo, error="m").save(b, kind="svg", scale=4, border=3, dark="#14232e", light="#ffffff", xmldecl=False, omitsize=True)
-    return b.getvalue().decode("utf-8")
+    svg = b.getvalue().decode("utf-8")
+    if etichetta:
+        svg = svg.replace("<svg ", '<svg role="img" aria-label="%s" ' % E(etichetta), 1)
+    return svg
 
 def data_uri(path, tipo):
     return "data:%s;base64,%s" % (tipo, base64.b64encode(open(path, "rb").read()).decode())
@@ -97,7 +101,7 @@ def green_tech():
   <div class="servizi">{serv}</div>
   {perche}
   {nota}
-  <div class="qr">{qr(SITO + '#green-tech')}<p><b>Per aderire</b>Scrivete a danilodauria.site@gmail.com, oppure compilate il modulo sul sito, sezione «Hub Green-Tech»: inquadrate il codice o andate su danilodauria.github.io#green-tech.</p></div>
+  <div class="qr">{qr(SITO + '#green-tech', etichetta='Codice QR per il modulo Hub Green-Tech')}<p><b>Per aderire</b>Scrivete a danilodauria.site@gmail.com, oppure compilate il modulo sul sito, sezione «Hub Green-Tech»: inquadrate il codice o andate su danilodauria.github.io#green-tech.</p></div>
 </section>"""
 
 def profili():
@@ -119,7 +123,7 @@ def progetti():
     for x in D["progetti"]:
         punti = "".join("<li>%s</li>" % y for y in x["punti"])
         link = " · ".join('<a href="%s">%s</a>' % (E(u), E(u.replace("https://", "").rstrip("/"))) for n, u in x["link"] if "github.io" in u or "sourceforge" in u)
-        img = '<img src="%s" alt="">' % x["img"] if x["img"] else ""
+        img = '<img src="%s" alt="Schermata del progetto %s">' % (x["img"], E(x["titolo"])) if x["img"] else ""
         ver = '<span class="ver">%s</span>' % E(x["versione"]) if x["versione"] else ""
         cards.append(f"""<article class="prog"><div class="scatto">{img}</div><div class="corpo">
           <div class="cima"><h3>{E(x['titolo'])}</h3>{ver}</div><p class="ruolo">{E(x['ruolo'])}</p><ul>{punti}</ul>
@@ -147,7 +151,7 @@ def libro_patto():
     return f"""
 <section class="capitolo">
   <p class="occhiello">Il libro · su Amazon</p>
-  <div class="libro"><img src="{l['img']}" alt="">
+  <div class="libro"><img src="{l['img']}" alt="Copertina del libro {E(l['titolo'])}">
     <div><h1>{E(l['titolo'])}</h1><p class="lead">{E(l['lead'])}</p><blockquote class="cit">{E(l['citazione'])}</blockquote>
     <p class="piccolo">Su Amazon: {E(l['amazon'].replace('https://', ''))}</p></div></div>
   <h3 class="sotto">I venti capitoli</h3>
@@ -161,9 +165,9 @@ def video():
     poster = data_uri(os.path.join(REPO, "video", "seconda-vita-digitale.jpg"), "image/jpeg")
     return f"""
 <section class="capitolo">
-  <div class="video"><img src="{poster}" alt="">
+  <div class="video"><img src="{poster}" alt="Immagine di copertina del video «Seconda vita digitale»">
     <div><p class="occhiello">Video · 2 minuti e mezzo</p><h1>{E(v['h2'])}</h1><p class="lead">{E(v['lead'])}</p><ul class="rrr">{rrr}</ul>
-    <div class="qr">{qr(SITO + '#video')}<p><b>Guardate il video</b>Inquadrate il codice con la fotocamera del telefono. Altri video su youtube.com/@Danilo-A6Zero</p></div>
+    <div class="qr">{qr(SITO + '#video', etichetta='Codice QR per il video «Seconda vita digitale»')}<p><b>Guardate il video</b>Inquadrate il codice con la fotocamera del telefono. Altri video su youtube.com/@Danilo-A6Zero</p></div>
     <p class="piccolo">{E(v['nota'])}</p></div></div>
 </section>"""
 
@@ -285,7 +289,7 @@ def strumenti_pag():
         return ""
     def blocco(x, ancora, extra=""):
         return (f'<div class="sito-s"><div class="sito-s-testo"><p class="occhiello">{E(x["label"])}</p><h3>{E(x["h2"])}</h3>'
-                f'<p>{E(x["lead"])}</p>{extra}</div><div class="sito-s-qr">{qr(SITO + "#" + ancora)}<span>{E(SITO.replace("https://", ""))}#{ancora}</span></div></div>')
+                f'<p>{E(x["lead"])}</p>{extra}</div><div class="sito-s-qr">{qr(SITO + "#" + ancora, etichetta="Codice QR per danilodauria.github.io#" + ancora)}<span>{E(SITO.replace("https://", ""))}#{ancora}</span></div></div>')
     guide = "<ul class=\"sito-s-guide\">" + "".join("<li><b>%s</b> %s</li>" % (E(a), E(b)) for a, b in st["voci"]) + "</ul>"
     return f"""
 <section class="capitolo">
@@ -315,7 +319,7 @@ def copertina():
   <h1 class="cop-titolo">{h['h1']}</h1>
   <p class="cop-lead">{h['lead']}</p>
   <div class="cop-dati">{dati}</div>
-  <div class="cop-piede"><div><span>Profilo, progetti e servizi</span><b>danilodauria.github.io</b><span>Edizione del {data_it(OGGI)}</span></div>{qr(SITO, '#fde9b0')}</div>
+  <div class="cop-piede"><div><span>Profilo, progetti e servizi</span><b>danilodauria.github.io</b><span>Edizione del {data_it(OGGI)}</span></div>{qr(SITO, '#fde9b0', etichetta='Codice QR per danilodauria.github.io')}</div>
 </section>"""
 
 def retro():
@@ -332,7 +336,7 @@ def retro():
       <div><span>Progetti</span><b>github.com/danilodauria</b></div>
       <div><span>Video</span><b>youtube.com/@Danilo-A6Zero</b></div>
     </div>
-    <div class="retro-qr">{qr(SITO, '#fde9b0')}<p>Inquadrate il codice per aprire il sito: progetti, test del PC, preventivo, guide, offerte e bandi sempre aggiornati, in sei lingue.</p></div>
+    <div class="retro-qr">{qr(SITO, '#fde9b0', etichetta='Codice QR per danilodauria.github.io')}<p>Inquadrate il codice per aprire il sito: progetti, test del PC, preventivo, guide, offerte e bandi sempre aggiornati, in sei lingue.</p></div>
   </div>
   <p class="retro-lic">© 2026 Danilo D'Auria · testi e grafica CC BY-NC-SA 4.0 · logo FeniceOS © Danilo D'Auria</p>
 </section>"""
@@ -351,7 +355,6 @@ CSS = caratteri_del_sito() + open(os.path.join(QUI, "libretto.css")).read()
 pagina = f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Danilo D'Auria · Tecnologia Gentile</title>
 <style>{CSS}</style></head><body>
 {copertina()}
-<div class="segnaposto"></div>
 {chi_sono()}
 {green_tech()}
 {profili()}
@@ -369,37 +372,18 @@ pagina = f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><title>D
 html_path = os.path.join(tempfile.mkdtemp(prefix="libretto-html-"), "libretto.html")
 open(html_path, "w", encoding="utf-8").write(pagina)
 
-FOOTER = ('<div style="width:100%;font-family:\'Atkinson Hyperlegible\',sans-serif;font-size:7.5px;color:#4f5c68;'
-          'padding:0 16mm;display:flex;justify-content:space-between">'
-          "<span>Danilo D'Auria · Tecnologia Gentile · danilodauria.github.io</span>"
-          '<span class="pageNumber"></span></div>')
-from pypdf import PdfReader, PdfWriter
-tmp = tempfile.mkdtemp(prefix="libretto-")
+ARGOMENTO = "Profilo, progetti e servizi · versione stampabile del sito danilodauria.github.io"
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
     pg = br.new_page()
     pg.goto("file://" + html_path, wait_until="load"); pg.evaluate("document.fonts.ready"); time.sleep(.8)
     for nome, extra in [("Danilo_DAuria_Tecnologia_Gentile.pdf", ""), ("Danilo_DAuria_Tecnologia_Gentile_stampa.pdf", "stampa")]:
-        parti = []
-        for modo, piede in [("solo-cop", False), ("corpo", True), ("solo-retro", False)]:
-            pg.evaluate("c => { document.body.className = c; }", (extra + " " + modo).strip())
-            f = os.path.join(tmp, modo + ".pdf")
-            if piede:
-                pg.pdf(path=f, format="A4", print_background=True, display_header_footer=True,
-                       header_template="<span></span>", footer_template=FOOTER,
-                       margin={"top": "14mm", "bottom": "15mm", "left": "16mm", "right": "16mm"})
-            else:
-                pg.pdf(path=f, format="A4", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
-            parti.append((modo, PdfReader(f)))
-        w = PdfWriter()
-        for modo, r in parti:
-            pagine = r.pages[1:] if modo == "corpo" else r.pages[:1]   # il corpo perde la pagina segnaposto
-            for pagina in pagine:
-                w.add_page(pagina)
-        w.add_metadata({"/Title": "Danilo D'Auria · Tecnologia Gentile", "/Author": "Danilo D'Auria",
-                        "/Subject": "Profilo, progetti e servizi · versione stampabile del sito danilodauria.github.io"})
-        with open(os.path.join(OUT, nome), "wb") as fh:
-            w.write(fh)
+        pg.evaluate("c => { document.body.className = c; }", extra)
+        destinazione = os.path.join(OUT, nome)
+        # Un solo PDF etichettato: copertina e retro a pagina intera, corpo con piè di pagina A4.
+        pg.pdf(path=destinazione, print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
+        finisci(destinazione, "Danilo D'Auria · Tecnologia Gentile", argomento=ARGOMENTO,
+                parole="profilo, progetti, servizi, Tecnologia Gentile, Danilo D'Auria", lingua="it-IT")
     br.close()
 open(_file_impronta, "w").write(IMPRONTA + "\n")
 print("PDF rifatti:", os.path.join(OUT, "Danilo_DAuria_Tecnologia_Gentile.pdf"))

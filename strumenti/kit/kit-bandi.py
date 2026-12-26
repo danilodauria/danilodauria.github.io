@@ -2,7 +2,7 @@
 che vogliono candidare un progetto di inclusione digitale con Danilo D'Auria come partner tecnico e formativo.
 Uso: python3 strumenti/kit/kit-bandi.py   (il PDF richiede LibreOffice: soffice)
 Autore: Danilo D'Auria · testi CC BY-NC-SA 4.0 · codice MIT"""
-import os, subprocess
+import os, subprocess, sys
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -14,6 +14,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
 OUT = os.path.join(REPO, "pdf")
 NOME = "Kit_bandi_Danilo_DAuria"
+sys.path.insert(0, os.path.join(REPO, "strumenti", "pdf"))
 NOTTE, BRACE, INK2 = RGBColor(0x14, 0x23, 0x2E), RGBColor(0xB8, 0x40, 0x0C), RGBColor(0x4F, 0x5C, 0x68)
 LISTINO = "novembre 2026"
 
@@ -171,8 +172,15 @@ for s in doc.sections:
 docx = os.path.join(OUT, NOME + ".docx")
 doc.save(docx)
 print("Word:", docx)
+pdf = os.path.join(OUT, NOME + ".pdf")
 try:
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT, docx], check=True, capture_output=True, timeout=180)
-    print("PDF:", os.path.join(OUT, NOME + ".pdf"))
+    print("PDF:", pdf)
 except Exception as e:
     print("PDF non creato (serve LibreOffice):", e)
+if os.path.exists(pdf):
+    from accessibile import finisci
+    finisci(pdf, "Kit per i bandi · Danilo D'Auria",
+            argomento="Scheda di progetto, lettera di adesione e modello da adattare",
+            parole="bandi, kit, progetto, Danilo D'Auria", lingua="it-IT")
+    print("PDF accessibile:", pdf)

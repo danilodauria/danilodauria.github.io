@@ -56,8 +56,8 @@ def rendi_blocchi(blocchi, traduci=None):
             parti.append('<p class="nota-testo">' + inline(t(b["testo"])) + "</p>")
         elif tipo == "codici":
             figure = "".join(
-                '<figure><img src="' + attributo(img) + '" alt="QR: ' + attributo(t(nome))
-                + '" width="70" height="70"><figcaption>' + inline(t(nome)) + "</figcaption></figure>"
+                '<div class="codice"><img src="' + attributo(img) + '" alt="QR: ' + attributo(t(nome))
+                + '" width="70" height="70"><span class="didascalia">' + inline(t(nome)) + "</span></div>"
                 for nome, img in b.get("voci") or [])
             parti.append('<div class="codici">' + figure + "</div>")
         else:
@@ -168,7 +168,8 @@ blockquote{margin:0;font:400 30px/1.35 Georgia,"Times New Roman",serif;max-width
 .domanda.highlight{outline:3px solid var(--oro);outline-offset:4px}
 .link-slide a{color:var(--domanda);font-weight:600}
 .codici{display:flex;flex-wrap:wrap;gap:8px 12px;max-width:100%}
-.codici figure{margin:0;width:88px;text-align:center;font-size:12px;line-height:1.2}
+.codici .codice{margin:0;width:88px;text-align:center;font-size:12px;line-height:1.2}
+.codici .didascalia{display:block}
 .codici img{display:block;width:70px;height:70px;margin:0 auto 2px;background:#fff}
 .scarica{background:var(--carta);padding:84px 76px 56px;display:flex;flex-direction:column;gap:12px;scroll-snap-align:start}
 .scarica h2{font:600 32px/1.15 Georgia,"Times New Roman",serif;margin:0}

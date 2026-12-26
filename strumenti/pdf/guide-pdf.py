@@ -2,6 +2,7 @@
 Uso: python3 strumenti/pdf/guide-pdf.py URL_DEL_SITO [--sempre]   · Lo esegue GitHub Actions (pdf.yml). Autore: Danilo D'Auria - MIT."""
 import hashlib, json, os, sys, time
 from playwright.sync_api import sync_playwright
+from accessibile import finisci
 URL = sys.argv[1].rstrip("/") + "/"
 SEMPRE = "--sempre" in sys.argv
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -37,8 +38,12 @@ with sync_playwright() as p:
         pg.goto(URL + "guide/" + rel + ".html", wait_until="load"); pg.evaluate("document.fonts.ready"); time.sleep(.4)
         pg.emulate_media(media="print", color_scheme="light")
         piede = PIEDE.replace("Guide gratuite di Danilo D'Auria · danilodauria.github.io · CC BY-NC-SA 4.0", piedi.get(l, piedi["it"]))
-        pg.pdf(path=os.path.join(OUT, rel + ".pdf"), format="A4", print_background=True, display_header_footer=True,
-               header_template="<span></span>", footer_template=piede, margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"})
+        destinazione = os.path.join(OUT, rel + ".pdf")
+        pg.pdf(path=destinazione, format="A4", print_background=True, display_header_footer=True,
+               header_template="<span></span>", footer_template=piede, margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"},
+               tagged=True, outline=True)
+        finisci(destinazione, pg.title(), lingua=l, argomento="Guida gratuita · danilodauria.github.io · CC BY-NC-SA 4.0",
+                parole="guida gratuita, Danilo D'Auria")
         impronte[rel] = h
         print("PDF:", rel)
     br.close()

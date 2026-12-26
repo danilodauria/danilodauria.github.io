@@ -16,6 +16,7 @@ import sys
 import time
 
 from playwright.sync_api import sync_playwright
+from accessibile import finisci
 
 URL, OUT = sys.argv[1].rstrip("/"), sys.argv[2]
 SEMPRE = "--sempre" in sys.argv
@@ -45,12 +46,16 @@ with sync_playwright() as p:
             continue
         pg = br.new_page(viewport={"width": 1280, "height": 900})
         pg.goto(URL + "/" + rel.lstrip("/"), wait_until="load")
+        titolo = pg.title()
         time.sleep(0.5)
         # Una slide per pagina A4 orizzontale: la stessa proporzione dello schermo 1280×900.
         pg.add_style_tag(content="@media print{.slide{zoom:0.75}}")
-        pg.pdf(path=os.path.join(OUT, nome), prefer_css_page_size=True, print_background=True)
+        destinazione = os.path.join(OUT, nome)
+        pg.pdf(path=destinazione, prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
         pg.close()
-        print("Scritto: " + os.path.join(OUT, nome))
+        finisci(destinazione, titolo, argomento="Presentazione del sito Danilo D'Auria · Tecnologia Gentile",
+                parole="presentazione, Tecnologia Gentile, Danilo D'Auria", lingua="en" if "/en/" in rel else "it")
+        print("Scritto: " + destinazione)
     br.close()
 
 open(FILE_IMPRONTA, "w", encoding="utf-8").write(IMPRONTA + "\n")

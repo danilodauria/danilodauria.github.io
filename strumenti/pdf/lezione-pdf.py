@@ -20,6 +20,7 @@ import time
 
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from accessibile import finisci
 
 URL, OUT = sys.argv[1].rstrip("/"), sys.argv[2]
 SEMPRE = "--sempre" in sys.argv
@@ -71,14 +72,19 @@ with sync_playwright() as p:
             continue
         pg = br.new_page(viewport={"width": 1280, "height": 900})
         pg.goto(URL + "/" + rel.lstrip("/"), wait_until="load")
+        titolo = pg.title()
         time.sleep(0.5)
         prova = os.path.join(OUT, nome + ".prova")
-        pg.pdf(path=prova, prefer_css_page_size=True, print_background=True)
+        pg.pdf(path=prova, prefer_css_page_size=True, print_background=True, tagged=True, outline=True)
         pg.close()
         ok, messaggio = controlla(prova, rel)
         if ok:
-            os.replace(prova, os.path.join(OUT, nome))
-            print("Scritto: " + os.path.join(OUT, nome) + " (" + messaggio + ")")
+            destinazione = os.path.join(OUT, nome)
+            os.replace(prova, destinazione)
+            lingua = "it" if rel == "lezione/index.html" else rel.split("/")[1]
+            finisci(destinazione, titolo, argomento="La lezione in slide: una sola visione, i progetti, il patto · danilodauria.github.io",
+                    parole="lezione, slide, Tecnologia Gentile, Danilo D'Auria", lingua=lingua)
+            print("Scritto: " + destinazione + " (" + messaggio + ")")
         else:
             os.remove(prova)
             print("PDF non salvato, " + nome + ": " + messaggio, file=sys.stderr)

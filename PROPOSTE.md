@@ -61,6 +61,13 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   tolti (si usa `fonti/fonti.css`), tolti dalla copia offline i caratteri usati solo in stampa e i
   due file vecchi non più usati; copia offline da 885 KB a 751 KB in 30 voci; rimessa in funzione
   la copia di riserva di `notizie.py` dentro `script.<impronta>.js` (questa consegna).
+- [x] M05 Accessibilità dei PDF: i 49 PDF del sito (profilo, guide in sei lingue, presentazione,
+  lezione, volantino, biglietti, kit) escono ora etichettati da Chromium con titolo, autore, lingua,
+  struttura, testo alternativo per immagini e codici QR, collegamenti e segnalibri;
+  `strumenti/pdf/accessibile.py` sistema i metadati e porta i PDF a 1.7, `strumenti/pdf/accessibilita.py`
+  controlla a ogni rigenerazione i requisiti PDF/UA di base e scrive `pdf/accessibilita.json`
+  (49 su 49 a posto); non è la certificazione con veraPDF, i limiti sono scritti nella dichiarazione
+  (questa consegna).
 
 ## Priorità alta
 
@@ -69,8 +76,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità media
 
-- [ ] M05 Accessibilità dei **PDF**: oggi la dichiarazione cita i limiti; si può verificare il
-  PDF/UA e correggere i documenti uno per uno.
 - [ ] M06 Mostrare i bandi chiusi di `bandi-archivio.json` in una sezione «Bandi conclusi»,
   invece di tenerli solo nel file.
 - [ ] M07 Sostituire o affiancare il link ad Amazon (risponde 503 ai controlli automatici) con

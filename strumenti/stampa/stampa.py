@@ -6,6 +6,9 @@ import base64, hashlib, html, io, json, os, re, sys, time
 import segno
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pdf"))
+from accessibile import finisci
+
 URL = sys.argv[1].rstrip("/") + "/"
 SEMPRE = "--sempre" in sys.argv
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -26,10 +29,13 @@ def caratteri_del_sito():
     css = open(os.path.join(cartella, "fonti.css"), encoding="utf-8").read()
     return re.sub(r'url\("([^"]+\.woff2)"\) format\("woff2"\)', dentro, css)
 
-def qr(testo, scuro="#14232e", chiaro="#ffffff"):
+def qr(testo, scuro="#14232e", chiaro="#ffffff", etichetta=None):
     b = io.BytesIO()
     segno.make(testo, error="m").save(b, kind="svg", scale=4, border=3, dark=scuro, light=chiaro, xmldecl=False, omitsize=True)
-    return b.getvalue().decode("utf-8")
+    svg = b.getvalue().decode("utf-8")
+    if etichetta:
+        svg = svg.replace("<svg ", '<svg role="img" aria-label="%s" ' % E(etichetta), 1)
+    return svg
 
 FENICE = open(os.path.join(REPO, "fenice.svg"), encoding="utf-8").read()
 FENICE = FENICE[FENICE.index("<svg"):]
@@ -131,7 +137,7 @@ def volantino(L):
     if H.get("h2"):
         hub = ('<div class="hub"><div><b class="f-disp">Cerco partner: %s</b><p>%s</p></div>'
                '<div class="hub-qr">%s<span>Adesioni sul sito</span></div></div>'
-               % (E(H["h2"]), E(H.get("lead", "")), qr(SITO + "#green-tech")))
+               % (E(H["h2"]), E(H.get("lead", "")), qr(SITO + "#green-tech", etichetta="Codice QR per il modulo Hub Green-Tech")))
     def colonna(titolo, pacc, nota=""):
         righe = "".join('<div class="riga%s"><span>%s</span><b>%s</b></div>' % (" gr" if "GRATIS" in p["prezzo"] else "", E(p["nome"].split(" · ")[0]), E(p["prezzo"].replace(" a computer", ""))) for p in pacc)
         return '<div class="col"><h2 class="f-disp">%s</h2>%s%s</div>' % (E(titolo), righe, '<p class="nota">%s</p>' % E(nota) if nota else "")
@@ -143,7 +149,7 @@ def volantino(L):
       <h1 class="f-disp">Il computer è lento?<br><em>Non buttatelo.</em></h1>
       <p style="font-size:12.5pt">Ridò vita ai computer che il mercato chiama obsoleti, e aggiorno quelli nuovi. E insegno a usarli con consapevolezza.</p>
     </div>
-    <div class="qr-grande">{qr(SITO + "#test")}<span>Test gratuito del vostro PC: 1 minuto</span></div>
+    <div class="qr-grande">{qr(SITO + "#test", etichetta="Codice QR per il test gratuito del PC")}<span>Test gratuito del vostro PC: 1 minuto</span></div>
   </header>
   <div class="gratis"><b>Check-up sempre GRATIS</b><span>Diagnosi del computer e preventivo chiaro, senza impegno.</span></div>
   <div class="vol-corpo">
@@ -171,12 +177,12 @@ def volantino(L):
 def biglietti():
     H = L.get("hub") or {}
     hub_p = '<span>Cerco partner per l’Hub Green-Tech a Roma Est.</span>' if H.get("h2") else ""
-    hub_q = ('<div class="q-mini">%s<span>Hub Green-Tech</span></div>' % qr(SITO + "#green-tech")) if H.get("h2") else ""
+    hub_q = ('<div class="q-mini">%s<span>Hub Green-Tech</span></div>' % qr(SITO + "#green-tech", etichetta="Codice QR per il modulo Hub Green-Tech")) if H.get("h2") else ""
     fronte = f"""<div class="bv bv-f"><div class="alto">{FENICE}<div><div class="nome f-disp">Danilo D'Auria</div><div class="ruolo mono">Tecnico IT · Formatore</div></div></div>
       <p class="frase">Rigenerazione dei computer, programmi liberi e corsi di informatica per tutte le età.{hub_p}</p>
       <div class="piede"><div class="contatti"><b>{EMAIL}</b><br>danilodauria.github.io</div>{hub_q}</div></div>"""
     retro = f"""<div class="bv bv-r"><div><h3 class="f-disp">Il vostro PC può tornare a volare?</h3><p>Fate il test gratuito di un minuto: vi dico la strada giusta e quanto costa.</p><span class="gr">Check-up GRATIS</span></div>
-      <div class="q">{qr(SITO + "#test")}</div></div>"""
+      <div class="q">{qr(SITO + "#test", etichetta="Codice QR per il test gratuito del PC")}</div></div>"""
     def taglio():
         x0, y0, w, h = 20, 11, 85, 55
         out = []
@@ -190,8 +196,10 @@ def biglietti():
     return (f'<section class="foglio"><div class="griglia">{fronte * 10}</div>{taglio()}<p class="istr">Fronte · Stampate su cartoncino A4 (250–300 g), fronte e retro sul lato lungo, al 100% senza adattare alla pagina. Tagliate lungo i segni: 10 biglietti da 85 × 55 mm.</p></section>'
             f'<section class="foglio"><div class="griglia">{retro * 10}</div>{taglio()}<p class="istr">Retro</p></section>')
 
-def pagina(corpo):
-    return f'<!doctype html><html lang="it"><meta charset="utf-8"><style>{CSS}</style><body>{corpo}</body></html>'
+def pagina(corpo, titolo):
+    return ('<!doctype html><html lang="it"><head><meta charset="utf-8"><title>' + E(titolo) +
+            '</title><meta name="description" content="Materiale da stampare di Danilo D\'Auria · Tecnologia Gentile · danilodauria.github.io">'
+            '<style>' + CSS + '</style></head><body>' + corpo + '</body></html>')
 
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
@@ -200,11 +208,14 @@ with sync_playwright() as p:
     L = pg.evaluate(ESTRAI)
     assert L["linux"] and L["windows"] and L["apple"], "listino non trovato"
     assert L.get("hub"), "sezione Hub Green-Tech non trovata"
-    lavori = {"volantino": pagina(volantino(L)), "biglietti": pagina(biglietti())}
+    lavori = {
+        "volantino": ("Volantino: Tecnologia Gentile · Danilo D'Auria", pagina(volantino(L), "Volantino: Tecnologia Gentile · Danilo D'Auria")),
+        "biglietti": ("Biglietti da visita · Danilo D'Auria", pagina(biglietti(), "Biglietti da visita · Danilo D'Auria")),
+    }
     f_imp = os.path.join(OUT, "stampa-impronte.json")
     imp = json.load(open(f_imp)) if os.path.exists(f_imp) else {}
     motore = hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:12]
-    for nome, h in lavori.items():
+    for nome, (titolo, h) in lavori.items():
         firma = motore + hashlib.sha256(h.encode()).hexdigest()
         dest = os.path.join(OUT, "Danilo_DAuria_%s.pdf" % nome)
         if not SEMPRE and imp.get(nome) == firma and os.path.exists(dest):
@@ -212,8 +223,12 @@ with sync_playwright() as p:
         tmp = os.path.join(QUI, "_%s.html" % nome)
         open(tmp, "w", encoding="utf-8").write(h)
         pg.goto("file://" + tmp, wait_until="load"); pg.evaluate("document.fonts.ready"); time.sleep(.6)
-        pg.pdf(path=dest, format="A4", print_background=True, prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
-        os.remove(tmp); imp[nome] = firma
+        pg.pdf(path=dest, format="A4", print_background=True, prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
+               tagged=True, outline=True)
+        os.remove(tmp)
+        finisci(dest, titolo, argomento="Materiale da stampare · danilodauria.github.io",
+                parole="stampa, Danilo D'Auria, Tecnologia Gentile", lingua="it-IT")
+        imp[nome] = firma
         print(nome, ": PDF rifatto")
     br.close()
 json.dump(imp, open(f_imp, "w"), indent=1, sort_keys=True)
