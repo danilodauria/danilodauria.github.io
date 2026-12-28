@@ -9,14 +9,12 @@ import html
 import os
 import re
 import sys
-import zipfile
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(QUI))
 CASSETTA = os.path.join(REPO, "cassetta")
 SCRIPT = os.path.join(CASSETTA, "script")
 PAGINA = os.path.join(CASSETTA, "index.html")
-ZIP = os.path.join(CASSETTA, "cassetta-attrezzi.zip")
 E = html.escape
 OGGI = "28 dicembre 2026"
 
@@ -365,6 +363,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .btn { display: inline-flex; align-items: center; gap: 7px; font: 700 .93rem "Atkinson Hyperlegible", sans-serif; padding: 10px 17px; border-radius: 99px; border: 2px solid var(--linea); background: var(--foglio); color: var(--ink); cursor: pointer; text-decoration: none; line-height: 1.2; }
 .btn.pieno { background: var(--oro); border-color: var(--oro); color: var(--notte); }
 .btn.scuro { background: transparent; border-color: rgba(253,233,176,.5); color: var(--alba); }
+.link-zip { font: inherit; color: var(--brace); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .btn:hover { filter: brightness(1.04); }
 .fascia { background: var(--notte); color: #f2ead9; font-size: .92rem; padding: 10px 18px; text-align: center; }
 .fascia b { color: var(--oro); }
@@ -501,6 +500,66 @@ JS = r"""
     b.addEventListener("click", function () { mostraOs(b.getAttribute("data-os")); });
   });
   document.getElementById("cerca-testo").addEventListener("input", filtra);
+
+  var LEGGIMI =     "CASSETTA DEGLI ATTREZZI DEL TECNICO\r\n" +
+    "Danilo D'Auria \u00b7 danilodauria.github.io/cassetta/\r\n" +
+    "\r\n" +
+    "Come si usa\r\n" +
+    "- Windows: doppio clic sul file .bat; dove serve, tasto destro > Esegui come amministratore.\r\n" +
+    "- Linux (Debian/Ubuntu) e macOS: dal Terminale, nella cartella di questo file:\r\n" +
+    "    bash nome-script.sh        (per i comandi che lo richiedono: sudo bash nome-script.sh)\r\n" +
+    "- Leggete sempre il file prima di eseguirlo: e' testo semplice con i commenti in italiano.\r\n" +
+    "- Fate un backup dei dati prima di qualunque riparazione o pulizia.\r\n" +
+    "\r\n" +
+    "Sicurezza\r\n" +
+    "Gli script non inviano dati online, non contengono credenziali ne' numeri di telefono.\r\n" +
+    "Sono offerti cosi' come sono, senza garanzia: nessuno script sostituisce la diagnosi.\r\n" +
+    "\r\n" +
+    "Licenza\r\n" +
+    "Codice MIT \u00b7 testi e grafica CC BY-NC-SA 4.0 \u00b7 \u00a9 2026 Danilo D'Auria.\r\n";
+  var CRC = [];
+  (function () { for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); CRC[n] = c >>> 0; } })();
+  function crc32(u8) { var crc = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) crc = (crc >>> 8) ^ CRC[(crc ^ u8[i]) & 0xFF]; return (crc ^ 0xFFFFFFFF) >>> 0; }
+  function creaZip(voci) {
+    var enc = new TextEncoder(), parti = [], centro = [], offset = 0;
+    voci.forEach(function (v) {
+      var nome = enc.encode(v.nome), dati = enc.encode(v.dati), crc = crc32(dati);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, dati.length, true); lh.setUint32(22, dati.length, true);
+      lh.setUint16(26, nome.length, true); lh.setUint16(28, 0, true);
+      parti.push(lh.buffer, nome, dati);
+      var cd = new DataView(new ArrayBuffer(46));
+      cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(8, 0x0800, true);
+      cd.setUint16(10, 0, true); cd.setUint16(12, 0, true); cd.setUint16(14, 0x21, true);
+      cd.setUint32(16, crc, true); cd.setUint32(20, dati.length, true); cd.setUint32(24, dati.length, true);
+      cd.setUint16(28, nome.length, true); cd.setUint32(42, offset, true);
+      centro.push(cd.buffer, nome);
+      offset += 30 + nome.length + dati.length;
+    });
+    var dimC = centro.reduce(function (s, p) { return s + (p.byteLength || p.length); }, 0);
+    var fine = new DataView(new ArrayBuffer(22));
+    fine.setUint32(0, 0x06054b50, true); fine.setUint16(8, voci.length, true); fine.setUint16(10, voci.length, true);
+    fine.setUint32(12, dimC, true); fine.setUint32(16, offset, true);
+    return new Blob(parti.concat(centro, [fine.buffer]), { type: "application/zip" });
+  }
+  function scaricaZip() {
+    var voci = [{ nome: "cassetta-attrezzi/LEGGIMI.txt", dati: LEGGIMI }];
+    document.querySelectorAll(".scheda").forEach(function (c) {
+      var rel = c.querySelector(".scheda-files").textContent.trim();
+      var pre = c.querySelector("pre.codice");
+      if (!pre) return;
+      var testo = pre.textContent;
+      if (rel.slice(-4) === ".bat") testo = testo.replace(/\n/g, "\r\n");
+      voci.push({ nome: "cassetta-attrezzi/script/" + rel, dati: testo });
+    });
+    var blob = creaZip(voci), url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = "cassetta-attrezzi.zip";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  document.querySelectorAll("[data-scarica-zip]").forEach(function (b) { b.addEventListener("click", scaricaZip); });
 
   /* --- Copia negli appunti --- */
   function copia(testo, bottone) {
@@ -671,7 +730,7 @@ def pagina(elenco):
         <a class="btn pieno" href="#percorsi">Apri un percorso guidato</a>
         <a class="btn scuro" href="#script">Vai agli script</a>
         <a class="btn scuro" href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Scarica la guida PDF</a>
-        <a class="btn scuro" href="cassetta-attrezzi.zip" download>Scarica tutto (.zip)</a>
+        <button type="button" class="btn scuro" data-scarica-zip>Scarica tutto (.zip)</button>
       </div>
     </div>
     <figure>
@@ -718,7 +777,7 @@ def pagina(elenco):
         <input type="search" id="cerca-testo" placeholder="rete, backup, disco...">
       </div>
     </div>
-    <p class="nota-os" aria-live="polite"><span id="conta-script"></span> · per gli script del sistema scelto. <a href="cassetta-attrezzi.zip" download>Scarica tutto in un solo ZIP</a>.</p>
+    <p class="nota-os" aria-live="polite"><span id="conta-script"></span> · per gli script del sistema scelto. <button type="button" class="link-zip" data-scarica-zip>Scarica tutto in un solo ZIP</button>.</p>
     __SCHEDE__
     <p id="nessun-risultato" hidden class="vuoto">Nessuno script con questa parola. Provate con «rete», «disco», «backup» o «aggiorna».</p>
   </section>
@@ -750,7 +809,7 @@ def pagina(elenco):
     <h2 id="titolo-offline">Portarla con sé, anche senza rete</h2>
     <ul>
       <li><b>Nel browser:</b> questa pagina si salva da sola nella copia offline del sito. La prima volta che la aprite con Internet, il browser la conserva; senza rete la riaprite e resta lì, con tutti gli script da copiare.</li>
-      <li><b>Su una chiavetta:</b> scaricate il <a href="cassetta-attrezzi.zip" download>pacchetto completo</a> e il <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>PDF</a>: dentro c'è tutto, anche senza browser.</li>
+      <li><b>Su una chiavetta:</b> scaricate il <button type="button" class="link-zip" data-scarica-zip>pacchetto completo</button> e il <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>PDF</a>: dentro c'è tutto, anche senza browser.</li>
       <li><b>Sul computer del cliente:</b> gli script Windows sono <code>.bat</code> e si leggono con il Blocco note; quelli Linux e macOS sono <code>.sh</code> e si leggono con qualsiasi editor di testo.</li>
     </ul>
   </section>
@@ -781,37 +840,6 @@ def pagina(elenco):
     return testa.replace("__CSS__", CSS) + corpo
 
 
-def scrivi_zip(elenco):
-    leggi = """CASSETTA DEGLI ATTREZZI DEL TECNICO
-Danilo D'Auria · danilodauria.github.io/cassetta/
-
-Come si usa
-- Windows: doppio clic sul file .bat; dove serve, tasto destro > "Esegui come amministratore".
-- Linux (Debian/Ubuntu) e macOS: dal Terminale, nella cartella di questo file:
-    bash nome-script.sh        (per i comandi che lo richiedono: sudo bash nome-script.sh)
-- Leggete sempre il file prima di eseguirlo: e' testo semplice con i commenti in italiano.
-- Fate un backup dei dati prima di qualunque riparazione o pulizia.
-
-Sicurezza
-Gli script non inviano dati online, non contengono credenziali ne' numeri di telefono.
-Sono offerti "cosi' come sono", senza garanzia: nessuno script sostituisce la diagnosi.
-
-Licenza
-Codice MIT · testi e grafica CC BY-NC-SA 4.0 · © 2026 Danilo D'Auria.
-"""
-    leggi = leggi.replace("\n", "\r\n")
-    voci = [("LEGGIMI.txt", leggi.encode("utf-8"))]
-    for s in elenco:
-        voci.append(("script/" + s["rel"], s["testo"].replace("\n", "\r\n" if s["os"] == "windows" else "\n").encode("utf-8")))
-    voci.sort()
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for nome, dati in voci:
-            info = zipfile.ZipInfo("cassetta-attrezzi/" + nome, date_time=(2026, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            z.writestr(info, dati)
-
-
 def main():
     elenco = leggi_script()
     if len(elenco) < 6:
@@ -827,10 +855,9 @@ def main():
     else:
         open(PAGINA, "w", encoding="utf-8", newline="\n").write(testo)
         print("Pagina creata: cassetta/index.html")
-    scrivi_zip(elenco)
     for s in elenco:
         print(" -", s["rel"], "·", s["meta"]["CATEGORIA"], "· rischio", s["meta"]["RISCHIO"])
-    print("Script: %d · pagina: %d byte · zip: %d byte" % (len(elenco), len(testo.encode("utf-8")), os.path.getsize(ZIP)))
+    print("Script: %d · pagina: %d byte" % (len(elenco), len(testo.encode("utf-8"))))
     return 0
 
 
