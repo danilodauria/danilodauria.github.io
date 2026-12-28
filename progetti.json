@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-26",
-  "controllato": "2026-12-26",
+  "aggiornato": "2026-12-28",
+  "controllato": "2026-12-28",
   "progetti": [
     {
       "nome": "musica-free",
@@ -11,7 +11,7 @@
       "github": "https://github.com/danilodauria/musica-free",
       "linguaggio": "HTML",
       "creato": "2026-12-23",
-      "aggiornato": "2026-12-26"
+      "aggiornato": "2026-12-28"
     },
     {
       "nome": "musica-free-video",
