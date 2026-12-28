@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cassetta degli attrezzi del tecnico · Danilo D'Auria</title>
+<meta name="description" content="La cassetta degli attrezzi per l'assistenza: script pronti per Windows, Linux e macOS, percorsi guidati per riparare, aggiornare e ottimizzare, collegamenti alle suite ufficiali e guida in PDF da scaricare.">
+<link rel="canonical" href="https://danilodauria.github.io/cassetta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danilo D&#x27;Auria">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="La cassetta degli attrezzi del tecnico">
+<meta property="og:description" content="Script pronti, percorsi guidati e collegamenti utili per Windows, Linux e macOS: riparare, aggiornare, ottimizzare, anche senza Internet.">
+<meta property="og:url" content="https://danilodauria.github.io/cassetta/">
+<meta property="og:image" content="https://danilodauria.github.io/anteprime/cassetta-it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="La cassetta degli attrezzi del tecnico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La cassetta degli attrezzi del tecnico">
+<meta name="twitter:description" content="Script pronti, percorsi guidati e collegamenti utili per Windows, Linux e macOS.">
+<meta name="twitter:image" content="https://danilodauria.github.io/anteprime/cassetta-it.jpg">
+<link rel="icon" href="../fenice.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#14232e">
+<link rel="stylesheet" href="../fonti/fonti.css">
+<!-- Cassetta degli attrezzi per l'assistenza · testi e grafica © 2026 Danilo D'Auria, CC BY-NC-SA 4.0 · codice MIT -->
+<style>
+:root { --notte:#14232e; --notte2:#1d3443; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0; --bg:#fbf6ee; --foglio:#fff; --ink:#1c2730; --ink2:#4f5c68; --linea:#e6dccb; --morbido:#fbeedd; --verde:#2f7a4a; --verde-morbido:#e2f1e6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1a22; --foglio:#16242f; --ink:#ecf1f4; --ink2:#b0bec9; --linea:#263a48; --morbido:#2a2117; --brace:#f2a35c; --verde:#74cf98; --verde-morbido:#15301f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+.salta { position: absolute; left: -9999px; top: 0; }
+.salta:focus { left: 8px; top: 8px; z-index: 99; padding: 8px 14px; border-radius: 8px; background: var(--oro); color: var(--notte); font-weight: 700; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--brace); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.barra { background: var(--notte); color: #f6efe4; padding: 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+.barra a.marchio { color: inherit; text-decoration: none; font-family: "Young Serif", Georgia, serif; display: flex; align-items: center; gap: 10px; }
+.barra img { width: 34px; height: 34px; }
+.barra .azioni { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.barra .azioni a { font: 700 .88rem inherit; font-family: inherit; padding: 7px 14px; border-radius: 99px; border: 1.5px solid rgba(253,233,176,.45); color: var(--alba); text-decoration: none; }
+.barra .azioni .pieno { background: var(--oro); border-color: var(--oro); color: var(--notte); }
+.sfondo { background: linear-gradient(160deg, var(--notte) 0%, var(--notte2) 62%, #3a2413 100%); color: #f6efe4; }
+.hero { max-width: 1080px; margin: 0 auto; padding: 34px 18px 40px; display: grid; grid-template-columns: 1.25fr .9fr; gap: 26px; align-items: center; }
+.label { font: .74rem/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--oro); }
+.hero h1 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); margin: 10px 0 14px; color: #fff7ea; }
+.hero p.intro { font-size: 1.13rem; color: #e6dccb; max-width: 620px; }
+.hero figure { margin: 0; text-align: center; }
+.hero figure img { width: 100%; max-width: 340px; height: auto; }
+.hero .pulsanti { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; font: 700 .93rem "Atkinson Hyperlegible", sans-serif; padding: 10px 17px; border-radius: 99px; border: 2px solid var(--linea); background: var(--foglio); color: var(--ink); cursor: pointer; text-decoration: none; line-height: 1.2; }
+.btn.pieno { background: var(--oro); border-color: var(--oro); color: var(--notte); }
+.btn.scuro { background: transparent; border-color: rgba(253,233,176,.5); color: var(--alba); }
+.btn:hover { filter: brightness(1.04); }
+.fascia { background: var(--notte); color: #f2ead9; font-size: .92rem; padding: 10px 18px; text-align: center; }
+.fascia b { color: var(--oro); }
+main { max-width: 1080px; margin: 0 auto; padding: 10px 18px 60px; }
+section { margin-top: 42px; }
+h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.15; margin: 0 0 6px; }
+.sottotitolo { color: var(--ink2); margin: 0 0 18px; max-width: 760px; }
+/* Percorsi guidati */
+.maschera { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+.scelta-box, .piano { background: var(--foglio); border: 1px solid var(--linea); border-radius: 16px; padding: 16px 18px; }
+.scelta-box h3, .piano h3 { margin: 0 0 8px; font-size: 1rem; }
+.gruppo-bottoni { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.scegli-os, .scegli-ob { font: 700 .88rem "Atkinson Hyperlegible", sans-serif; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--linea); background: var(--bg); color: var(--ink); cursor: pointer; }
+.scegli-os[aria-pressed="true"], .scegli-ob[aria-pressed="true"] { background: var(--notte); border-color: var(--notte); color: var(--alba); }
+.ob { display: grid; grid-template-columns: 38px 1fr; gap: 4px 10px; width: 100%; text-align: left; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--linea); background: var(--bg); color: var(--ink); cursor: pointer; margin-bottom: 8px; font: inherit; }
+.ob svg { width: 26px; height: 26px; grid-row: span 2; color: var(--brace); }
+.ob b { font-size: .98rem; }
+.ob span { font-size: .82rem; color: var(--ink2); line-height: 1.3; }
+.ob[aria-pressed="true"] { border-color: var(--fuoco); background: var(--morbido); box-shadow: inset 4px 0 0 var(--fuoco); }
+.piano-testa { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--linea); padding-bottom: 10px; margin-bottom: 12px; }
+.piano-testa h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.3rem; margin: 0; }
+.progresso { font-size: .86rem; color: var(--ink2); }
+ol.passi { list-style: none; counter-reset: passo; padding: 0; margin: 0; display: grid; gap: 10px; }
+ol.passi > li { counter-increment: passo; display: grid; grid-template-columns: 28px 1fr; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--bg); }
+ol.passi > li::before { content: counter(passo); font: 700 .85rem "JetBrains Mono", monospace; width: 26px; height: 26px; border-radius: 50%; background: var(--notte); color: var(--alba); display: grid; place-items: center; grid-row: span 3; }
+.passo-riga { display: flex; align-items: flex-start; gap: 8px; }
+.passo-riga input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--fuoco); }
+.passo-azioni { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: 28px; }
+.passo-azioni code { font: .82rem/1.4 "JetBrains Mono", ui-monospace, monospace; background: #14232e; color: #fde9b0; padding: 4px 8px; border-radius: 7px; overflow-wrap: anywhere; }
+.btn.mini { padding: 6px 12px; font-size: .82rem; }
+.piano-azioni { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
+.avvertenza { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--morbido); border-left: 3px solid var(--fuoco); font-size: .9rem; }
+/* Schede script */
+.barra-os { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.tab-os { display: inline-flex; align-items: center; gap: 8px; font: 700 .95rem "Atkinson Hyperlegible", sans-serif; padding: 9px 16px; border-radius: 99px; border: 2px solid var(--linea); background: var(--foglio); color: var(--ink); cursor: pointer; }
+.tab-os svg { width: 20px; height: 20px; }
+.tab-os[aria-selected="true"] { background: var(--notte); border-color: var(--notte); color: var(--alba); }
+.cerca { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.cerca label { font-size: .85rem; color: var(--ink2); }
+.cerca input { font: 1rem "Atkinson Hyperlegible", sans-serif; padding: 8px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); min-width: 190px; }
+.nota-os { font-size: .92rem; color: var(--ink2); margin: 0 0 14px; }
+.griglia-schede { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 14px; }
+.scheda { background: var(--foglio); border: 1px solid var(--linea); border-radius: 15px; padding: 14px 16px 12px; display: flex; flex-direction: column; }
+.scheda-testa { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { font: 700 .72rem/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em; padding: 5px 8px; border-radius: 99px; text-transform: uppercase; }
+.chip.cat { background: var(--morbido); color: var(--brace); }
+.chip.rischio.basso { background: var(--verde-morbido); color: var(--verde); }
+.chip.rischio.medio { background: #fde2cf; color: #8a3a10; }
+@media (prefers-color-scheme: dark) { .chip.rischio.medio { background: #3a2413; color: #ffc79e; } }
+.scheda h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.22rem; line-height: 1.2; margin: 0 0 2px; }
+.scheda-files { font: .78rem "JetBrains Mono", ui-monospace, monospace; color: var(--ink2); margin: 0 0 8px; }
+.scheda-desc { margin: 0 0 8px; font-size: .95rem; }
+.scheda-uso { margin: 0 0 10px; font-size: .84rem; color: var(--ink2); }
+.azioni-script { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+details summary { cursor: pointer; font-weight: 700; font-size: .86rem; color: var(--brace); }
+pre.codice { margin: 8px 0 0; padding: 12px 12px; border-radius: 10px; background: #101b24; color: #e9eef2; font: .78rem/1.5 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; max-height: 340px; white-space: pre; }
+.vuoto { color: var(--ink2); font-style: italic; }
+/* Link suite */
+.suite { display: grid; gap: 18px; }
+.blocco-suite { background: var(--foglio); border: 1px solid var(--linea); border-radius: 16px; padding: 16px 20px; }
+.titolo-suite { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.35rem; margin: 0 0 6px; }
+.titolo-suite small { font-family: "Atkinson Hyperlegible", sans-serif; font-size: .82rem; font-weight: 400; color: var(--ink2); }
+.blocco-suite h3 { font-size: 1rem; margin: 16px 0 4px; color: var(--brace); }
+.blocco-suite ol { margin: 0; padding-left: 22px; }
+.blocco-suite li { margin: 7px 0; }
+.link-nota { display: block; font-size: .86rem; color: var(--ink2); }
+/* Guida PDF */
+.riquadro-pdf { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: linear-gradient(140deg, var(--verde-morbido), var(--foglio)); border: 1px solid var(--linea); border-radius: 16px; padding: 20px 22px; }
+.riquadro-pdf h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.35rem; margin: 0 0 6px; }
+.riquadro-pdf ul { margin: 6px 0 0; padding-left: 20px; font-size: .93rem; }
+.licenza { background: var(--foglio); border: 1px solid var(--linea); border-radius: 16px; padding: 16px 20px; font-size: .93rem; }
+.licenza b { color: var(--ink); }
+.piede { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
+.vivo { min-height: 1.2em; font-size: .85rem; color: var(--verde); }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 24px; }
+  .hero figure { order: -1; }
+  .hero figure img { max-width: 220px; }
+  .maschera { grid-template-columns: 1fr; }
+  .riquadro-pdf { grid-template-columns: 1fr; }
+  .cerca { margin-left: 0; width: 100%; }
+  .cerca input { flex: 1; min-width: 0; }
+}
+@media print {
+  @page { size: A4; margin: 16mm 15mm; }
+  body { background: #fff; color: #1c2730; font-size: 10.5pt; }
+  .barra, .sfondo, .fascia, .maschera .scelta-box, #script, #link, #pdf-guida, #licenza, .piede, .salta, .piano-azioni, .avvertenza { display: none !important; }
+  main { max-width: none; padding: 0; }
+  section { margin: 0; }
+  #percorsi > .sottotitolo, #percorsi > h2 { display: none; }
+  .maschera { display: block; }
+  .piano { border: 0; padding: 0; }
+  .piano::before { content: "Cassetta degli attrezzi · scheda intervento · danilodauria.github.io"; display: block; font-size: 8.5pt; color: #4f5c68; border-bottom: 2px solid #e8702a; padding-bottom: 3mm; margin-bottom: 5mm; }
+  ol.passi > li { break-inside: avoid; background: #fff; border-color: #cfc4b2; }
+  .passo-azioni .btn { display: none; }
+}
+</style>
+
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<header class="barra">
+  <a class="marchio" href="../"><img src="../fenice.svg" alt="" width="34" height="34"><span>Danilo D'Auria</span></a>
+  <div class="azioni">
+    <a href="../guide/">Guide gratuite</a>
+    <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Guide PDF</a>
+    <a class="pieno" href="../">Torna al sito</a>
+  </div>
+</header>
+<div class="sfondo">
+  <div class="hero">
+    <div>
+      <p class="label">Cassetta degli attrezzi · per tecnici e appassionati</p>
+      <h1>Ripara, aggiorna, ottimizza. Anche senza Internet.</h1>
+      <p class="intro">Script pronti all'uso per Windows, Linux (Debian e Ubuntu) e macOS, percorsi guidati che dicono cosa fare in ordine, le suite ufficiali dei sistemi operativi e una guida in PDF da portare con sé. Questa pagina si salva nel browser: senza rete resta la cassetta, con i comandi da copiare e i file da scaricare.</p>
+      <div class="pulsanti">
+        <a class="btn pieno" href="#percorsi">Apri un percorso guidato</a>
+        <a class="btn scuro" href="#script">Vai agli script</a>
+        <a class="btn scuro" href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Scarica la guida PDF</a>
+        <a class="btn scuro" href="cassetta-attrezzi.zip" download>Scarica tutto (.zip)</a>
+      </div>
+    </div>
+    <figure>
+      <img src="attrezzi.svg" width="680" height="520" alt="Illustrazione: una cassetta degli attrezzi con chiave inglese, cacciavite e la fenice del sito.">
+    </figure>
+  </div>
+</div>
+<p class="fascia"><b>20 script</b> divisi per sistema e categoria · 4 percorsi guidati · <b>guida PDF</b> · funziona anche offline</p>
+<main id="contenuto" tabindex="-1">
+
+  <section id="percorsi" aria-labelledby="titolo-percorsi">
+    <h2 id="titolo-percorsi">Percorsi guidati: dite cosa serve, la cassetta prepara la scheda</h2>
+    <p class="sottotitolo">Scegliete il sistema e l'obiettivo. Compare una scheda con i passi nell'ordine giusto, i comandi da copiare e gli script da scaricare. Potete spuntare i passi fatti e stamparla: in stampa esce solo la scheda.</p>
+    <div class="maschera">
+      <div class="scelta-box">
+        <h3>Sistema</h3>
+        <div class="gruppo-bottoni" role="group" aria-label="Scegli il sistema operativo"><button type="button" class="scegli-os" aria-pressed="true" data-os="windows">Windows</button><button type="button" class="scegli-os" aria-pressed="false" data-os="linux">Linux</button><button type="button" class="scegli-os" aria-pressed="false" data-os="mac">macOS</button></div>
+        <h3>Obiettivo</h3>
+        <div role="group" aria-label="Scegli l'obiettivo"><button type="button" class="ob scegli-ob" aria-pressed="true" data-ob="ripara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.7L3 17.7V21h3.3l5.7-5.7a4.5 4.5 0 0 0 5.7-6l-2.9 2.9-2.1-2.1 2.9-2.9-1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span><b>Ripara</b><span>Il PC non parte, Internet non va, errori e blocchi.</span></span></button><button type="button" class="ob scegli-ob" aria-pressed="false" data-ob="aggiorna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 3.5v4h-4M5.5 20.5v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Aggiorna</b><span>Sistema, programmi e driver in sicurezza.</span></span></button><button type="button" class="ob scegli-ob" aria-pressed="false" data-ob="ottimizza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8-11.5h-6L13 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Ottimizza</b><span>Avvio più rapido, spazio libero, meno cose inutili.</span></span></button><button type="button" class="ob scegli-ob" aria-pressed="false" data-ob="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5 7.6 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6.5v5C4 13.4 7.6 15 12 15s8-1.6 8-3.5v-5M4 11.5v5C4 18.4 7.6 20 12 20s8-1.6 8-3.5v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span><b>Metti al sicuro</b><span>Prima di tutto: copia dei dati e assicurazione.</span></span></button></div>
+      </div>
+      <div class="piano" id="piano" aria-live="polite">
+        <div class="piano-testa">
+          <h3 id="piano-titolo">Ripara · Windows</h3>
+          <span class="progresso" id="progresso"></span>
+        </div>
+        <ol class="passi" id="lista-passi"></ol>
+        <p id="piano-vuoto" hidden class="vuoto">Nessun percorso per questa scelta.</p>
+        <div class="piano-azioni">
+          <button type="button" class="btn" id="stampa-piano">Stampa la scheda</button>
+          <button type="button" class="btn" onclick="document.getElementById('lista-passi').querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;c.dispatchEvent(new Event('change'));})">Azzera le spunte</button>
+        </div>
+        <p class="avvertenza"><b>Prima di tutto:</b> copiate i dati importanti. Gli script con il bollino «da fare con attenzione» chiedono conferma o i permessi di amministratore e non cancellano file personali. Leggete sempre il codice prima di eseguirlo: è lì sotto, in chiaro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="script" aria-labelledby="titolo-script">
+    <h2 id="titolo-script">Script pronti all'uso</h2>
+    <p class="sottotitolo">Ogni script è un file di testo leggibile, con commenti in italiano e la licenza MIT. Potete copiarlo, scaricarlo o guardarlo prima di usarlo. Non invia dati online e non contiene numeri di telefono o credenziali.</p>
+    <div class="barra-os">
+      <div role="tablist" aria-label="Sistema degli script" style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="tab-os" role="tab" aria-selected="true" data-os="windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.8-1.3L21 2.8v8.7h-9.2V4.2ZM3 12.8h7.5v7.1L3 18.8v-6Zm8.8 0H21v8.4l-9.2-1.3v-7.1Z" fill="currentColor"/></svg><span>Windows</span></button><button type="button" class="tab-os" role="tab" aria-selected="false" data-os="linux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.6 0-4 2.2-4 4.7 0 1.5.3 2.6-.4 3.9C6.4 13 5 14.6 5 16.8 5 19 6.8 20 8.5 20c1 0 1.6-.4 2.2-.9h2.6c.6.5 1.2.9 2.2.9 1.7 0 3.5-1 3.5-3.2 0-2.2-1.4-3.8-2.6-5.7-.7-1.3-.4-2.4-.4-3.9 0-2.5-1.4-4.7-4-4.7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10.4" cy="7.2" r="1" fill="currentColor"/><circle cx="13.6" cy="7.2" r="1" fill="currentColor"/><path d="M10.2 10.2c1 .8 2.6.8 3.6 0l-1.8 1.6-1.8-1.6Z" fill="currentColor"/><path d="M8.4 20.5c1-1.2 2.2-1.8 3.6-1.8s2.6.6 3.6 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Linux</span></button><button type="button" class="tab-os" role="tab" aria-selected="false" data-os="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.2 2.6 2.1 1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.1-2.3 1.2-2.4-.1 0-2.4-1-2.5-3.7ZM14.3 5.7c.6-.7 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.6-1.3Z" fill="currentColor"/></svg><span>macOS</span></button></div>
+      <div class="cerca">
+        <label for="cerca-testo">Cerca</label>
+        <input type="search" id="cerca-testo" placeholder="rete, backup, disco...">
+      </div>
+    </div>
+    <p class="nota-os" aria-live="polite"><span id="conta-script"></span> · per gli script del sistema scelto. <a href="cassetta-attrezzi.zip" download>Scarica tutto in un solo ZIP</a>.</p>
+    <div class="sezione-os" data-os-pannello="windows" hidden>
+<p class="nota-os">I file .bat si avviano con doppio clic; dove serve, tasto destro › «Esegui come amministratore».</p>
+<article class="scheda" id="s-windows-raccogli-info-bat" data-os="windows" data-categoria="Diagnosi">
+  <div class="scheda-testa">
+    <span class="chip cat">Diagnosi</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Raccogli le informazioni del PC</h3>
+  <p class="scheda-files">windows/raccogli-info.bat</p>
+  <p class="scheda-desc">Salva sul Desktop un rapporto con Windows, rete, dischi e driver. Non modifica niente e non invia dati online.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> doppio clic. Nessun permesso di amministratore.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-raccogli-info-bat">Copia</button>
+    <a class="btn" href="script/windows/raccogli-info.bat" download>Scarica raccogli-info.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-raccogli-info-bat-codice"><code>@echo off
+:: NOME: windows/raccogli-info.bat
+:: TITOLO: Raccogli le informazioni del PC
+:: CATEGORIA: Diagnosi
+:: RISCHIO: basso
+:: DESCRIZIONE: Salva sul Desktop un rapporto con Windows, rete, dischi e driver. Non modifica niente e non invia dati online.
+:: USO: doppio clic. Nessun permesso di amministratore.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+set &quot;RAPPORTO=%USERPROFILE%\Desktop\report-pc-%COMPUTERNAME%.txt&quot;
+echo Creo il rapporto: %RAPPORTO%
+(
+  echo === RAPPORTO PC DEL %DATE% %TIME% ===
+  echo.
+  echo --- SISTEMA ---
+  systeminfo
+  echo.
+  echo --- DISCHI ---
+  powershell -NoProfile -Command &quot;Get-CimInstance Win32_LogicalDisk | Select-Object DeviceID,DriveType,@{n=&#x27;GB liberi&#x27;;e={[math]::Round($_.FreeSpace/1GB,1)}},@{n=&#x27;GB totali&#x27;;e={[math]::Round($_.Size/1GB,1)}} | Format-Table -AutoSize&quot;
+  echo.
+  echo --- RETE ---
+  ipconfig /all
+  echo.
+  echo --- DRIVER ---
+  driverquery
+) &gt; &quot;%RAPPORTO%&quot; 2&gt;&amp;1
+echo.
+echo Fatto. Il rapporto e&#x27; sul Desktop: report-pc-%COMPUTERNAME%.txt
+echo Condividetelo solo con chi vi aiuta: contiene nome del PC e indirizzi di rete locali.
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-ripara-rete-bat" data-os="windows" data-categoria="Rete">
+  <div class="scheda-testa">
+    <span class="chip cat">Rete</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Ripara la rete e il DNS</h3>
+  <p class="scheda-files">windows/ripara-rete.bat</p>
+  <p class="scheda-desc">Svuota la cache DNS, rinnova l&#x27;indirizzo e reimposta il protocollo di rete. La connessione cade per pochi secondi.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> tasto destro &gt; Esegui come amministratore. Utile per &quot;Internet non va&quot; o siti che non si aprono.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-ripara-rete-bat">Copia</button>
+    <a class="btn" href="script/windows/ripara-rete.bat" download>Scarica ripara-rete.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-ripara-rete-bat-codice"><code>@echo off
+:: NOME: windows/ripara-rete.bat
+:: TITOLO: Ripara la rete e il DNS
+:: CATEGORIA: Rete
+:: RISCHIO: basso
+:: DESCRIZIONE: Svuota la cache DNS, rinnova l&#x27;indirizzo e reimposta il protocollo di rete. La connessione cade per pochi secondi.
+:: USO: tasto destro &gt; Esegui come amministratore. Utile per &quot;Internet non va&quot; o siti che non si aprono.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+net session &gt;nul 2&gt;&amp;1
+if errorlevel 1 (
+  echo Servono i permessi di amministratore: tasto destro sul file e &quot;Esegui come amministratore&quot;.
+  pause
+  exit /b 1
+)
+echo [1/4] Svuoto la cache DNS...
+ipconfig /flushdns
+echo [2/4] Rinnovo l&#x27;indirizzo di rete...
+ipconfig /release &gt;nul
+ipconfig /renew
+echo [3/4] Reimposto il catalogo Winsock...
+netsh winsock reset
+echo [4/4] Reimposto lo stack IP...
+netsh int ip reset
+echo.
+echo Fatto. Riavviate il PC per applicare tutto.
+ipconfig /all
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-ripara-sistema-bat" data-os="windows" data-categoria="Riparazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Riparazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Ripara i file di sistema e il disco</h3>
+  <p class="scheda-files">windows/ripara-sistema.bat</p>
+  <p class="scheda-desc">Controlla e ripara i file di Windows (DISM e SFC) e fa la scansione del disco C: senza riavvio. Puo&#x27; richiedere 20-40 minuti.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> tasto destro &gt; Esegui come amministratore. Prima fate un backup dei dati.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-ripara-sistema-bat">Copia</button>
+    <a class="btn" href="script/windows/ripara-sistema.bat" download>Scarica ripara-sistema.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-ripara-sistema-bat-codice"><code>@echo off
+:: NOME: windows/ripara-sistema.bat
+:: TITOLO: Ripara i file di sistema e il disco
+:: CATEGORIA: Riparazione
+:: RISCHIO: medio
+:: DESCRIZIONE: Controlla e ripara i file di Windows (DISM e SFC) e fa la scansione del disco C: senza riavvio. Puo&#x27; richiedere 20-40 minuti.
+:: USO: tasto destro &gt; Esegui come amministratore. Prima fate un backup dei dati.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+net session &gt;nul 2&gt;&amp;1
+if errorlevel 1 (
+  echo Servono i permessi di amministratore: tasto destro sul file e &quot;Esegui come amministratore&quot;.
+  pause
+  exit /b 1
+)
+echo [1/3] Controllo l&#x27;immagine di Windows (DISM)...
+DISM /Online /Cleanup-Image /RestoreHealth
+echo.
+echo [2/3] Controllo i file di sistema (SFC)...
+sfc /scannow
+echo.
+echo [3/3] Scansione del disco C: (senza riavvio)...
+chkdsk C: /scan
+echo.
+echo Finito. Se restano errori, riavviate e ripetete. Riferimento: eventi in Visualizzatore eventi.
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-aggiorna-tutto-bat" data-os="windows" data-categoria="Aggiornamenti">
+  <div class="scheda-testa">
+    <span class="chip cat">Aggiornamenti</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Aggiorna i programmi con Winget</h3>
+  <p class="scheda-files">windows/aggiorna-tutto.bat</p>
+  <p class="scheda-desc">Aggiorna tutti i programmi installati con Winget (il gestore di pacchetti di Windows 10 e 11). Non tocca i file personali.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> doppio clic. Per Windows Update usate Impostazioni &gt; Windows Update.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-aggiorna-tutto-bat">Copia</button>
+    <a class="btn" href="script/windows/aggiorna-tutto.bat" download>Scarica aggiorna-tutto.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-aggiorna-tutto-bat-codice"><code>@echo off
+:: NOME: windows/aggiorna-tutto.bat
+:: TITOLO: Aggiorna i programmi con Winget
+:: CATEGORIA: Aggiornamenti
+:: RISCHIO: basso
+:: DESCRIZIONE: Aggiorna tutti i programmi installati con Winget (il gestore di pacchetti di Windows 10 e 11). Non tocca i file personali.
+:: USO: doppio clic. Per Windows Update usate Impostazioni &gt; Windows Update.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+where winget &gt;nul 2&gt;&amp;1
+if errorlevel 1 (
+  echo Winget non e&#x27; presente. Installate &quot;Programma di installazione app&quot; da Microsoft Store, oppure aggiornate a mano.
+  pause
+  exit /b 1
+)
+echo Aggiorno l&#x27;elenco dei programmi...
+winget upgrade --source winget
+echo.
+echo Aggiorno tutto quello che si puo&#x27; aggiornare...
+winget upgrade --all --include-unknown --accept-source-agreements --accept-package-agreements
+echo.
+echo Finito. Riavviate se qualche programma lo chiede.
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-elenca-avvio-bat" data-os="windows" data-categoria="Ottimizzazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Ottimizzazione</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Elenca i programmi all&#x27;avvio</h3>
+  <p class="scheda-files">windows/elenca-avvio.bat</p>
+  <p class="scheda-desc">Salva sul Desktop l&#x27;elenco dei programmi che partono con Windows, con il percorso. Poi scegliete voi cosa togliere dalle impostazioni.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> doppio clic. Non disattiva niente da solo.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-elenca-avvio-bat">Copia</button>
+    <a class="btn" href="script/windows/elenca-avvio.bat" download>Scarica elenca-avvio.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-elenca-avvio-bat-codice"><code>@echo off
+:: NOME: windows/elenca-avvio.bat
+:: TITOLO: Elenca i programmi all&#x27;avvio
+:: CATEGORIA: Ottimizzazione
+:: RISCHIO: basso
+:: DESCRIZIONE: Salva sul Desktop l&#x27;elenco dei programmi che partono con Windows, con il percorso. Poi scegliete voi cosa togliere dalle impostazioni.
+:: USO: doppio clic. Non disattiva niente da solo.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+set &quot;RAPPORTO=%USERPROFILE%\Desktop\avvio-windows.txt&quot;
+echo Creo l&#x27;elenco dei programmi all&#x27;avvio...
+powershell -NoProfile -Command &quot;Get-CimInstance Win32_StartupCommand | Select-Object Name,Command,Location,User | Format-List&quot; &gt; &quot;%RAPPORTO%&quot; 2&gt;&amp;1
+echo.
+echo Fatto: avvio-windows.txt sul Desktop.
+echo Per disattivare una voce: Gestione attivita&#x27; (Ctrl+Maiusc+Esc) &gt; App all&#x27;avvio.
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-pulisci-file-temporanei-bat" data-os="windows" data-categoria="Ottimizzazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Ottimizzazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Pulisci i file temporanei</h3>
+  <p class="scheda-files">windows/pulisci-file-temporanei.bat</p>
+  <p class="scheda-desc">Cancella i file temporanei dell&#x27;utente e di Windows e svuota la cache di anteprima. Chiudete prima i programmi aperti.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> tasto destro &gt; Esegui come amministratore. Chiede conferma; nessun file personale viene toccato.</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-pulisci-file-temporanei-bat">Copia</button>
+    <a class="btn" href="script/windows/pulisci-file-temporanei.bat" download>Scarica pulisci-file-temporanei.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-pulisci-file-temporanei-bat-codice"><code>@echo off
+:: NOME: windows/pulisci-file-temporanei.bat
+:: TITOLO: Pulisci i file temporanei
+:: CATEGORIA: Ottimizzazione
+:: RISCHIO: medio
+:: DESCRIZIONE: Cancella i file temporanei dell&#x27;utente e di Windows e svuota la cache di anteprima. Chiudete prima i programmi aperti.
+:: USO: tasto destro &gt; Esegui come amministratore. Chiede conferma; nessun file personale viene toccato.
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+net session &gt;nul 2&gt;&amp;1
+if errorlevel 1 (
+  echo Servono i permessi di amministratore: tasto destro sul file e &quot;Esegui come amministratore&quot;.
+  pause
+  exit /b 1
+)
+echo Questa operazione cancella solo file temporanei e cache. Continuare? [S/N]
+set /p RISPOSTA=
+if /I not &quot;%RISPOSTA%&quot;==&quot;S&quot; exit /b 0
+echo Pulisco la cartella temporanea dell&#x27;utente...
+del /q /f /s &quot;%TEMP%\*&quot; &gt;nul 2&gt;&amp;1
+for /d %%D in (&quot;%TEMP%\*&quot;) do rd /s /q &quot;%%D&quot; &gt;nul 2&gt;&amp;1
+echo Pulisco la cartella temporanea di Windows...
+del /q /f /s &quot;%WINDIR%\Temp\*&quot; &gt;nul 2&gt;&amp;1
+for /d %%D in (&quot;%WINDIR%\Temp\*&quot;) do rd /s /q &quot;%%D&quot; &gt;nul 2&gt;&amp;1
+echo Pulisco la cache di anteprima...
+del /q /f /s &quot;%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db&quot; &gt;nul 2&gt;&amp;1
+echo.
+echo Fatto. Per lo spazio su disco: Impostazioni &gt; Sistema &gt; Archiviazione &gt; Pulizia consigliata.
+pause
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-windows-backup-cartelle-bat" data-os="windows" data-categoria="Backup">
+  <div class="scheda-testa">
+    <span class="chip cat">Backup</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Copia documenti e foto su un disco esterno</h3>
+  <p class="scheda-files">windows/backup-cartelle.bat</p>
+  <p class="scheda-desc">Copia Documenti, Immagini, Desktop, Video, Download e Musica su un disco esterno con Robocopy. Non cancella niente dal disco di destinazione.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> da Prompt dei comandi: backup-cartelle.bat E:\backup  (cambiate E:\backup con il vostro disco).</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-windows-backup-cartelle-bat">Copia</button>
+    <a class="btn" href="script/windows/backup-cartelle.bat" download>Scarica backup-cartelle.bat</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-windows-backup-cartelle-bat-codice"><code>@echo off
+:: NOME: windows/backup-cartelle.bat
+:: TITOLO: Copia documenti e foto su un disco esterno
+:: CATEGORIA: Backup
+:: RISCHIO: basso
+:: DESCRIZIONE: Copia Documenti, Immagini, Desktop, Video, Download e Musica su un disco esterno con Robocopy. Non cancella niente dal disco di destinazione.
+:: USO: da Prompt dei comandi: backup-cartelle.bat E:\backup  (cambiate E:\backup con il vostro disco).
+:: Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+setlocal EnableExtensions
+if &quot;%~1&quot;==&quot;&quot; (
+  echo Uso: backup-cartelle.bat PERCORSO_DI_DESTINAZIONE
+  echo Esempio: backup-cartelle.bat E:\backup
+  pause
+  exit /b 1
+)
+set &quot;DEST=%~1&quot;
+if not exist &quot;%DEST%&quot; mkdir &quot;%DEST%&quot;
+echo Copio le cartelle personali in %DEST% ...
+for %%C in (Documents Pictures Desktop Videos Downloads Music) do (
+  if exist &quot;%USERPROFILE%\%%C&quot; (
+    echo - %%C
+    robocopy &quot;%USERPROFILE%\%%C&quot; &quot;%DEST%\%%C&quot; /E /R:1 /W:1 /NP /LOG+:&quot;%DEST%\backup-log.txt&quot;
+  )
+)
+echo.
+echo Fatto. Controllate che il disco esterno si scolleghi con &quot;Rimozione sicura&quot;.
+echo Il registro della copia e&#x27; in %DEST%\backup-log.txt
+pause
+</code></pre>
+  </details>
+</article>
+</div>
+<div class="sezione-os" data-os-pannello="linux" hidden>
+<p class="nota-os">I file .sh si avviano dal terminale con: bash nome-script.sh (con sudo se serve).</p>
+<article class="scheda" id="s-linux-controlla-disco-sh" data-os="linux" data-categoria="Diagnosi">
+  <div class="scheda-testa">
+    <span class="chip cat">Diagnosi</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Controlla spazio e salute del disco</h3>
+  <p class="scheda-files">linux/controlla-disco.sh</p>
+  <p class="scheda-desc">Mostra spazio, inode, dischi collegati e lo stato SMART se disponibile. Solo lettura, non ripara niente.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash controlla-disco.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-controlla-disco-sh">Copia</button>
+    <a class="btn" href="script/linux/controlla-disco.sh" download>Scarica controlla-disco.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-controlla-disco-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/controlla-disco.sh
+# TITOLO: Controlla spazio e salute del disco
+# CATEGORIA: Diagnosi
+# RISCHIO: basso
+# DESCRIZIONE: Mostra spazio, inode, dischi collegati e lo stato SMART se disponibile. Solo lettura, non ripara niente.
+# USO: bash controlla-disco.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+echo &quot;--- Spazio ---&quot;
+df -h -x tmpfs -x devtmpfs
+echo
+echo &quot;--- Inode (file esauriti?) ---&quot;
+df -i -x tmpfs -x devtmpfs
+echo
+echo &quot;--- Dischi ---&quot;
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS 2&gt;/dev/null || lsblk
+echo
+if command -v smartctl &gt;/dev/null 2&gt;&amp;1; then
+  echo &quot;--- Stato SMART ---&quot;
+  for D in /dev/sd? /dev/nvme?n1; do
+    [ -b &quot;$D&quot; ] || continue
+    echo &quot;== $D&quot;
+    sudo smartctl -H &quot;$D&quot; 2&gt;/dev/null | grep -E &quot;SMART overall|result|PASSED|FAILED&quot; || true
+  done
+  echo &quot;(Se smartctl manca: sudo apt install smartmontools)&quot;
+else
+  echo &quot;Suggerimento: installate smartmontools per leggere lo stato SMART (sudo apt install smartmontools).&quot;
+fi
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-raccogli-info-sh" data-os="linux" data-categoria="Diagnosi">
+  <div class="scheda-testa">
+    <span class="chip cat">Diagnosi</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Raccogli le informazioni del PC</h3>
+  <p class="scheda-files">linux/raccogli-info.sh</p>
+  <p class="scheda-desc">Salva nella cartella personale un rapporto con sistema, memoria, dischi, rete e servizi in errore. Non modifica niente.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash raccogli-info.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-raccogli-info-sh">Copia</button>
+    <a class="btn" href="script/linux/raccogli-info.sh" download>Scarica raccogli-info.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-raccogli-info-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/raccogli-info.sh
+# TITOLO: Raccogli le informazioni del PC
+# CATEGORIA: Diagnosi
+# RISCHIO: basso
+# DESCRIZIONE: Salva nella cartella personale un rapporto con sistema, memoria, dischi, rete e servizi in errore. Non modifica niente.
+# USO: bash raccogli-info.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+RAPPORTO=&quot;$HOME/report-pc-$(hostname)-$(date +%F).txt&quot;
+{
+  echo &quot;=== RAPPORTO PC DEL $(date) ===&quot;
+  echo; echo &quot;--- SISTEMA ---&quot;
+  (lsb_release -a 2&gt;/dev/null || cat /etc/os-release) | head -8
+  uname -a
+  echo; echo &quot;--- MEMORIA ---&quot;
+  free -h
+  echo; echo &quot;--- DISCHI ---&quot;
+  df -h -x tmpfs -x devtmpfs
+  lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS 2&gt;/dev/null
+  echo; echo &quot;--- RETE ---&quot;
+  ip -brief address 2&gt;/dev/null
+  ip route 2&gt;/dev/null
+  echo; echo &quot;--- SERVIZI IN ERRORE ---&quot;
+  systemctl --failed --no-pager 2&gt;/dev/null
+  echo; echo &quot;--- ULTIMI ERRORI DEL SISTEMA ---&quot;
+  journalctl -p 3 -b --no-pager 2&gt;/dev/null | tail -30
+} &gt; &quot;$RAPPORTO&quot; 2&gt;&amp;1
+echo &quot;Fatto. Rapporto salvato in: $RAPPORTO&quot;
+echo &quot;Condividetelo solo con chi vi aiuta: contiene nome del PC e indirizzi di rete locali.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-ripara-rete-sh" data-os="linux" data-categoria="Rete">
+  <div class="scheda-testa">
+    <span class="chip cat">Rete</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Riavvia la rete e svuota la cache DNS</h3>
+  <p class="scheda-files">linux/ripara-rete.sh</p>
+  <p class="scheda-desc">Riavvia NetworkManager o systemd-networkd, svuota la cache DNS e mostra indirizzi e rotte. La connessione cade per pochi secondi.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> sudo bash ripara-rete.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-ripara-rete-sh">Copia</button>
+    <a class="btn" href="script/linux/ripara-rete.sh" download>Scarica ripara-rete.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-ripara-rete-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/ripara-rete.sh
+# TITOLO: Riavvia la rete e svuota la cache DNS
+# CATEGORIA: Rete
+# RISCHIO: basso
+# DESCRIZIONE: Riavvia NetworkManager o systemd-networkd, svuota la cache DNS e mostra indirizzi e rotte. La connessione cade per pochi secondi.
+# USO: sudo bash ripara-rete.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+if [ &quot;$(id -u)&quot; -ne 0 ]; then
+  echo &quot;Serve amministratore: sudo bash $0&quot;
+  exit 1
+fi
+if systemctl is-active --quiet NetworkManager 2&gt;/dev/null; then
+  echo &quot;Riavvio NetworkManager...&quot;
+  systemctl restart NetworkManager
+elif systemctl is-active --quiet systemd-networkd 2&gt;/dev/null; then
+  echo &quot;Riavvio systemd-networkd...&quot;
+  systemctl restart systemd-networkd
+else
+  echo &quot;Nessun gestore di rete automatico trovato: riavviate il PC o controllate la connessione a mano.&quot;
+fi
+if command -v resolvectl &gt;/dev/null 2&gt;&amp;1; then
+  resolvectl flush-caches 2&gt;/dev/null || true
+fi
+echo
+echo &quot;--- Indirizzi ---&quot;
+ip -brief address 2&gt;/dev/null || ifconfig
+echo &quot;--- Rotta predefinita ---&quot;
+ip route 2&gt;/dev/null | head -5
+echo
+echo &quot;Fatto. Se non si naviga: controllate il DNS in /etc/resolv.conf o nelle impostazioni di rete.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-ripara-sistema-sh" data-os="linux" data-categoria="Riparazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Riparazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Ripara i pacchetti e gli aggiornamenti interrotti</h3>
+  <p class="scheda-files">linux/ripara-sistema.sh</p>
+  <p class="scheda-desc">Sblocca dpkg, ripara le dipendenze rotte e riallinea gli aggiornamenti su Debian e Ubuntu. Non cancella i dati personali.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> sudo bash ripara-sistema.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-ripara-sistema-sh">Copia</button>
+    <a class="btn" href="script/linux/ripara-sistema.sh" download>Scarica ripara-sistema.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-ripara-sistema-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/ripara-sistema.sh
+# TITOLO: Ripara i pacchetti e gli aggiornamenti interrotti
+# CATEGORIA: Riparazione
+# RISCHIO: medio
+# DESCRIZIONE: Sblocca dpkg, ripara le dipendenze rotte e riallinea gli aggiornamenti su Debian e Ubuntu. Non cancella i dati personali.
+# USO: sudo bash ripara-sistema.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -euo pipefail
+if [ &quot;$(id -u)&quot; -ne 0 ]; then
+  echo &quot;Serve amministratore: sudo bash $0&quot;
+  exit 1
+fi
+echo &quot;[1/4] Sblocco eventuali pacchetti interrotti (dpkg)...&quot;
+dpkg --configure -a || true
+echo &quot;[2/4] Riparo le dipendenze rotte...&quot;
+apt-get -f install -y
+echo &quot;[3/4] Aggiorno l&#x27;elenco dei pacchetti...&quot;
+apt-get update
+echo &quot;[4/4] Controllo i servizi in errore...&quot;
+systemctl --failed --no-pager || true
+echo
+echo &quot;Fatto. Se un servizio e&#x27; in errore, di solito si ripara con: sudo systemctl restart NOME&quot;
+echo &quot;Per il disco, avviate il PC da una chiavetta e usate fsck (vedi la guida PDF).&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-aggiorna-tutto-sh" data-os="linux" data-categoria="Aggiornamenti">
+  <div class="scheda-testa">
+    <span class="chip cat">Aggiornamenti</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Aggiorna il sistema e i programmi</h3>
+  <p class="scheda-files">linux/aggiorna-tutto.sh</p>
+  <p class="scheda-desc">Aggiorna Debian o Ubuntu con apt, poi Snap e Flatpak se presenti. Non tocca i file personali.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> sudo bash aggiorna-tutto.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-aggiorna-tutto-sh">Copia</button>
+    <a class="btn" href="script/linux/aggiorna-tutto.sh" download>Scarica aggiorna-tutto.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-aggiorna-tutto-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/aggiorna-tutto.sh
+# TITOLO: Aggiorna il sistema e i programmi
+# CATEGORIA: Aggiornamenti
+# RISCHIO: basso
+# DESCRIZIONE: Aggiorna Debian o Ubuntu con apt, poi Snap e Flatpak se presenti. Non tocca i file personali.
+# USO: sudo bash aggiorna-tutto.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -euo pipefail
+if [ &quot;$(id -u)&quot; -ne 0 ]; then
+  echo &quot;Serve amministratore: sudo bash $0&quot;
+  exit 1
+fi
+echo &quot;[1/3] apt...&quot;
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get full-upgrade -y
+echo &quot;[2/3] Snap (se presente)...&quot;
+if command -v snap &gt;/dev/null 2&gt;&amp;1; then snap refresh || true; fi
+echo &quot;[3/3] Flatpak (se presente)...&quot;
+if command -v flatpak &gt;/dev/null 2&gt;&amp;1; then flatpak update -y || true; fi
+echo
+echo &quot;Fatto. Riavviate se e&#x27; stato aggiornato il kernel (controllate con: needrestart).&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-pulisci-sistema-sh" data-os="linux" data-categoria="Ottimizzazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Ottimizzazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Pulisci pacchetti, log e cache</h3>
+  <p class="scheda-files">linux/pulisci-sistema.sh</p>
+  <p class="scheda-desc">Toglie i pacchetti non piu&#x27; usati, la cache di apt, i log vecchi e le anteprime. Non tocca documenti e foto.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> sudo bash pulisci-sistema.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-pulisci-sistema-sh">Copia</button>
+    <a class="btn" href="script/linux/pulisci-sistema.sh" download>Scarica pulisci-sistema.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-pulisci-sistema-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/pulisci-sistema.sh
+# TITOLO: Pulisci pacchetti, log e cache
+# CATEGORIA: Ottimizzazione
+# RISCHIO: medio
+# DESCRIZIONE: Toglie i pacchetti non piu&#x27; usati, la cache di apt, i log vecchi e le anteprime. Non tocca documenti e foto.
+# USO: sudo bash pulisci-sistema.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -euo pipefail
+if [ &quot;$(id -u)&quot; -ne 0 ]; then
+  echo &quot;Serve amministratore: sudo bash $0&quot;
+  exit 1
+fi
+read -r -p &quot;Cancello solo pacchetti inutilizzati, cache e log vecchi. Continuare? [s/N] &quot; R
+case &quot;$R&quot; in s|S) ;; *) echo &quot;Annullato.&quot;; exit 0 ;; esac
+echo &quot;[1/4] Pacchetti orfani...&quot;
+apt-get autoremove --purge -y
+echo &quot;[2/4] Cache dei pacchetti...&quot;
+apt-get clean
+echo &quot;[3/4] Log piu&#x27; vecchi di 14 giorni...&quot;
+journalctl --vacuum-time=14d || true
+echo &quot;[4/4] Cache e anteprime dell&#x27;utente...&quot;
+rm -rf &quot;$HOME/.cache/thumbnails/&quot;* &quot;$HOME/.cache/mozilla/firefox/&quot;*/cache2 2&gt;/dev/null || true
+if command -v flatpak &gt;/dev/null 2&gt;&amp;1; then flatpak uninstall --unused -y || true; fi
+echo
+echo &quot;Fatto. Per vedere lo spazio libero: df -h&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-linux-backup-cartelle-sh" data-os="linux" data-categoria="Backup">
+  <div class="scheda-testa">
+    <span class="chip cat">Backup</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Copia documenti e foto su un disco esterno</h3>
+  <p class="scheda-files">linux/backup-cartelle.sh</p>
+  <p class="scheda-desc">Copia le cartelle personali su un disco esterno con rsync, senza cancellare niente a destinazione.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash backup-cartelle.sh /media/nome/DISCO/backup</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-linux-backup-cartelle-sh">Copia</button>
+    <a class="btn" href="script/linux/backup-cartelle.sh" download>Scarica backup-cartelle.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-linux-backup-cartelle-sh-codice"><code>#!/usr/bin/env bash
+# NOME: linux/backup-cartelle.sh
+# TITOLO: Copia documenti e foto su un disco esterno
+# CATEGORIA: Backup
+# RISCHIO: basso
+# DESCRIZIONE: Copia le cartelle personali su un disco esterno con rsync, senza cancellare niente a destinazione.
+# USO: bash backup-cartelle.sh /media/nome/DISCO/backup
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -euo pipefail
+DEST=&quot;${1:-}&quot;
+if [ -z &quot;$DEST&quot; ]; then
+  echo &quot;Uso: bash backup-cartelle.sh /percorso/del/disco/backup&quot;
+  echo &quot;Esempio: bash backup-cartelle.sh /media/$USER/DISCO/backup&quot;
+  exit 1
+fi
+case &quot;$DEST&quot; in &quot;$HOME&quot;/*) echo &quot;La destinazione non puo&#x27; stare dentro la cartella personale.&quot;; exit 1 ;; esac
+mkdir -p &quot;$DEST&quot;
+echo &quot;Copio in $DEST ...&quot;
+for CARTELLA in Documenti Documents Immagini Pictures Desktop Scrivania Video Videos Download Scaricati Musica Music; do
+  if [ -d &quot;$HOME/$CARTELLA&quot; ]; then
+    echo &quot;- $CARTELLA&quot;
+    rsync -aH --info=progress2 &quot;$HOME/$CARTELLA/&quot; &quot;$DEST/$CARTELLA/&quot;
+  fi
+done
+echo
+echo &quot;Fatto. Per scollegare il disco in sicurezza: udisksctl unmount -b /dev/sdX1 (o il pulsante di espulsione).&quot;
+</code></pre>
+  </details>
+</article>
+</div>
+<div class="sezione-os" data-os-pannello="mac" hidden>
+<p class="nota-os">I file .sh si avviano dal Terminale con: bash nome-script.sh (la password serve solo dove indicato).</p>
+<article class="scheda" id="s-mac-raccogli-info-sh" data-os="mac" data-categoria="Diagnosi">
+  <div class="scheda-testa">
+    <span class="chip cat">Diagnosi</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Raccogli le informazioni del Mac</h3>
+  <p class="scheda-files">mac/raccogli-info.sh</p>
+  <p class="scheda-desc">Salva sul Desktop un rapporto con macOS, hardware, dischi e Homebrew. Non modifica niente.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash raccogli-info.sh   (su macOS)</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-raccogli-info-sh">Copia</button>
+    <a class="btn" href="script/mac/raccogli-info.sh" download>Scarica raccogli-info.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-raccogli-info-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/raccogli-info.sh
+# TITOLO: Raccogli le informazioni del Mac
+# CATEGORIA: Diagnosi
+# RISCHIO: basso
+# DESCRIZIONE: Salva sul Desktop un rapporto con macOS, hardware, dischi e Homebrew. Non modifica niente.
+# USO: bash raccogli-info.sh   (su macOS)
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+DESKTOP=&quot;$HOME/Desktop&quot;
+RAPPORTO=&quot;$DESKTOP/report-mac-$(hostname -s)-$(date +%F).txt&quot;
+{
+  echo &quot;=== RAPPORTO MAC DEL $(date) ===&quot;
+  echo; echo &quot;--- SISTEMA ---&quot;
+  sw_vers
+  uname -m
+  echo; echo &quot;--- HARDWARE ---&quot;
+  system_profiler SPHardwareDataType 2&gt;/dev/null | sed -n &#x27;1,20p&#x27;
+  echo; echo &quot;--- DISCHI ---&quot;
+  diskutil list
+  df -h
+  echo; echo &quot;--- RETE ---&quot;
+  ifconfig | grep -E &quot;^[a-z0-9]+:|inet &quot; | head -30
+  echo; echo &quot;--- HOMEBREW ---&quot;
+  if command -v brew &gt;/dev/null 2&gt;&amp;1; then brew doctor 2&gt;&amp;1 | head -40; else echo &quot;Homebrew non installato.&quot;; fi
+} &gt; &quot;$RAPPORTO&quot; 2&gt;&amp;1
+echo &quot;Fatto. Rapporto salvato in: $RAPPORTO&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-mac-ripara-rete-sh" data-os="mac" data-categoria="Rete">
+  <div class="scheda-testa">
+    <span class="chip cat">Rete</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Ripara il DNS e mostra la rete</h3>
+  <p class="scheda-files">mac/ripara-rete.sh</p>
+  <p class="scheda-desc">Svuota la cache DNS di macOS, riavvia il servizio dei nomi e mostra servizi e indirizzi di rete.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash ripara-rete.sh   (chiede la password di amministratore)</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-ripara-rete-sh">Copia</button>
+    <a class="btn" href="script/mac/ripara-rete.sh" download>Scarica ripara-rete.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-ripara-rete-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/ripara-rete.sh
+# TITOLO: Ripara il DNS e mostra la rete
+# CATEGORIA: Rete
+# RISCHIO: basso
+# DESCRIZIONE: Svuota la cache DNS di macOS, riavvia il servizio dei nomi e mostra servizi e indirizzi di rete.
+# USO: bash ripara-rete.sh   (chiede la password di amministratore)
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+echo &quot;[1/3] Svuoto la cache DNS...&quot;
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder 2&gt;/dev/null || true
+echo &quot;[2/3] Servizi di rete...&quot;
+networksetup -listallnetworkservices
+echo &quot;[3/3] Indirizzi...&quot;
+ifconfig | grep -E &quot;^[a-z0-9]+:|inet &quot; | head -30
+echo
+echo &quot;Fatto. Se non si naviga: Impostazioni di Sistema &gt; Rete &gt; Dettagli &gt; DNS, oppure spegnete e riaccendete il Wi-Fi.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-mac-ripara-sistema-sh" data-os="mac" data-categoria="Riparazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Riparazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Verifica il disco di avvio (Primo soccorso)</h3>
+  <p class="scheda-files">mac/ripara-sistema.sh</p>
+  <p class="scheda-desc">Esegue Primo soccorso (diskutil verifyVolume) sul disco di avvio e mostra gli errori recenti del sistema.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash ripara-sistema.sh   (chiede la password di amministratore)</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-ripara-sistema-sh">Copia</button>
+    <a class="btn" href="script/mac/ripara-sistema.sh" download>Scarica ripara-sistema.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-ripara-sistema-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/ripara-sistema.sh
+# TITOLO: Verifica il disco di avvio (Primo soccorso)
+# CATEGORIA: Riparazione
+# RISCHIO: medio
+# DESCRIZIONE: Esegue Primo soccorso (diskutil verifyVolume) sul disco di avvio e mostra gli errori recenti del sistema.
+# USO: bash ripara-sistema.sh   (chiede la password di amministratore)
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+echo &quot;[1/2] Primo soccorso sul disco di avvio (sola lettura)...&quot;
+sudo diskutil verifyVolume /
+echo
+echo &quot;[2/2] Errori recenti del sistema (ultimi 30 minuti)...&quot;
+log show --last 30m --predicate &#x27;messageType == error&#x27; --style compact 2&gt;/dev/null | tail -20
+echo
+echo &quot;Fatto. Per riparare davvero: riavviate in Recupero (Mela + R all&#x27;avvio) &gt; Utility Disco &gt; Primo soccorso.&quot;
+echo &quot;Prima di qualunque riparazione, fate un backup con Time Machine.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-mac-aggiorna-tutto-sh" data-os="mac" data-categoria="Aggiornamenti">
+  <div class="scheda-testa">
+    <span class="chip cat">Aggiornamenti</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Aggiorna macOS e Homebrew</h3>
+  <p class="scheda-files">mac/aggiorna-tutto.sh</p>
+  <p class="scheda-desc">Controlla gli aggiornamenti di macOS, aggiorna Homebrew se installato. Non tocca i file personali.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash aggiorna-tutto.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-aggiorna-tutto-sh">Copia</button>
+    <a class="btn" href="script/mac/aggiorna-tutto.sh" download>Scarica aggiorna-tutto.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-aggiorna-tutto-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/aggiorna-tutto.sh
+# TITOLO: Aggiorna macOS e Homebrew
+# CATEGORIA: Aggiornamenti
+# RISCHIO: basso
+# DESCRIZIONE: Controlla gli aggiornamenti di macOS, aggiorna Homebrew se installato. Non tocca i file personali.
+# USO: bash aggiorna-tutto.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+echo &quot;[1/2] Aggiornamenti di macOS disponibili:&quot;
+softwareupdate -l
+echo
+echo &quot;Per installarli: Impostazioni di Sistema &gt; Generali &gt; Aggiornamento software (oppure: sudo softwareupdate -ia).&quot;
+echo
+echo &quot;[2/2] Homebrew...&quot;
+if command -v brew &gt;/dev/null 2&gt;&amp;1; then
+  brew update
+  brew upgrade
+  brew cleanup
+else
+  echo &quot;Homebrew non installato: si installa da https://brew.sh (serve la password).&quot;
+fi
+echo
+echo &quot;Fatto.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-mac-pulisci-cache-sh" data-os="mac" data-categoria="Ottimizzazione">
+  <div class="scheda-testa">
+    <span class="chip cat">Ottimizzazione</span>
+    <span class="chip rischio medio">da fare con attenzione</span>
+  </div>
+  <h3>Pulisci le cache dell&#x27;utente</h3>
+  <p class="scheda-files">mac/pulisci-cache.sh</p>
+  <p class="scheda-desc">Svuota le cache delle applicazioni nella cartella personale (non i file). Chiudete prima le applicazioni aperte.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash pulisci-cache.sh</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-pulisci-cache-sh">Copia</button>
+    <a class="btn" href="script/mac/pulisci-cache.sh" download>Scarica pulisci-cache.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-pulisci-cache-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/pulisci-cache.sh
+# TITOLO: Pulisci le cache dell&#x27;utente
+# CATEGORIA: Ottimizzazione
+# RISCHIO: medio
+# DESCRIZIONE: Svuota le cache delle applicazioni nella cartella personale (non i file). Chiudete prima le applicazioni aperte.
+# USO: bash pulisci-cache.sh
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -u
+read -r -p &quot;Svuoto le cache delle applicazioni dell&#x27;utente. Continuare? [s/N] &quot; R
+case &quot;$R&quot; in s|S) ;; *) echo &quot;Annullato.&quot;; exit 0 ;; esac
+echo &quot;Svuoto ~/Library/Caches ...&quot;
+rm -rf &quot;$HOME/Library/Caches/&quot;* 2&gt;/dev/null || true
+if command -v brew &gt;/dev/null 2&gt;&amp;1; then
+  echo &quot;Pulisco le cache di Homebrew...&quot;
+  brew cleanup --prune=all
+fi
+echo
+echo &quot;Fatto. Lo spazio libero si vede in: Impostazioni di Sistema &gt; Generali &gt; Archiviazione.&quot;
+echo &quot;Non svuotate ~/Library se non sapete cosa c&#x27;e&#x27; dentro: contiene anche dati delle app.&quot;
+</code></pre>
+  </details>
+</article>
+<article class="scheda" id="s-mac-backup-cartelle-sh" data-os="mac" data-categoria="Backup">
+  <div class="scheda-testa">
+    <span class="chip cat">Backup</span>
+    <span class="chip rischio basso">sicuro</span>
+  </div>
+  <h3>Copia documenti e foto su un disco esterno</h3>
+  <p class="scheda-files">mac/backup-cartelle.sh</p>
+  <p class="scheda-desc">Copia le cartelle personali su un disco esterno con rsync, senza cancellare niente a destinazione.</p>
+  <p class="scheda-uso"><b>Come si usa:</b> bash backup-cartelle.sh /Volumes/NOMEDISCO/backup</p>
+  <div class="azioni-script">
+    <button type="button" class="btn copia" data-copia="s-mac-backup-cartelle-sh">Copia</button>
+    <a class="btn" href="script/mac/backup-cartelle.sh" download>Scarica backup-cartelle.sh</a>
+  </div>
+  <details>
+    <summary>Vedi il codice</summary>
+    <pre class="codice" id="s-mac-backup-cartelle-sh-codice"><code>#!/usr/bin/env bash
+# NOME: mac/backup-cartelle.sh
+# TITOLO: Copia documenti e foto su un disco esterno
+# CATEGORIA: Backup
+# RISCHIO: basso
+# DESCRIZIONE: Copia le cartelle personali su un disco esterno con rsync, senza cancellare niente a destinazione.
+# USO: bash backup-cartelle.sh /Volumes/NOMEDISCO/backup
+# Autore: Danilo D&#x27;Auria · licenza MIT · danilodauria.github.io/cassetta/
+set -euo pipefail
+DEST=&quot;${1:-}&quot;
+if [ -z &quot;$DEST&quot; ]; then
+  echo &quot;Uso: bash backup-cartelle.sh /Volumes/NOME_DISCO/backup&quot;
+  echo &quot;I dischi esterni stanno in /Volumes/&quot;
+  ls /Volumes 2&gt;/dev/null || true
+  exit 1
+fi
+case &quot;$DEST&quot; in &quot;$HOME&quot;/*) echo &quot;La destinazione non puo&#x27; stare dentro la cartella personale.&quot;; exit 1 ;; esac
+mkdir -p &quot;$DEST&quot;
+echo &quot;Copio in $DEST ...&quot;
+for CARTELLA in Documents Pictures Desktop Movies Downloads Music; do
+  if [ -d &quot;$HOME/$CARTELLA&quot; ]; then
+    echo &quot;- $CARTELLA&quot;
+    rsync -aH --info=progress2 &quot;$HOME/$CARTELLA/&quot; &quot;$DEST/$CARTELLA/&quot;
+  fi
+done
+echo
+echo &quot;Fatto. Espellete il disco dalla barra del Finder prima di staccarlo.&quot;
+echo &quot;Per la copia automatica: Time Machine (Impostazioni di Sistema &gt; Generali &gt; Time Machine).&quot;
+</code></pre>
+  </details>
+</article>
+</div>
+    <p id="nessun-risultato" hidden class="vuoto">Nessuno script con questa parola. Provate con «rete», «disco», «backup» o «aggiorna».</p>
+  </section>
+
+  <section id="link" aria-labelledby="titolo-link">
+    <h2 id="titolo-link">Suite e link utili, in ordine</h2>
+    <p class="sottotitolo">I collegamenti ufficiali dei sistemi operativi e gli strumenti di soccorso, divisi per sistema e per scopo. Si aprono in una scheda nuova: senza Internet il browser mostra un avviso, ma la cassetta resta.</p>
+    <div class="suite"><div class="blocco-suite" id="suite-windows">
+<h2 class="titolo-suite">Windows <small>Windows 10 e 11 (dai comandi in su)</small></h2>
+<h3>Installare e aggiornare</h3>
+<ol>
+<li><a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">Windows 11 — immagine ufficiale Microsoft</a> <span class="link-nota">Media Creation Tool e ISO per reinstallare o aggiornare.</span></li>
+<li><a href="https://christitus.com/windows-tool/" target="_blank" rel="noopener">ChristITStick / WinUtil — christitus.com</a> <span class="link-nota">La suite di Christian Titus per riparare, aggiornare, ottimizzare e togliere programmi. Sito ufficiale.</span></li>
+<li><a href="https://github.com/ChrisTitusTech/winutil" target="_blank" rel="noopener">WinUtil su GitHub</a> <span class="link-nota">Codice sorgente e comando di avvio (irm christitus.com/win | iex). Scaricatela solo dal sito ufficiale.</span></li>
+<li><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite" target="_blank" rel="noopener">Sysinternals Suite — Microsoft</a> <span class="link-nota">Autoruns, Process Explorer, TCPView: diagnosi di processi, avvio e rete.</span></li>
+</ol>
+<h3>Recuperare e pulire</h3>
+<ol>
+<li><a href="https://www.hirensbootcd.org/download/" target="_blank" rel="noopener">Hiren&#x27;s BootCD PE</a> <span class="link-nota">Ambiente di avvio su chiavetta con strumenti di diagnosi e recupero.</span></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline" target="_blank" rel="noopener">Microsoft Defender Antivirus offline</a> <span class="link-nota">Scansione di sicurezza prima dell&#x27;avvio di Windows, integrata in Sicurezza di Windows.</span></li>
+</ol>
+<h3>Creare chiavette di avvio</h3>
+<ol>
+<li><a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a> <span class="link-nota">Scrive una ISO su chiavetta USB; va bene per Windows e Linux.</span></li>
+<li><a href="https://www.ventoy.net/en/download.html" target="_blank" rel="noopener">Ventoy</a> <span class="link-nota">Mette più ISO sulla stessa chiavetta: si sceglie all&#x27;avvio.</span></li>
+<li><a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> <span class="link-nota">Interfaccia semplice per scrivere una ISO su USB o scheda SD.</span></li>
+</ol>
+</div>
+<div class="blocco-suite" id="suite-linux">
+<h2 class="titolo-suite">Linux <small>Debian e Ubuntu (e derivate)</small></h2>
+<h3>Installare e aggiornare</h3>
+<ol>
+<li><a href="https://www.debian.org/download" target="_blank" rel="noopener">Debian — download ufficiale</a> <span class="link-nota">ISO stabile e istruzioni per chiavetta e verifica dell&#x27;impronta.</span></li>
+<li><a href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">Ubuntu Desktop — download ufficiale</a> <span class="link-nota">ISO per computer, con LTS supportata a lungo.</span></li>
+<li><a href="https://github.com/linuxmint/timeshift" target="_blank" rel="noopener">Timeshift</a> <span class="link-nota">Istantanee del sistema prima di un aggiornamento rischioso.</span></li>
+</ol>
+<h3>Recuperare, partizionare, clonare</h3>
+<ol>
+<li><a href="https://systemrescue.org/" target="_blank" rel="noopener">SystemRescue</a> <span class="link-nota">Live di soccorso con GParted, fsck, TestDisk e strumenti di rete.</span></li>
+<li><a href="https://clonezilla.org/downloads.php" target="_blank" rel="noopener">Clonezilla</a> <span class="link-nota">Copia e ripristino di dischi interi.</span></li>
+<li><a href="https://gparted.org/livecd.php" target="_blank" rel="noopener">GParted Live</a> <span class="link-nota">Partizionare e ridimensionare dischi da chiavetta.</span></li>
+<li><a href="https://rescuezilla.com/download" target="_blank" rel="noopener">Rescuezilla</a> <span class="link-nota">Interfaccia grafica per clonare e salvare immagini di disco.</span></li>
+</ol>
+<h3>Creare chiavette di avvio</h3>
+<ol>
+<li><a href="https://www.ventoy.net/en/download.html" target="_blank" rel="noopener">Ventoy</a> <span class="link-nota">Più ISO sulla stessa chiavetta.</span></li>
+<li><a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> <span class="link-nota">Interfaccia semplice per scrivere una ISO su USB.</span></li>
+</ol>
+</div>
+<div class="blocco-suite" id="suite-mac">
+<h2 class="titolo-suite">macOS <small>Mac con macOS recente</small></h2>
+<h3>Installare e aggiornare</h3>
+<ol>
+<li><a href="https://support.apple.com/macos" target="_blank" rel="noopener">macOS — aggiornamenti e versioni</a> <span class="link-nota">Le versioni di macOS e come aggiornare in sicurezza.</span></li>
+<li><a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a> <span class="link-nota">Il gestore di pacchetti da riga di comando: installa e aggiorna i programmi.</span></li>
+</ol>
+<h3>Recuperare e salvare</h3>
+<ol>
+<li><a href="https://support.apple.com/102423" target="_blank" rel="noopener">Time Machine — come si usa</a> <span class="link-nota">La copia automatica di macOS: configurazione e ripristino.</span></li>
+<li><a href="https://support.apple.com/guide/mac-help/use-apple-diagnostics-mac-mchlza48cbbf/mac" target="_blank" rel="noopener">Apple Diagnostics — come si avvia</a> <span class="link-nota">Il controllo hardware di Apple all&#x27;avvio (Mela + D).</span></li>
+<li><a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> <span class="link-nota">Per scrivere la ISO di una live Linux su USB dal Mac.</span></li>
+</ol>
+<h3>Avvio di emergenza in comune con Linux</h3>
+<ol>
+<li><a href="https://www.ventoy.net/en/download.html" target="_blank" rel="noopener">Ventoy</a> <span class="link-nota">Più ISO di soccorso sulla stessa chiavetta.</span></li>
+<li><a href="https://systemrescue.org/" target="_blank" rel="noopener">SystemRescue</a> <span class="link-nota">Live di soccorso per dischi e file di un PC che non parte.</span></li>
+</ol>
+</div></div>
+  </section>
+
+  <section id="pdf-guida" aria-labelledby="titolo-pdf">
+    <h2 id="titolo-pdf">La guida in PDF, da scaricare</h2>
+    <div class="riquadro-pdf">
+      <div>
+        <h3>Cassetta degli attrezzi del tecnico</h3>
+        <p>Una guida A4 da stampare e tenere nella borsa: preparazione e sicurezza, riparare, aggiornare e ottimizzare su Windows, Linux e macOS, la tabella di tutti gli script, le chiavette di avvio e i link utili.</p>
+        <ul>
+          <li>prima pagina di consigli: backup, licenze, cosa non fare mai;</li>
+          <li>i tre percorsi per ogni sistema, con i comandi;</li>
+          <li>elenco completo degli script e delle suite;</li>
+          <li>PDF etichettato, con segnalibri e font incorporati.</li>
+        </ul>
+      </div>
+      <a class="btn pieno" href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Scarica il PDF</a>
+    </div>
+  </section>
+
+  <section id="offline" aria-labelledby="titolo-offline">
+    <h2 id="titolo-offline">Portarla con sé, anche senza rete</h2>
+    <ul>
+      <li><b>Nel browser:</b> questa pagina si salva da sola nella copia offline del sito. La prima volta che la aprite con Internet, il browser la conserva; senza rete la riaprite e resta lì, con tutti gli script da copiare.</li>
+      <li><b>Su una chiavetta:</b> scaricate il <a href="cassetta-attrezzi.zip" download>pacchetto completo</a> e il <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>PDF</a>: dentro c'è tutto, anche senza browser.</li>
+      <li><b>Sul computer del cliente:</b> gli script Windows sono <code>.bat</code> e si leggono con il Blocco note; quelli Linux e macOS sono <code>.sh</code> e si leggono con qualsiasi editor di testo.</li>
+    </ul>
+  </section>
+
+  <section id="licenza" aria-labelledby="titolo-licenza">
+    <h2 id="titolo-licenza">Licenza, sicurezza e responsabilità</h2>
+    <div class="licenza">
+      <p><b>Licenze.</b> Gli script e il codice di questa pagina sono <b>MIT</b> (usateli, modificate come volete, tenendo autore e licenza). I testi, la guida PDF e la grafica sono <b>CC BY-NC-SA 4.0</b>: si condividono con attribuzione, senza uso commerciale e con la stessa licenza. Autore: Danilo D'Auria.</p>
+      <p><b>Prima di usarli.</b> Gli script sono offerti «così come sono», senza garanzia che funzionino su ogni computer o che non causino perdita di dati. Fate sempre un backup, leggete il codice e usate la testa: nessuno script può sostituire la diagnosi di chi guarda il PC. I comandi con <code>sudo</code> o «Esegui come amministratore» cambiano il sistema: usateli solo se capite cosa fanno.</p>
+      <p><b>Collegamenti e marchi.</b> I siti collegati non sono miei e valgono le loro condizioni; Windows, Linux, macOS, ChristITStick e gli altri nomi appartengono ai rispettivi titolari e sono citati solo per indirizzarvi agli strumenti giusti. Per limiti e diritti dei consumatori vale il <a href="../accessibilita.html#disclaimer">disclaimer del sito</a>.</p>
+    </div>
+  </section>
+
+  <p class="piede">Danilo D'Auria · Tecnologia Gentile · <a href="../">danilodauria.github.io</a> · <a href="../accessibilita.html">Accessibilità</a> · <a href="../privacy.html">Informativa privacy</a> · <a href="../stato.html">Stato del sito</a> · testi CC BY-NC-SA 4.0 · codice MIT</p>
+</main>
+<script>window.CASSETTA_SCRIPT={"windows/aggiorna-tutto.bat": {"nome": "aggiorna-tutto.bat", "file": "script/windows/aggiorna-tutto.bat", "ancora": "s-windows-aggiorna-tutto-bat", "os": "windows"}, "windows/backup-cartelle.bat": {"nome": "backup-cartelle.bat", "file": "script/windows/backup-cartelle.bat", "ancora": "s-windows-backup-cartelle-bat", "os": "windows"}, "windows/elenca-avvio.bat": {"nome": "elenca-avvio.bat", "file": "script/windows/elenca-avvio.bat", "ancora": "s-windows-elenca-avvio-bat", "os": "windows"}, "windows/pulisci-file-temporanei.bat": {"nome": "pulisci-file-temporanei.bat", "file": "script/windows/pulisci-file-temporanei.bat", "ancora": "s-windows-pulisci-file-temporanei-bat", "os": "windows"}, "windows/raccogli-info.bat": {"nome": "raccogli-info.bat", "file": "script/windows/raccogli-info.bat", "ancora": "s-windows-raccogli-info-bat", "os": "windows"}, "windows/ripara-rete.bat": {"nome": "ripara-rete.bat", "file": "script/windows/ripara-rete.bat", "ancora": "s-windows-ripara-rete-bat", "os": "windows"}, "windows/ripara-sistema.bat": {"nome": "ripara-sistema.bat", "file": "script/windows/ripara-sistema.bat", "ancora": "s-windows-ripara-sistema-bat", "os": "windows"}, "linux/aggiorna-tutto.sh": {"nome": "aggiorna-tutto.sh", "file": "script/linux/aggiorna-tutto.sh", "ancora": "s-linux-aggiorna-tutto-sh", "os": "linux"}, "linux/backup-cartelle.sh": {"nome": "backup-cartelle.sh", "file": "script/linux/backup-cartelle.sh", "ancora": "s-linux-backup-cartelle-sh", "os": "linux"}, "linux/controlla-disco.sh": {"nome": "controlla-disco.sh", "file": "script/linux/controlla-disco.sh", "ancora": "s-linux-controlla-disco-sh", "os": "linux"}, "linux/pulisci-sistema.sh": {"nome": "pulisci-sistema.sh", "file": "script/linux/pulisci-sistema.sh", "ancora": "s-linux-pulisci-sistema-sh", "os": "linux"}, "linux/raccogli-info.sh": {"nome": "raccogli-info.sh", "file": "script/linux/raccogli-info.sh", "ancora": "s-linux-raccogli-info-sh", "os": "linux"}, "linux/ripara-rete.sh": {"nome": "ripara-rete.sh", "file": "script/linux/ripara-rete.sh", "ancora": "s-linux-ripara-rete-sh", "os": "linux"}, "linux/ripara-sistema.sh": {"nome": "ripara-sistema.sh", "file": "script/linux/ripara-sistema.sh", "ancora": "s-linux-ripara-sistema-sh", "os": "linux"}, "mac/aggiorna-tutto.sh": {"nome": "aggiorna-tutto.sh", "file": "script/mac/aggiorna-tutto.sh", "ancora": "s-mac-aggiorna-tutto-sh", "os": "mac"}, "mac/backup-cartelle.sh": {"nome": "backup-cartelle.sh", "file": "script/mac/backup-cartelle.sh", "ancora": "s-mac-backup-cartelle-sh", "os": "mac"}, "mac/pulisci-cache.sh": {"nome": "pulisci-cache.sh", "file": "script/mac/pulisci-cache.sh", "ancora": "s-mac-pulisci-cache-sh", "os": "mac"}, "mac/raccogli-info.sh": {"nome": "raccogli-info.sh", "file": "script/mac/raccogli-info.sh", "ancora": "s-mac-raccogli-info-sh", "os": "mac"}, "mac/ripara-rete.sh": {"nome": "ripara-rete.sh", "file": "script/mac/ripara-rete.sh", "ancora": "s-mac-ripara-rete-sh", "os": "mac"}, "mac/ripara-sistema.sh": {"nome": "ripara-sistema.sh", "file": "script/mac/ripara-sistema.sh", "ancora": "s-mac-ripara-sistema-sh", "os": "mac"}};window.CASSETTA_PERCORSI={"windows": {"ripara": [{"t": "Fate subito una copia dei dati importanti su un disco esterno (vedi il percorso «Metti al sicuro»).", "script": null, "cmd": null}, {"t": "Raccogliete le informazioni del PC: salvate il rapporto sul Desktop e tenetelo a portata di mano.", "script": "windows/raccogli-info.bat", "cmd": "raccogli-info.bat"}, {"t": "Se «Internet non va» o i siti non si aprono: riparate rete e DNS (amministratore).", "script": "windows/ripara-rete.bat", "cmd": "ripara-rete.bat"}, {"t": "Riparate i file di sistema e controllate il disco C: senza riavvio (amministratore, 20-40 minuti).", "script": "windows/ripara-sistema.bat", "cmd": "ripara-sistema.bat"}, {"t": "Provate Windows Update: Impostazioni › Windows Update › Cerca aggiornamenti, poi riavviate.", "script": null, "cmd": null}, {"t": "Se il PC non parte: create una chiavetta con Hiren's BootCD PE o Windows 11 e avviate da lì (F12 o Esc all'avvio).", "script": null, "cmd": null}], "aggiorna": [{"t": "Fate un backup o attivate Cronologia file su un disco esterno.", "script": null, "cmd": null}, {"t": "Aggiornate tutti i programmi installati con Winget.", "script": "windows/aggiorna-tutto.bat", "cmd": "aggiorna-tutto.bat"}, {"t": "Aggiornate Windows: Impostazioni › Windows Update › Cerca aggiornamenti. Riavviate quando lo chiede.", "script": null, "cmd": null}, {"t": "Controllate i driver: Impostazioni › Windows Update › Opzioni avanzate › Aggiornamenti facoltativi.", "script": null, "cmd": null}, {"t": "Verificate che non resti niente in sospeso: riavviate e ripetete il controllo di Windows Update.", "script": null, "cmd": null}], "ottimizza": [{"t": "Elencate i programmi che partono con Windows: il rapporto finisce sul Desktop.", "script": "windows/elenca-avvio.bat", "cmd": "elenca-avvio.bat"}, {"t": "Disattivate le voci inutili: Gestione attività › App all'avvio (non togliete driver o sicurezza).", "script": null, "cmd": null}, {"t": "Pulite i file temporanei (amministratore, chiede conferma).", "script": "windows/pulisci-file-temporanei.bat", "cmd": "pulisci-file-temporanei.bat"}, {"t": "Controllate lo spazio: Impostazioni › Sistema › Archiviazione › Pulizia consigliata.", "script": null, "cmd": null}, {"t": "Fate un giro di Windows Update e riavviate: le prestazioni si misurano dopo il riavvio.", "script": null, "cmd": null}], "backup": [{"t": "Collegate un disco esterno e copiate le cartelle personali con Robocopy (non cancella niente a destinazione).", "script": "windows/backup-cartelle.bat", "cmd": "backup-cartelle.bat E:\\backup"}, {"t": "Attivate anche la copia automatica: Pannello di controllo › Cronologia file › Attiva.", "script": null, "cmd": null}, {"t": "Scollegate il disco quando la copia è finita e riprovate ad aprire un file: un backup che non si riapre non serve.", "script": null, "cmd": null}, {"t": "Tenete una copia fuori casa o nel cloud per i documenti più importanti.", "script": null, "cmd": null}]}, "linux": {"ripara": [{"t": "Fate una copia dei dati (vedi «Metti al sicuro»), prima di toccare il sistema.", "script": null, "cmd": null}, {"t": "Raccogliete sistema, dischi e servizi in errore in un rapporto nella vostra cartella.", "script": "linux/raccogli-info.sh", "cmd": "bash raccogli-info.sh"}, {"t": "Se la rete non va: riavviate il gestore di rete e svuotate la cache DNS.", "script": "linux/ripara-rete.sh", "cmd": "sudo bash ripara-rete.sh"}, {"t": "Sbloccate dpkg e riparate le dipendenze rotte.", "script": "linux/ripara-sistema.sh", "cmd": "sudo bash ripara-sistema.sh"}, {"t": "Controllate spazio e stato SMART del disco.", "script": "linux/controlla-disco.sh", "cmd": "bash controlla-disco.sh"}, {"t": "Se il disco ha errori: avviate da una chiavetta SystemRescue e usate fsck sul disco NON montato.", "script": null, "cmd": null}], "aggiorna": [{"t": "Fate un backup o un'istantanea con Timeshift.", "script": null, "cmd": null}, {"t": "Aggiornate apt, poi Snap e Flatpak se presenti.", "script": "linux/aggiorna-tutto.sh", "cmd": "sudo bash aggiorna-tutto.sh"}, {"t": "Se è stato aggiornato il kernel, riavviate; controllate con: needrestart.", "script": null, "cmd": null}, {"t": "Verificate lo spazio dopo l'aggiornamento.", "script": "linux/controlla-disco.sh", "cmd": "bash controlla-disco.sh"}], "ottimizza": [{"t": "Controllate prima spazio e dischi.", "script": "linux/controlla-disco.sh", "cmd": "bash controlla-disco.sh"}, {"t": "Pulite pacchetti orfani, cache apt, log vecchi e anteprime (chiede conferma).", "script": "linux/pulisci-sistema.sh", "cmd": "sudo bash pulisci-sistema.sh"}, {"t": "Riducete i programmi all'avvio da Impostazioni › Applicazioni › Avvio (o «App di avvio» a seconda del desktop).", "script": null, "cmd": null}, {"t": "Togliete estensioni e temi inutili del desktop e riavviate.", "script": null, "cmd": null}], "backup": [{"t": "Collegate un disco esterno e copiate le cartelle personali con rsync (non cancella niente a destinazione).", "script": "linux/backup-cartelle.sh", "cmd": "bash backup-cartelle.sh /media/$USER/DISCO/backup"}, {"t": "Smontate il disco in sicurezza prima di staccarlo (pulsante di espulsione o udisksctl unmount).", "script": null, "cmd": null}, {"t": "Provate ad aprire un file copiato: la copia si verifica, non si spera.", "script": null, "cmd": null}, {"t": "Per i documenti più importanti tenete una copia fuori casa o nel cloud.", "script": null, "cmd": null}]}, "mac": {"ripara": [{"t": "Fate un backup con Time Machine su un disco esterno.", "script": null, "cmd": null}, {"t": "Raccogliete macOS, hardware e dischi in un rapporto sul Desktop.", "script": "mac/raccogli-info.sh", "cmd": "bash raccogli-info.sh"}, {"t": "Se la rete non va: svuotate la cache DNS e riavviate il servizio dei nomi.", "script": "mac/ripara-rete.sh", "cmd": "bash ripara-rete.sh"}, {"t": "Eseguite Primo soccorso sul disco di avvio e leggete gli errori recenti.", "script": "mac/ripara-sistema.sh", "cmd": "bash ripara-sistema.sh"}, {"t": "Se serve di più: riavviate con Mela + R (Recupero) › Utility Disco › Primo soccorso.", "script": null, "cmd": null}], "aggiorna": [{"t": "Fate un backup con Time Machine.", "script": null, "cmd": null}, {"t": "Controllate aggiornamenti di macOS e aggiornate Homebrew.", "script": "mac/aggiorna-tutto.sh", "cmd": "bash aggiorna-tutto.sh"}, {"t": "Aggiornate le app dell'App Store da App Store › Aggiornamenti.", "script": null, "cmd": null}, {"t": "Riavviate e ricontrollate: Impostazioni di Sistema › Generali › Aggiornamento software.", "script": null, "cmd": null}], "ottimizza": [{"t": "Raccogliete hardware, dischi e stato di Homebrew.", "script": "mac/raccogli-info.sh", "cmd": "bash raccogli-info.sh"}, {"t": "Pulite le cache dell'utente (chiudete prima le applicazioni; chiede conferma).", "script": "mac/pulisci-cache.sh", "cmd": "bash pulisci-cache.sh"}, {"t": "Togliete i programmi inutili dall'avvio: Impostazioni di Sistema › Generali › Elementi di login.", "script": null, "cmd": null}, {"t": "Controllate lo spazio: Impostazioni di Sistema › Generali › Archiviazione.", "script": null, "cmd": null}], "backup": [{"t": "Collegate un disco esterno e copiate le cartelle personali con rsync (non cancella niente a destinazione).", "script": "mac/backup-cartelle.sh", "cmd": "bash backup-cartelle.sh /Volumes/NOMEDISCO/backup"}, {"t": "Attivate Time Machine: Impostazioni di Sistema › Generali › Time Machine › Aggiungi disco di backup.", "script": null, "cmd": null}, {"t": "Espellete il disco dalla barra del Finder prima di staccarlo e provate ad aprire un file copiato.", "script": null, "cmd": null}]}};</script>
+<script>
+(function () {
+  var OS = ["windows", "linux", "mac"];
+  var stato = { os: "windows", obiettivo: "ripara" };
+  var SCRIPTS = window.CASSETTA_SCRIPT || {};
+  var PERCORSI = window.CASSETTA_PERCORSI || {};
+  var etichetteOs = { windows: "Windows", linux: "Linux", mac: "macOS" };
+  var etichetteOb = { ripara: "Ripara", aggiorna: "Aggiorna", ottimizza: "Ottimizza", backup: "Metti al sicuro" };
+
+  /* --- Schede script: schede per sistema e ricerca --- */
+  function mostraOs(os) {
+    document.querySelectorAll(".tab-os").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-os") === os ? "true" : "false");
+    });
+    document.querySelectorAll(".sezione-os").forEach(function (p) {
+      p.hidden = p.getAttribute("data-os-pannello") !== os;
+    });
+    filtra();
+  }
+  function filtra() {
+    var q = (document.getElementById("cerca-testo").value || "").toLowerCase().trim();
+    var visibili = 0, totali = 0;
+    document.querySelectorAll(".sezione-os").forEach(function (p) {
+      if (p.hidden) return;
+      p.querySelectorAll(".scheda").forEach(function (c) {
+        totali++;
+        var ok = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.hidden = !ok;
+        if (ok) visibili++;
+      });
+    });
+    document.getElementById("conta-script").textContent = visibili + " di " + totali + " script";
+    document.getElementById("nessun-risultato").hidden = visibili !== 0;
+  }
+  document.querySelectorAll(".tab-os").forEach(function (b) {
+    b.addEventListener("click", function () { mostraOs(b.getAttribute("data-os")); });
+  });
+  document.getElementById("cerca-testo").addEventListener("input", filtra);
+
+  /* --- Copia negli appunti --- */
+  function copia(testo, bottone) {
+    function fatto() {
+      var vecchio = bottone.textContent;
+      bottone.textContent = "Copiato";
+      setTimeout(function () { bottone.textContent = vecchio; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(testo).then(fatto).catch(function () { copiaVecchio(testo); fatto(); });
+    } else { copiaVecchio(testo); fatto(); }
+  }
+  function copiaVecchio(testo) {
+    var t = document.createElement("textarea");
+    t.value = testo; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.left = "-9999px";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t);
+  }
+  document.querySelectorAll("[data-copia]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var pre = document.getElementById(b.getAttribute("data-copia") + "-codice");
+      if (pre) copia(pre.textContent.replace(/\r\n/g, "\n"), b);
+    });
+  });
+
+  /* --- Percorsi guidati --- */
+  function renderPiano() {
+    var os = stato.os, ob = stato.obiettivo;
+    var passi = (PERCORSI[os] && PERCORSI[os][ob]) || [];
+    var lista = document.getElementById("lista-passi");
+    lista.innerHTML = "";
+    document.getElementById("piano-titolo").textContent = etichetteOb[ob] + " · " + etichetteOs[os];
+    var fatti = 0;
+    passi.forEach(function (p, i) {
+      var li = document.createElement("li");
+      var riga = document.createElement("label");
+      riga.className = "passo-riga";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.id = "passo-" + i;
+      cb.addEventListener("change", aggiornaProgresso);
+      var span = document.createElement("span");
+      span.textContent = p.t;
+      riga.appendChild(cb); riga.appendChild(span);
+      li.appendChild(riga);
+      if (p.script && SCRIPTS[p.script]) {
+        var sc = SCRIPTS[p.script];
+        var az = document.createElement("div");
+        az.className = "passo-azioni";
+        var code = document.createElement("code");
+        code.textContent = p.cmd || sc.nome;
+        az.appendChild(code);
+        var copiaBtn = document.createElement("button");
+        copiaBtn.type = "button"; copiaBtn.className = "btn mini"; copiaBtn.textContent = "Copia comando";
+        copiaBtn.addEventListener("click", function () { copia(p.cmd || sc.nome, copiaBtn); });
+        az.appendChild(copiaBtn);
+        var link = document.createElement("a");
+        link.className = "btn mini"; link.href = sc.file; link.setAttribute("download", ""); link.textContent = "Scarica";
+        az.appendChild(link);
+        var schedaLink = document.createElement("a");
+        schedaLink.className = "btn mini"; schedaLink.href = "#" + sc.ancora; schedaLink.textContent = "Vedi scheda";
+        schedaLink.addEventListener("click", function () { mostraOs(sc.os); });
+        az.appendChild(schedaLink);
+        li.appendChild(az);
+      }
+      lista.appendChild(li);
+    });
+    document.getElementById("piano-vuoto").hidden = passi.length !== 0;
+    aggiornaProgresso();
+  }
+  function aggiornaProgresso() {
+    var caselle = document.querySelectorAll("#lista-passi input[type=checkbox]");
+    var fatte = 0;
+    caselle.forEach(function (c) { if (c.checked) fatte++; });
+    document.getElementById("progresso").textContent = caselle.length ? ("Passi fatti: " + fatte + " di " + caselle.length) : "";
+  }
+  document.querySelectorAll(".scegli-os").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stato.os = b.getAttribute("data-os");
+      document.querySelectorAll(".scegli-os").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      renderPiano();
+    });
+  });
+  document.querySelectorAll(".scegli-ob").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stato.obiettivo = b.getAttribute("data-ob");
+      document.querySelectorAll(".scegli-ob").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      renderPiano();
+    });
+  });
+  document.getElementById("stampa-piano").addEventListener("click", function () { window.print(); });
+
+  /* Avvio */
+  mostraOs("windows");
+  renderPiano();
+})();
+</script>
+</html>

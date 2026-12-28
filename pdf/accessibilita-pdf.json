@@ -1,5 +1,5 @@
 {
- "a_posto": 49,
+ "a_posto": 50,
  "criteri": [
   "PDF 1.7 o successivo",
   "struttura etichettata (StructTreeRoot e MarkInfo /Marked)",
@@ -12,6 +12,18 @@
   "segnalibri (outline)"
  ],
  "documenti": {
+  "pdf/Cassetta_attrezzi_tecnico.pdf": {
+   "esito": "a posto",
+   "etichettato": true,
+   "figure": 0,
+   "font": 7,
+   "lingua": "it-IT",
+   "pagine": 12,
+   "problemi": [],
+   "segnalibri": 2,
+   "senza_alt": 0,
+   "titolo": "Cassetta degli attrezzi del tecnico"
+  },
   "pdf/Danilo_DAuria_Lezione_DE.pdf": {
    "esito": "a posto",
    "etichettato": true,
@@ -602,5 +614,5 @@
   }
  },
  "esito": "a posto",
- "pdf": 49
+ "pdf": 50
 }
