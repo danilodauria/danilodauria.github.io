@@ -253,12 +253,12 @@
 <meta name="theme-color" content="#14232e">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Danilo D'Auria">
-<!-- Caratteri in fonti/fonti.css; foglio di stile in stile.0619645635.css -->
+<!-- Caratteri in fonti/fonti.css; foglio di stile in stile.36cf86870f.css -->
 <link rel="preload" href="fonti/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonti/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonti/fonti.css">
-<link rel="stylesheet" href="stile.0619645635.css">
-<link rel="preload" href="script.3c95fb8762.js" as="script">
+<link rel="stylesheet" href="stile.36cf86870f.css">
+<link rel="preload" href="script.d39eba06f4.js" as="script">
 </head>
 
 <body>
@@ -315,6 +315,22 @@
     </div>
   </nav>
 </header>
+
+<div class="ricerca-finestra" id="ricerca" hidden>
+  <div class="ricerca-box" id="ricerca-box" role="dialog" aria-modal="true" aria-labelledby="ricerca-titolo">
+    <div class="ricerca-testa">
+      <h2 id="ricerca-titolo">Cerca nel sito</h2>
+      <button type="button" id="ricerca-chiudi" title="Chiudi la ricerca (Esc)" aria-label="Chiudi la ricerca"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="ricerca-campo">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.7 12.7 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="ricerca-campo" type="search" placeholder="Sezione, bando, offerta, guida, PDF…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ricerca-esiti" aria-autocomplete="list" aria-label="Cerca nel sito">
+    </div>
+    <p class="ricerca-aiuto" id="ricerca-aiuto">Scrivete una parola: la ricerca guarda le sezioni del sito, i bandi, le offerte, le guide e i PDF.</p>
+    <div class="ricerca-esiti" id="ricerca-esiti" role="listbox" aria-label="Risultati della ricerca" hidden></div>
+    <p class="ricerca-vuoto" id="ricerca-vuoto" hidden>Nessun risultato. Provate con un'altra parola.</p>
+  </div>
+</div>
 
 <script>
 /* L'invito in lingua entra nel documento qui, prima che l'hero venga letto: cosi' non sposta
@@ -1208,7 +1224,7 @@
   </div>
 </footer>
 
-<script src="script.3c95fb8762.js"></script>
+<script src="script.d39eba06f4.js"></script>
 <script>
 (function () {
   var f = document.getElementById("adesioni"); if (!f) return;

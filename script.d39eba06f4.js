@@ -1009,4 +1009,303 @@
     function vai() { var el = document.getElementById(g.getAttribute("data-vai")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
     g.addEventListener("click", vai); g.addEventListener("keydown", function (ev) { if (ev.key === "Enter") vai(); });
   });
+
+  /* ---- Cerca nel sito: pulsante nella barra, finestra con i risultati (Ctrl K) ---- */
+  (function () {
+    var btn = document.getElementById("btn-cerca"), fin = document.getElementById("ricerca"),
+        campo = document.getElementById("ricerca-campo"), esiti = document.getElementById("ricerca-esiti"),
+        aiuto = document.getElementById("ricerca-aiuto"), vuoto = document.getElementById("ricerca-vuoto"),
+        x = document.getElementById("ricerca-chiudi");
+    if (!btn || !fin || !campo || !esiti) return;
+    var voci = [], opzioni = [], attivo = -1, prima = null, guide = {},
+        testoVuoto = vuoto ? vuoto.firstChild : null;   // il nodo della pagina: se cambia lingua, cambia con lei
+
+    function piano(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    /* Il testo delle guide non sta nella pagina: si scarica alla prima apertura della ricerca,
+       una volta sola, e da lì in poi resta in memoria (e nella copia offline del service worker). */
+    function caricaGuide() {
+      document.querySelectorAll("a[data-guida]").forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (!href || href in guide) return;
+        guide[href] = "";                      // segnato subito: non si chiede due volte
+        fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+          var doc = html ? new DOMParser().parseFromString(html, "text/html") : null;
+          var corpo = doc ? doc.querySelector("main") : null;
+          if (!corpo) return;
+          corpo.querySelectorAll(".lingue, .piede").forEach(function (el) { el.remove(); });
+          var testo = String(corpo.textContent || "").replace(/\s+/g, " ").trim();
+          if (!testo) return;
+          guide[href] = testo;
+          raccogli();
+          if (!fin.hidden) mostra(trova(campo.value), campo.value.trim());
+        }).catch(function () {});
+      });
+    }
+
+    function raccogli() {
+      voci = [];
+      var visti = {};
+      function aggiungi(titolo, testo, vai) {
+        titolo = String(titolo || "").replace(/\s+/g, " ").trim();
+        if (titolo.length < 2) return;
+        var k = titolo + "|" + vai;
+        if (visti[k]) return;
+        visti[k] = 1;
+        testo = String(testo || "").replace(/\s+/g, " ").trim();
+        voci.push({ titolo: titolo, testo: piano(testo).slice(0, 4000), originale: testo.slice(0, 4000), pezzo: testo.slice(0, 140), cerca: piano(titolo), vai: vai });
+      }
+      var main = document.querySelector("main") || document.body;
+      main.querySelectorAll("[id]").forEach(function (el) {
+        if (el.closest(".ricerca-finestra")) return;
+        var t = el.querySelector("h1, h2, h3, h4");
+        if (t) aggiungi(t.textContent, el.textContent, "#" + el.id);
+      });
+      main.querySelectorAll("a[data-guida], a[data-guida-pdf], a[href^='pdf/']").forEach(function (a) {
+        var href = a.getAttribute("href");
+        if (!href) return;
+        var scheda = a.closest("article, li, .guida, .corsia, div");
+        var testa = scheda ? scheda.querySelector("h2, h3, h4") : null;
+        var etichetta = (a.textContent || "").replace(/\s+/g, " ").trim() || a.getAttribute("title") || "";
+        var titolo = testa ? testa.textContent : etichetta;
+        if (testa && /\.pdf$/i.test(href)) titolo += " · PDF";
+        aggiungi(titolo, etichetta + " " + (scheda ? scheda.textContent : ""), href);
+      });
+      /* Bandi e offerte: si prendono dai dati della pagina, così si trovano anche quelli
+         che un filtro tiene nascosti e i chiusi nell'archivio. */
+      function aggiungiBando(b, dove) {
+        if (!b || !b.titolo) return;
+        aggiungi(b.titolo, [b.ente, b.cosa, b.importo ? "Importo: " + b.importo : "", b.nota_scadenza || ""].join(" "), dove);
+      }
+      if (typeof dati !== "undefined" && dati && dati.bandi) {
+        dati.bandi.forEach(function (b) { aggiungiBando(b, "#bandi"); });
+      }
+      if (typeof ARCHIVIO_SALVATI !== "undefined" && ARCHIVIO_SALVATI && ARCHIVIO_SALVATI.bandi) {
+        ARCHIVIO_SALVATI.bandi.forEach(function (b) { aggiungiBando(b, "#bandi-conclusi"); });
+      }
+      if (typeof off !== "undefined" && off) {
+        (off.eventi || []).forEach(function (e) {
+          if (!e || !e.titolo) return;
+          aggiungi(e.titolo, [e.testo, e.consiglio || ""].join(" "), "#offerte");
+        });
+        (off.cerca || []).forEach(function (p) {
+          if (!p || !p.nome) return;
+          aggiungi(p.nome, p.listino || "", "#offerte");
+        });
+      }
+      Object.keys(guide).forEach(function (href) {
+        var corpo = guide[href];
+        if (!corpo) return;
+        var voce = null;
+        voci.forEach(function (v) { if (v.vai === href) voce = v; });
+        if (voce) {
+          voce.testo = (voce.testo + " " + piano(corpo)).slice(0, 4000);
+          voce.originale = (voce.originale + " " + corpo).slice(0, 4000);
+        } else aggiungi(href, corpo, href);
+      });
+      caricaGuide();
+    }
+
+    function conta(dove, ago) { return dove.split(ago).length - 1; }
+
+    function trova(q) {
+      var pezzi = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
+      if (!pezzi.length) return null;
+      var out = [];
+      voci.forEach(function (v) {
+        var punti = 0;
+        var ok = pezzi.every(function (w) {
+          var nelTitolo = conta(v.cerca, w), nelTesto = conta(v.testo, w);
+          if (!nelTitolo && !nelTesto) return false;
+          punti += nelTitolo * 9 + Math.min(nelTesto, 4) * 2;
+          return true;
+        });
+        if (ok) out.push({ v: v, punti: punti });
+      });
+      out.sort(function (a, b) { return b.punti - a.punti; });
+      return out.slice(0, 8);
+    }
+
+    function conEvidenza(b, titolo, q) {
+      var ago = String(q || "").trim(), i = ago ? titolo.toLowerCase().indexOf(ago.toLowerCase()) : -1;
+      if (i === -1) { b.textContent = titolo; return; }
+      b.appendChild(document.createTextNode(titolo.slice(0, i)));
+      var m = document.createElement("mark");
+      m.textContent = titolo.slice(i, i + ago.length);
+      b.appendChild(m);
+      b.appendChild(document.createTextNode(titolo.slice(i + ago.length)));
+    }
+
+    /* Il pezzo sotto il titolo: il testo attorno alla parola cercata, non l'inizio della scheda.
+       Vale anche per il corpo delle guide, che si aggiunge a voce.testo e voce.originale. */
+    function estratto(v, q) {
+      var orig = v.originale || "",
+          parole = piano(q).split(" ").filter(function (w) { return w.length > 1 || /[0-9]/.test(w); });
+      var pos = -1, lunga = 0;
+      parole.forEach(function (w) {
+        var p = v.testo.indexOf(w);
+        if (p !== -1 && (!lunga || w.length > lunga)) { pos = p; lunga = w.length; }
+      });
+      if (pos === -1) return (v.pezzo || "") + (v.pezzo && v.pezzo.length >= 140 ? "…" : "");
+      var inizio = Math.max(0, pos - 60), fine = Math.min(orig.length, pos + lunga + 80);
+      var pezzo = orig.slice(inizio, fine).trim();
+      return (inizio > 0 ? "…" : "") + pezzo + (fine < orig.length ? "…" : "");
+    }
+
+    /* Quando non si trova niente: le voci più vicine alla parola scritta, invece del solo
+       «Nessun risultato». Si confrontano parole intere a una o due lettere di distanza
+       («bitwardn» trova «Bitwarden»), non lettere sparse: «zzzqqq» non trova niente. */
+    function distanza(a, b, tetto) {
+      if (Math.abs(a.length - b.length) > tetto) return tetto + 1;
+      var prec = [], cur, i, j;
+      for (j = 0; j <= b.length; j++) prec[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        cur = [i];
+        for (j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prec[j] + 1, cur[j - 1] + 1, prec[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        }
+        prec = cur;
+      }
+      return prec[b.length];
+    }
+
+    function vicina(parola, parole) {
+      var tetto = parola.length > 5 ? 2 : 1;
+      for (var i = 0; i < parole.length; i++) {
+        var p = parole[i];
+        if (!p) continue;
+        if (p === parola) return true;
+        if (distanza(parola, p, tetto) <= tetto) return true;
+      }
+      return false;
+    }
+
+    function simili(q) {
+      var parole = piano(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }), out = [];
+      if (!parole.length) return out;
+      voci.forEach(function (v) {
+        if (!v.parole) v.parole = v.testo.split(/[^a-z0-9]+/).filter(Boolean);
+        if (!v.titoloParole) v.titoloParole = v.cerca.split(/[^a-z0-9]+/).filter(Boolean);
+        var punti = 0, nelTitolo = false;
+        parole.forEach(function (w) {
+          if (vicina(w, v.titoloParole)) { punti += 30; nelTitolo = true; }
+          else if (vicina(w, v.parole)) punti += 6;
+        });
+        if (punti >= 6) out.push({ v: v, punti: punti, titolo: nelTitolo ? 1 : 0 });
+      });
+      out.sort(function (a, b) { return (b.titolo - a.titolo) || (b.punti - a.punti); });
+      return out.slice(0, 3);
+    }
+
+    function mostra(lista, q) {
+      esiti.textContent = ""; opzioni = []; attivo = -1;
+      campo.removeAttribute("aria-activedescendant");
+      if (lista === null) { esiti.hidden = true; aiuto.hidden = false; vuoto.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
+      aiuto.hidden = true;
+      vuoto.textContent = "";
+      if (!lista.length) {
+        var proposte = simili(q);
+        esiti.hidden = true; vuoto.hidden = false;
+        campo.setAttribute("aria-expanded", "false");   // la lista è vuota: niente da annunciare come elenco
+        if (!proposte.length) { if (testoVuoto) vuoto.appendChild(testoVuoto); return; }
+        vuoto.appendChild(document.createTextNode("Forse cercavi: "));
+        proposte.forEach(function (r) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "suggerimento";
+          b.textContent = r.v.titolo;
+          b.addEventListener("click", function () { vaiA(r.v); });
+          vuoto.appendChild(b);
+        });
+        return;
+      }
+      esiti.hidden = false; vuoto.hidden = true;
+      campo.setAttribute("aria-expanded", "true");
+      lista.forEach(function (r, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.id = "ricerca-esito-" + i;
+        b.setAttribute("role", "option"); b.setAttribute("aria-selected", "false");
+        var t = document.createElement("b");
+        conEvidenza(t, r.v.titolo, q);
+        b.appendChild(t);
+        var pezzo = estratto(r.v, q);
+        if (pezzo && pezzo !== r.v.titolo) {
+          var s = document.createElement("small");
+          s.textContent = pezzo;
+          b.appendChild(s);
+        }
+        b.addEventListener("click", function () { vaiA(r.v); });
+        esiti.appendChild(b); opzioni.push(b);
+      });
+    }
+
+    function attiva(i) {
+      if (!opzioni.length) return;
+      attivo = (i + opzioni.length) % opzioni.length;
+      opzioni.forEach(function (b, j) { b.setAttribute("aria-selected", String(j === attivo)); });
+      campo.setAttribute("aria-activedescendant", opzioni[attivo].id);
+      opzioni[attivo].scrollIntoView({ block: "nearest" });
+    }
+
+    function vaiA(voce) {
+      chiudi(false);
+      if (voce.vai.charAt(0) === "#") {
+        var el = document.getElementById(voce.vai.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          try { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } catch (e) {}
+        }
+        return;
+      }
+      window.open(voce.vai, "_blank", "noopener");
+    }
+
+    function apri(tornaA) {
+      prima = tornaA || document.activeElement;
+      raccogli(); campo.value = ""; mostra(null, "");
+      fin.hidden = false; btn.setAttribute("aria-expanded", "true");
+      try { campo.focus(); } catch (e) {}
+    }
+
+    function chiudi(riporta) {
+      if (fin.hidden) return;
+      fin.hidden = true; btn.setAttribute("aria-expanded", "false");
+      mostra(null, "");
+      if (riporta !== false && prima && prima.focus) { try { prima.focus(); } catch (e) {} }
+    }
+
+    btn.addEventListener("click", function () { apri(); });
+    var voceMenu = document.getElementById("ms-cerca");
+    if (voceMenu) voceMenu.addEventListener("click", function () { apri(document.getElementById("btn-menu")); });
+    if (x) x.addEventListener("click", function () { chiudi(); });
+    fin.addEventListener("click", function (e) { if (e.target === fin) chiudi(); });
+    campo.addEventListener("input", function () { mostra(trova(campo.value), campo.value.trim()); });
+    fin.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); chiudi(); return; }
+      if (e.key === "ArrowDown") { e.preventDefault(); attiva(attivo + 1); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); attiva(attivo - 1); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (attivo >= 0) opzioni[attivo].click(); else if (opzioni.length) opzioni[0].click();
+        return;
+      }
+      if (e.key === "Tab") {
+        var f = fin.querySelectorAll("button, input, a[href]");
+        if (!f.length) return;
+        var primo = f[0], ultimo = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === primo) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primo.focus(); }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (fin.hidden) apri(); else chiudi();
+      }
+    });
+    document.addEventListener("lingua", function () {
+      if (!fin.hidden) { raccogli(); mostra(trova(campo.value), campo.value.trim()); }
+    });
+  })();
 })();

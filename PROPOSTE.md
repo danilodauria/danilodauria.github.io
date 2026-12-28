@@ -76,13 +76,16 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   (`www.amazon.it`) come tutti gli altri. Il sito risponde 405 al HEAD, riprovato col GET,
   200 alla scheda del libro e 404 a un indirizzo inventato; tolto da `ESCLUSI`, che resta
   vuoto e pronto per un sito che un giorno rifiuterà anche il browser (questa consegna).
+- [x] B03 Ricerca dentro bandi e offerte, e ricerca ripristinata: la finestra di ricerca
+  (pulsante nella barra o Ctrl K) era stata persa per sbaglio nel passaggio M04 (dialogo, stile
+  e codice non c'erano più); ora c'è di nuovo e in più trova ogni singolo bando (anche i chiusi
+  in archivio) e ogni offerta e prodotto del calendario, con le frasi nuove in cinque lingue
+  (questa consegna).
 
 ## Priorità bassa e contributi della community
 
 - [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
 - [ ] B02 Tema scuro a scelta: è una decisione di design, non una correzione.
-- [ ] B03 Cercare anche dentro bandi e offerte dalla ricerca del sito (oggi cerca sezioni, PDF e
-  guide).
 - [ ] B04 Anteprime social generate da sole per le guide nuove, senza passare da `--rendi` a mano.
 
 ## Scartate

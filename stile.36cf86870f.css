@@ -294,6 +294,30 @@ blockquote { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(-
 .btn-cerca kbd { font: .66rem var(--f-mono); border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; opacity: .7; white-space: nowrap; }
 @media (max-width: 1000px) { .btn-cerca span, .btn-cerca kbd { display: none; } }
 @media (max-width: 760px) { .accesso .btn-cerca { display: none; } }
+.ricerca-finestra { position: fixed; inset: 0; z-index: 40; display: grid; justify-items: center; align-content: start; padding: 8vh 1rem 1rem; overflow-y: auto; background: rgba(20,35,46,.55); }
+.ricerca-finestra[hidden] { display: none; }
+.ricerca-box { width: min(680px, 100%); max-height: min(84vh, 760px); display: flex; flex-direction: column; background: var(--foglio); color: var(--ink); border: 1px solid var(--linea); border-radius: var(--r); box-shadow: 0 24px 60px rgba(20,35,46,.35); padding: 16px 18px 14px; }
+.ricerca-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ricerca-testa h2 { margin: 0; font: 1.15rem var(--f-display); }
+.ricerca-testa button { display: inline-grid; place-items: center; min-width: 40px; height: 40px; border: 0; border-radius: 9px; background: none; color: var(--ink2); cursor: pointer; }
+.ricerca-testa button:hover, .ricerca-testa button:focus-visible { background: var(--morbido); color: var(--ink); }
+.ricerca-campo { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--morbido); }
+.ricerca-campo:focus-within { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(242,179,61,.35); }
+.ricerca-campo svg { flex: none; color: var(--ink2); }
+.ricerca-campo input { flex: 1 1 auto; min-width: 0; border: 0; background: none; color: var(--ink); font: 1rem var(--f-body); }
+.ricerca-campo input:focus { outline: none; }
+.ricerca-aiuto, .ricerca-vuoto { margin: 10px 2px 0; color: var(--ink2); font-size: .92rem; }
+.ricerca-esiti { display: grid; gap: 4px; margin-top: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.ricerca-esiti[hidden] { display: none; }
+.ricerca-esiti button { display: block; width: 100%; height: auto; text-align: left; font: 1rem var(--f-body); border: 0; border-radius: 9px; background: none; color: var(--ink); padding: 9px 11px; cursor: pointer; }
+.ricerca-esiti button:hover, .ricerca-esiti button[aria-selected="true"] { background: var(--morbido); }
+.ricerca-esiti b { display: block; font-weight: 700; }
+.ricerca-esiti mark { background: var(--alba); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+.ricerca-esiti small { display: block; color: var(--ink2); font-size: .88rem; margin-top: 2px; }
+.ricerca-vuoto .suggerimento { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--foglio); color: var(--ink); font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.ricerca-vuoto .suggerimento:hover, .ricerca-vuoto .suggerimento:focus-visible { border-color: var(--brace); }
+:root[data-theme="dark"] .ricerca-esiti mark { background: var(--oro); color: var(--notte); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ricerca-esiti mark { background: var(--oro); color: var(--notte); } }
 .barra nav.menu-sezioni .ms-cerca { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: 1.05rem var(--f-body); line-height: 1.62; cursor: pointer; color: var(--hero-ink); text-decoration: none; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(253,233,176,.18); background: rgba(253,233,176,.05); }
 .barra nav.menu-sezioni .ms-cerca:hover, .barra nav.menu-sezioni .ms-cerca:focus-visible { border-color: var(--oro); color: var(--oro); }
 
