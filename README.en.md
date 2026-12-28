@@ -13,14 +13,14 @@ The page is a single file, `index.html`, and everything it needs is in here: fon
 <!--NUMERI-->
 | Item | Count |
 |---|---|
-| HTML pages | 65 |
+| HTML pages | 60 |
 | Free guides | 6, in 6 languages |
-| Site phrases | 1202, translated per language: 1202 · 1202 · 1202 · 1202 · 1202 |
+| Site phrases | 1243, translated per language: 1212 · 1212 · 1212 · 1212 · 1212 |
 | Public projects | 14 |
-| Weight of `index.html` | 111 KB |
-| Scripts in `strumenti/` | 46 |
+| Weight of `index.html` | 113 KB |
+| Scripts in `strumenti/` | 48 |
 | GitHub Actions robots | 9 |
-| Files in the repository | 357 |
+| Files in the repository | 385 |
 <!--/NUMERI-->
 
 ## Version 1.0.0 — stable point (1 December 2026)
