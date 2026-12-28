@@ -77,7 +77,7 @@ Per ogni repository, **in questo ordine** leggi: il file di consegna del progett
 - **Service worker**: `sw.js` ha una versione del tipo `dd-AAAA-MM-GGx` (oggi `dd-2026-11-13b`). Se cambia ciò che finisce offline, la versione si incrementa, altrimenti i visitatori vedono la copia vecchia.
 - **Azioni GitHub fissate all'impronta del commit** (sha), non all'etichetta `v4`: un'etichetta si può riscrivere, un'impronta no. Per aggiornare si cambia lo sha *e* il commento.
 - **Permessi dei workflow al minimo** (`contents: read`, `write` solo dove serve) e `concurrency` per non sovrapporre i robot.
-- **Messaggi di commit** (esempi reali): `Aggiunge il backup cifrato con password` · `Corregge la scheda da portare su schermo e stampa` · `Release 1.7.17: …` · `Versione 3.8.0` · `Tutor Digitale 1.12.3: …`. I robot usano frasi fisse tipo `PDF aggiornato in automatico`: non imitarle a mano.
+- **Messaggi di commit** (esempi reali): `Aggiunge il backup cifrato con password` · `Corregge la scheda da portare su schermo e stampa` · `Release 1.7.17: …` · `Versione 3.8.0` · `Tutor Digitale 1.12.3: …`. I robot usano frasi fisse tipo `PDF e anteprime aggiornati in automatico`: non imitarle a mano.
 - **Ramo**: `main` (i workflow lo nominano esplicitamente).
 
 ---
@@ -92,7 +92,7 @@ Il sito è una pagina unica (`index.html`, circa 850 KB) più dati e PDF. La tab
 |---|---|---|
 | `progetti.json`, `novita.json` (voci senza `"a_mano": true`), `feed.xml`, `vetrine.json` | «Aggiorna i progetti» | ogni ora |
 | `bandi.json`, `offerte.json`, `fonti-viste.json`, `bandi-archivio.json` | «Bandi e offerte» | ogni giorno |
-| `pdf/` (profilo, guide, volantino, biglietti, `info.json`) | «Aggiorna il PDF» | a ogni cambio e ogni giorno |
+| `pdf/` (profilo, guide, volantino, biglietti, `info.json`) e `anteprime/` (carte social delle guide e delle pagine) | «Aggiorna il PDF» | a ogni cambio e ogni giorno |
 | In `index.html`: badge delle versioni e `PROGETTI_SALVATI` | `strumenti/versioni-schede.py` | dopo ogni aggiornamento progetti |
 
 Controlli (non scrivono): «Controllo di sicurezza» e «Controllo settimanale» (apre un'Issue se qualcosa non va).

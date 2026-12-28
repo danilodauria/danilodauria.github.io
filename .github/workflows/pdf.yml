@@ -4,12 +4,13 @@
 
 name: Aggiorna il PDF
 
-# Rifà il profilo in PDF, le guide in PDF, il libretto della presentazione, i PDF della lezione in sei lingue, il volantino e i biglietti da visita (pdf/)
+# Rifà il profilo in PDF, le guide in PDF, il libretto della presentazione, i PDF della lezione in sei lingue, il volantino, i biglietti da visita (pdf/)
+# e le anteprime social delle guide e delle pagine (anteprime/)
 # quando cambia il sito, quando cambiano i progetti, e ogni giorno (per lo stato dei bandi). Se i contenuti non cambiano, non tocca nulla.
 on:
   push:
     branches: [main]
-    paths-ignore: ["pdf/**", "progetti.json", "novita.json", "feed.xml", "index.html", "README.md", "README.en.md", "stato.html", "i18n/**"]
+    paths-ignore: ["pdf/**", "anteprime/**", "progetti.json", "novita.json", "feed.xml", "index.html", "README.md", "README.en.md", "stato.html", "i18n/**"]
   workflow_run:
     workflows: ["Aggiorna i progetti"]
     types: [completed]
@@ -63,6 +64,7 @@ jobs:
           python strumenti/stampa/stampa.py http://127.0.0.1:8765/ ${{ inputs.sempre && '--sempre' || '' }}
           python strumenti/pdf/info.py
           python strumenti/pdf/accessibilita.py
+          python strumenti/social/anteprime.py
       - name: Pacchetto in arrivo
         if: ${{ vars.PACCHETTO_IN_ARRIVO == '1' }}
         run: |
@@ -70,13 +72,13 @@ jobs:
       - name: Salva se qualcosa è cambiato
         if: ${{ vars.PACCHETTO_IN_ARRIVO != '1' }}
         run: |
-          if git diff --quiet -- pdf; then
+          if [ -z "$(git status --porcelain -- pdf anteprime)" ]; then
             echo "Nessuna novità."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add pdf
-            git commit -m "PDF aggiornato in automatico"
+            git add pdf anteprime
+            git commit -m "PDF e anteprime aggiornati in automatico"
             for prova in 1 2 3; do
               git pull --rebase origin main && git push && exit 0
               sleep 10

@@ -85,13 +85,16 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   all'alto contrasto sceglie chiaro o scuro e lo memorizza (`dd-tema`); senza scelta, e nelle
   altre pagine, il sito segue l'impostazione del dispositivo; la scelta si legge prima del foglio
   di stile, per non far lampeggiare la pagina; aggiornato il testo di `accessibilita.html`
+    (questa consegna).
+- [x] B04 Anteprime social generate da sole: il robot «Aggiorna il PDF» ora lancia anche
+  `strumenti/social/anteprime.py` e salva `anteprime/` insieme a `pdf/` (con il controllo
+  giusto anche per i file nuovi); `pdf.yml` ignora `anteprime/**` per non ripartire da sé; il
+  messaggio di commit del robot diventa «PDF e anteprime aggiornati in automatico»
   (questa consegna).
 
 ## Priorità bassa e contributi della community
 
-- [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
-
-- [ ] B04 Anteprime social generate da sole per le guide nuove, senza passare da `--rendi` a mano.
+- [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
 
 ## Scartate
 
