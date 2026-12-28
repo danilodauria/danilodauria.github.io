@@ -94,7 +94,20 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità bassa e contributi della community
 
-- [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
+- [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
+- [ ] B05 Correggere il paragrafo vecchio del README (italiano e inglese): dice ancora che manca
+  solo da pubblicare le 8 pagine e cita la voce A01 di `PROPOSTE.md`, ma le pagine sono online
+  (P11) e A01 non esiste più. È il primo file che legge chi riprende il lavoro.
+- [ ] B06 Controllo PDF/UA con uno strumento ufficiale (veraPDF), come limite già scritto nella
+  dichiarazione di accessibilità: oggi i PDF sono etichettati ma non certificati. Richiede uno
+  strumento esterno, quindi serve una decisione di Danilo.
+- [ ] B07 Regola per tenere solo gli ultimi backup nella cartella Download: `consegna.py` li copia
+  a ogni consegna e non ne toglie mai; `punto-di-ripristino.py` tiene già gli ultimi 10.
+  Serve a non perdere tempo a cercare il backup giusto e a non occupare spazio.
+- [ ] B08 `stato.html` più vicino alla realtà tra un controllo e l'altro: il numero delle migliorie
+  aperte si allinea solo il lunedì (il 28/12 diceva 9 invece di 1). Si può ricalcolare quando
+  cambia `PROPOSTE.md`, oppure scrivere nella pagina che il dato è del giorno del controllo.
+
 
 ## Scartate
 

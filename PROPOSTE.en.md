@@ -38,6 +38,18 @@ The list of things that can still be improved, in order of priority. It is not a
 ## Priorità bassa e contributi della community
 
 - [ ] B01 New guides and new languages, with translations in `i18n/fonti/` and social previews.
+- [ ] B05 Fix the old paragraph of the README (Italian and English): it still says that only the
+  8 pages are left to publish and cites item A01 of `PROPOSTE.md`, but the pages are online
+  (P11) and A01 no longer exists. It is the first file read by whoever resumes the work.
+- [ ] B06 PDF/UA check with an official tool (veraPDF), as the limit already written in the
+  accessibility declaration: today the PDFs are tagged but not certified. It needs an external
+  tool, so it needs a decision from Danilo.
+- [ ] B07 Rule to keep only the latest backups in the Download folder: `consegna.py` copies them
+  at every handover and never removes them; `punto-di-ripristino.py` already keeps the last 10.
+  It avoids losing time looking for the right backup and saves space.
+- [ ] B08 `stato.html` closer to the truth between one check and the next: the number of open
+  improvements is aligned only on Monday (on 28/12 it said 9 instead of 1). It can be recalculated
+  when `PROPOSTE.md` changes, or the page can say that the figure is from the day of the check.
 
 ## Scartate
 

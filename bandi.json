@@ -57,10 +57,10 @@
       "per": ["aziende"],
       "cosa": "Contributi alle micro, piccole e medie imprese con sede operativa nel Lazio per diagnosi digitale, postazioni di lavoro, commercio elettronico, cloud e sicurezza informatica. Graduatoria su criteri oggettivi, non in ordine di arrivo.",
       "importo": "15 milioni € in totale; fino a 50.000 € (micro), 100.000 € (piccole), 150.000 € (medie); progetti da almeno 14.000 €",
-      "scadenza": null,
-      "nota_scadenza": "domande dal 29/09/2026 sulla piattaforma GeCoWEB Plus: la data di chiusura è nel bando di Lazio Innova",
+      "scadenza": "2026-11-05",
+      "nota_scadenza": "chiuso: domande prorogate al 5 novembre 2026, ore 17:00",
       "aiuto": "Per la parte «Digital Workplace» e la diagnosi: analisi dei PC, rigenerazione con SSD, sistema e programmi adatti, schede tecniche da allegare.",
-      "fonte": "https://fesr.regione.lazio.it/2026/09/voucher-digitalizzazione-2026/"
+      "fonte": "https://www.lazioinnova.it/bandi/voucher-digitalizzazione-pmi-2026/"
     },
     {
       "id": "erasmus-2027-ka210",
@@ -85,19 +85,6 @@
       "scadenza": "2026-09-18",
       "aiuto": "Programmi accessibili: testo grande, alto contrasto, lettura ad alta voce.",
       "fonte": "https://www.dire.it/18-05-2026/1240864-sei-milioni-di-euro-da-fondo-repubblica-digitale-ministero-per-le-disabilita-per-inclusione-sociale-e-lavorativa/"
-    },
-    {
-      "id": "auto-8744f7df26b6",
-      "auto": true,
-      "trovato": "2026-12-24",
-      "titolo": "Erasmus+ 2027: le opportunità e le novità per l’Educazione degli adulti nella nuova Call",
-      "ente": "Agenzia Erasmus+ INDIRE",
-      "per": ["terzo-settore", "enti", "scuole"],
-      "cosa": "Avviso nuovo, trovato in automatico tra le fonti ufficiali: leggete requisiti, importi e date sul sito della fonte.",
-      "importo": "da leggere sulla fonte",
-      "scadenza": null,
-      "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.",
-      "fonte": "https://www.erasmusplus.it/news/adulti/erasmus-2027-le-opportunita-e-le-novita-per-leducazione-degli-adulti-nella-nuova-call/"
     }
   ],
   "controllato": "2026-12-28"
