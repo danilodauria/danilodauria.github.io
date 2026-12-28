@@ -174,7 +174,7 @@ code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .88em;
   <p>Versione del sito: <b>{versione}</b>. Progetti pubblicati: <b>{progetti}</b>.</p>
 
   <h2>Cose in sospeso</h2>
-  <h3>Migliorie proposte aperte: {n_proposte}</h3>
+  <h3>Migliorie proposte aperte: {n_proposte} <small>(aggiornate al {data}, il giorno dell'ultimo controllo)</small></h3>
   {proposte}
   <h3>Frasi ancora da tradurre: {n_traduzioni}</h3>
   {traduzioni}

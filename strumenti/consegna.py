@@ -38,6 +38,23 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(QUI)
 NOME_BUNDLE = "aggiornamenti.bundle"
 SCARICATI = os.environ.get("SITO_CONSEGNA") or os.path.join(os.path.expanduser("~"), "Downloads")
+TENERE_BACKUP = 10
+
+
+def pulisci_backup(destinazione):
+    """Tiene gli ultimi TENERE_BACKUP backup, cancella i piu' vecchi."""
+    if not os.path.isdir(destinazione):
+        return []
+    copie = [os.path.join(destinazione, n) for n in os.listdir(destinazione)
+             if n.startswith("backup-sito-") and n.endswith(".zip")]
+    copie.sort(key=os.path.getmtime, reverse=True)
+    tolte = copie[TENERE_BACKUP:]
+    for percorso in tolte:
+        try:
+            os.remove(percorso)
+        except OSError:
+            pass
+    return tolte
 
 
 def git(*argomenti, cattura=False):
@@ -168,6 +185,10 @@ def main():
             print("")
         if not nuovi:
             print("Nessun commit nuovo dopo il punto di partenza: il pacchetto non serve, lo zip sì.")
+            print("")
+        tolte = pulisci_backup(destinazione)
+        if tolte:
+            print("Backup vecchi rimossi: %d (restano i %d piu' recenti)" % (len(tolte), TENERE_BACKUP))
             print("")
         print("Per controllare una copia, senza fidarsi di questo stampato:")
         print('  Get-FileHash "%s" -Algorithm SHA256' % copiati[0])
