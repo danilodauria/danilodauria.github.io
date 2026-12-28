@@ -7,6 +7,10 @@
 <meta name="msvalidate.01" content="379E2DCB32C8CBBA3017241E50E4CBC1">
 <meta name="google-site-verification" content="Z48VKFvlUw8YiruX4rndUmD7D4PBU-1r2b177WFyj70">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* Tema scuro a scelta: si legge subito, prima del foglio di stile, per non far lampeggiare la pagina */
+(function () { try { var t = localStorage.getItem("dd-tema"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <meta name="description" content="Danilo D'Auria, tecnico IT e divulgatore digitale per il sociale: FeniceOS, Professore Digitale, Consulente Digitale, Naturopata Digitale, Psicologo Digitale, Il Grande Quiz, Nonni Teach e il libro Tecnologia Gentile.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Danilo D'Auria · Tecnologia Gentile">
@@ -253,12 +257,12 @@
 <meta name="theme-color" content="#14232e">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Danilo D'Auria">
-<!-- Caratteri in fonti/fonti.css; foglio di stile in stile.36cf86870f.css -->
+<!-- Caratteri in fonti/fonti.css; foglio di stile in stile.7fb1b3e774.css -->
 <link rel="preload" href="fonti/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonti/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonti/fonti.css">
-<link rel="stylesheet" href="stile.36cf86870f.css">
-<link rel="preload" href="script.d39eba06f4.js" as="script">
+<link rel="stylesheet" href="stile.7fb1b3e774.css">
+<link rel="preload" href="script.fed5709cc2.js" as="script">
 </head>
 
 <body>
@@ -296,6 +300,7 @@
       <button type="button" id="btn-menu" class="solo-telefono" aria-haspopup="true" aria-expanded="false" aria-controls="menu-sezioni" title="Menu delle sezioni" aria-label="Menu delle sezioni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="m-a" d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="m-x" d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <button type="button" id="btn-testo" aria-pressed="false" title="Testo più grande" aria-label="Testo più grande">A+</button>
       <button type="button" id="btn-contrasto" aria-pressed="false" title="Alto contrasto" aria-label="Alto contrasto"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+      <button type="button" id="btn-tema" aria-pressed="false" title="Tema scuro" aria-label="Tema scuro"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.2 12.4A6.8 6.8 0 0 1 7.6 3.8a6.8 6.8 0 1 0 8.6 8.6z" fill="currentColor"/></svg></button>
     </div>
   </div>
   <nav class="menu-sezioni" id="menu-sezioni" aria-label="Menu delle sezioni" hidden>
@@ -1224,7 +1229,7 @@
   </div>
 </footer>
 
-<script src="script.d39eba06f4.js"></script>
+<script src="script.fed5709cc2.js"></script>
 <script>
 (function () {
   var f = document.getElementById("adesioni"); if (!f) return;
