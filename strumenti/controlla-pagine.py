@@ -652,6 +652,27 @@ def controlla_numeri(radice):
     return problemi
 
 
+# Decisione su A03 (28/12/2026): la prenotazione passa dall'email e nel sito non si pubblica
+# nessun numero di telefono (lo chiede anche HANDOFF.md §4). Qui si cerca un link tel: e i
+# numeri scritti nel testo, così un numero aggiunto per sbaglio si vede subito.
+TEL_LINK = re.compile(r"""href\s*=\s*["']tel:""", re.I)
+TEL_NUMERO = re.compile(r"\+39[\s.-]?\d[\d\s.-]{5,}\d|\b3\d{2}[\s.-]?\d{3}[\s.-]?\d{4}\b")
+
+
+def controlla_telefono(radice, pagine):
+    """Numeri di telefono o link tel: pubblicati nelle pagine: non devono esserci."""
+    trovati = []
+    for pagina, testo in testi(pagine):
+        dove = relativo(pagina, radice)
+        if TEL_LINK.search(testo):
+            trovati.append("%s: c'è un link tel: (la prenotazione passa dall'email)" % dove)
+        numero = TEL_NUMERO.search(testo)
+        if numero:
+            trovati.append("%s: sembra un numero di telefono (%s…): la prenotazione passa "
+                           "dall'email" % (dove, numero.group(0)[:20]))
+    return trovati
+
+
 def controlla(radice=None):
     """Controlla tutto e restituisce tre elenchi di righe pronte: (problemi, attenzione, info)."""
     radice = os.path.abspath(radice or RADICE)
@@ -748,6 +769,14 @@ def controlla(radice=None):
         problemi += numeri[:DETTAGLI_MAX]
     else:
         info.append("Numeri dei progetti: home, presentazione e lezione dicono lo stesso numero.")
+
+    telefoni = controlla_telefono(radice, pagine)
+    if telefoni:
+        problemi.append("Numeri di telefono o link tel: nelle pagine: %d" % len(telefoni))
+        problemi += telefoni[:DETTAGLI_MAX]
+    else:
+        info.append("Contatti: nessun numero di telefono o link tel: nelle pagine; "
+                    "la prenotazione passa dall'email.")
 
     info.insert(0, "Pagine controllate: %d." % len(pagine))
     return problemi, attenzione, info

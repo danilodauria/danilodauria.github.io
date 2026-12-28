@@ -32,12 +32,6 @@ The list of things that can still be improved, in order of priority. It is not a
 - [x] M06 The closed calls of `bandi-archivio.json` (closed for more than four months) now appear in the «Bandi conclusi» (Closed calls) section below the list, with title, body, what they fund, amount, closing date and link to the source; the backup copy is in   the code for when the Internet is missing (this handover).
 - [x] M07 Amazon: the external link check now verifies the book link (`www.amazon.it`) too, like all the others. The site answers 405 to HEAD, retried with GET, 200 to the book page and 404 to an invented address; removed from `ESCLUSI`, which stays empty and ready for a site that one day will refuse the browser too (this handover).
 
-## Priorità alta
-
-- [ ] A03 Decide whether to publish a **phone number** for booking: today the site offers only email (`prenota.json` has an empty booking link).
-
-## Priorità media
-
 ## Priorità bassa e contributi della community
 
 - [ ] B01 New guides and new languages, with translations in `i18n/fonti/` and social previews.
@@ -49,3 +43,4 @@ The list of things that can still be improved, in order of priority. It is not a
 
 - [x] S01 Discarded: counting addresses «cited in the text» of the guides (removed in `2583fdb`, it added no real link).
 - [x] S02 Discarded: excluding `account.microsoft.com` from external links (not needed, the check tries again with the browser User-Agent and sees the real 404s).
+- [x] A03 Discarded (decided on 28/12/2026): publishing a phone number for booking. Only email remains, already linked to all forms and written in the privacy page; no extra personal data online, as `HANDOFF.md` asks. `strumenti/controlla-pagine.py` now reports a phone number or a `tel:` link added to a page.

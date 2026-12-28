@@ -77,13 +77,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   200 alla scheda del libro e 404 a un indirizzo inventato; tolto da `ESCLUSI`, che resta
   vuoto e pronto per un sito che un giorno rifiuterà anche il browser (questa consegna).
 
-## Priorità alta
-
-- [ ] A03 Decidere se pubblicare un **numero di telefono** per la prenotazione: oggi il sito
-  offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
-
-## Priorità media
-
 ## Priorità bassa e contributi della community
 
 - [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
@@ -98,3 +91,7 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   non aggiungeva nessun collegamento vero).
 - [x] S02 Scartata: escludere `account.microsoft.com` dai link esterni (non serve, il controllo
   riprova con lo User-Agent del browser e vede i 404 veri).
+- [x] A03 Scartata (deciso il 28/12/2026): pubblicare un numero di telefono per la prenotazione.
+  Resta solo l'email, già collegata a tutti i moduli e scritta nella privacy; nessun dato
+  personale in più online, come chiede `HANDOFF.md`. `strumenti/controlla-pagine.py` ora
+  segnala un numero di telefono o un link `tel:` aggiunto a una pagina.
