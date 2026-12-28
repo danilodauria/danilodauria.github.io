@@ -66,43 +66,53 @@ code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .88em;
   </div>
 </header>
 <main id="contenuto" tabindex="-1">
-  <p class="label">Stato del sito · aggiornato al 26 dicembre 2026</p>
+  <p class="label">Stato del sito · aggiornato al 28 dicembre 2026</p>
   <h1>Come sta il sito, in chiaro.</h1>
   <p class="intro">Ogni lunedì il controllo automatico del sito riscrive questa pagina: dice quando ha controllato, che versione c'è e cosa resta in sospeso. Se la data è vecchia di più di una settimana, il controllo probabilmente non è partito.</p>
 
   <h2>Ultimo controllo</h2>
-  <p><b>Data:</b> 26 dicembre 2026.</p>
-  <p><b>Esito:</b> 1 da sistemare, 2 da tenere d&#x27;occhio.</p>
-  <p><b>Sito online:</b> allineato: quello che risponde online è la versione preparata qui.</p>
+  <p><b>Data:</b> 28 dicembre 2026.</p>
+  <p><b>Esito:</b> 35 da sistemare, 5 da tenere d&#x27;occhio.</p>
+  <p><b>Sito online:</b> diverso da quello preparato qui (la pubblicazione può essere in ritardo, oppure non è arrivata).</p>
 
   <h2>Versione</h2>
   <p>Versione del sito: <b>1.0.0</b>. Progetti pubblicati: <b>14</b>.</p>
 
   <h2>Cose in sospeso</h2>
-  <h3>Migliorie proposte aperte: 9</h3>
+  <h3>Migliorie proposte aperte: 5</h3>
   <ul>
-<li>A03 · Decidere se pubblicare un <b>numero di telefono</b> per la prenotazione: oggi il sito offre solo l&#x27;email (<code>prenota.json</code> ha il link di prenotazione vuoto).</li>
-<li>M04 · Ridurre il peso di <code>index.html</code> (circa 142 KB) e della copia offline (circa 1,03 MB): sono sotto i tetti, ma la prima visita da telefono si può ancora alleggerire.</li>
-<li>M05 · Accessibilità dei <b>PDF</b>: oggi la dichiarazione cita i limiti; si può verificare il PDF/UA e correggere i documenti uno per uno.</li>
-<li>M06 · Mostrare i bandi chiusi di <code>bandi-archivio.json</code> in una sezione «Bandi conclusi», invece di tenerli solo nel file.</li>
-<li>M07 · Sostituire o affiancare il link ad Amazon (risponde 503 ai controlli automatici) con un indirizzo verificabile, o accettare che resti l&#x27;unico escluso.</li>
 <li>B01 · Nuove guide e nuove lingue, con le traduzioni in <code>i18n/fonti/</code> e le anteprime social.</li>
-<li>B02 · Tema scuro a scelta: è una decisione di design, non una correzione.</li>
-<li>B03 · Cercare anche dentro bandi e offerte dalla ricerca del sito (oggi cerca sezioni, PDF e guide).</li>
-<li>B04 · Anteprime social generate da sole per le guide nuove, senza passare da <code>--rendi</code> a mano.</li>
+<li>B05 · Correggere il paragrafo vecchio del README (italiano e inglese): dice ancora che manca solo da pubblicare le 8 pagine e cita la voce A01 di <code>PROPOSTE.md</code>, ma le pagine sono online (P11) e A01 non esiste più. È il primo file che legge chi riprende il lavoro.</li>
+<li>B06 · Controllo PDF/UA con uno strumento ufficiale (veraPDF), come limite già scritto nella dichiarazione di accessibilità: oggi i PDF sono etichettati ma non certificati. Richiede uno strumento esterno, quindi serve una decisione di Danilo.</li>
+<li>B07 · Regola per tenere solo gli ultimi backup nella cartella Download: <code>consegna.py</code> li copia a ogni consegna e non ne toglie mai; <code>punto-di-ripristino.py</code> tiene già gli ultimi 10. Serve a non perdere tempo a cercare il backup giusto e a non occupare spazio.</li>
+<li>B08 · <code>stato.html</code> più vicino alla realtà tra un controllo e l&#x27;altro: il numero delle migliorie aperte si allinea solo il lunedì (il 28/12 diceva 9 invece di 1). Si può ricalcolare quando cambia <code>PROPOSTE.md</code>, oppure scrivere nella pagina che il dato è del giorno del controllo.</li>
 </ul>
-  <h3>Frasi ancora da tradurre: 0</h3>
-  <p>Tutte le frasi del sito sono tradotte nelle sei lingue.</p>
-  <h3>Da sistemare nei file: 1</h3>
+  <h3>Frasi ancora da tradurre: 155</h3>
+  <p>DE 31, EN 31, ES 31, FR 31, RO 31.</p>
+  <h3>Da sistemare nei file: 35</h3>
   <ul>
-<li>Bando «Voucher Digitalizzazione PMI 2026»: il link non risponde (errore: URLError). Va sostituito: https://fesr.regione.lazio.it/2026/09/voucher-digitalizzazione-2026/</li>
+<li>Frasi del sito ancora da tradurre: DE 31, EN 31, ES 31, FR 31, RO 31. Chiedete a Claude di completare le traduzioni (finché mancano, quelle frasi restano in italiano).</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «(chiuso: domande prorogate al {d0}, ore {n0}:{n1})»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «(data di fine delle attività)»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «, musica con Suno AI in uso non commerciale. Licenza CC BY-NC-ND {n0}: condivisione libera citandomi, vietato l&#x27;uso commerciale.»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «, ricerca per parola e download singolo o di tutto il catalogo in un file ZIP, senza server.»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Apri»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Ascolta e scarica»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Bando Prospettive+»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «CC BY-NC-ND {n0}»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Cassetta degli attrezzi»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Competenze digitali per disoccupati e inattivi tra {n0} e {n1} anni, per la riqualificazione e il lavoro.»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Download gratuito»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Filtri per anno e tipologia»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «HTML · aggiornato il {d0}»</li>
+<li>Da tradurre in DE/EN/ES/FR/RO: «Ha prolungato fino al {d0} l&#x27;apertura di fino a {n0} centri di facilitazione digitale dei Comuni che avevano raggiunto gli obiettivi. Utile sapere che sul territorio esiste già una rete di centri.»</li>
+<li>… e altre 20.</li>
 </ul>
   <h3>Da pubblicare: 0</h3>
   <p>Niente da pubblicare.</p>
-  <h3>Da tenere d'occhio: 2</h3>
+  <h3>Da tenere d'occhio: 1</h3>
   <ul>
-<li>Il bando «Canale di cofinanziamento per l&#x27;inclusione digitale (2ª edizione)» scade tra 5 giorni (31 dicembre 2026).</li>
-<li>Bando segnalato in automatico «Erasmus+ 2027: le opportunità e le novità per l’Educazione degli adulti nella nuova Call» (Agenzia Erasmus+ INDIRE, https://www.erasmusplus.it/news/adulti/erasmus-2027-le-opportunita-e-le-novita-per-leducazione-degli-adulti-nella-nuova-call/): da completare con importo, scadenza e consiglio, o da togliere.</li>
+<li>Il bando «Canale di cofinanziamento per l&#x27;inclusione digitale (2ª edizione)» scade tra 3 giorni (31 dicembre 2026).</li>
 </ul>
 
   <p class="box">Questa pagina la scrive il controllo settimanale del sito, lo stesso che controlla i link, le scadenze, le traduzioni e il sito online. Se qualcosa non torna, scrivete a <a href="mailto:danilodauria.site@gmail.com">danilodauria.site@gmail.com</a>.</p>
