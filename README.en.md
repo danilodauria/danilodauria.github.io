@@ -13,14 +13,14 @@ The page is a single file, `index.html`, and everything it needs is in here: fon
 <!--NUMERI-->
 | Item | Count |
 |---|---|
-| HTML pages | 60 |
+| HTML pages | 66 |
 | Free guides | 6, in 6 languages |
 | Site phrases | 1243, translated per language: 1212 · 1212 · 1212 · 1212 · 1212 |
 | Public projects | 14 |
-| Weight of `index.html` | 113 KB |
+| Weight of `index.html` | 114 KB |
 | Scripts in `strumenti/` | 48 |
 | GitHub Actions robots | 9 |
-| Files in the repository | 385 |
+| Files in the repository | 384 |
 <!--/NUMERI-->
 
 ## Version 1.0.0 — stable point (1 December 2026)
@@ -34,7 +34,7 @@ The site is complete and checked: one page in six languages, six translated guid
 | Report a security problem | `SECURITY.md` (Italian) |
 | Proposed improvements, with priority and status | `PROPOSTE.md` (Italian) · `PROPOSTE.en.md` (English) |
 
-Before calling it published, one thing is still missing, and it needs Danilo's computer: **publish the 8 pages** (six SPID guides, privacy, accessibility) that still answer 404 online (`pubblica.cmd`, item A01 of `PROPOSTE.md`).
+The site is published. The improvements still open are listed in `PROPOSTE.md` (codes B01, B06, B07, B08 and others).
 
 | File | What it contains |
 |---|---|

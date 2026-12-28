@@ -13,14 +13,14 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 <!--NUMERI-->
 | Cosa | Quanti |
 |---|---|
-| Pagine HTML | 60 |
+| Pagine HTML | 66 |
 | Guide gratuite | 6, in 6 lingue |
 | Frasi del sito | 1243, tradotte per lingua: 1212 · 1212 · 1212 · 1212 · 1212 |
 | Progetti pubblici | 14 |
-| Peso di `index.html` | 113 KB |
+| Peso di `index.html` | 114 KB |
 | Script in `strumenti/` | 48 |
 | Robot di GitHub Actions | 9 |
-| File nel repository | 385 |
+| File nel repository | 384 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
@@ -34,7 +34,7 @@ Il sito è completo e verificato: una pagina in sei lingue, sei guide tradotte, 
 | Segnalare un problema di sicurezza | `SECURITY.md` |
 | Migliorie proposte, con priorità e stato | `PROPOSTE.md` (italiano) · `PROPOSTE.en.md` (inglese) |
 
-Prima di considerarlo pubblicato manca una cosa sola, che richiede il computer di Danilo: **pubblicare le 8 pagine** (sei guide SPID, privacy, accessibilità) che online rispondono ancora 404 (`pubblica.cmd`, voce A01 di `PROPOSTE.md`).
+Il sito è pubblicato. Le migliorie ancora aperte sono elencate in `PROPOSTE.md` (codici B01, B06, B07, B08 e altre).
 
 | File | Cosa contiene |
 |---|---|

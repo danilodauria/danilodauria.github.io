@@ -95,9 +95,9 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 ## Priorità bassa e contributi della community
 
 - [ ] B01 Nuove guide e nuove lingue, con le traduzioni in `i18n/fonti/` e le anteprime social.
-- [ ] B05 Correggere il paragrafo vecchio del README (italiano e inglese): dice ancora che manca
-  solo da pubblicare le 8 pagine e cita la voce A01 di `PROPOSTE.md`, ma le pagine sono online
-  (P11) e A01 non esiste più. È il primo file che legge chi riprende il lavoro.
+- [x] B05 Corretto il paragrafo vecchio del README (italiano e inglese): non dice più che mancano
+  da pubblicare le 8 pagine né cita la voce A01 inesistente; ora rimanda a `PROPOSTE.md` per le
+  migliorie aperte. È il primo file che legge chi riprende il lavoro (questa consegna).
 - [ ] B06 Controllo PDF/UA con uno strumento ufficiale (veraPDF), come limite già scritto nella
   dichiarazione di accessibilità: oggi i PDF sono etichettati ma non certificati. Richiede uno
   strumento esterno, quindi serve una decisione di Danilo.

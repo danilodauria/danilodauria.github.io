@@ -38,9 +38,9 @@ The list of things that can still be improved, in order of priority. It is not a
 ## Priorità bassa e contributi della community
 
 - [ ] B01 New guides and new languages, with translations in `i18n/fonti/` and social previews.
-- [ ] B05 Fix the old paragraph of the README (Italian and English): it still says that only the
-  8 pages are left to publish and cites item A01 of `PROPOSTE.md`, but the pages are online
-  (P11) and A01 no longer exists. It is the first file read by whoever resumes the work.
+- [x] B05 Fixed the old paragraph of the README (Italian and English): it no longer says that 8
+  pages are left to publish nor cites the non-existent item A01; it now points to `PROPOSTE.md`
+  for the open improvements. It is the first file read by whoever resumes the work (this delivery).
 - [ ] B06 PDF/UA check with an official tool (veraPDF), as the limit already written in the
   accessibility declaration: today the PDFs are tagged but not certified. It needs an external
   tool, so it needs a decision from Danilo.
