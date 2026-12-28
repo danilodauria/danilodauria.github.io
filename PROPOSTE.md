@@ -72,6 +72,10 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   nella sezione «Bandi conclusi» sotto l'elenco, con titolo, ente, cosa finanzia, importo, data di
   chiusura e link alla fonte; la copia di riserva sta nel codice per quando manca Internet (questa
   consegna).
+- [x] M07 Amazon: il controllo dei link esterni ora verifica anche quello del libro
+  (`www.amazon.it`) come tutti gli altri. Il sito risponde 405 al HEAD, riprovato col GET,
+  200 alla scheda del libro e 404 a un indirizzo inventato; tolto da `ESCLUSI`, che resta
+  vuoto e pronto per un sito che un giorno rifiuterà anche il browser (questa consegna).
 
 ## Priorità alta
 
@@ -79,9 +83,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   offre solo l'email (`prenota.json` ha il link di prenotazione vuoto).
 
 ## Priorità media
-
-- [ ] M07 Sostituire o affiancare il link ad Amazon (risponde 503 ai controlli automatici) con
-  un indirizzo verificabile, o accettare che resti l'unico escluso.
 
 ## Priorità bassa e contributi della community
 

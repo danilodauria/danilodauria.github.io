@@ -9,10 +9,12 @@ settimanale, che apre (o aggiorna) l'avviso nella scheda Issues.
 Prima di dichiarare morto un link si riprova con l'intestazione di un browser vero: certi
 siti (account.microsoft.com) chiudono la connessione ai robot ma rispondono normalmente nel
 browser, e con un browser un percorso inventato da' 404. Senza il secondo tentativo quel 404
-restava nascosto. Qualche sito rifiuta anche il browser (Amazon risponde 503): per quelli
-c'e' ESCLUSI, con il motivo scritto accanto. Non e' un modo per ignorarli: sono pochi, si
-aprono a mano quando si cambia il link, e il resoconto dice ogni settimana quali restano
-fuori, in quante pagine e con quale indirizzo.
+restava nascosto. Qualche sito puo' rifiutare anche il browser: per quelli c'e' ESCLUSI, con il motivo scritto
+accanto. Non e' un modo per ignorarli: sono pochi, si aprono a mano quando si cambia il link,
+e il resoconto dice ogni settimana quali restano fuori, in quante pagine e con quale
+indirizzo. Oggi l'elenco e' vuoto: Amazon, che ci stava (rispondeva 503), risponde 405 al
+HEAD, che si riprova col GET, 200 alla scheda del libro e 404 a un indirizzo inventato,
+quindi si controlla come tutti gli altri.
 
 A mano:  python3 strumenti/link-esterni.py [CARTELLA_REPO]
 Autore: Danilo D'Auria · licenza MIT.
@@ -35,9 +37,9 @@ UA_BROWSER = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 PROPRIO = "danilodauria.github.io"
 # Siti che rifiutano anche le richieste di un browser (non solo quelle dei robot): il link
 # puo' essere vivo lo stesso, quindi si controlla a mano. Il motivo sta nel resoconto.
-ESCLUSI = {
-    "www.amazon.it": "Amazon risponde 503 alle richieste automatiche",
-}
+# Oggi e' vuoto: Amazon, l'unico che c'era (rispondeva 503), risponde 405 al HEAD (riprovato
+# col GET), 200 alla scheda del libro e 404 a un indirizzo inventato, quindi si controlla.
+ESCLUSI = {}
 # Stati che vogliono dire «non mi faccio guardare», non «sono morto».
 BLOCCA = (401, 403, 405, 429, 503)
 SCHEMI = ("#", "//", "mailto:", "tel:", "sms:", "data:", "javascript:", "blob:")

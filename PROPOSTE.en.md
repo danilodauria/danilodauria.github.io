@@ -29,15 +29,14 @@ The list of things that can still be improved, in order of priority. It is not a
 - [x] M03 Public «Stato del sito» (Site status) page (`stato.html`): date and result of the last check, version, published projects, open proposed improvements, phrases to translate and things to fix or watch; the weekly check rewrites it with `strumenti/stato.py` and the robot saves it (this handover).
 - [x] M04 Lightened `index.html` and the offline copy: CSS and large code moved out of `index.html` into `stile.<fingerprint>.css` and `script.<fingerprint>.js` (from 269 KB to 111 KB), duplicated fonts removed (it uses `fonti/fonti.css`), print-only fonts and the two old unused files removed from the offline copy; offline copy from 885 KB to 751 KB in 30 entries; the backup copy of `notizie.py` inside `script.<fingerprint>.js` works again (this handover).
 - [x] M05 PDF accessibility: the 49 PDFs of the site (profile, guides in six languages, presentation, lesson, flyer, business cards, kit) now come out tagged from Chromium with title, author, language, structure, alternative text for images and QR codes, links and bookmarks; `strumenti/pdf/accessibile.py` sets the metadata and brings the PDFs to 1.7, `strumenti/pdf/accessibilita.py` checks the basic PDF/UA requirements at every rebuild and writes `pdf/accessibilita-pdf.json` (49 of 49 pass); this is not certification with veraPDF, the limits are stated in the declaration (this handover).
-- [x] M06 The closed calls of `bandi-archivio.json` (closed for more than four months) now appear in the «Bandi conclusi» (Closed calls) section below the list, with title, body, what they fund, amount, closing date and link to the source; the backup copy is in the code for when the Internet is missing (this handover).
+- [x] M06 The closed calls of `bandi-archivio.json` (closed for more than four months) now appear in the «Bandi conclusi» (Closed calls) section below the list, with title, body, what they fund, amount, closing date and link to the source; the backup copy is in   the code for when the Internet is missing (this handover).
+- [x] M07 Amazon: the external link check now verifies the book link (`www.amazon.it`) too, like all the others. The site answers 405 to HEAD, retried with GET, 200 to the book page and 404 to an invented address; removed from `ESCLUSI`, which stays empty and ready for a site that one day will refuse the browser too (this handover).
 
 ## Priorità alta
 
 - [ ] A03 Decide whether to publish a **phone number** for booking: today the site offers only email (`prenota.json` has an empty booking link).
 
 ## Priorità media
-
-- [ ] M07 Replace or flank the Amazon link (it answers 503 to automatic checks) with a verifiable address, or accept that it remains the only excluded one.
 
 ## Priorità bassa e contributi della community
 

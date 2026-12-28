@@ -64,7 +64,8 @@ def controllo_del_sito(modulo, pausa=40, tentativi=3):
     return avvisi, [], "da guardare", mancanti
 
 # ---- elenco dei siti che bloccano i robot: uno solo per tutto il controllo
-# strumenti/link-esterni.py tiene l'elenco ESCLUSI (oggi Amazon e account.microsoft.com) con il
+# strumenti/link-esterni.py tiene l'elenco ESCLUSI (oggi vuoto: Amazon risponde di nuovo, e
+# account.microsoft.com si controlla con lo User-Agent del browser) con il
 # motivo accanto. Si carica qui una volta sola e serve sia alle fonti di bandi e offerte, sia ai
 # link delle pagine: cosi' i due elenchi non possono divergere, e un sito che chiude le richieste
 # automatiche non finisce tra le cose da fare ne' qui ne' la'.
