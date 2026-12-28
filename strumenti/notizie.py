@@ -16,8 +16,8 @@ OFFERTE (offerte.json)
 - «controllato» diventa la data di oggi; gli eventi con date fisse già finiti escono dal file
   (quelli con una regola annuale, come il Black Friday, si ricalcolano da soli sulla pagina).
 
-In fondo copia i due elenchi aggiornati dentro il codice della pagina (le copie di riserva SALVATI
-e OFF_SALVATE in script.<impronta>.js), così anche senza linea, e nel GitHub di casa, si vede
+In fondo copia gli elenchi aggiornati (bandi, archivio dei bandi chiusi e offerte) dentro il
+codice della pagina (le copie di riserva SALVATI, ARCHIVIO_SALVATI e OFF_SALVATE in script.<impronta>.js), così anche senza linea, e nel GitHub di casa, si vede
 l'elenco nuovo. Se il contenuto cambia davvero, il file prende un nome nuovo (l'impronta è del
 contenuto) e si aggiornano i riferimenti in index.html e nella lista offline di sw.js, compresa la
 VERSIONE della cassetta: altrimenti il browser resterebbe con la copia vecchia.
@@ -128,7 +128,7 @@ def avvisi_della_fonte(f):
     return out
 
 
-def aggiorna_copie(bandi, offerte):
+def aggiorna_copie(bandi, offerte, archivio):
     """Riscrive le copie di riserva dentro il codice della pagina, nome compreso.
 
     Il nome `script.<impronta>.js` e' l'impronta del contenuto: se cambiano gli elenchi, il file
@@ -149,7 +149,7 @@ def aggiorna_copie(bandi, offerte):
         codice = f.read()
 
     nuovo = codice
-    for nome, dati in (("SALVATI", bandi), ("OFF_SALVATE", offerte)):
+    for nome, dati in (("SALVATI", bandi), ("ARCHIVIO_SALVATI", archivio), ("OFF_SALVATE", offerte)):
         riga = "  var %s = %s;" % (nome, json.dumps(dati, ensure_ascii=False).replace("</", "<\\/"))
         nuovo, quante = re.subn(r"(?m)^  var %s = .*;$" % nome, lambda m: riga, nuovo, count=1)
         if not quante:
@@ -269,7 +269,7 @@ def main():
         scrivi(fa, archivio)
 
     # 5) copie di riserva dentro il codice della pagina
-    esito = aggiorna_copie(bandi, offerte)
+    esito = aggiorna_copie(bandi, offerte, archivio)
     if esito:
         resoconto.append(esito)
     print("Bandi e offerte:", "; ".join(resoconto) if resoconto else "nessun cambiamento, solo la data di controllo")

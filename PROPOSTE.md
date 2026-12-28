@@ -68,6 +68,10 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
   controlla a ogni rigenerazione i requisiti PDF/UA di base e scrive `pdf/accessibilita-pdf.json`
   (49 su 49 a posto); non è la certificazione con veraPDF, i limiti sono scritti nella dichiarazione
   (questa consegna).
+- [x] M06 I bandi chiusi di `bandi-archivio.json` (chiusi da più di quattro mesi) si vedono ora
+  nella sezione «Bandi conclusi» sotto l'elenco, con titolo, ente, cosa finanzia, importo, data di
+  chiusura e link alla fonte; la copia di riserva sta nel codice per quando manca Internet (questa
+  consegna).
 
 ## Priorità alta
 
@@ -76,8 +80,6 @@ commit, in un avviso o in una discussione senza confonderla con un'altra.
 
 ## Priorità media
 
-- [ ] M06 Mostrare i bandi chiusi di `bandi-archivio.json` in una sezione «Bandi conclusi»,
-  invece di tenerli solo nel file.
 - [ ] M07 Sostituire o affiancare il link ad Amazon (risponde 503 ai controlli automatici) con
   un indirizzo verificabile, o accettare che resti l'unico escluso.
 
