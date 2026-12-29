@@ -33,7 +33,7 @@
       "github": "https://github.com/danilodauria/catena-doro-tv",
       "linguaggio": "JavaScript",
       "creato": "2026-12-21",
-      "aggiornato": "2026-12-28"
+      "aggiornato": "2026-12-29"
     },
     {
       "nome": "fioridiluce",
@@ -61,7 +61,7 @@
       "nome": "portatile",
       "titolo": "Portatile",
       "descrizione": "Portatile · Il tuo GitHub a casa: clone di Git del sito su Hdd, Ssd o pendrive, GitHub offline con le credenziali del computer, verifica, cronologia e libretto PDF. Programma Python senza dipendenze, PWA installabile.",
-      "versione": "1.3.0",
+      "versione": "1.3.1",
       "sito": "https://danilodauria.github.io/portatile/",
       "github": "https://github.com/danilodauria/portatile",
       "linguaggio": "Python",
