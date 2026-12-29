@@ -39,6 +39,25 @@ with sync_playwright() as p:
     D = pg.evaluate(open(os.path.join(QUI, "estrai.js")).read())
     br.close()
 
+def immagini_dentro(testo):
+    """Porta dentro il documento le immagini dei disegni SVG con percorso relativo
+    (es. icone/fenice-emblema.png): il libretto si stampa da una cartella temporanea,
+    dove i percorsi relativi al sito non esistono."""
+    def scambia(m):
+        src = m.group(2)
+        if src.startswith(("data:", "http://", "https://")):
+            return m.group(0)
+        percorso = os.path.join(REPO, *src.split("/"))
+        if not os.path.exists(percorso):
+            return m.group(0)
+        tipo = {".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".avif": "image/avif"}.get(os.path.splitext(percorso)[1].lower(), "image/jpeg")
+        return m.group(1) + data_uri(percorso, tipo) + m.group(3)
+    return re.sub(r'(href=")([^"]+)(")', scambia, testo)
+
+D["fenice"] = immagini_dentro(D["fenice"])
+if D.get("eco"):
+    D["eco"]["svg"] = immagini_dentro(D["eco"]["svg"])
+
 bandi = json.load(open(os.path.join(REPO, "bandi.json")))
 OGGI = time.strftime("%Y-%m-%d")
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
