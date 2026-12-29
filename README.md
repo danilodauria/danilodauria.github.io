@@ -15,12 +15,12 @@ Li scrive `strumenti/numeri-readme.py` rileggendo il repository, e il controllo 
 |---|---|
 | Pagine HTML | 66 |
 | Guide gratuite | 6, in 6 lingue |
-| Frasi del sito | 1243, tradotte per lingua: 1213 · 1213 · 1213 · 1213 · 1213 |
+| Frasi del sito | 1246, tradotte per lingua: 1216 · 1216 · 1216 · 1216 · 1216 |
 | Progetti pubblici | 14 |
 | Peso di `index.html` | 115 KB |
-| Script in `strumenti/` | 48 |
-| Robot di GitHub Actions | 9 |
-| File nel repository | 384 |
+| Script in `strumenti/` | 49 |
+| Robot di GitHub Actions | 10 |
+| File nel repository | 387 |
 <!--/NUMERI-->
 
 ## Versione 1.0.0 — punto stabile (1 dicembre 2026)
@@ -105,6 +105,7 @@ Il sito è pubblicato. Le migliorie ancora aperte sono elencate in `PROPOSTE.md`
 | `strumenti/agganci/pre-push` | L'aggancio che salva una copia locale prima di ogni push: lo installa `strumenti/punto-di-ripristino.py --installa-aggancio`, una volta per computer. Non blocca mai il push |
 | `strumenti/sorveglianza.py` | Il controllo del robot «Sorveglianza»: autore e committente di ogni commit devono essere Danilo o il robot di GitHub Actions, e le due licenze devono restare al loro posto. A mano: `python3 strumenti/sorveglianza.py` (senza evento di push controlla solo le licenze) |
 | `.github/workflows/sorveglianza.yml` | Il robot che a ogni push su `main` esegue `strumenti/sorveglianza.py`: se trova un commit di un autore non riconosciuto o una licenza mancante, l'esecuzione diventa rossa e GitHub manda un'email |
+| `.github/workflows/sito-online.yml` | Il robot del sito online, ogni giorno alle 06:29 UTC: esegue `strumenti/sito-online.py` e controlla che pagina iniziale, sitemap, feed, manifest, service worker, dati, guide, cassetta, scheda, lezione, presentazione, porte delle lingue e PDF rispondano davvero. Se qualcosa non risponde apre o aggiorna un avviso nella scheda «Issues» (e GitHub manda un'email); se è tutto a posto lo chiude. Non scrive nel repository |
 | `README.md` | Questa mappa: a cosa serve ogni file, cosa scrivono i robot, i numeri delle pubblicazioni |
 
 ## Lavorare da un altro PC e punti di ripristino

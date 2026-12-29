@@ -1,0 +1,60 @@
+# Autore: Danilo D'Auria · licenza MIT.
+# Come si ferma: scheda Actions › «Sito online» › menu «…» › Disable workflow (Enable lo riaccende).
+# Dal file: commentare il blocco `on:` qui sotto. Un'esecuzione già partita va avanti: si annulla con «Cancel run».
+
+name: Sito online
+
+# Ogni giorno controlla che il sito pubblicato risponda davvero: pagina iniziale, dati, pagine
+# piu' usate, guide, cassetta, PDF e porte delle lingue (strumenti/sito-online.py).
+# Se qualcosa non risponde apre (o aggiorna) un avviso nella scheda «Issues»: GitHub vi manda un'email.
+# Se è tutto in ordine, chiude l'avviso aperto. Non scrive nel repository: legge solo il sito online.
+# Si può lanciare anche a mano: Actions › Sito online › Run workflow.
+on:
+  schedule:
+    - cron: "29 6 * * *"    # ogni giorno alle 06:29 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sito-online
+  cancel-in-progress: false
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Fissate all'impronta del commit, non all'etichetta «v4»/«v5»: un'etichetta si può
+      # riscrivere, un'impronta no. L'aggiornamento si fa cambiando lo sha (e il commento).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Controlla il sito pubblicato
+        id: c
+        timeout-minutes: 8
+        run: python3 strumenti/sito-online.py --rapporto "$RUNNER_TEMP/sito-online.md"
+      - name: Avviso nella scheda Issues
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESITO: ${{ steps.c.outcome }}
+        run: |
+          TITOLO="Sito online: controlli giornalieri"
+          RAPPORTO="$RUNNER_TEMP/sito-online.md"
+          gh label create sito-online --color 1F883D --description "Avvisi del robot del sito online" 2>/dev/null || true
+          NUM=$(gh issue list --label sito-online --state open --json number --jq '.[0].number')
+          if [ "$ESITO" = "failure" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file "$RAPPORTO"
+              gh issue comment "$NUM" --body "Nuovo controllo del sito online: c'è ancora qualcosa che non risponde."
+            else
+              gh issue create --title "$TITOLO" --label sito-online --body-file "$RAPPORTO"
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file "$RAPPORTO"
+            gh issue close "$NUM"
+          fi

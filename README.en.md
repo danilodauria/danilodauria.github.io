@@ -15,12 +15,12 @@ The page is a single file, `index.html`, and everything it needs is in here: fon
 |---|---|
 | HTML pages | 66 |
 | Free guides | 6, in 6 languages |
-| Site phrases | 1243, translated per language: 1213 · 1213 · 1213 · 1213 · 1213 |
+| Site phrases | 1246, translated per language: 1216 · 1216 · 1216 · 1216 · 1216 |
 | Public projects | 14 |
 | Weight of `index.html` | 115 KB |
-| Scripts in `strumenti/` | 48 |
-| GitHub Actions robots | 9 |
-| Files in the repository | 384 |
+| Scripts in `strumenti/` | 49 |
+| GitHub Actions robots | 10 |
+| Files in the repository | 387 |
 <!--/NUMERI-->
 
 ## Version 1.0.0 — stable point (1 December 2026)
@@ -105,6 +105,7 @@ The site is published. The improvements still open are listed in `PROPOSTE.md` (
 | `strumenti/agganci/pre-push` | The hook that saves a local copy before every push: `strumenti/punto-di-ripristino.py --installa-aggancio` installs it, once per computer. It never blocks the push |
 | `strumenti/sorveglianza.py` | The check of the «Sorveglianza» (Surveillance) robot: author and committer of every commit must be Danilo or the GitHub Actions robot, and the two licences must stay in place. By hand: `python3 strumenti/sorveglianza.py` (without a push event it checks only the licences) |
 | `.github/workflows/sorveglianza.yml` | The robot that at every push to `main` runs `strumenti/sorveglianza.py`: if it finds a commit by an unknown author or a missing licence, the run turns red and GitHub sends an email |
+| `.github/workflows/sito-online.yml` | The live-site robot, every day at 06:29 UTC: runs `strumenti/sito-online.py` and checks that home page, sitemap, feed, manifest, service worker, data, guides, toolbox, form, lesson, presentation, language doors and PDFs really answer. If something does not answer it opens or updates an issue in the «Issues» tab (and GitHub sends an email); if all is well it closes it. It writes nothing to the repository |
 | `README.md` | This map (Italian): what each file is for, what the robots write, publication numbers. English: `README.en.md` |
 
 ## Working from another PC and restore points
