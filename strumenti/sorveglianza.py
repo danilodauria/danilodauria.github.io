@@ -22,6 +22,11 @@ AMMESSI = {
     "danilodauria.site@gmail.com",
     "41898282+github-actions[bot]@users.noreply.github.com",
     "noreply@github.com",  # modifiche fatte dall'interfaccia di GitHub (web-flow)
+    # indirizzi usati in passato dagli assistenti IA che hanno lavorato al sito
+    "buffy@users.noreply.github.com",
+    "cloud@freebuff.local",
+    "noreply@codebuff.com",
+    "actions@users.noreply.github.com",
 }
 LICENZE = {
     "LICENSE": "MIT License",
