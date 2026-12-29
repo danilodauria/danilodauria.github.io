@@ -2,9 +2,9 @@
    - pagine e dati del sito: prima la rete (sempre aggiornati), se manca Internet la copia salvata;
    - tutto il resto (GitHub, comparatori…): solo rete.
    Autore: Danilo D'Auria · licenza MIT */
-var VERSIONE = "dd-940acebc";
+var VERSIONE = "dd-b3b46bac";
 var BASE = [
-  "./", "stile.7fb1b3e774.css", "script.3041c77e82.js", "fenice.svg", "manifest.webmanifest", "bandi.json", "bandi-archivio.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
+  "./", "stile.7fb1b3e774.css", "script.b40a736999.js", "fenice.svg", "manifest.webmanifest", "bandi.json", "bandi-archivio.json", "offerte.json", "progetti.json", "casi.json", "novita.json", "prenota.json", "lezioni.json", "pdf/info.json",
   "icone/icona-192.png", "icone/icona-512.png", "icone/apple-touch-icon.png",
   "fonti/fonti.css", "fonti/atkinson-400.woff2", "fonti/atkinson-400-ext.woff2", "fonti/atkinson-700.woff2", "fonti/atkinson-700-ext.woff2", "fonti/atkinson-400i.woff2", "fonti/atkinson-400i-ext.woff2",
   "lezione/", "lezione/en/", "lezione/fr/", "lezione/es/", "lezione/de/", "lezione/ro/",

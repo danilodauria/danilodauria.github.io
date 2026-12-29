@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-24",
+  "aggiornato": "2026-12-29",
   "nota": "Elenco informativo curato per Danilo D'Auria. Verificate sempre requisiti, importi e date sul sito ufficiale prima di candidarvi.",
   "bandi": [
     {
@@ -85,7 +85,20 @@
       "scadenza": "2026-09-18",
       "aiuto": "Programmi accessibili: testo grande, alto contrasto, lettura ad alta voce.",
       "fonte": "https://www.dire.it/18-05-2026/1240864-sei-milioni-di-euro-da-fondo-repubblica-digitale-ministero-per-le-disabilita-per-inclusione-sociale-e-lavorativa/"
+    },
+    {
+      "id": "auto-185a78ba28e1",
+      "auto": true,
+      "trovato": "2026-12-29",
+      "titolo": "Infoday Erasmus+ Progetti di mobilità di breve termine nell’EdA – Bando 2027",
+      "ente": "Agenzia Erasmus+ INDIRE",
+      "per": ["terzo-settore", "enti", "scuole"],
+      "cosa": "Avviso nuovo, trovato in automatico tra le fonti ufficiali: leggete requisiti, importi e date sul sito della fonte.",
+      "importo": "da leggere sulla fonte",
+      "scadenza": null,
+      "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.",
+      "fonte": "https://www.erasmusplus.it/eventi/programma/infoday-erasmus-progetti-di-mobilita-di-breve-termine-nelleda-bando-2027/"
     }
   ],
-  "controllato": "2026-12-28"
+  "controllato": "2026-12-29"
 }
