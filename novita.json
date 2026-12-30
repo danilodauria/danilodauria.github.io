@@ -19,11 +19,11 @@
  "voci": [
   {
    "data": "2026-12-30",
-   "titolo": "Github Di Casa",
-   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "titolo": "Github Di Casa 1.0.0",
+   "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://danilodauria.github.io/cassetta/",
-   "id": "github-di-casa@nuovo"
+   "id": "github-di-casa@1.0.0"
   },
   {
    "data": "2026-12-29",
