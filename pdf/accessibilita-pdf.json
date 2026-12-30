@@ -1,5 +1,5 @@
 {
- "a_posto": 50,
+ "a_posto": 51,
  "criteri": [
   "PDF 1.7 o successivo",
   "struttura etichettata (StructTreeRoot e MarkInfo /Marked)",
@@ -18,7 +18,7 @@
    "figure": 0,
    "font": 7,
    "lingua": "it-IT",
-   "pagine": 12,
+   "pagine": 13,
    "problemi": [],
    "segnalibri": 2,
    "senza_alt": 0,
@@ -179,6 +179,18 @@
    "segnalibri": 11,
    "senza_alt": 0,
    "titolo": "Kit per i bandi · Danilo D'Auria"
+  },
+  "pdf/Manuale_Comandi_Danilo_DAuria.pdf": {
+   "esito": "a posto",
+   "etichettato": true,
+   "figure": 0,
+   "font": 5,
+   "lingua": "it-IT",
+   "pagine": 56,
+   "problemi": [],
+   "segnalibri": 44,
+   "senza_alt": 0,
+   "titolo": "Comandi di Windows e Linux · il manuale del tecnico"
   },
   "pdf/guide/backup.pdf": {
    "esito": "a posto",
@@ -614,5 +626,5 @@
   }
  },
  "esito": "a posto",
- "pdf": 50
+ "pdf": 51
 }
