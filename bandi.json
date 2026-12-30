@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29",
+  "aggiornato": "2026-12-30",
   "nota": "Elenco informativo curato per Danilo D'Auria. Verificate sempre requisiti, importi e date sul sito ufficiale prima di candidarvi.",
   "bandi": [
     {
@@ -98,7 +98,20 @@
       "scadenza": null,
       "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.",
       "fonte": "https://www.erasmusplus.it/eventi/programma/infoday-erasmus-progetti-di-mobilita-di-breve-termine-nelleda-bando-2027/"
+    },
+    {
+      "id": "auto-0c6f53486b51",
+      "auto": true,
+      "trovato": "2026-12-30",
+      "titolo": "Le Azioni Jean Monnet per la scuola: risorse utili per la Call Erasmus+ 2027",
+      "ente": "Agenzia Erasmus+ INDIRE",
+      "per": ["terzo-settore", "enti", "scuole"],
+      "cosa": "Avviso nuovo, trovato in automatico tra le fonti ufficiali: leggete requisiti, importi e date sul sito della fonte.",
+      "importo": "da leggere sulla fonte",
+      "scadenza": null,
+      "aiuto": "Se fa per voi, scrivetemi: prepariamo insieme il progetto con il kit per i bandi.",
+      "fonte": "https://www.erasmusplus.it/news/istruzione-scolastica/jean-monnet-2027/"
     }
   ],
-  "controllato": "2026-12-29"
+  "controllato": "2026-12-30"
 }
