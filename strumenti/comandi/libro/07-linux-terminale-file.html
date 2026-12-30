@@ -1,0 +1,117 @@
+<section class="capitolo" data-num="10" data-parte="Linux" data-titolo="Il terminale Linux: come funziona">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">10</span>Il terminale Linux: come funziona</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Su Linux il terminale si chiama spesso «shell» (di solito <b>bash</b>). Si apre con <b>Ctrl + Alt + T</b> o cercando «Terminale» nel menu. Funziona come su Windows, con tre differenze da tenere a mente: <b>le maiuscole contano</b>, i comandi sono quasi sempre <b>minuscoli</b>, e per cambiare il sistema serve <code>sudo</code>.</p>
+  <h2>Simboli e tasti che aiutano</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Tasto o simbolo</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>Tab</td><td>Completa nomi di file, cartelle e comandi. Premerlo due volte mostra le possibilità.</td></tr>
+      <tr><td>Freccia su / giù</td><td>Ripercorre la storia dei comandi.</td></tr>
+      <tr><td>Ctrl + R</td><td>Cerca nella storia: scrivete un pezzo di comando e lo ritrovate.</td></tr>
+      <tr><td>Ctrl + C</td><td>Interrompe il comando in corso.</td></tr>
+      <tr><td>Ctrl + D &nbsp;·&nbsp; exit</td><td>Chiude il terminale (o la sessione).</td></tr>
+      <tr><td>Ctrl + L &nbsp;·&nbsp; clear</td><td>Pulisce la finestra.</td></tr>
+      <tr><td>Ctrl + Shift + C &nbsp;·&nbsp; Ctrl + Shift + V</td><td>Copia e incolla nel terminale (Ctrl + C e Ctrl + V servono ad altro).</td></tr>
+      <tr><td>sudo</td><td>Esegue quel comando come amministratore. Chiede la password (non si vede: è normale) e la ricorda per qualche minuto.</td></tr>
+      <tr><td>~ &nbsp;·&nbsp; . &nbsp;·&nbsp; .. &nbsp;·&nbsp; /</td><td>La vostra cartella (per esempio /home/danilo); la cartella corrente; quella superiore; la radice di tutto.</td></tr>
+      <tr><td>|</td><td>Pipe: passa il risultato di un comando al successivo.</td></tr>
+      <tr><td>&gt; &nbsp;·&nbsp; &gt;&gt;</td><td>Salva l'output in un file (sostituendo) o in coda (aggiungendo).</td></tr>
+      <tr><td>&amp;&amp;</td><td>Esegue il secondo comando solo se il primo è andato bene.</td></tr>
+      <tr><td>$NOME &nbsp;·&nbsp; $(comando)</td><td>Legge una variabile; inserisce nel punto il risultato di un comando.</td></tr>
+      <tr><td>man nome &nbsp;·&nbsp; nome --help</td><td>Il manuale di un comando; l'aiuto breve.</td></tr>
+      <tr><td>history &nbsp;·&nbsp; !! &nbsp;·&nbsp; sudo !!</td><td>I comandi già dati; <code>!!</code> ripete l'ultimo (con <code>sudo !!</code> lo ripete da amministratore).</td></tr>
+    </tbody>
+  </table>
+  <h2>Leggere i comandi di questo libro</h2>
+  <p>I comandi si scrivono in minuscolo e si eseguono con Invio. Le opzioni cominciano con il trattino: <code>-l</code> (descrive), <code>-a</code> (tutto), <code>-h</code> (dimensioni leggibili), <code>-r</code> (ricorsivo). I segnaposto come <code>NOME</code> o <code>file.txt</code> si cambiano con i nomi veri. I percorsi con spazi vanno tra apici: <code>cd "Cartella con spazi"</code>. La tabulazione aiuta a risparmiare tempo e a non sbagliare.</p>
+  <h2>Installare un programma: apt</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Comando</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>sudo apt update</td><td>Aggiorna l'elenco dei programmi disponibili (non installa nulla).</td></tr>
+      <tr><td>sudo apt upgrade</td><td>Installa gli aggiornamenti dei programmi già presenti.</td></tr>
+      <tr><td>sudo apt install nome</td><td>Installa uno o più programmi, con le loro dipendenze.</td></tr>
+      <tr><td>sudo apt remove nome</td><td>Disinstalla un programma (la configurazione resta).</td></tr>
+      <tr><td>apt search parola</td><td>Cerca un programma per nome o descrizione.</td></tr>
+      <tr><td>apt show nome</td><td>Descrizione, versione e dipendenze di un pacchetto.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">Tre consigli pratici</b>
+    <p>Il terminale ricorda la cartella in cui siete: <code>ls</code> mostra dove siete prima di ogni comando. Nel prompt, <code>$</code> vuol dire utente normale e <code>#</code> amministratore: se vedete <code>#</code> fate attenzione, ogni comando ha pieni poteri. Per copiare un comando dal libro usate Ctrl + Shift + V nel terminale, e controllate sempre quello che incollate prima di premere Invio.</p></div>
+</section>
+
+<section class="capitolo" data-num="11" data-parte="Linux" data-titolo="Linux: file e cartelle">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">11</span>Linux: file e cartelle</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">I comandi di tutti i giorni: spostarsi, elencare, creare, copiare, cancellare, cercare, comprimere. Sono gli stessi su tutte le distribuzioni Linux, da decenni.</p>
+  <h2>Guardare e spostarsi</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>pwd</td><td>Mostra la cartella corrente.</td><td>pwd</td></tr>
+      <tr><td>ls</td><td>Elenca file e cartelle.</td><td>ls</td></tr>
+      <tr><td>ls -lah</td><td>Elenco dettagliato con dimensione «umana» (KB, MB), anche i file nascosti (quelli che iniziano con il punto).</td><td>ls -lah</td></tr>
+      <tr><td>ls -lt</td><td>Dal più recente al più vecchio.</td><td>ls -lt</td></tr>
+      <tr><td>cd cartella</td><td>Entra in una cartella. <code>cd ..</code> sale, <code>cd ~</code> va a casa, <code>cd -</code> torna indietro.</td><td>cd Documenti</td></tr>
+      <tr><td>tree -L 2</td><td>Albero delle cartelle fino a due livelli (se installato: <code>sudo apt install tree</code>).</td><td>tree -L 2</td></tr>
+      <tr><td>file nome</td><td>Dice che tipo di file è davvero.</td><td>file foto.jpg</td></tr>
+      <tr><td>stat nome</td><td>Dimensioni, date di modifica e permessi.</td><td>stat documento.pdf</td></tr>
+    </tbody>
+  </table>
+  <h2>Creare, copiare, spostare, cancellare</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>touch file</td><td>Crea un file vuoto (o aggiorna la data di un file esistente).</td><td>touch nota.txt</td></tr>
+      <tr><td>mkdir NOME</td><td>Crea una cartella; con <code>-p</code> crea anche le cartelle intermedie.</td><td>mkdir -p backup/2026</td></tr>
+      <tr><td>cp file destinazione</td><td>Copia un file. Con <code>-r</code> copia cartelle intere; <code>-a</code> conserva permessi e date.</td><td>cp -a Foto /media/usb/</td></tr>
+      <tr><td>mv sorgente destinazione</td><td>Sposta (o rinomina) file e cartelle.</td><td>mv vecchio.txt archivio/</td></tr>
+      <tr><td>rm file</td><td>Cancella un file. <b>Non passa dal cestino.</b></td><td>rm vecchio.txt</td></tr>
+      <tr><td>rm -r cartella</td><td>Cancella una cartella con tutto il contenuto. <code>rm -rf</code> non chiede nulla: da usare con estrema prudenza.</td><td>rm -r CARTELLA</td></tr>
+      <tr><td>rmdir cartella</td><td>Cancella una cartella vuota.</td><td>rmdir vuota</td></tr>
+      <tr><td>gio trash file</td><td>Butta un file nel cestino (recuperabile dal desktop).</td><td>gio trash vecchio.txt</td></tr>
+      <tr><td>ln -s originale collegamento</td><td>Crea un collegamento simbolico (una scorciatoia).</td><td>ln -s /mnt/disco/Foto ~/Foto</td></tr>
+      <tr><td>chmod 755 script.sh</td><td>Cambia i permessi: rende eseguibile uno script o una cartella pubblica. <code>chmod +x</code> aggiunge solo l'esecuzione.</td><td>chmod +x avvia.sh</td></tr>
+      <tr><td>chmod 600 file</td><td>Permessi privati: solo il proprietario legge e scrive (utile per le password).</td><td>chmod 600 segreti.txt</td></tr>
+      <tr><td>chown utente:gruppo file</td><td>Cambia proprietario (di solito con <code>sudo</code>).</td><td>sudo chown danilo:danilo nota.txt</td></tr>
+    </tbody>
+  </table>
+  <h2>Leggere, cercare, confrontare</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>cat file</td><td>Mostra tutto il contenuto di un file.</td><td>cat LEGGIMI.txt</td></tr>
+      <tr><td>less file</td><td>Legge un file lungo pagina per pagina (si esce con <code>q</code>, si cerca con <code>/</code>).</td><td>less registro.log</td></tr>
+      <tr><td>head -n 20 &nbsp;·&nbsp; tail -n 20</td><td>Le prime o le ultime 20 righe. <code>tail -f</code> segue un file che cresce (log in diretta).</td><td>tail -f /var/log/syslog</td></tr>
+      <tr><td>nano file</td><td>Apre l'editor di testo semplice: si scrive, si salva con Ctrl + O e si esce con Ctrl + X.</td><td>nano nota.txt</td></tr>
+      <tr><td>grep "testo" file</td><td>Cerca una parola. <code>-i</code> ignora maiuscole, <code>-n</code> mostra il numero di riga, <code>-r</code> cerca nelle cartelle.</td><td>grep -rn "errore" ~/Documenti</td></tr>
+      <tr><td>find cartella -name "*.log"</td><td>Cerca file per nome, tipo, dimensione o data. <code>-size +100M</code> trova i file oltre 100 MB.</td><td>find ~ -type f -size +100M</td></tr>
+      <tr><td>wc -l file</td><td>Conta righe, parole e caratteri.</td><td>wc -l elenco.txt</td></tr>
+      <tr><td>diff a.txt b.txt</td><td>Mostra le righe che differiscono tra due file.</td><td>diff vecchio.txt nuovo.txt</td></tr>
+      <tr><td>sort file &nbsp;·&nbsp; uniq -c</td><td>Ordina righe; conta le ripetute. Spesso si usano insieme con il pipe.</td><td>sort elenco.txt | uniq -c | sort -rn | head</td></tr>
+      <tr><td>cut -d',' -f1 file.csv</td><td>Estrae una colonna da un file diviso da virgole (<code>-f2</code> la seconda).</td><td>cut -d';' -f1 contatti.csv</td></tr>
+      <tr><td>sed -i 's/vecchio/nuovo/g' file</td><td>Sostituisce un testo in tutte le righe, modificando il file.</td><td>sed -i 's/errore/avviso/g' log.txt</td></tr>
+      <tr><td>awk -F',' '{print $1}' file.csv</td><td>Come cut, ma più potente: stampa la colonna scelta.</td><td>awk '{print $1}' elenco.txt</td></tr>
+    </tbody>
+  </table>
+  <h2>Archivi, impronte, copie di sicurezza</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>tar -czf archivio.tar.gz cartella/</td><td>Crea un archivio compresso. <code>-xzf</code> lo estrae, <code>-tzf</code> ne mostra il contenuto.</td><td>tar -czf Documenti.tar.gz ~/Documenti</td></tr>
+      <tr><td>zip -r archivio.zip cartella/</td><td>Crea uno ZIP (utile per Windows). <code>unzip archivio.zip -d destinazione</code> lo apre.</td><td>zip -r foto.zip ~/Immagini</td></tr>
+      <tr><td>gzip file &nbsp;·&nbsp; gunzip file.gz</td><td>Comprime un singolo file e lo decomprime.</td><td>gzip registro.log</td></tr>
+      <tr><td>sha256sum file</td><td>Impronta SHA-256, da confrontare con quella ufficiale dell'ISO.</td><td>sha256sum ISO.iso</td></tr>
+      <tr><td>rsync -avh sorgente/ destinazione/</td><td>Copia cartelle, riprende i trasferimenti interrotti e mostra l'avanzamento (<code>--progress</code>). Non cancella nulla a destinazione.</td><td>rsync -avh --progress ~/Documenti/ /media/usb/Backup/Documenti/</td></tr>
+      <tr><td>rsync … --delete</td><td>Rende la destinazione identica alla sorgente: cancella anche i file che non ci sono più. Da usare con prudenza.</td><td>rsync -avh --delete ~/Foto/ /media/usb/Foto/</td></tr>
+      <tr><td>tee file</td><td>Mostra a schermo e salva anche su file (si usa con il pipe).</td><td>ls -lah | tee elenco.txt</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">rm -rf: il comando più pericoloso del libro</b>
+    <p><code>rm -rf CARTELLA</code> cancella tutto senza domande e senza cestino. Non va mai scritto come <code>rm -rf /</code> (cancella il sistema), né su <code>~</code>, né con una variabile vuota. Prima di cancellare una cartella fermatevi un secondo: <code>ls -la CARTELLA</code> per vedere cosa c'è dentro, e <code>pwd</code> per sapere dove siete. Se dovete solo liberare spazio, spostate nel cestino con <code>gio trash</code>.</p></div>
+  <div class="riquadro verde"><b class="tit">Permessi in dieci secondi</b>
+    <p>I permessi sono tre numeri: lettura 4, scrittura 2, esecuzione 1, sommati per proprietario, gruppo e altri. <code>7</code> = 4+2+1 (tutto), <code>6</code> = lettura e scrittura, <code>5</code> = lettura ed esecuzione, <code>4</code> = solo lettura. Da qui: <code>755</code> = cartelle e programmi (io tutto, gli altri leggono ed eseguono), <code>644</code> = documenti (io scrivo, gli altri leggono), <code>600</code> = file privati (solo io). <code>ls -l</code> li mostra in lettere: <code>rwxr-xr-x</code> è 755.</p></div>
+</section>

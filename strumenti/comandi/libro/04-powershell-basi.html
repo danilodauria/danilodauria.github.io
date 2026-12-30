@@ -1,0 +1,71 @@
+<section class="capitolo" data-num="6" data-parte="Windows" data-titolo="PowerShell: i comandi di base">
+  <p class="occhiello">Windows · Parte I · PowerShell</p>
+  <h1><span class="cap-num">6</span>PowerShell: i comandi di base</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">PowerShell fa le stesse cose di CMD, ma in modo più ordinato: ogni comando restituisce <b>oggetti</b> (schede con proprietà, come il nome e la memoria di un processo) che si possono filtrare, ordinare e passare al comando successivo con il simbolo <code>|</code>. La struttura dei nomi è sempre <code>Verbo-Nome</code>: <code>Get-</code> legge, <code>Set-</code> imposta, <code>New-</code> crea, <code>Remove-</code> toglie, <code>Start-</code> avvia.</p>
+  <h2>Cartelle e file</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet (scorciatoia)</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Get-Location (pwd, gl)</td><td>Dove sono: la cartella corrente.</td><td>Get-Location</td></tr>
+      <tr><td>Set-Location (cd, sl)</td><td>Entra in una cartella.</td><td>Set-Location C:\Users\nome\Desktop</td></tr>
+      <tr><td>Get-ChildItem (ls, dir, gci)</td><td>Elenca file e cartelle.</td><td>Get-ChildItem C:\Temp</td></tr>
+      <tr><td>Get-ChildItem -Recurse -Filter *.log</td><td>Cerca in tutte le sottocartelle.</td><td>Get-ChildItem C:\ -Recurse -Filter *.log -ErrorAction SilentlyContinue</td></tr>
+      <tr><td>Get-Content (cat, type, gc)</td><td>Legge un file di testo.</td><td>Get-Content LEGGIMI.txt</td></tr>
+      <tr><td>Get-Content -Tail 20 -Wait</td><td>Mostra le ultime 20 righe e segue il file come fa <code>tail -f</code>.</td><td>Get-Content registro.log -Tail 20 -Wait</td></tr>
+      <tr><td>Set-Content</td><td>Scrive (o sostituisce) un file.</td><td>Set-Content nota.txt "Ciao"</td></tr>
+      <tr><td>Add-Content &nbsp;·&nbsp; Out-File -Append</td><td>Aggiunge una riga in fondo a un file.</td><td>Add-Content nota.txt "riga 2"</td></tr>
+      <tr><td>Copy-Item (cp, copy, cpi)</td><td>Copia file; con <code>-Recurse</code> copia cartelle intere.</td><td>Copy-Item C:\Foto E:\Foto -Recurse</td></tr>
+      <tr><td>Move-Item (mv, move, mi)</td><td>Sposta file o cartelle.</td><td>Move-Item old.txt C:\Archivio\</td></tr>
+      <tr><td>Rename-Item (ren, rni)</td><td>Cambia nome.</td><td>Rename-Item foto.jpg vacanze.jpg</td></tr>
+      <tr><td>Remove-Item (rm, del, ri)</td><td>Cancella file o cartelle; con <code>-Recurse</code> anche il contenuto. <b>Non passa dal Cestino.</b></td><td>Remove-Item C:\Temp\vecchia -Recurse</td></tr>
+      <tr><td>New-Item (ni, mkdir, md)</td><td>Crea una cartella (<code>-ItemType Directory</code>) o un file (<code>-ItemType File</code>).</td><td>New-Item -ItemType Directory C:\Backup\2026</td></tr>
+      <tr><td>Test-Path</td><td>Dice se un file o una cartella esiste.</td><td>Test-Path C:\Windows\System32\notepad.exe</td></tr>
+      <tr><td>Join-Path</td><td>Unisce due pezzi di percorso senza sbagliare le barre.</td><td>Join-Path $env:USERPROFILE "Documenti"</td></tr>
+      <tr><td>Select-String (sls)</td><td>Cerca un testo dentro i file (come <code>findstr</code>).</td><td>Select-String -Path C:\log\*.txt -Pattern "errore"</td></tr>
+      <tr><td>Get-FileHash</td><td>Impronta di un file: SHA-256, da confrontare con quella ufficiale.</td><td>Get-FileHash ISO.iso -Algorithm SHA256</td></tr>
+      <tr><td>Compare-Object</td><td>Confronta due elenchi e mostra le differenze.</td><td>Compare-Object (Get-Content a.txt) (Get-Content b.txt)</td></tr>
+      <tr><td>Clear-RecycleBin</td><td>Svuota il Cestino.</td><td>Clear-RecycleBin -Force</td></tr>
+    </tbody>
+  </table>
+  <h2>Cercare, filtrare, ordinare: il «pipe»</h2>
+  <p>Il simbolo <code>|</code> passa il risultato di un comando al successivo. Si legge da sinistra a destra: «prendi i processi, tienili solo se…, ordinali per…, mostrami i primi 5».</p>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet (scorciatoia)</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Where-Object (?, where)</td><td>Tiene solo gli elementi che rispettano una condizione.</td><td>Get-Process | Where-Object CPU -gt 100</td></tr>
+      <tr><td>Select-Object (select)</td><td>Sceglie le proprietà (colonne) o i primi N elementi.</td><td>Get-Process | Select-Object -First 5 Name, CPU, Id</td></tr>
+      <tr><td>Sort-Object (sort)</td><td>Ordina. <code>-Descending</code> per il più grande in cima.</td><td>Get-ChildItem | Sort-Object Length -Descending</td></tr>
+      <tr><td>ForEach-Object (%, foreach)</td><td>Esegue un'operazione su ogni elemento.</td><td>Get-ChildItem *.tmp | ForEach-Object { Remove-Item $_ }</td></tr>
+      <tr><td>Measure-Object (measure)</td><td>Conta, somma, fa la media di un elenco.</td><td>Get-ChildItem | Measure-Object Length -Sum</td></tr>
+      <tr><td>Group-Object (group)</td><td>Raggruppa per una proprietà e conta.</td><td>Get-ChildItem | Group-Object Extension</td></tr>
+      <tr><td>Format-Table (ft) &nbsp;·&nbsp; Format-List (fl)</td><td>Mostra il risultato come tabella o come elenco di proprietà.</td><td>Get-Process | Format-Table -AutoSize</td></tr>
+      <tr><td>Export-Csv &nbsp;·&nbsp; Import-Csv</td><td>Salva un elenco in un file CSV (che si apre con Excel) o lo rilegge.</td><td>Get-Process | Export-Csv processi.csv -NoTypeInformation</td></tr>
+      <tr><td>ConvertTo-Json &nbsp;·&nbsp; ConvertFrom-Json</td><td>Converte in JSON (testo per i programmi) e ritorno.</td><td>Get-Process | Select-Object -First 3 Name, Id | ConvertTo-Json</td></tr>
+      <tr><td>Tee-Object (tee)</td><td>Mostra a schermo e scrive anche su file.</td><td>Get-ChildItem | Tee-Object elenco.txt</td></tr>
+      <tr><td>Out-GridView</td><td>Apre il risultato in una finestra con ricerca e ordinamento.</td><td>Get-Service | Out-GridView</td></tr>
+    </tbody>
+  </table>
+  <h2>Scaricare, comprimere, tempo, sistema</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet (scorciatoia)</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Invoke-WebRequest (iwr)</td><td>Scarica da Internet (pagina o file). <code>-OutFile</code> salva su disco.</td><td>Invoke-WebRequest https://esempio.it/file.zip -OutFile file.zip</td></tr>
+      <tr><td>Invoke-RestMethod (irm)</td><td>Legge un servizio web e restituisce già i dati ordinati (JSON).</td><td>Invoke-RestMethod https://api.github.com/repos/danilodauria/github-di-casa</td></tr>
+      <tr><td>Invoke-Expression (iex)</td><td>Esegue come comando il testo che riceve. È quello che fa la seconda metà di <code>irm ... | iex</code>: esegue lo script appena scaricato.</td><td>irm https://christitus.com/win | iex</td></tr>
+      <tr><td>Expand-Archive</td><td>Estrae un file ZIP.</td><td>Expand-Archive backup.zip -DestinationPath C:\Backup</td></tr>
+      <tr><td>Compress-Archive</td><td>Crea un file ZIP.</td><td>Compress-Archive C:\Documenti\* C:\Backup\documenti.zip</td></tr>
+      <tr><td>Start-Process</td><td>Avvia un programma. Con <code>-Verb RunAs</code> chiede i permessi di amministratore.</td><td>Start-Process powershell -Verb RunAs</td></tr>
+      <tr><td>Start-Sleep</td><td>Fa una pausa in secondi.</td><td>Start-Sleep -Seconds 5</td></tr>
+      <tr><td>Get-Date &nbsp;·&nbsp; Get-Random</td><td>Data e ora; un numero (o un elemento) a caso.</td><td>Get-Date -Format "dd/MM/yyyy HH:mm"</td></tr>
+      <tr><td>Measure-Command</td><td>Misura quanto dura un comando.</td><td>Measure-Command { Get-ChildItem C:\ -Recurse }</td></tr>
+      <tr><td>Get-Clipboard &nbsp;·&nbsp; Set-Clipboard</td><td>Legge e scrive negli appunti di Windows.</td><td>Get-ChildItem | Set-Clipboard</td></tr>
+      <tr><td>Get-History &nbsp;·&nbsp; Clear-Host</td><td>I comandi già dati; pulisce la finestra.</td><td>Get-History</td></tr>
+      <tr><td>Get-Command &nbsp;·&nbsp; Get-Help</td><td>Cerca un comando; mostra il suo aiuto con esempi.</td><td>Get-Help Get-ChildItem -Examples</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">Un esempio che vale dieci spiegazioni</b>
+    <p><code>Get-Process | Where-Object CPU -gt 100 | Sort-Object CPU -Descending | Select-Object -First 5 Name, CPU, Id</code>. Si legge così: «prendi tutti i processi, tieni quelli che hanno consumato più di 100 secondi di processore, mettili in ordine dal più esigente, mostrami i primi cinque con nome, tempo di CPU e numero». Provate a farlo con CMD: servirebbe un programma apposta.</p></div>
+  <div class="riquadro rosso"><b class="tit">iex esegue codice scaricato: solo da fonti sicure</b>
+    <p><code>Invoke-Expression</code> esegue come comando qualunque testo riceva. Per questo <code>irm https://... | iex</code> funziona (scarica uno script e lo esegue subito), ma è anche pericoloso: usate questo schema solo con l'indirizzo ufficiale e noto dello strumento, mai con indirizzi arrivati per messaggio o da siti di risultati sponsorizzati.</p></div>
+</section>

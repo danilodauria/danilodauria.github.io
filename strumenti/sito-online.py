@@ -43,6 +43,7 @@ INDIRIZZI = [
     ("presentazione/", "Presentazione"),
     ("en/", "Porta inglese"),
     ("pdf/Cassetta_attrezzi_tecnico.pdf", "Guida PDF della cassetta"),
+    ("pdf/Manuale_Comandi_Danilo_DAuria.pdf", "Manuale dei comandi (PDF)"),
     ("pdf/accessibilita-pdf.json", "Esito accessibilita dei PDF"),
 ]
 

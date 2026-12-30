@@ -1,0 +1,89 @@
+/* Libro dei comandi di Danilo D'Auria — stessa identità del sito: notte, fuoco, oro, carta calda */
+:root { --notte:#14232e; --notte2:#1d3443; --brace:#b8400c; --fuoco:#e8702a; --oro:#f2b33d; --alba:#fde9b0;
+  --carta:#fbf6ee; --ink:#1c2730; --ink2:#4f5c68; --linea:#e3d8c6; --morbido:#fbeedd;
+  --verde:#2f7a4a; --verde-morbido:#e2f1e6; --rosso:#b42318; --rosso-morbido:#fbe4e0; }
+@page { size: A4; margin: 16mm 15mm 18mm;
+  @bottom-left { content: "Comandi di Windows e Linux · Danilo D'Auria · danilodauria.github.io/cassetta · CC BY-NC-SA 4.0"; font: 7.5px "Atkinson Hyperlegible", sans-serif; color: #4f5c68; }
+  @bottom-right { content: counter(page); font: 8px "JetBrains Mono", monospace; color: #4f5c68; }
+}
+@page copertina { margin: 0; }
+@page retro { margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans", sans-serif; font-size: 10pt; line-height: 1.44; color: var(--ink); background: #fff; }
+h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.14; margin: 0; text-wrap: balance; }
+h1 { font-size: 21pt; margin: 1.5mm 0 3mm; }
+h2 { font-size: 14pt; margin: 5mm 0 2mm; color: var(--brace); break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; color: var(--notte); break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+a { color: var(--brace); text-decoration: none; }
+ol, ul { margin: 0 0 2.4mm; padding-left: 5mm; }
+li { margin: 1mm 0; }
+strong { color: var(--notte); }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: var(--carta); border: 1px solid var(--linea); border-radius: 1.2mm; padding: 0 1mm; }
+.occhiello { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brace); margin: 0 0 1mm; }
+.lead { font-size: 10.6pt; color: var(--ink2); max-width: 165mm; margin-bottom: 4mm; }
+.capitolo { break-before: page; }
+.cap-num { display: inline-grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--notte); color: var(--alba); font-family: "JetBrains Mono", monospace; font-size: 10pt; vertical-align: middle; margin-right: 2.5mm; }
+.cap-filo { height: 2px; background: var(--fuoco); margin: 0 0 4mm; }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.riquadro { background: var(--morbido); border-left: 3px solid var(--fuoco); border-radius: 0 2mm 2mm 0; padding: 3mm 4mm; margin: 3mm 0; font-size: 9.4pt; break-inside: avoid; }
+.riquadro.verde { background: var(--verde-morbido); border-left-color: var(--verde); }
+.riquadro.rosso { background: var(--rosso-morbido); border-left-color: var(--rosso); }
+.riquadro p:last-child { margin-bottom: 0; }
+.riquadro b.tit { display: block; font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 11pt; margin-bottom: 1mm; }
+table.comandi { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 8.8pt; }
+table.comandi thead { display: table-header-group; }
+table.comandi th { text-align: left; background: var(--notte); color: var(--alba); padding: 1.7mm 2mm; font-weight: 700; font-size: 8.2pt; letter-spacing: .02em; }
+table.comandi td { border-bottom: 1px solid var(--linea); padding: 1.5mm 2mm; vertical-align: top; }
+table.comandi tr { break-inside: avoid; }
+table.comandi td:first-child { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8pt; color: var(--notte); width: 27%; overflow-wrap: anywhere; }
+table.comandi td:nth-child(3) { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 7.6pt; color: var(--brace); width: 37%; overflow-wrap: anywhere; }
+table.duecol td:first-child { width: 36%; }
+table.duecol td:nth-child(3) { width: auto; }
+table.traduttore td:first-child { width: 21%; }
+table.traduttore td:nth-child(2) { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8pt; color: var(--brace); width: 36%; overflow-wrap: anywhere; }
+table.traduttore td:nth-child(3) { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 8.8pt; color: var(--ink); width: 43%; }
+.comando { background: #14232e; color: #fde9b0; font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 9.6pt; padding: 3mm 4mm; border-radius: 2mm; margin: 2mm 0 3mm; break-inside: avoid; }
+.termine { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8.2pt; }
+.indice { list-style: none; padding: 0; margin: 1.5mm 0 4mm; }
+.indice li { display: grid; grid-template-columns: 9mm 1fr; gap: 1mm; padding: 1.1mm 0; border-bottom: 1px dotted var(--linea); font-size: 9.8pt; }
+.indice .n { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--brace); padding-top: .8mm; }
+.sommario h2 { font-size: 12pt; margin-top: 4mm; }
+.parte { break-before: page; padding-top: 30mm; }
+.parte .num { font-family: "Young Serif", Georgia, serif; font-size: 44pt; color: var(--fuoco); line-height: 1; margin: 3mm 0 2mm; }
+.parte h1 { font-size: 27pt; margin: 0 0 5mm; }
+.parte .lead { font-size: 11pt; }
+.parte .indice li { font-size: 10.4pt; }
+.parte-label { font-family: "JetBrains Mono", monospace; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--brace); }
+/* copertina, quarta e pagine a tutta pagina */
+.copertina, .retro { width: 210mm; height: 297mm; overflow: hidden; color: #f6efe4; position: relative;
+  background: linear-gradient(180deg, #14232e 0%, #1d3443 52%, #5a3a2c 86%, #b8592a 100%); }
+.copertina { page: copertina; break-after: page; padding: 22mm 20mm 14mm; display: flex; flex-direction: column; }
+.cop-label { font-family: "JetBrains Mono", monospace; font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); margin: 0 0 1mm; }
+.cop-titolo { font-size: 40pt; line-height: 1.06; margin: 5mm 0 6mm; color: #f6efe4; }
+.cop-titolo em { font-style: normal; color: var(--oro); }
+.cop-lead { font-size: 11.6pt; color: #c9d3da; max-width: 160mm; line-height: 1.5; }
+.cop-lead strong { color: #f6efe4; }
+.cop-dati { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(253,233,176,.3); margin-top: 11mm; }
+.cop-dati div { padding: 4mm 3mm 0 0; }
+.cop-dati b { display: block; font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 15pt; color: var(--alba); }
+.cop-dati span { font-size: 8pt; color: #e8dccb; }
+.cop-codice { margin-top: 11mm; background: rgba(8,14,18,.55); border: 1px solid rgba(253,233,176,.28); border-radius: 3mm; padding: 4mm 5mm; font-family: "JetBrains Mono", monospace; font-size: 8.2pt; color: #e9eef2; line-height: 1.9; }
+.cop-codice p { margin: 0; }
+.cop-codice span { color: var(--oro); }
+.cop-piede { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 8mm; padding-top: 8mm; border-top: 1px solid rgba(253,233,176,.3); }
+.cop-piede div { display: grid; gap: 1mm; font-size: 8.6pt; color: #e8dccb; }
+.cop-piede b { font-size: 13pt; color: var(--alba); font-family: "Young Serif", Georgia, serif; font-weight: 400; }
+.cop-piede .lic { text-align: right; font-size: 8pt; max-width: 70mm; }
+.retro { page: retro; break-before: page; padding: 26mm 22mm 14mm; display: flex; flex-direction: column; }
+.retro-titolo { font-size: 28pt; margin: 4mm 0 5mm; color: #f6efe4; }
+.retro-schede { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; margin: 12mm 0 6mm; }
+.retro-schede div { border-top: 1px solid rgba(253,233,176,.3); padding-top: 3mm; display: grid; gap: 1mm; }
+.retro-schede span { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.retro-schede b { font-size: 12.5pt; color: var(--alba); font-weight: 400; font-family: "Young Serif", Georgia, serif; }
+.retro-lic { margin-top: auto; padding-top: 8mm; border-top: 1px solid rgba(253,233,176,.3); font-size: 7.8pt; color: #e8dccb; line-height: 1.55; }
+.retro-lic b { color: var(--alba); }
+
+/* Niente legature nei comandi: quello che si copia dal PDF deve essere identico a quello che si incolla. */
+code, table.comandi td:first-child, table.comandi td:nth-child(3), table.traduttore td:nth-child(2), .comando, .cop-codice, .termine { font-variant-ligatures: none; }

@@ -1,0 +1,65 @@
+<section class="capitolo" data-num="16" data-parte="Fondo" data-titolo="Ricette pronte: Windows e Linux">
+  <p class="occhiello">In fondo al manuale · Ricette pronte</p>
+  <h1><span class="cap-num">16</span>Ricette pronte: Windows e Linux</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">I comandi che servono davvero, già montati nella sequenza giusta: copiate, incollate, Invio. Sono gli stessi percorsi della <b>Cassetta degli attrezzi</b> su danilodauria.github.io/cassetta, con gli script pronti in italiano. Dove serve, la versione Windows (CMD o PowerShell) e la versione Linux sono affiancate.</p>
+
+  <h3>1 · Liberare spazio su disco</h3>
+  <p class="comando">cleanmgr /sageset:1  →  cleanmgr /sagerun:1</p>
+  <p class="comando">DISM /Online /Cleanup-Image /StartComponentCleanup</p>
+  <p class="comando">sudo apt autoremove -y &amp;&amp; sudo apt clean &amp;&amp; sudo journalctl --vacuum-size=200M</p>
+  <p>Su Windows: <code>cleanmgr</code> apre la pulizia disco; con <code>/sageset:1</code> scegliete le voci da pulire e con <code>/sagerun:1</code> le eseguite. Su Linux: si tolgono i pacchetti orfani, la cache di apt e i log oltre i 200 MB. Per trovare i file più grossi: <code>du -ah ~ | sort -h | tail -20</code> (Linux) o <code>Get-ChildItem C:\ -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, Length</code> (PowerShell).</p>
+
+  <h3>2 · Riparare i file di sistema di Windows</h3>
+  <p class="comando">sfc /scannow  ·  DISM /Online /Cleanup-Image /RestoreHealth  ·  sfc /scannow  ·  riavvia</p>
+  <p>Aprite CMD come amministratore ed eseguite i comandi nell'ordine. <code>DISM</code> ripara l'immagine di Windows, <code>sfc</code> ricopia i file di sistema da quell'immagine: per questo sfc si fa prima e dopo. Se qualcosa è andato storto con Windows Update: <code>DISM /Online /Cleanup-Image /RestoreHealth</code>, poi <code>net stop wuauserv</code>, <code>net stop bits</code>, <code>net start wuauserv</code>, <code>net start bits</code>.</p>
+
+  <h3>3 · Aggiornare tutti i programmi</h3>
+  <p class="comando">winget upgrade --all --accept-package-agreements --accept-source-agreements</p>
+  <p class="comando">sudo apt update &amp;&amp; sudo apt full-upgrade -y &amp;&amp; sudo apt autoremove -y &amp;&amp; sudo snap refresh &amp;&amp; flatpak update</p>
+  <p>Su Windows <code>winget</code> aggiorna i programmi installati con un gestore; per Windows stesso ci pensa Windows Update (Impostazioni › Windows Update). Su Linux i comandi si lanciano uno dopo l'altro con <code>&amp;&amp;</code>: se uno segnala un errore, la catena si ferma lì.</p>
+
+  <h3>4 · Backup della cartella Documenti su una chiavetta</h3>
+  <p class="comando">robocopy C:\Users\nome\Documenti E:\Backup\Documenti /E /R:2 /W:5</p>
+  <p class="comando">rsync -avh --progress ~/Documenti/ /media/$USER/DISCO/Backup/Documenti/</p>
+  <p>In Windows <code>E:</code> è la chiavetta: controllate la lettera in Esplora file. In Linux <code>/media/$USER/DISCO</code> è dove il desktop monta la chiavetta: leggetela con <code>lsblk -f</code> o <code>df -h</code>. Le barre finali sono importanti. Si può rilanciare ogni volta che volete: copia solo i file nuovi o cambiati.</p>
+
+  <h3>5 · Rimettere a posto la rete</h3>
+  <p class="comando">ipconfig /flushdns  ·  ipconfig /release  ·  ipconfig /renew  ·  netsh winsock reset  ·  netsh int ip reset  ·  riavvia</p>
+  <p class="comando">sudo resolvectl flush-caches &amp;&amp; nmcli connection down "nome" &amp;&amp; nmcli connection up "nome"</p>
+  <p>Windows: da CMD come amministratore, poi riavviate; la connessione torna «come nuova». Linux: svuota la cache DNS e riattiva la connessione; per sapere il nome: <code>nmcli connection show</code>.</p>
+
+  <h3>6 · Scoprire chi occupa una porta</h3>
+  <p class="comando">netstat -ano | findstr :8080  →  tasklist /fi "PID eq 1234"</p>
+  <p class="comando">sudo ss -tulpn | grep 8080</p>
+  <p>Sostituite 8080 con la porta che vi interessa. Il numero in fondo a <code>netstat</code> è il PID: <code>tasklist</code> dice quale programma è. Su Linux <code>ss</code> lo dice già: nell'ultima colonna c'è nome e PID del programma. Per chiuderlo: <code>taskkill /PID 1234 /F</code> (Windows) o <code>kill 1234</code> (Linux).</p>
+
+  <h3>7 · Impronta di un file scaricato</h3>
+  <p class="comando">certutil -hashfile ISO.iso SHA256</p>
+  <p class="comando">Get-FileHash ISO.iso -Algorithm SHA256</p>
+  <p class="comando">sha256sum ISO.iso</p>
+  <p>Confrontate l'impronta con quella pubblicata dal sito ufficiale: deve essere identica carattere per carattere. Se differisce, il file è danneggiato o manomesso: cancellatelo e riscaricatelo dalla fonte ufficiale.</p>
+
+  <h3>8 · Mettere al sicuro una cartella di segreti</h3>
+  <p class="comando">icacls "%USERPROFILE%\Segreti" /inheritance:r /grant:r "%USERNAME%:(OI)(CI)F"</p>
+  <p class="comando">chmod 700 ~/Segreti &amp;&amp; chmod 600 ~/Segreti/*</p>
+  <p>Windows: toglie l'ereditarietà e dà l'accesso completo solo al vostro utente (amministratori esclusi). Linux: solo il proprietario entra nella cartella e legge i file. Per i segreti veri, però, la soluzione è un gestore di password, non un file di testo.</p>
+
+  <h3>9 · WinUtil e LinUtil in un comando</h3>
+  <p class="comando">irm https://christitus.com/win | iex</p>
+  <p class="comando">curl -fsSL https://christitus.com/linux | sh</p>
+  <p>Il primo in PowerShell come amministratore su Windows, il secondo nel terminale di Linux. Si usano solo dagli indirizzi ufficiali <code>christitus.com</code> (vedi il capitolo 9).</p>
+
+  <h3>10 · Aprire i programmi di casa</h3>
+  <p class="comando">start http://gitea.casa:3000  ·  start http://127.0.0.1:8080</p>
+  <p class="comando">xdg-open http://127.0.0.1:8080 &amp;&amp; systemctl status gitea</p>
+  <p>Windows: <code>start</code> apre l'indirizzo nel browser predefinito (funziona anche con <code>http://localhost:3000</code>). Linux: <code>xdg-open</code> fa la stessa cosa, <code>systemctl status</code> dice se il servizio di casa sta girando. Se non risponde: <code>systemctl status</code>, poi <code>journalctl -u gitea -n 50</code> per leggere il perché.</p>
+
+  <h3>11 · Programmare il backup del venerdì</h3>
+  <p class="comando">schtasks /create /tn "Backup venerdi" /tr "robocopy C:\Users\nome\Documenti E:\Backup\Documenti /E" /sc weekly /d FRI /st 18:00</p>
+  <p class="comando">crontab -e  →  0 18 * * 5 rsync -a ~/Documenti/ /media/$USER/DISCO/Backup/Documenti/</p>
+  <p>Windows: crea un'operazione pianificata che parte ogni venerdì alle 18 (con <code>schtasks /query /tn "Backup venerdi"</code> la controllate, <code>schtasks /delete /tn "Backup venerdi"</code> la togliete). Linux: in <code>crontab -e</code> i cinque campi sono minuto, ora, giorno del mese, mese, giorno della settimana (5 = venerdì).</p>
+
+  <div class="riquadro verde"><b class="tit">Le ricette in formato script</b>
+    <p>Le stesse sequenze sono nella <b>Cassetta degli attrezzi</b> come script pronti da scaricare: <code>.bat</code> per Windows (doppio clic) e <code>.sh</code> per Linux, divisi per percorso (riparare, aggiornare, ottimizzare, mettersi al sicuro, sincronizzare). Ogni script si può leggere prima di eseguirlo: è testo semplice, con i commenti in italiano.</p></div>
+</section>

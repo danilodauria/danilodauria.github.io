@@ -1,0 +1,65 @@
+<section class="capitolo" data-num="14" data-parte="Linux" data-titolo="Linux: rete">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">14</span>Linux: rete</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Indirizzi IP, Wi-Fi, DNS, porte in ascolto, prove di connessione e firewall. Su Ubuntu e Mint la rete si gestisce con <b>NetworkManager</b> (<code>nmcli</code> e <code>nmtui</code>); i comandi <code>ip</code>, <code>ss</code>, <code>ping</code> e <code>curl</code> ci sono su tutte le distribuzioni.</p>
+  <h2>Indirizzi, schede, Wi-Fi</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>ip a</td><td>Tutte le schede con i loro indirizzi IP (la versione breve: <code>ip -br a</code>).</td><td>ip -br a</td></tr>
+      <tr><td>ip r</td><td>La tabella di routing: qual è il gateway (la «riga» da cui si esce).</td><td>ip r</td></tr>
+      <tr><td>hostname -I</td><td>Gli indirizzi IP di questo computer.</td><td>hostname -I</td></tr>
+      <tr><td>nmcli device status</td><td>NetworkManager: schede e stato della connessione.</td><td>nmcli device status</td></tr>
+      <tr><td>nmcli connection show</td><td>Le connessioni salvate (Wi-Fi, Ethernet) con il loro nome.</td><td>nmcli connection show</td></tr>
+      <tr><td>nmcli connection up "nome"</td><td>Riattiva una connessione. <code>down</code> la chiude.</td><td>nmcli connection up "Wired connection 1"</td></tr>
+      <tr><td>nmcli device wifi list</td><td>Le reti Wi-Fi vicine. <code>nmcli radio wifi off</code> spegne il Wi-Fi, <code>on</code> lo riaccende.</td><td>nmcli device wifi list</td></tr>
+      <tr><td>nmcli device wifi connect "SSID" password "password"</td><td>Si collega a una rete Wi-Fi (la password è quella del Wi-Fi, non quella utente).</td><td>nmcli device wifi connect "Casa" password "segreta"</td></tr>
+      <tr><td>nmtui</td><td>Menu a frecce per le connessioni di rete, comodo da terminale.</td><td>nmtui</td></tr>
+    </tbody>
+  </table>
+  <h2>DNS, ping, porte in ascolto</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>ping -c 4 1.1.1.1</td><td>Prova la connessione con un indirizzo IP (senza DNS di mezzo).</td><td>ping -c 4 1.1.1.1</td></tr>
+      <tr><td>ping -c 4 www.google.com</td><td>Prova con un nome: se fallisce qui ma l'IP risponde, il problema è il DNS.</td><td>ping -c 4 www.google.com</td></tr>
+      <tr><td>resolvectl status &nbsp;·&nbsp; resolvectl flush-caches</td><td>DNS in uso; svuota la cache DNS.</td><td>resolvectl flush-caches</td></tr>
+      <tr><td>dig www.google.com &nbsp;·&nbsp; host www.google.com</td><td>Interrogazione DNS completa; <code>nslookup</code> fa la stessa cosa (se mancano: <code>sudo apt install dnsutils</code>).</td><td>dig github.com</td></tr>
+      <tr><td>cat /etc/resolv.conf</td><td>Quali server DNS stanno usando il sistema.</td><td>cat /etc/resolv.conf</td></tr>
+      <tr><td>ss -tulpn</td><td>Porte in ascolto (TCP e UDP) con il programma che le tiene aperte. <code>-tn</code> solo TCP.</td><td>sudo ss -tulpn</td></tr>
+      <tr><td>curl -I https://sito.it</td><td>Prova un sito e mostra solo le intestazioni della risposta (200 = a posto).</td><td>curl -I https://github.com</td></tr>
+      <tr><td>curl -s URL -o file</td><td>Scarica un file in silenzio. Con <code>-O</code> gli dà il nome originale.</td><td>curl -s https://esempio.it/file.zip -O</td></tr>
+      <tr><td>nc -zv host porta</td><td>Prova una porta TCP, come <code>Test-NetConnection</code> in PowerShell (se manca: <code>sudo apt install netcat-openbsd</code>).</td><td>nc -zv 192.168.1.10 8080</td></tr>
+      <tr><td>traceroute sitio.it &nbsp;·&nbsp; mtr sitio.it</td><td>Mostra i passaggi (salti) fino al sito: dove si perde la connessione.</td><td>traceroute github.com</td></tr>
+    </tbody>
+  </table>
+  <h2>Configurare la rete a mano</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>File o comando</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>/etc/netplan/*.yaml</td><td>Configurazione di rete di Ubuntu e Mint: si modifica con <code>sudo nano</code> e si applica con <code>sudo netplan apply</code> (<code>sudo netplan try</code> prova e annulla da solo se perdete la connessione). Attenzione all'indentazione: è YAML.</td></tr>
+      <tr><td>/etc/hosts</td><td>Nomi tradotti a mano (per esempio <code>127.0.0.1 gitea.casa</code>): comodo per raggiungere i siti di casa.</td></tr>
+      <tr><td>/etc/network/interfaces</td><td>Configurazione classica di Debian (se non usate NetworkManager).</td></tr>
+      <tr><td>sudo ip link set eth0 up &nbsp;·&nbsp; sudo ip addr add 192.168.1.50/24 dev eth0</td><td>Accendere una scheda e darle un indirizzo a caldo (si perde al riavvio: serve per le prove).</td></tr>
+      <tr><td>cat /etc/netplan/01-netcfg.yaml</td><td>Vedere la configurazione attuale prima di cambiarla; <code>ip a</code> mostra l'effetto.</td></tr>
+    </tbody>
+  </table>
+  <h2>Firewall: ufw</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sudo ufw status verbose</td><td>Stato del firewall e regole attive.</td><td>sudo ufw status verbose</td></tr>
+      <tr><td>sudo ufw default deny incoming</td><td>Regola di base: blocca tutto quello che entra. <code>allow outgoing</code> lascia uscire.</td><td>sudo ufw default deny incoming</td></tr>
+      <tr><td>sudo ufw allow OpenSSH</td><td>Apre il servizio SSH (porta 22). <code>allow 8080/tcp</code> apre una porta TCP.</td><td>sudo ufw allow 8080/tcp</td></tr>
+      <tr><td>sudo ufw delete allow 8080/tcp</td><td>Toglie la regola che avete aggiunto. <code>sudo ufw status numbered</code> le elenca con un numero, <code>delete N</code> le toglie per numero.</td><td>sudo ufw status numbered</td></tr>
+      <tr><td>sudo ufw enable &nbsp;·&nbsp; sudo ufw disable</td><td>Accende o spegne il firewall (ufw chiede conferma, perché può chiudere connessioni in corso).</td><td>sudo ufw enable</td></tr>
+      <tr><td>sudo nft list ruleset</td><td>Le regole vere, quelle che ufw traduce (nftables).</td><td>sudo nft list ruleset</td></tr>
+      <tr><td>sudo apt install gufw</td><td>Programma grafico per ufw, con pulsante avvio/arresto e regole a elenco.</td><td>sudo apt install gufw</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">La rete in tre comandi</b>
+    <p><b>1.</b> <code>ip -br a</code> dice se il computer ha un indirizzo. <b>2.</b> <code>ping -c 4 1.1.1.1</code> dice se la connessione esiste; <code>ping -c 4 github.com</code> dice se funziona il DNS. <b>3.</b> <code>curl -I https://github.com</code> dice se il sito risponde davvero. Se il primo passo fallisce, il problema è lo Wi-Fi o il cavo; se fallisce il secondo ma non il primo, è il DNS; se passano i primi due, il problema è del sito o del firewall.</p></div>
+  <div class="riquadro rosso"><b class="tit">Non cancellate /etc/resolv.conf a mano</b>
+    <p>Su Ubuntu e Mint quel file è rigenerato dal sistema: se lo modificate, al riavvio tornate come prima. Per cambiare DNS usate il menu di rete, <code>nmcli connection modify "nome" ipv4.dns "1.1.1.1 9.9.9.9"</code> seguito da <code>nmcli connection up "nome"</code>, oppure la sezione <code>nameservers</code> di netplan. E se aprite una regola del firewall, ricordatevi di toglierla quando non serve più.</p></div>
+</section>

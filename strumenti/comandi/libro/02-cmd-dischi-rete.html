@@ -1,0 +1,116 @@
+<section class="capitolo" data-num="3" data-parte="Windows" data-titolo="CMD: dischi, backup e riparazione">
+  <p class="occhiello">Windows · Parte I · DOS e CMD</p>
+  <h1><span class="cap-num">3</span>CMD: dischi, backup e riparazione</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">I comandi per guardare i dischi, controllarne la salute, ripulire lo spazio e riparare Windows quando non parte bene. Molti chiedono i permessi di amministratore: se compare «Accesso negato», riaprite CMD come amministratore.</p>
+  <h2>Vedere i dischi e lo spazio libero</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>vol</td><td>Mostra etichetta e numero di serie dell'unità corrente.</td><td>vol C:</td></tr>
+      <tr><td>fsutil volume diskfree C:</td><td>Spazio totale, libero e disponibile dell'unità.</td><td>fsutil volume diskfree C:</td></tr>
+      <tr><td>wmic logicaldisk get name,size,freespace</td><td>Elenco delle unità con dimensione e spazio libero (in byte).</td><td>wmic logicaldisk get name,size,freespace</td></tr>
+      <tr><td>dir C:\ /a /s | find "File"</td><td>Riga di riepilogo di una cartella: numero di file e byte.</td><td>dir C:\Windows\Temp /a /s</td></tr>
+      <tr><td>mountvol</td><td>Elenca i punti di montaggio e i nomi delle unità.</td><td>mountvol</td></tr>
+      <tr><td>chkdsk C:</td><td>Controllo del disco <b>senza modifiche</b>: si può fare sempre, anche a sistema acceso.</td><td>chkdsk C:</td></tr>
+      <tr><td>chkdsk C: /scan</td><td>Controllo approfondito di NTFS in linea, a sistema acceso.</td><td>chkdsk C: /scan</td></tr>
+      <tr><td>chkdsk C: /f /r</td><td>Corregge gli errori (<code>/f</code>) e cerca i settori rotti (<code>/r</code>). Chiede il riavvio e può durare ore: <b>fate un backup prima</b>.</td><td>chkdsk C: /f /r</td></tr>
+      <tr><td>defrag C: /O</td><td>Ottimizza l'unità (su SSD esegue il TRIM).</td><td>defrag C: /O</td></tr>
+      <tr><td>cleanmgr</td><td>Apre Pulizia disco; <code>cleanmgr /sageset:1</code> sceglie le voci, <code>cleanmgr /sagerun:1</code> le esegue.</td><td>cleanmgr /sagerun:1</td></tr>
+      <tr><td>DISM /Online /Cleanup-Image /StartComponentCleanup</td><td>Ripulisce i vecchi componenti di Windows Update (da amministratore).</td><td>DISM /Online /Cleanup-Image /StartComponentCleanup</td></tr>
+      <tr><td>cipher /w:C:</td><td>Riempie e cancella lo spazio libero, per non lasciare tracce di file cancellati. Dura ore.</td><td>cipher /w:C:</td></tr>
+    </tbody>
+  </table>
+  <h2>Riparare Windows</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sfc /scannow</td><td>Controlla e ripara i file di sistema protetti (10-20 minuti, da amministratore).</td><td>sfc /scannow</td></tr>
+      <tr><td>DISM /Online /Cleanup-Image /CheckHealth</td><td>Dice se l'immagine di Windows è danneggiata (risposta immediata).</td><td>DISM /Online /Cleanup-Image /CheckHealth</td></tr>
+      <tr><td>DISM /Online /Cleanup-Image /ScanHealth</td><td>Scansione completa dell'immagine (qualche minuto).</td><td>DISM /Online /Cleanup-Image /ScanHealth</td></tr>
+      <tr><td>DISM /Online /Cleanup-Image /RestoreHealth</td><td>Ripara l'immagine di Windows. Serve Internet o un'immagine <code>install.wim</code>. Poi ripetete <code>sfc /scannow</code>.</td><td>DISM /Online /Cleanup-Image /RestoreHealth</td></tr>
+      <tr><td>bcdedit /enum</td><td>Mostra le voci di avvio (Windows e gli altri sistemi).</td><td>bcdedit /enum</td></tr>
+      <tr><td>bootrec /fixmbr</td><td>Dall'ambiente di ripristino: riscrive il settore di avvio. <code>/fixboot</code> e <code>/rebuildbcd</code> fanno il resto.</td><td>bootrec /rebuildbcd</td></tr>
+      <tr><td>msconfig</td><td>Configurazione di sistema: avvio normale o diagnostico, servizi.</td><td>msconfig</td></tr>
+      <tr><td>rstrui</td><td>Apre il ripristino configurazione di sistema: riporta Windows a una data precedente.</td><td>rstrui</td></tr>
+      <tr><td>shutdown /r /o /t 0</td><td>Riavvia nelle opzioni avanzate (Avvio avanzato) senza passare dalle Impostazioni.</td><td>shutdown /r /o /t 0</td></tr>
+      <tr><td>w32tm /resync</td><td>Riallinea data e ora con il servizio Internet (da amministratore).</td><td>w32tm /resync</td></tr>
+    </tbody>
+  </table>
+  <h2>Backup e copie di sicurezza</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>robocopy</td><td>Copia cartelle con riepilogo e ripresa degli errori: il modo più semplice per un backup su disco esterno.</td><td>robocopy C:\Users\nome\Documenti E:\Backup\Documenti /E /R:2 /W:5</td></tr>
+      <tr><td>wbadmin start backup</td><td>Copia di sicurezza completa di Windows (immagine di sistema) su un altro disco.</td><td>wbadmin start backup -backupTarget:E: -include:C: -allCritical -quiet</td></tr>
+      <tr><td>wbadmin get versions</td><td>Elenca le copie di sistema disponibili sul disco di backup.</td><td>wbadmin get versions</td></tr>
+      <tr><td>sdclt</td><td>Apre lo strumento «Backup e ripristino (Windows 7)» per creare un'immagine di sistema.</td><td>sdclt</td></tr>
+      <tr><td>SystemPropertiesProtection.exe</td><td>Protezione sistema: attiva i punti di ripristino e ne crea uno.</td><td>SystemPropertiesProtection.exe</td></tr>
+      <tr><td>vssadmin list shadows</td><td>Elenca le copie precedenti dei file (istantanee del volume).</td><td>vssadmin list shadows</td></tr>
+      <tr><td>robocopy … /MIR</td><td>Specchia la sorgente nella destinazione: cancella anche i file che non ci sono più. Da usare con prudenza.</td><td>robocopy D:\Foto E:\Foto /MIR /R:2 /W:5</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">diskpart, format e clean: qui si cancella per davvero</b>
+    <p><code>diskpart</code> › <code>list disk</code> › <code>select disk N</code> › <code>clean</code> cancella l'intera partizione e la tabella del disco scelto, in un secondo e senza domande. <code>format C:</code> cancella l'unità. Sono i comandi giusti per una reinstallazione, ma se il disco scelto è quello sbagliato i dati non tornano: controllate sempre il numero con <code>dir</code> e <code>vol</code> prima di scrivere <code>select disk</code>.</p></div>
+  <div class="riquadro verde"><b class="tit">L'ordine giusto per riparare Windows</b>
+    <p><b>1.</b> Backup, se il PC parte. <b>2.</b> <code>chkdsk C:</code> (solo lettura). <b>3.</b> <code>sfc /scannow</code>. <b>4.</b> <code>DISM /Online /Cleanup-Image /RestoreHealth</code>. <b>5.</b> <code>sfc /scannow</code> di nuovo. <b>6.</b> Riavvio. Se dopo questo Windows non parte ancora, si avvia dall'ambiente di ripristino (o da una chiavetta con Windows 11 o Hiren's BootCD PE) e si prova <code>bootrec</code> e il ripristino configurazione di sistema.</p></div>
+</section>
+
+<section class="capitolo" data-num="4" data-parte="Windows" data-titolo="CMD: rete e diagnosi">
+  <p class="occhiello">Windows · Parte I · DOS e CMD</p>
+  <h1><span class="cap-num">4</span>CMD: rete e diagnosi</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Quando Internet non va, prima di toccare i cavi si fanno queste domande al computer: ha un indirizzo? arriva al router? arriva a Internet? i nomi dei siti si risolvono? Sono i comandi che servono a rispondere, in pochi secondi.</p>
+  <h2>Indirizzi e configurazione</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>ipconfig</td><td>Mostra gli indirizzi IP delle schede attive (IPv4, subnet, gateway).</td><td>ipconfig</td></tr>
+      <tr><td>ipconfig /all</td><td>Tutto: indirizzi, DNS, server DHCP, indirizzo fisico (MAC).</td><td>ipconfig /all</td></tr>
+      <tr><td>ipconfig /flushdns</td><td>Svuota la cache DNS: risolve molti «il sito non si apre ma gli altri sì».</td><td>ipconfig /flushdns</td></tr>
+      <tr><td>ipconfig /release</td><td>Rilascia l'indirizzo IP preso dal router (poi serve <code>/renew</code>).</td><td>ipconfig /release</td></tr>
+      <tr><td>ipconfig /renew</td><td>Chiede un indirizzo nuovo al router.</td><td>ipconfig /renew</td></tr>
+      <tr><td>ipconfig /displaydns</td><td>Mostra i nomi conservati nella cache DNS.</td><td>ipconfig /displaydns</td></tr>
+      <tr><td>getmac /v</td><td>Indirizzo fisico di ogni scheda di rete, con il nome della connessione.</td><td>getmac /v</td></tr>
+      <tr><td>hostname</td><td>Nome del computer nella rete.</td><td>hostname</td></tr>
+      <tr><td>ncpa.cpl</td><td>Apre la finestra «Connessioni di rete» del Pannello di controllo.</td><td>ncpa.cpl</td></tr>
+    </tbody>
+  </table>
+  <h2>Prove: ping, tracert, DNS</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>ping</td><td>Chiede «ci sei?» a un indirizzo e misura il tempo di risposta. Di solito quattro prove.</td><td>ping 1.1.1.1</td></tr>
+      <tr><td>ping -t</td><td>Ripete all'infinito fino a Ctrl + C: utile per capire se la linea cade.</td><td>ping -t 192.168.1.1</td></tr>
+      <tr><td>ping -n 4</td><td>Numero di tentativi (in Linux è <code>-c</code>).</td><td>ping -n 4 8.8.8.8</td></tr>
+      <tr><td>tracert</td><td>Mostra tutti i «salti» fino a un sito: dice <b>dove</b> si ferma la connessione.</td><td>tracert 1.1.1.1</td></tr>
+      <tr><td>pathping</td><td>Come tracert, più statistiche di perdita pacchetti per ogni salto (lento: 5-10 minuti).</td><td>pathping 8.8.8.8</td></tr>
+      <tr><td>nslookup</td><td>Chiede al server DNS l'indirizzo di un nome, per capire se il DNS risponde.</td><td>nslookup www.google.com</td></tr>
+      <tr><td>nslookup nome 1.1.1.1</td><td>Domanda a un DNS specifico, per escludere quello del router.</td><td>nslookup google.com 1.1.1.1</td></tr>
+      <tr><td>arp -a</td><td>Mostra i dispositivi vicini già contattati nella rete locale.</td><td>arp -a</td></tr>
+      <tr><td>route print</td><td>Tavola di instradamento: default gateway e reti raggiungibili.</td><td>route print</td></tr>
+    </tbody>
+  </table>
+  <h2>Connessioni, porte, configurazione di rete</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>netstat -ano</td><td>Connessioni attive e porte in ascolto, con il numero di processo (PID) in fondo.</td><td>netstat -ano</td></tr>
+      <tr><td>netstat -ano | findstr :8080</td><td>Chi sta usando una porta</td><td>netstat -ano | findstr :8080</td></tr>
+      <tr><td>netsh interface ip show config</td><td>Configurazione IP di tutte le schede.</td><td>netsh interface ip show config</td></tr>
+      <tr><td>netsh interface ip set address name="Ethernet" static 192.168.1.50 255.255.255.0 192.168.1.1</td><td>Imposta un IP fisso (sostituite nome scheda e valori). Per tornare automatico: <code>netsh interface ip set address name="Ethernet" dhcp</code>.</td><td>netsh interface ip set dns name="Ethernet" static 1.1.1.1</td></tr>
+      <tr><td>netsh interface ip set dns name="Ethernet" dhcp</td><td>Rimette il DNS in automatico (sostituite «Ethernet» con il nome della vostra scheda).</td><td>netsh interface ip set dns name="Ethernet" dhcp</td></tr>
+      <tr><td>netsh wlan show profiles</td><td>Elenca le reti Wi-Fi conosciute dal PC.</td><td>netsh wlan show profiles</td></tr>
+      <tr><td>netsh wlan show profile name="RECE" key=clear</td><td>Mostra la password di una rete Wi-Fi conosciuta (serve per recuperarla).</td><td>netsh wlan show profile name="Casa" key=clear</td></tr>
+      <tr><td>netsh winsock reset</td><td>Ripristina lo stack di rete di Windows: da fare quando nessun sito si apre. Serve il riavvio.</td><td>netsh winsock reset</td></tr>
+      <tr><td>netsh int ip reset</td><td>Ripristina le impostazioni IP di base. Serve il riavvio.</td><td>netsh int ip reset</td></tr>
+      <tr><td>netsh advfirewall show allprofiles</td><td>Mostra lo stato del firewall di Windows (privato, pubblico, dominio).</td><td>netsh advfirewall show allprofiles</td></tr>
+      <tr><td>net use Z: \\server\cartella</td><td>Collega una cartella di rete a una lettera. <code>net use Z: /delete</code> scollega.</td><td>net use Z: \\NAS\foto</td></tr>
+      <tr><td>curl.exe -I https://sito</td><td>Chiede solo le intestazioni della pagina (Windows 10 e 11 hanno <code>curl.exe</code>).</td><td>curl.exe -I https://danilodauria.github.io</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">La diagnosi della rete in cinque passi</b>
+    <p><b>1.</b> <code>ipconfig</code>: c'è un indirizzo? (se è <code>169.254.x.x</code> il router non risponde). <b>2.</b> <code>ping 192.168.1.1</code> (l'indirizzo del gateway letto da <code>ipconfig</code>): il router risponde? <b>3.</b> <code>ping 1.1.1.1</code>: arriva a Internet? <b>4.</b> <code>nslookup www.google.com</code>: i nomi si risolvono? <b>5.</b> Se i nomi non si risolvono: <code>ipconfig /flushdns</code>, poi <code>netsh winsock reset</code> e riavvio. Se il ping al gateway fallisce: cavo o Wi-Fi, e riavvio del router.</p></div>
+  <div class="riquadro"><b class="tit">Attenzione al curl dentro PowerShell</b>
+    <p>In Windows PowerShell <code>curl</code> e <code>wget</code> sono scorciatoie di <code>Invoke-WebRequest</code>: non sono il vero programma. Per usare il curl vero scrivete <code>curl.exe</code>. In PowerShell 7 (o nella nuova app Terminale) invece <code>curl</code> è già quello vero.</p></div>
+</section>

@@ -1,0 +1,122 @@
+<section class="capitolo" data-num="1" data-parte="Windows" data-titolo="Aprire CMD e PowerShell">
+  <p class="occhiello">Windows · Parte I</p>
+  <h1><span class="cap-num">1</span>Aprire CMD e PowerShell</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">CMD (il prompt dei comandi) e PowerShell sono due programmi per dare ordini a Windows scrivendo, invece che con il mouse. CMD viene dal DOS e parla la lingua dei comandi storici; PowerShell è più recente, usa «oggetti» e si collega ai comandi con il simbolo <code>|</code> (pipe). Entrambi stanno in ogni Windows 10 e 11.</p>
+  <div class="due">
+    <div>
+      <h2 style="margin-top:0">CMD</h2>
+      <ul>
+        <li>Premete <b>Win + R</b>, scrivete <code>cmd</code> e premete Invio.</li>
+        <li>Da amministratore: tasto destro sul menu Start › <b>Terminale (amministratore)</b> oppure <b>Prompt dei comandi (amministratore)</b>.</li>
+        <li>Il prompt mostra la cartella in cui siete: <code>C:\Users\nome&gt;</code>. Scrivete il comando e premete Invio.</li>
+        <li>Per incollare: tasto destro nella finestra, oppure Ctrl + V.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-top:0">PowerShell</h2>
+      <ul>
+        <li>Premete <b>Win + R</b>, scrivete <code>powershell</code> e premete Invio (oppure avviate «Windows PowerShell»).</li>
+        <li>Da amministratore: tasto destro sul menu Start › <b>Terminale (amministratore)</b>.</li>
+        <li>Il prompt mostra <code>PS C:\Users\nome&gt;</code>.</li>
+        <li>I comandi si chiamano <b>cmdlet</b> e hanno la forma <code>Verbo-Nome</code>: <code>Get-Process</code>, <code>Copy-Item</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <h2>I tasti che aiutano</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Tasto o comando</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>Tab</td><td>Completa il nome di un file o di una cartella. Premerlo più volte scorre le possibilità.</td></tr>
+      <tr><td>Freccia su / giù</td><td>Ripercorre i comandi già scritti in questa sessione.</td></tr>
+      <tr><td>F7</td><td>In CMD: elenco dei comandi già usati, da scegliere con le frecce.</td></tr>
+      <tr><td>Ctrl + C</td><td>Interrompe il comando in corso (anche un ping infinito). Non copia niente.</td></tr>
+      <tr><td>Esc</td><td>Cancella la riga che state scrivendo, senza eseguirla.</td></tr>
+      <tr><td>cls &nbsp;·&nbsp; Clear-Host</td><td>Pulisce la finestra: CMD usa <code>cls</code>, PowerShell anche <code>Clear-Host</code> (o <code>cls</code>).</td></tr>
+      <tr><td>comando /?</td><td>In CMD: mostra l'aiuto di quel comando. Esempio: <code>dir /?</code>.</td></tr>
+      <tr><td>help</td><td>In CMD: elenco dei comandi disponibili.</td></tr>
+      <tr><td>Get-Help nome</td><td>In PowerShell: l'aiuto di un cmdlet, con esempi (<code>-Examples</code>).</td></tr>
+      <tr><td>Get-Command parola*</td><td>In PowerShell: cerca i comandi che contengono quella parola.</td></tr>
+      <tr><td>Get-Member</td><td>In PowerShell: elenca le proprietà di un oggetto. Esempio: <code>Get-Process | Get-Member</code>.</td></tr>
+      <tr><td>storia comandi</td><td>In PowerShell: <code>Get-History</code>; in CMD: <code>doskey /history</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>Chiedere aiuto, sempre</h2>
+  <p>Nessuno ricorda tutti i comandi a memoria: il sistema li spiega da solo. In CMD si scrive <code>comando /?</code>; in PowerShell <code>Get-Help nome -Examples</code>; in Linux <code>man nome</code> o <code>nome --help</code>.</p>
+  <h2>PowerShell: il blocco degli script</h2>
+  <p>Per sicurezza Windows non esegue gli script <code>.ps1</code> scaricati da Internet finché la «politica di esecuzione» non lo permette. Per il proprio utente si risolve una volta sola, senza toccare il sistema:</p>
+  <table class="comandi duecol">
+    <thead><tr><th>Comando (PowerShell)</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>Get-ExecutionPolicy -List</td><td>Mostra la politica attiva per ogni ambito (utente, amministratore, processo).</td></tr>
+      <tr><td>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</td><td>Permette gli script locali e quelli scaricati firmati. Vale solo per il vostro utente.</td></tr>
+      <tr><td>powershell -NoProfile -ExecutionPolicy Bypass -File script.ps1</td><td>Esegue un singolo script senza cambiare niente in modo permanente (da CMD o Win + R).</td></tr>
+      <tr><td>Unblock-File .\script.ps1</td><td>Toglie il marchio «scaricato da Internet» a un file, dopo averlo controllato.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro"><b class="tit">Consigli per non sbagliare</b>
+    <p>I percorsi con gli spazi vanno tra virgolette: <code>cd "C:\Program Files"</code>. In CMD per cambiare unità (da C: a D:) si scrive <code>cd /d D:\cartella</code> oppure prima <code>D:</code>. Trascinate un file dentro la finestra per far comparire il suo percorso. I comandi si possono incollare: controllate sempre che cosa incollate.</p></div>
+</section>
+
+<section class="capitolo" data-num="2" data-parte="Windows" data-titolo="CMD: cartelle e file">
+  <p class="occhiello">Windows · Parte I · DOS e CMD</p>
+  <h1><span class="cap-num">2</span>CMD: cartelle e file</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">I comandi storici del DOS, ancora vivi in CMD: spostarsi tra le cartelle, elencare, copiare, spostare, rinominare e cancellare file. Sono gli stessi comandi che avete visto nei vecchi manuali DOS, magari con qualche opzione in più.</p>
+  <h2>Dove sono: spostarsi e guardare</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>dir</td><td>Elenca file e cartelle della cartella corrente, con data e dimensione.</td><td>dir</td></tr>
+      <tr><td>dir /s /b</td><td>Elenca i file di tutte le sottocartelle, solo con il percorso.</td><td>dir /s /b *.log</td></tr>
+      <tr><td>dir /a</td><td>Mostra anche i file nascosti e di sistema.</td><td>dir /a C:\</td></tr>
+      <tr><td>cd cartella</td><td>Entra in una cartella.</td><td>cd Documenti</td></tr>
+      <tr><td>cd ..</td><td>Sale alla cartella superiore. <code>cd \</code> va alla radice dell'unità.</td><td>cd ..</td></tr>
+      <tr><td>cd /d D:\cartella</td><td>Cambia anche unità (da C: a D:, a E:…).</td><td>cd /d D:\Backup</td></tr>
+      <tr><td>D:</td><td>Passa all'unità D: mantenendo la cartella memorizzata.</td><td>D:</td></tr>
+      <tr><td>pushd &nbsp;·&nbsp; popd</td><td>Ricorda la cartella di partenza e ci torna. Utile per i percorsi di rete.</td><td>pushd D:\Lavoro</td></tr>
+      <tr><td>tree /F</td><td>Disegna l'albero delle cartelle, con i file.</td><td>tree /F</td></tr>
+      <tr><td>cls</td><td>Pulisce la finestra.</td><td>cls</td></tr>
+      <tr><td>where nome</td><td>Dice in quale cartella si trova un programma.</td><td>where git</td></tr>
+      <tr><td>where /r C:\ nome</td><td>Cerca un file in tutte le cartelle dell'unità.</td><td>where /r C:\ gitea.exe</td></tr>
+    </tbody>
+  </table>
+  <h2>Creare, copiare, spostare, rinominare</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>mkdir NOME &nbsp;·&nbsp; md</td><td>Crea una cartella (o più, una dentro l'altra).</td><td>mkdir C:\Backup\2026</td></tr>
+      <tr><td>rmdir NOME &nbsp;·&nbsp; rd</td><td>Toglie una cartella vuota. Con <code>/s</code> toglie anche il contenuto (chiede conferma).</td><td>rmdir C:\Temp\vecchia</td></tr>
+      <tr><td>copy</td><td>Copia file. Non copia le sottocartelle: per quelle serve xcopy o robocopy.</td><td>copy report.txt D:\</td></tr>
+      <tr><td>xcopy &nbsp;sorgente&nbsp; destinazione /E /I /H</td><td>Copia cartelle e sottocartelle, anche vuote e nascoste. <code>/I</code> crea la destinazione se manca.</td><td>xcopy C:\Foto E:\Foto /E /I /H</td></tr>
+      <tr><td>robocopy</td><td>La copia «seria»: riprende gli errori, mostra il riepilogo, va bene per i backup.</td><td>robocopy C:\Documenti E:\Backup /E /R:2 /W:5</td></tr>
+      <tr><td>move</td><td>Sposta file o cartelle (o rinomina se la destinazione è nella stessa cartella).</td><td>move old.txt C:\Archivio\</td></tr>
+      <tr><td>ren</td><td>Cambia nome a un file o a una cartella.</td><td>ren foto.jpg vacanze.jpg</td></tr>
+      <tr><td>mklink /D link destinazione</td><td>Crea un collegamento simbolico (serve l'amministratore o la modalità sviluppatore).</td><td>mklink /D C:\pagine D:\pagine</td></tr>
+      <tr><td>attrib +h file</td><td>Nasconde un file; <code>-h</code> lo mostra di nuovo; <code>-s -h /s /d</code> toglie nascosto e sistema da una cartella in giù.</td><td>attrib +h privato.txt</td></tr>
+    </tbody>
+  </table>
+  <h2>Cancellare, leggere, scrivere</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>del file</td><td>Cancella un file (o più file con <code>*</code>). <b>Non passa dal Cestino.</b></td><td>del vecchio.txt</td></tr>
+      <tr><td>del /s /q *.tmp</td><td>Cancella in tutte le sottocartelle senza chiedere conferma. Da usare solo se si sa cosa si fa.</td><td>del /s /q C:\Temp\*.tmp</td></tr>
+      <tr><td>forfiles</td><td>Esegue un comando sui file che rispondono a un filtro (per esempio più vecchi di 30 giorni).</td><td>forfiles /p C:\Temp /s /m *.tmp /d -30 /c "cmd /c del @path"</td></tr>
+      <tr><td>type file</td><td>Mostra il contenuto di un file di testo nella finestra.</td><td>type LEGGIMI.txt</td></tr>
+      <tr><td>more file</td><td>Come type, ma una schermata alla volta (si va avanti con Invio).</td><td>more registro.txt</td></tr>
+      <tr><td>find "testo" file</td><td>Cerca una parola dentro un file (distingue maiuscole e minuscole).</td><td>find "errore" log.txt</td></tr>
+      <tr><td>findstr /S /I /N "testo" *.txt</td><td>Cerca in più file, senza distinguere maiuscole (<code>/I</code>), con il numero di riga (<code>/N</code>).</td><td>findstr /S /I "errore" C:\log\*.txt</td></tr>
+      <tr><td>fc a.txt b.txt</td><td>Confronta due file e mostra le differenze.</td><td>fc vecchio.txt nuovo.txt</td></tr>
+      <tr><td>echo testo</td><td>Scrive a schermo. Con <code>&gt;</code> crea un file, con <code>&gt;&gt;</code> aggiunge in fondo.</td><td>echo Ciao &gt; nota.txt</td></tr>
+      <tr><td>type nul &gt; file.txt</td><td>Crea un file di testo vuoto.</td><td>type nul &gt; lista.txt</td></tr>
+      <tr><td>notepad file.txt</td><td>Apre il file nel Blocco note.</td><td>notepad nota.txt</td></tr>
+      <tr><td>start . &nbsp;·&nbsp; explorer .</td><td>Apre la cartella corrente in Esplora file. <code>start file</code> apre un file con il suo programma.</td><td>start .</td></tr>
+      <tr><td>certutil -hashfile file SHA256</td><td>Calcola l'impronta SHA-256 di un file, da confrontare con quella ufficiale.</td><td>certutil -hashfile ISO.iso SHA256</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">Attenzione: del e rmdir /s non passano dal Cestino</b>
+    <p>I file cancellati da CMD spariscono subito. Prima di un <code>del /s</code> controllate la cartella con <code>dir</code> e, se il dubbio c'è, copiate prima con <code>robocopy</code> su un altro disco. Per riportare a casa un file cancellato per errore servono strumenti di recupero, e non sempre riescono.</p></div>
+  <div class="riquadro verde"><b class="tit">Il backup con robocopy, in pratica</b>
+    <p><code>robocopy C:\Users\nome\Documenti E:\Backup\Documenti /E /R:2 /W:5</code> copia tutto (anche le sottocartelle) e non cancella nulla a destinazione. Alla fine mostra una tabella: «Copiati» sono i file nuovi, «Ignorati» quelli già uguali. Per ripetere il backup basta rilanciare lo stesso comando: copia solo le novità. <b>Non</b> usate <code>/MIR</code> alla leggera: rispecchia la sorgente e cancella a destinazione ciò che non c'è più.</p></div>
+</section>

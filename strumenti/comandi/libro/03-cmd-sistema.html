@@ -1,0 +1,107 @@
+<section class="capitolo" data-num="5" data-parte="Windows" data-titolo="CMD: sistema, servizi, utenti e programmi">
+  <p class="occhiello">Windows · Parte I · DOS e CMD</p>
+  <h1><span class="cap-num">5</span>CMD: sistema, servizi, utenti e programmi</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Processi, servizi, utenti, aggiornamenti dei programmi, registro, spegnimento e i pannelli di Windows richiamati con un nome solo. Sono i comandi che servono a chi fa manutenzione: la maggior parte chiede il prompt come amministratore.</p>
+  <h2>Processi e programmi</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>tasklist</td><td>Elenca i programmi in esecuzione, con PID (numero di processo) e memoria usata.</td><td>tasklist</td></tr>
+      <tr><td>tasklist | findstr /i chrome</td><td>Cerca un processo per nome.</td><td>tasklist | findstr /i gitea</td></tr>
+      <tr><td>taskkill /PID 1234 /F</td><td>Chiude il processo numero 1234. <code>/F</code> lo chiude subito, senza chiedere.</td><td>taskkill /PID 4820 /F</td></tr>
+      <tr><td>taskkill /IM nome.exe /F</td><td>Chiude tutte le finestre di quel programma.</td><td>taskkill /IM notepad.exe /F</td></tr>
+      <tr><td>start nome</td><td>Apre un programma o un file. <code>start "" "C:\file.txt"</code> se il percorso contiene spazi.</td><td>start notepad</td></tr>
+      <tr><td>taskmgr &nbsp;·&nbsp; perfmon</td><td>Gestione attività; Monitor prestazioni.</td><td>taskmgr</td></tr>
+      <tr><td>winget list</td><td>Elenco dei programmi installati che winget conosce.</td><td>winget list</td></tr>
+      <tr><td>winget search nome</td><td>Cerca un programma nei cataloghi (Microsoft Store, repository ufficiali).</td><td>winget search firefox</td></tr>
+      <tr><td>winget install --id Firefox.Firefox -e</td><td>Installa il programma con l'identificativo esatto (<code>-e</code>).</td><td>winget install --id Git.Git -e</td></tr>
+      <tr><td>winget upgrade</td><td>Elenca i programmi con un aggiornamento disponibile.</td><td>winget upgrade</td></tr>
+      <tr><td>winget upgrade --all</td><td>Aggiorna tutti i programmi che winget conosce.</td><td>winget upgrade --all --accept-source-agreements --accept-package-agreements</td></tr>
+      <tr><td>winget uninstall --id X -e</td><td>Disinstalla un programma.</td><td>winget uninstall --id GIMP.GIMP.3 -e</td></tr>
+      <tr><td>winget source update</td><td>Aggiorna gli elenchi dei cataloghi, quando winget «non trova» un programma.</td><td>winget source update</td></tr>
+    </tbody>
+  </table>
+  <h2>Servizi e operazioni pianificate</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sc query nome</td><td>Stato di un servizio (RUNNING, STOPPED) e tipo di avvio.</td><td>sc query wuauserv</td></tr>
+      <tr><td>sc query state= all</td><td>Elenca tutti i servizi, anche quelli fermi.</td><td>sc query state= all</td></tr>
+      <tr><td>sc start nome &nbsp;·&nbsp; sc stop nome</td><td>Avvia o ferma un servizio (da amministratore).</td><td>sc start gitea</td></tr>
+      <tr><td>sc config nome start= auto</td><td>Fa partire il servizio all'avvio di Windows. <code>demand</code> = manuale, <code>disabled</code> = disattivato.</td><td>sc config gitea start= auto</td></tr>
+      <tr><td>net start &nbsp;·&nbsp; net stop nome</td><td>Altro modo per avviare, fermare o elencare i servizi.</td><td>net stop spooler</td></tr>
+      <tr><td>services.msc</td><td>Apre l'elenco grafico dei servizi.</td><td>services.msc</td></tr>
+      <tr><td>schtasks /query /fo table</td><td>Elenca le operazioni pianificate.</td><td>schtasks /query /fo table</td></tr>
+      <tr><td>schtasks /run /tn "nome"</td><td>Esegue subito un'operazione pianificata.</td><td>schtasks /run /tn "\GitHubDiCasa\Controllo novita"</td></tr>
+      <tr><td>schtasks /create</td><td>Crea un'operazione pianificata (giornaliera, all'avvio, ogni 30 minuti con <code>/sc minute /mo 30</code>).</td><td>schtasks /create /sc daily /tn "Backup" /tr "C:\script\backup.bat" /st 20:00</td></tr>
+      <tr><td>schtasks /delete /tn "nome" /f</td><td>Elimina un'operazione pianificata.</td><td>schtasks /delete /tn "Backup" /f</td></tr>
+      <tr><td>taskschd.msc</td><td>Apre l'Utilità di pianificazione in versione grafica.</td><td>taskschd.msc</td></tr>
+    </tbody>
+  </table>
+  <h2>Utenti, gruppi e permessi</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>whoami</td><td>Nome dell'utente e del computer con cui si è connessi.</td><td>whoami</td></tr>
+      <tr><td>net user</td><td>Elenca gli utenti del computer.</td><td>net user</td></tr>
+      <tr><td>net user NOME</td><td>Dettagli di un utente: attivo, scadenza password, gruppi.</td><td>net user Danilo</td></tr>
+      <tr><td>net user NOME /add</td><td>Crea un nuovo utente (da amministratore).</td><td>net user Danilo /add</td></tr>
+      <tr><td>net user NOME password</td><td>Cambia la password di un utente.</td><td>net user Danilo NuovaPassw0rd</td></tr>
+      <tr><td>net user NOME /active:no</td><td>Disattiva l'account (<code>yes</code> lo riattiva).</td><td>net user Danilo /active:no</td></tr>
+      <tr><td>net localgroup administrators</td><td>Elenca gli amministratori del computer.</td><td>net localgroup administrators</td></tr>
+      <tr><td>net localgroup administrators NOME /add</td><td>Aggiunge un utente agli amministratori (da fare solo se serve).</td><td>net localgroup administrators Danilo /add</td></tr>
+      <tr><td>netplwiz</td><td>Utenti: tipo di account, richiesta della password.</td><td>netplwiz</td></tr>
+      <tr><td>takeown /F cartella /R /D S</td><td>Rende amministratore il proprietario di una cartella e di tutto il contenuto (da amministratore).</td><td>takeown /F C:\cartella /R /D S</td></tr>
+      <tr><td>icacls cartella</td><td>Mostra i permessi; con <code>/grant NOME:F /T</code> dà il controllo pieno, con <code>/reset /T</code> riporta i permessi di default.</td><td>icacls C:\cartella /grant Danilo:F /T</td></tr>
+    </tbody>
+  </table>
+  <h2>Sistema, registro, criteri</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>systeminfo</td><td>Rapporto su Windows, processore, memoria, aggiornamenti installati.</td><td>systeminfo | findstr /B /C:"OS Name" /C:"OS Version"</td></tr>
+      <tr><td>ver</td><td>Versione di Windows.</td><td>ver</td></tr>
+      <tr><td>set</td><td>Variabili d'ambiente della sessione. <code>echo %USERPROFILE%</code> ne mostra una.</td><td>echo %USERPROFILE%</td></tr>
+      <tr><td>setx NOME valore</td><td>Salva una variabile in modo duraturo per l'utente.</td><td>setx EDITOR notepad</td></tr>
+      <tr><td>reg query "chiave"</td><td>Legge una chiave del registro. <code>reg add</code> la scrive, <code>reg delete</code> la toglie, <code>reg export</code> la salva in un file.</td><td>reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"</td></tr>
+      <tr><td>reg add "chiave" /v Nome /t REG_SZ /d "valore" /f</td><td>Aggiunge un valore al registro (da amministratore per HKLM).</td><td>reg add "HKCU\Software\Esempio" /v Colore /t REG_SZ /d "blu" /f</td></tr>
+      <tr><td>reg export "chiave" file.reg</td><td>Salva una parte del registro in un file di backup, prima di modificarla.</td><td>reg export "HKCU\Software\Esempio" C:\backup.reg</td></tr>
+      <tr><td>gpupdate /force</td><td>Applica subito i criteri di gruppo. <code>gpresult /r</code> mostra i criteri attivi (Pro, Enterprise, Education).</td><td>gpupdate /force</td></tr>
+      <tr><td>eventvwr &nbsp;·&nbsp; regedit</td><td>Visualizzatore eventi; Editor del registro.</td><td>eventvwr</td></tr>
+    </tbody>
+  </table>
+  <h2>Spegnere, riavviare, energia</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>shutdown /s /t 0</td><td>Spegne subito. Con <code>/t 60</code> dà un minuto di tempo.</td><td>shutdown /s /t 60</td></tr>
+      <tr><td>shutdown /r /t 0</td><td>Riavvia subito.</td><td>shutdown /r /t 0</td></tr>
+      <tr><td>shutdown /r /t 60 /c "avviso"</td><td>Riavvia tra un minuto, con un messaggio a schermo.</td><td>shutdown /r /t 60 /c "Aggiornamento in corso"</td></tr>
+      <tr><td>shutdown /a</td><td>Annulla uno spegnimento in attesa.</td><td>shutdown /a</td></tr>
+      <tr><td>shutdown /l &nbsp;·&nbsp; logoff</td><td>Chiude la sessione dell'utente.</td><td>shutdown /l</td></tr>
+      <tr><td>shutdown /i</td><td>Apre la finestra per spegnere o riavviare un altro PC della rete.</td><td>shutdown /i</td></tr>
+      <tr><td>shutdown /h</td><td>Iberna il computer.</td><td>shutdown /h</td></tr>
+      <tr><td>powercfg /batteryreport</td><td>Crea sul Desktop il rapporto sulla batteria (salute e autonomia).</td><td>powercfg /batteryreport /output %USERPROFILE%\Desktop\batteria.html</td></tr>
+      <tr><td>powercfg /energy</td><td>Analisi energetica di 60 secondi: errori di sospensione, driver che consumano.</td><td>powercfg /energy /output %USERPROFILE%\Desktop\energia.html</td></tr>
+      <tr><td>powercfg /h off</td><td>Disattiva l'ibernazione e libera alcuni GB (da amministratore).</td><td>powercfg /h off</td></tr>
+    </tbody>
+  </table>
+  <h3>I pannelli di Windows con un nome solo</h3>
+  <table class="comandi duecol">
+    <thead><tr><th>Comando</th><th>Cosa apre</th></tr></thead>
+    <tbody>
+      <tr><td>appwiz.cpl</td><td>Programmi e funzionalità (disinstallare i programmi).</td></tr>
+      <tr><td>control</td><td>Pannello di controllo.</td></tr>
+      <tr><td>sysdm.cpl</td><td>Proprietà del sistema: nome PC, avanzate, protezione sistema.</td></tr>
+      <tr><td>devmgmt.msc</td><td>Gestione dispositivi: driver e periferiche.</td></tr>
+      <tr><td>compmgmt.msc</td><td>Gestione computer: dischi, servizi, utenti, eventi.</td></tr>
+      <tr><td>diskmgmt.msc</td><td>Gestione disco: partizioni e volumi.</td></tr>
+      <tr><td>firewall.cpl</td><td>Firewall di Windows Defender.</td></tr>
+      <tr><td>timedate.cpl</td><td>Data, ora e fuso orario.</td></tr>
+      <tr><td>winver</td><td>Versione e build di Windows.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">Registro, criterio e disattivare servizi: solo se si sa cosa si fa</b>
+    <p>Il registro di Windows è il «cervello» delle impostazioni: una chiave sbagliata può impedire l'avvio. Esportate la chiave con <code>reg export</code> prima di toccarla. Allo stesso modo, non disattivate servizi «a caso»: Windows può perdere funzioni (stampa, rete, aggiornamenti) che poi si scoprono proprio quando servono.</p></div>
+</section>

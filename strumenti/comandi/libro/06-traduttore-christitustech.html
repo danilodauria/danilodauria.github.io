@@ -1,0 +1,86 @@
+<section class="capitolo" data-num="8" data-parte="Windows" data-titolo="Dal DOS a PowerShell: il traduttore">
+  <p class="occhiello">Windows · Parte I · CMD e PowerShell</p>
+  <h1><span class="cap-num">8</span>Dal DOS a PowerShell: il traduttore</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">PowerShell capisce quasi tutti i comandi scritti per CMD: <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>del</code>, <code>type</code>, <code>cls</code>, <code>ping</code> funzionano anche lì, come scorciatoie. Ma ha comandi suoi, più potenti. Questa tabella fa da traduttore: a sinistra il comando CMD che conoscete, a destra il cmdlet che fa la stessa cosa (o meglio).</p>
+  <table class="comandi traduttore">
+    <thead><tr><th>In CMD</th><th>In PowerShell</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>dir</td><td>Get-ChildItem (ls, dir, gci)</td><td>Elenca file e cartelle.</td></tr>
+      <tr><td>cd cartella</td><td>Set-Location (cd, sl)</td><td>Cambia cartella; <code>Get-Location</code> dice dove siamo.</td></tr>
+      <tr><td>md cartella</td><td>New-Item -ItemType Directory (mkdir, md)</td><td>Crea una cartella.</td></tr>
+      <tr><td>copy</td><td>Copy-Item (cp, copy, cpi)</td><td>Copia file.</td></tr>
+      <tr><td>xcopy /E</td><td>Copy-Item -Recurse</td><td>Copia cartelle intere.</td></tr>
+      <tr><td>move</td><td>Move-Item (mv, move, mi)</td><td>Sposta file o cartelle.</td></tr>
+      <tr><td>ren</td><td>Rename-Item (ren, rni)</td><td>Cambia nome.</td></tr>
+      <tr><td>del</td><td>Remove-Item (rm, del, ri)</td><td>Cancella un file (non passa dal Cestino).</td></tr>
+      <tr><td>rd /s</td><td>Remove-Item -Recurse</td><td>Cancella una cartella con tutto il contenuto.</td></tr>
+      <tr><td>type</td><td>Get-Content (cat, type, gc)</td><td>Legge un file di testo.</td></tr>
+      <tr><td>findstr</td><td>Select-String (sls)</td><td>Cerca un testo dentro i file.</td></tr>
+      <tr><td>where</td><td>Get-Command (gcm)</td><td>Dove si trova un comando. Per cercare un file resta <code>where.exe</code>.</td></tr>
+      <tr><td>tasklist</td><td>Get-Process (gps, ps)</td><td>Elenca i processi in esecuzione.</td></tr>
+      <tr><td>taskkill</td><td>Stop-Process (spps, kill)</td><td>Chiude un processo.</td></tr>
+      <tr><td>sc query &nbsp;·&nbsp; net start</td><td>Get-Service (gsv)</td><td>Elenca o controlla un servizio.</td></tr>
+      <tr><td>sc start &nbsp;·&nbsp; sc stop</td><td>Start-Service &nbsp;·&nbsp; Stop-Service</td><td>Avvia o ferma un servizio.</td></tr>
+      <tr><td>ping</td><td>Test-Connection (ping) &nbsp;·&nbsp; Test-NetConnection (tnc)</td><td>Ping; il secondo prova anche una porta TCP.</td></tr>
+      <tr><td>ipconfig</td><td>Get-NetIPConfiguration</td><td>Indirizzi, gateway e DNS delle schede.</td></tr>
+      <tr><td>nslookup</td><td>Resolve-DnsName</td><td>Risolve un nome in indirizzo.</td></tr>
+      <tr><td>netstat -ano</td><td>Get-NetTCPConnection</td><td>Connessioni e porte in ascolto, con il processo.</td></tr>
+      <tr><td>certutil -hashfile</td><td>Get-FileHash</td><td>Impronta SHA-256 di un file.</td></tr>
+      <tr><td>set</td><td>$env:NOME &nbsp;·&nbsp; Get-ChildItem Env:</td><td>Variabili d'ambiente.</td></tr>
+      <tr><td>chkdsk</td><td>Repair-Volume</td><td>Controlla e ripara il file system.</td></tr>
+      <tr><td>DISM</td><td>Repair-WindowsImage (oppure DISM)</td><td>Ripara l'immagine di Windows.</td></tr>
+      <tr><td>sfc /scannow</td><td>sfc /scannow</td><td>Resta identico: i file di sistema si riparano con sfc.</td></tr>
+      <tr><td>net user</td><td>Get-LocalUser &nbsp;·&nbsp; New-LocalUser</td><td>Utenti locali: elenco e creazione.</td></tr>
+      <tr><td>schtasks</td><td>Get-ScheduledTask &nbsp;·&nbsp; Register-ScheduledTask</td><td>Operazioni pianificate.</td></tr>
+      <tr><td>cls</td><td>Clear-Host (cls)</td><td>Pulisce la finestra.</td></tr>
+      <tr><td>robocopy &nbsp;·&nbsp; winget &nbsp;·&nbsp; shutdown</td><td>robocopy &nbsp;·&nbsp; winget &nbsp;·&nbsp; Stop-Computer</td><td>Restano uguali (shutdown resta valido): PowerShell li esegue tali e quali.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro"><b class="tit">Quale usare?</b>
+    <p><b>CMD</b> è più semplice per i comandi di tutti i giorni e per gli script <code>.bat</code> che trovate sul sito. <b>PowerShell</b> è più comodo quando serve filtrare, ordinare, contare o lavorare con dati strutturati; è anche il linguaggio degli strumenti moderni come <b>WinUtil</b>. Non c'è bisogno di scegliere: i comandi di CMD funzionano in PowerShell, e i cmdlet si possono richiamare anche da CMD scrivendo <code>powershell -Command "..."</code>.</p></div>
+</section>
+
+<section class="capitolo" data-num="9" data-parte="Windows" data-titolo="I comandi pronti di ChristITStick (WinUtil e LinUtil)">
+  <p class="occhiello">Windows e Linux · Le suite di Chris Titus Tech</p>
+  <h1><span class="cap-num">9</span>I comandi pronti di ChristITStick: WinUtil e LinUtil</h1>
+  <div class="cap-filo"></div>
+  <p class="lead"><b>ChristITStick</b> (WinUtil su Windows, LinUtil su Linux) è la suite gratuita e open source di Chris Titus Tech per installare programmi, applicare ritocchi, riparare e ottimizzare il sistema senza passare da dieci siti diversi. Si avvia con <b>una riga sola</b>, da copiare e incollare.</p>
+  <h2>Windows: WinUtil</h2>
+  <p>Aprite <b>PowerShell come amministratore</b> (tasto destro sul menu Start › Terminale (amministratore)) e incollate questo comando, poi premete Invio:</p>
+  <p class="comando">irm https://christitus.com/win | iex</p>
+  <p>Si può lanciare anche da <b>Win + R</b> (Esegui), in un colpo solo, senza aprire prima la finestra:</p>
+  <p class="comando">powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://christitus.com/win | iex"</p>
+  <p>Sullo schermo compare la finestra di WinUtil, con le schede:</p>
+  <table class="comandi duecol">
+    <thead><tr><th>Scheda</th><th>Cosa ci si fa</th></tr></thead>
+    <tbody>
+      <tr><td>Install</td><td>Installa in blocco programmi scelti: browser, lettori PDF, archivi (.7zip), strumenti di sviluppo e altro.</td></tr>
+      <tr><td>Tweaks</td><td>Ritocchi a Windows: privacy, telemetria, ricerca, barra delle applicazioni, prestazioni.</td></tr>
+      <tr><td>Config</td><td>Funzioni di sistema, servizi, impostazioni di rete e altro.</td></tr>
+      <tr><td>Updates</td><td>Aggiorna Windows e installa gli aggiornamenti in modo più controllato.</td></tr>
+      <tr><td>Winfeatures</td><td>Accende e spegne le funzionalità di Windows (Hyper-V, .NET, IIS…).</td></tr>
+      <tr><td>Fixes</td><td>Riparazioni pronte: Windows Update, rete, file di sistema, Microsoft Store.</td></tr>
+    </tbody>
+  </table>
+  <h2>Linux: LinUtil</h2>
+  <p>Nel <b>terminale</b> di Linux (Debian, Ubuntu, Mint, Arch, Fedora…) incollate questo comando e premete Invio:</p>
+  <p class="comando">curl -fsSL https://christitus.com/linux | sh</p>
+  <p>Si apre un menu nel terminale (si usa con le frecce e Invio) che raggruppa strumenti per categoria: <b>programmi</b> da installare, <b>sviluppo</b>, <b>sistema</b> e manutenzione, <b>configurazione</b> del desktop, <b>sicurezza</b>. Con <code>-fsSL</code> curl scarica in silenzio, non si ferma sugli errori e segue i reindirizzamenti; <code>| sh</code> esegue lo script appena scaricato.</p>
+  <h2>Le stesse righe, in chiaro</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Pezzo del comando</th><th>Cosa significa</th></tr></thead>
+    <tbody>
+      <tr><td>irm URL</td><td>In PowerShell: <code>Invoke-RestMethod</code>, scarica il testo che c'è a quell'indirizzo.</td></tr>
+      <tr><td>| iex</td><td>In PowerShell: <code>Invoke-Expression</code>, esegue come comando il testo scaricato.</td></tr>
+      <tr><td>curl -fsSL URL</td><td>In Linux: scarica il contenuto della pagina e lo manda a schermo (in silenzio, con errori, seguendo i reindirizzamenti).</td></tr>
+      <tr><td>| sh</td><td>In Linux: passa quello che arriva all'interprete di comandi, che lo esegue.</td></tr>
+      <tr><td>https://christitus.com/win</td><td>Indirizzo ufficiale dello script di WinUtil (1,3 MB di PowerShell che si può leggere: è su GitHub, ChrisTitusTech/winutil, licenza MIT).</td></tr>
+      <tr><td>https://christitus.com/linux</td><td>Indirizzo ufficiale di LinUtil: scarica il programma giusto per l'architettura del PC e lo avvia (GitHub: ChrisTitusTech/linutil, licenza MIT).</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">Solo dall'indirizzo ufficiale</b>
+    <p>Il comando <code>irm ... | iex</code> (e <code>curl ... | sh</code>) esegue subito codice scaricato da Internet: è comodo, ma è anche il trucco preferito di chi diffonde programmi dannosi. Usate solo l'indirizzo ufficiale <b>christitus.com</b>, scritto a mano, mai una copia inviata per messaggio o un sito di risultati sponsorizzati. Se il browser vi mostra un avviso di certificato per quel dominio, non proseguite: è quasi sempre un errore di rete o un dominio imitatore. WinUtil e LinUtil sono software libero con licenza MIT: potete ispezionarne il codice su GitHub.</p></div>
+  <div class="riquadro verde"><b class="tit">Le stesse righe nella Cassetta degli attrezzi</b>
+    <p>I due comandi sono anche nella pagina <b>danilodauria.github.io/cassetta</b>, con il pulsante «Copia», e nel PDF della cassetta degli attrezzi. Nella pagina trovate anche gli script pronti in italiano (.bat e .sh) e i percorsi guidati per riparare, aggiornare, ottimizzare e mettere al sicuro.</p></div>
+</section>

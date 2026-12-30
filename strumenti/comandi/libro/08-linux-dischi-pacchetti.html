@@ -1,0 +1,122 @@
+<section class="capitolo" data-num="12" data-parte="Linux" data-titolo="Linux: dischi, backup e riparazione">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">12</span>Linux: dischi, backup e riparazione</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Spazio libero, dischi esterni, controllo della salute del disco, backup e — con molta prudenza — partizioni e formattazione. Su Linux i dischi si chiamano <code>/dev/sda</code>, <code>/dev/sdb</code> (interi) e <code>/dev/sda1</code>, <code>/dev/sdb1</code> (le partizioni). <b>lsblk</b> è il primo comando da dare, sempre.</p>
+  <h2>Vedere i dischi e lo spazio libero</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>lsblk</td><td>Elenca i dischi con le partizioni, il punto di montaggio e la dimensione.</td><td>lsblk</td></tr>
+      <tr><td>lsblk -f</td><td>Come sopra, più il file system (ext4, ntfs, vfat, btrfs) e l'UUID.</td><td>lsblk -f</td></tr>
+      <tr><td>df -h</td><td>Spazio occupato e libero di ogni disco montato, in unità leggibili.</td><td>df -h</td></tr>
+      <tr><td>df -i</td><td>Spazio per il numero di file (inode): a volte «il disco è pieno» ma è finito questo.</td><td>df -i</td></tr>
+      <tr><td>du -sh cartella</td><td>Quanto pesa una cartella, comprese le sottocartelle.</td><td>du -sh ~/Immagini</td></tr>
+      <tr><td>du -h --max-depth=1 ~ | sort -h</td><td>I pesi delle cartelle dentro la vostra home, dal più leggero al più pesante.</td><td>du -h --max-depth=1 ~ | sort -h | tail</td></tr>
+      <tr><td>findmnt &nbsp;·&nbsp; blkid</td><td>Cosa è montato adesso; identificatori (UUID) delle partizioni.</td><td>blkid</td></tr>
+      <tr><td>sudo fdisk -l</td><td>Tabella delle partizioni di tutti i dischi.</td><td>sudo fdisk -l</td></tr>
+      <tr><td>sudo parted -l</td><td>Come fdisk, con nomi e dimensioni leggibili.</td><td>sudo parted -l</td></tr>
+      <tr><td>sudo smartctl -a /dev/sda</td><td>Salute del disco (SMART): settori riallocati, ore di accensione, errori. Se manca: <code>sudo apt install smartmontools</code>.</td><td>sudo smartctl -a /dev/sda</td></tr>
+    </tbody>
+  </table>
+  <h2>Montare e smontare un disco esterno</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>udisksctl mount -b /dev/sdb1</td><td>Monta una partizione come fa il desktop: dice in quale cartella compare. Non serve sudo.</td><td>udisksctl mount -b /dev/sdb1</td></tr>
+      <tr><td>udisksctl unmount -b /dev/sdb1</td><td>Smonta in sicurezza (la spia del disco si spegne dopo <code>power-off</code>).</td><td>udisksctl unmount -b /dev/sdb1</td></tr>
+      <tr><td>udisksctl power-off -b /dev/sdb</td><td>Spegne il disco esterno: ora si può staccare.</td><td>udisksctl power-off -b /dev/sdb</td></tr>
+      <tr><td>sudo mount /dev/sdb1 /mnt</td><td>Monta a mano una partizione in una cartella vuota (per esempio <code>/mnt/usb</code>).</td><td>sudo mount -o ro /dev/sdb1 /mnt/usb</td></tr>
+      <tr><td>sudo umount /mnt/usb</td><td>Smonta la cartella. Se dice «occupato»: usate <code>lsof +f -- /mnt/usb</code> per vedere chi la usa.</td><td>sudo umount /mnt/usb</td></tr>
+      <tr><td>sync &nbsp;·&nbsp; eject /dev/sdb</td><td>Forza la scrittura su disco prima di staccare; espelle il supporto.</td><td>sync</td></tr>
+    </tbody>
+  </table>
+  <h2>Controllare e riparare il file system</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sudo fsck -y /dev/sda1</td><td>Controlla e ripara una partizione <b>che non sia montata</b>. Per il disco di sistema si fa da una live (SystemRescue).</td><td>sudo fsck -y /dev/sdb1</td></tr>
+      <tr><td>sudo e2fsck -f /dev/sda1</td><td>Controllo forzato delle partizioni ext4, anche se «sembrano a posto».</td><td>sudo e2fsck -f /dev/sdb1</td></tr>
+      <tr><td>sudo tune2fs -l /dev/sda1</td><td>Informazioni di una partizione ext4: numero di controlli, stato.</td><td>sudo tune2fs -l /dev/sda1</td></tr>
+      <tr><td>sudo smartctl -t short /dev/sda</td><td>Avvia un test rapido SMART (2 minuti); <code>smartctl -l selftest /dev/sda</code> mostra l'esito.</td><td>sudo smartctl -t short /dev/sda</td></tr>
+      <tr><td>cat /proc/mdstat</td><td>Stato di eventuali dischi in RAID software.</td><td>cat /proc/mdstat</td></tr>
+    </tbody>
+  </table>
+  <h2>Partizionare, formattare, clonare (con estrema cautela)</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sudo fdisk /dev/sdX</td><td>Partiziona un disco a menu (p = stampa, n = nuova, d = cancella, w = scrive, q = esce senza salvare).</td><td>sudo fdisk /dev/sdb</td></tr>
+      <tr><td>sudo parted /dev/sdX</td><td>Partiziona da riga di comando, gestisce anche dischi grandi (GPT).</td><td>sudo parted /dev/sdb print</td></tr>
+      <tr><td>sudo mkfs.ext4 /dev/sdX1</td><td>Crea un file system Linux su una partizione: <b>cancella tutto</b> quello che c'è.</td><td>sudo mkfs.ext4 /dev/sdb1</td></tr>
+      <tr><td>sudo mkfs.vfat -F 32 /dev/sdX1</td><td>Crea una chiavetta FAT32 (leggibile da Windows, fino a 32 GB).</td><td>sudo mkfs.vfat -F 32 /dev/sdb1</td></tr>
+      <tr><td>sudo wipefs -a /dev/sdX</td><td>Cancella le firme dei file system di un disco: azzera la struttura.</td><td>sudo wipefs -a /dev/sdb</td></tr>
+      <tr><td>sudo dd if=/dev/sda of=/mnt/backup/disco.img bs=4M status=progress</td><td>Copia un disco intero in un file immagine. Sbagliare <code>of=</code> significa sovrascrivere il disco sbagliato: <b>per clonare, meglio Clonezilla o Rescuezilla</b>.</td><td>sudo dd if=/dev/sda of=/mnt/backup/disco.img bs=4M status=progress</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">Prima di premere Invio chiedetevi: è il disco giusto?</b>
+    <p>In Linux non esiste il «disco C:»: ogni riferimento a <code>/dev/sda</code> o <code>/dev/sdb</code> può cambiare se ricollegate un disco o riavviate. Prima di <code>mkfs</code>, <code>wipefs</code>, <code>parted</code> o <code>dd</code> controllate con <code>lsblk -f</code> nome, dimensione, modello e punto di montaggio del disco: se contiene la vostra cartella <code>/home</code> o <code>/</code>, fermatevi. Un disco formattato per sbaglio si può recuperare solo in parte e con strumenti specialistici.</p></div>
+  <div class="riquadro verde"><b class="tit">Il backup su Linux, in tre comandi</b>
+    <p><b>1.</b> Montate il disco esterno con <code>udisksctl mount -b /dev/sdb1</code> e leggete il percorso che compare (per esempio <code>/media/danilo/DISCO</code>). <b>2.</b> <code>rsync -avh --progress ~/Documenti/ /media/danilo/DISCO/Backup/Documenti/</code> (le barre finali sono importanti). <b>3.</b> <code>sync</code>, poi <code>udisksctl unmount -b /dev/sdb1</code> e <code>udisksctl power-off -b /dev/sdb</code>. Per un archivio unico: <code>tar -czf ~/backup-$(date +%F).tar.gz ~/Documenti</code>. Per le copie automatiche del sistema ci sono Timeshift (istantanee) e Déjà Dup (backup grafici).</p></div>
+</section>
+
+<section class="capitolo" data-num="13" data-parte="Linux" data-titolo="Linux: pacchetti, aggiornamenti e programmi">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">13</span>Linux: pacchetti, aggiornamenti e programmi</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Su Debian, Ubuntu e Mint i programmi si installano con <b>apt</b> (che lavora sui pacchetti <code>.deb</code> di dpkg), con <b>snap</b> o con <b>flatpak</b>. Il bello: si aggiornano tutti insieme, con gli stessi comandi, per anni.</p>
+  <h2>apt: il gestore dei pacchetti</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sudo apt update</td><td>Aggiorna l'elenco dei programmi disponibili. Si fa sempre prima di installare o aggiornare.</td><td>sudo apt update</td></tr>
+      <tr><td>sudo apt upgrade -y</td><td>Installa gli aggiornamenti disponibili senza chiedere conferma (<code>-y</code>).</td><td>sudo apt upgrade -y</td></tr>
+      <tr><td>sudo apt full-upgrade -y</td><td>Come upgrade, ma può aggiungere o togliere pacchetti per risolvere le dipendenze. È l'aggiornamento completo di sistema.</td><td>sudo apt full-upgrade -y</td></tr>
+      <tr><td>sudo apt install -y nome</td><td>Installa uno o più programmi, con le dipendenze.</td><td>sudo apt install -y htop tree git</td></tr>
+      <tr><td>sudo apt remove nome</td><td>Disinstalla un programma (la configurazione resta nella home).</td><td>sudo apt remove gimp</td></tr>
+      <tr><td>sudo apt purge nome</td><td>Disinstalla anche la configurazione di sistema del programma.</td><td>sudo apt purge gimp</td></tr>
+      <tr><td>sudo apt autoremove -y</td><td>Toglie le dipendenze che non servono più: libera spazio.</td><td>sudo apt autoremove -y</td></tr>
+      <tr><td>sudo apt clean &nbsp;·&nbsp; sudo apt autoclean</td><td>Svuota la cache dei pacchetti scaricati (tutta, o solo gli obsoleti).</td><td>sudo apt clean</td></tr>
+      <tr><td>apt list --installed</td><td>Elenco dei pacchetti installati (con <code>| grep nome</code> si cerca).</td><td>apt list --installed | grep ffmpeg</td></tr>
+      <tr><td>apt list --upgradable</td><td>Elenco dei pacchetti con un aggiornamento disponibile.</td><td>apt list --upgradable</td></tr>
+      <tr><td>apt search parola &nbsp;·&nbsp; apt show nome</td><td>Cerca un programma; mostra descrizione, versione e dipendenze.</td><td>apt show htop</td></tr>
+      <tr><td>sudo apt --fix-broken install</td><td>Ripara installazioni interrotte a metà o dipendenze rotte.</td><td>sudo apt --fix-broken install</td></tr>
+      <tr><td>sudo apt-mark hold nome</td><td>Blocca un pacchetto alla versione attuale. <code>unhold</code> lo sblocca.</td><td>sudo apt-mark hold linux-image-generic</td></tr>
+      <tr><td>sudo add-apt-repository ppa:utente/nome</td><td>Aggiunge un deposito esterno ufficiale (per esempio PPA su Ubuntu) e aggiorna gli elenchi.</td><td>sudo add-apt-repository ppa:deadsnakes/ppa</td></tr>
+    </tbody>
+  </table>
+  <h2>dpkg: i pacchetti .deb</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>sudo dpkg -i pacchetto.deb</td><td>Installa un pacchetto scaricato a mano (per esempio GitHubDiCasa-Linux.deb). Se segnala dipendenze: <code>sudo apt --fix-broken install</code>.</td><td>sudo apt install ./GitHubDiCasa-Linux.deb</td></tr>
+      <tr><td>sudo dpkg --configure -a</td><td>Completa le installazioni rimaste a metà.</td><td>sudo dpkg --configure -a</td></tr>
+      <tr><td>dpkg -l | grep nome</td><td>Cerca un pacchetto installato.</td><td>dpkg -l | grep github-di-casa</td></tr>
+      <tr><td>dpkg -L nome</td><td>Elenca i file che quel pacchetto ha messo nel sistema.</td><td>dpkg -L github-di-casa</td></tr>
+      <tr><td>dpkg -S /percorso</td><td>Dice a quale pacchetto appartiene un file.</td><td>dpkg -S /usr/bin/git</td></tr>
+    </tbody>
+  </table>
+  <h2>Snap e Flatpak: i programmi «in scatola»</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>snap list</td><td>Elenca gli snap installati. <code>sudo snap install nome</code> li installa, <code>sudo snap refresh</code> li aggiorna, <code>sudo snap remove nome</code> li toglie.</td><td>sudo snap install code --classic</td></tr>
+      <tr><td>flatpak list</td><td>Elenca i Flatpak. <code>flatpak install flathub nome</code> installa, <code>flatpak update</code> aggiorna, <code>flatpak uninstall nome</code> toglie.</td><td>flatpak install flathub org.gimp.GIMP</td></tr>
+      <tr><td>flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo</td><td>Aggiunge il deposito Flathub, il più fornito per i Flatpak (serve una volta sola).</td><td>flatpak search vlc</td></tr>
+    </tbody>
+  </table>
+  <h2>Installare da uno script</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Comando</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>curl -fsSL https://christitus.com/linux | sh</td><td>Avvia <b>LinUtil</b> (la suite di Chris Titus Tech): scarica il programma giusto e apre il menu nel terminale.</td></tr>
+      <tr><td>curl -fsSL URL -o script.sh</td><td>Scarica uno script su disco senza eseguirlo: poi lo leggete con <code>less script.sh</code> e lo lanciate con <code>bash script.sh</code>.</td></tr>
+      <tr><td>wget -qO script.sh URL</td><td>Come sopra, con wget.</td></tr>
+      <tr><td>chmod +x script.sh &nbsp;&amp;&amp;&nbsp; ./script.sh</td><td>Rende eseguibile uno script e lo avvia.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro rosso"><b class="tit">curl | sh: comodo, ma occhio alla fonte</b>
+    <p>Il comando <code>curl ... | sh</code> esegue subito codice scaricato da Internet, senza possibilità di leggerlo prima. Usatelo solo con indirizzi ufficiali e conosciuti (per esempio <code>christitus.com/linux</code>). Nel dubbio, scaricate prima il file, leggetelo con <code>less</code> e poi eseguitelo. Mai incollare comandi che arrivano per chat, email o popup.</p></div>
+  <div class="riquadro verde"><b class="tit">L'aggiornamento completo, in sicurezza</b>
+    <p>Prima un'istantanea con Timeshift (se lo usate) o un backup. Poi: <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y &amp;&amp; sudo apt autoremove -y</code>. Se è stato aggiornato il kernel, riavviate. Poi <code>sudo snap refresh</code> e <code>flatpak update</code> se avete snap e Flatpak. Alla fine <code>df -h</code> per controllare lo spazio libero.</p></div>
+</section>

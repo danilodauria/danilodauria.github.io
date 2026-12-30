@@ -44,6 +44,7 @@ li { margin: 1.2mm 0; }
 .sezione { page-break-before: always; }
 .riquadro { background: #fbeedd; border-left: 3px solid #e8702a; border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; font-size: 9.8pt; }
 .verde { background: #e2f1e6; border-left-color: #2f7a4a; }
+.comando { background: #14232e; color: #fde9b0; font: 9.6pt/1.5 "JetBrains Mono", "DejaVu Sans Mono", monospace; padding: 3mm 4mm; border-radius: 2mm; margin: 1.5mm 0 2.5mm; page-break-inside: avoid; }
 table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; }
 th { text-align: left; background: #14232e; color: #fde9b0; padding: 1.8mm 2mm; font-weight: 700; }
 td { border-bottom: 1px solid #e6dccb; padding: 1.6mm 2mm; vertical-align: top; }
@@ -125,7 +126,7 @@ def documento(elenco):
     </ul>
   </div>
   <div class="piede-cop">
-    <p>Versione del 28 dicembre 2026 · danilodauria.github.io/cassetta/</p>
+    <p>Versione del 30 dicembre 2026 · danilodauria.github.io/cassetta/</p>
     <p>Testi e grafica: CC BY-NC-SA 4.0 · script e codice: MIT · © 2026 Danilo D'Auria</p>
     <p class="small">Questa guida è informativa e gli script sono offerti «così come sono»: fate sempre un backup dei dati prima di qualunque riparazione.</p>
   </div>
@@ -190,8 +191,15 @@ def documento(elenco):
   <li><b>Clonezilla</b> (<span class="link">https://clonezilla.org/downloads.php</span>) o <b>Rescuezilla</b> (<span class="link">https://rescuezilla.com/download</span>): copia e ripristino di dischi interi.</li>
   <li><b>GParted Live</b> (<span class="link">https://gparted.org/livecd.php</span>): partizioni e ridimensionamenti.</li>
   <li><b>Hiren&#x27;s BootCD PE</b> (<span class="link">https://www.hirensbootcd.org/download/</span>): strumenti per PC Windows che non partono.</li>
-  <li><b>ChristITStick / WinUtil</b> (<span class="link">https://christitus.com/windows-tool/</span>): da Windows, per riparare, aggiornare, ottimizzare e togliere programmi.</li>
+  <li><b>ChristITStick / WinUtil</b> (<span class="link">https://christitus.com/win</span>): da Windows, per installare programmi, riparare, aggiornare, ottimizzare e togliere programmi.</li>
 </ul>
+<h3>I comandi pronti: WinUtil e LinUtil (ChristITStick)</h3>
+<p>Si copiano e si incollano: la suite di Chris Titus Tech (licenza MIT) si avvia con una riga sola. Usatela solo dall&#x27;indirizzo ufficiale <span class="link">christitus.com</span>.</p>
+<p class="small"><b>Windows</b> · PowerShell come amministratore</p>
+<p class="comando">irm https://christitus.com/win | iex</p>
+<p class="small"><b>Linux</b> · terminale (Ctrl + Alt + T)</p>
+<p class="comando">curl -fsSL https://christitus.com/linux | sh</p>
+<p class="small">Tutti gli altri comandi — DOS, CMD e PowerShell per Windows, terminale Linux, ricette pronte, i «mai» da non fare — sono nel <b>Manuale dei comandi</b>: <span class="link">danilodauria.github.io/pdf/Manuale_Comandi_Danilo_DAuria.pdf</span> (si scarica anche dalla cassetta).</p>
 <div class="riquadro"><b>Verificate sempre l&#x27;ISO.</b> Confrontate l&#x27;impronta SHA-256 con quella pubblicata dal sito ufficiale. Su Windows: <code>certutil -hashfile nome.iso SHA256</code>. Su Linux e macOS: <code>sha256sum nome.iso</code>.</div>
 <h3>Rete che non va, anche da live</h3>
 <p>Se il PC non parte ma serve solo recuperare i dati, usate SystemRescue: riconosce la rete, monta i dischi e permette di copiare i file su un disco esterno o su un servizio cloud dal browser. Non formattate mai prima di aver copiato i dati.</p>
@@ -222,9 +230,9 @@ def documento(elenco):
 </body></html>
 """ % (URL, STILE, len(elenco),
        sezione_sistema(elenco, "windows", "Windows 10 e 11",
-                       "I file <code>.bat</code> si avviano con doppio clic; dove serve, tasto destro e «Esegui come amministratore». <b>ChristITStick / WinUtil</b> (<span class=\"link\">https://christitus.com/windows-tool/</span>) è la suite completa per questo sistema."),
+                       "I file <code>.bat</code> si avviano con doppio clic; dove serve, tasto destro e «Esegui come amministratore». <b>ChristITStick / WinUtil</b> è la suite completa per questo sistema: da PowerShell come amministratore si avvia con <code>irm https://christitus.com/win | iex</code>."),
        sezione_sistema(elenco, "linux", "Linux: Debian e Ubuntu",
-                       "I file <code>.sh</code> si avviano dal terminale con <code>bash nome-script.sh</code>; dove serve: <code>sudo bash nome-script.sh</code>. Le istruzioni valgono anche per le derivate (Mint, Zorin)."),
+                       "I file <code>.sh</code> si avviano dal terminale con <code>bash nome-script.sh</code>; dove serve: <code>sudo bash nome-script.sh</code>. Le istruzioni valgono anche per le derivate (Mint, Zorin). <b>ChristITStick / LinUtil</b> è la suite completa: si avvia con <code>curl -fsSL https://christitus.com/linux | sh</code>."),
        sezione_sistema(elenco, "mac", "macOS",
                        "I file <code>.sh</code> si avviano dal Terminale con <code>bash nome-script.sh</code>. Per i programmi c&#x27;è Homebrew (<span class=\"link\">https://brew.sh/</span>); per le copie automatiche Time Machine."))
 

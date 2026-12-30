@@ -32,10 +32,10 @@ SUITE = {
         ("Installare e aggiornare", [
             ("Windows 11 — immagine ufficiale Microsoft", "https://www.microsoft.com/software-download/windows11",
              "Media Creation Tool e ISO per reinstallare o aggiornare."),
-            ("ChristITStick / WinUtil — christitus.com", "https://christitus.com/windows-tool/",
-             "La suite di Christian Titus per riparare, aggiornare, ottimizzare e togliere programmi. Sito ufficiale."),
+            ("ChristITStick / WinUtil — christitus.com", "https://christitus.com/win",
+             "La suite di Chris Titus Tech (licenza MIT) per installare programmi, riparare, aggiornare, ottimizzare e togliere programmi. Si avvia da PowerShell come amministratore con: irm https://christitus.com/win | iex"),
             ("WinUtil su GitHub", "https://github.com/ChrisTitusTech/winutil",
-             "Codice sorgente e comando di avvio (irm christitus.com/win | iex). Scaricatela solo dal sito ufficiale."),
+             "Codice sorgente (licenza MIT) e istruzioni. Scaricatela solo dal sito ufficiale: il comando è anche nella sezione «I comandi pronti», qui sopra."),
             ("Sysinternals Suite — Microsoft", "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
              "Autoruns, Process Explorer, TCPView: diagnosi di processi, avvio e rete."),
         ]),
@@ -56,6 +56,8 @@ SUITE = {
     ],
     "linux": [
         ("Installare e aggiornare", [
+            ("ChristITStick / LinUtil — christitus.com", "https://christitus.com/linux",
+             "La suite per Linux di Chris Titus Tech (licenza MIT): si avvia dal terminale con: curl -fsSL https://christitus.com/linux | sh"),
             ("Debian — download ufficiale", "https://www.debian.org/download",
              "ISO stabile e istruzioni per chiavetta e verifica dell'impronta."),
             ("Ubuntu Desktop — download ufficiale", "https://ubuntu.com/download/desktop",
@@ -434,6 +436,14 @@ pre.codice { margin: 8px 0 0; padding: 12px 12px; border-radius: 10px; backgroun
 .riquadro-pdf { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: linear-gradient(140deg, var(--verde-morbido), var(--foglio)); border: 1px solid var(--linea); border-radius: 16px; padding: 20px 22px; }
 .riquadro-pdf h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.35rem; margin: 0 0 6px; }
 .riquadro-pdf ul { margin: 6px 0 0; padding-left: 20px; font-size: .93rem; }
+.comandi-pronti { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 0; }
+.comando-pronto { background: #101b24; color: #e9eef2; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.comando-pronto h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--alba); margin: 0; }
+.comando-pronto p { margin: 0; font-size: .9rem; color: #cfd9e0; }
+.comando-pronto code { background: rgba(253,233,176,.12); color: #fde9b0; }
+.comando-pronto pre.codice { margin: 0; padding: 12px 14px; background: rgba(8,14,18,.6); border: 1px solid rgba(253,233,176,.28); color: #fde9b0; font-size: .86rem; white-space: pre-wrap; word-break: break-all; max-height: none; }
+.comando-pronto .btn { align-self: flex-start; background: var(--oro); border-color: var(--oro); color: var(--notte); }
+@media (max-width: 760px) { .comandi-pronti { grid-template-columns: 1fr; } }
 .licenza { background: var(--foglio); border: 1px solid var(--linea); border-radius: 16px; padding: 16px 20px; font-size: .93rem; }
 .licenza b { color: var(--ink); }
 .piede { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--ink2); }
@@ -459,6 +469,7 @@ pre.codice { margin: 8px 0 0; padding: 12px 12px; border-radius: 10px; backgroun
   .piano::before { content: "Cassetta degli attrezzi · scheda intervento · danilodauria.github.io"; display: block; font-size: 8.5pt; color: #4f5c68; border-bottom: 2px solid #e8702a; padding-bottom: 3mm; margin-bottom: 5mm; }
   ol.passi > li { break-inside: avoid; background: #fff; border-color: #cfc4b2; }
   .passo-azioni .btn { display: none; }
+  #comandi-pronti .btn { display: none !important; }
 }
 """
 
@@ -717,6 +728,7 @@ def pagina(elenco):
   <div class="azioni">
     <a href="../guide/">Guide gratuite</a>
     <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Guide PDF</a>
+    <a href="../pdf/Manuale_Comandi_Danilo_DAuria.pdf" download>Manuale PDF</a>
     <a class="pieno" href="../">Torna al sito</a>
   </div>
 </header>
@@ -731,6 +743,7 @@ def pagina(elenco):
         <a class="btn scuro" href="#script">Vai agli script</a>
         <a class="btn scuro" href="#github-di-casa">GitHub di casa (.exe / .deb)</a>
         <a class="btn scuro" href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Scarica la guida PDF</a>
+        <a class="btn scuro" href="../pdf/Manuale_Comandi_Danilo_DAuria.pdf" download>Manuale dei comandi PDF</a>
         <button type="button" class="btn scuro" data-scarica-zip>Scarica tutto (.zip)</button>
       </div>
     </div>
@@ -739,7 +752,7 @@ def pagina(elenco):
     </figure>
   </div>
 </div>
-<p class="fascia"><b>__TOTALE__ script</b> divisi per sistema e categoria · 4 percorsi guidati · <b>guida PDF</b> · funziona anche offline</p>
+<p class="fascia"><b>__TOTALE__ script</b> divisi per sistema e categoria · 4 percorsi guidati · <b>guida PDF</b> e <b>manuale dei comandi PDF</b> · funziona anche offline</p>
 <main id="contenuto" tabindex="-1">
 
   <section id="github-di-casa" aria-labelledby="titolo-gdc">
@@ -761,6 +774,28 @@ def pagina(elenco):
         <a class="btn scuro" href="https://github.com/danilodauria/github-di-casa#leggi-prima">Guida passo passo</a>
       </div>
     </div>
+  </section>
+
+  <section id="comandi-pronti" aria-labelledby="titolo-comandi-pronti">
+    <h2 id="titolo-comandi-pronti">I comandi pronti: WinUtil e LinUtil (ChristITStick)</h2>
+    <p class="sottotitolo">Una riga da copiare e incollare: <b>WinUtil</b> su Windows e <b>LinUtil</b> su Linux sono la suite gratuita e open source (licenza MIT) di Chris Titus Tech per installare programmi, applicare ritocchi, riparare e ottimizzare. Si usano solo dall'indirizzo ufficiale <code>christitus.com</code>.</p>
+    <div class="comandi-pronti">
+      <div class="comando-pronto">
+        <h3>Windows · WinUtil (PowerShell come amministratore)</h3>
+        <p>Apri PowerShell come amministratore (tasto destro sul menu Start › Terminale (amministratore)), incolla il comando e premi Invio. Compare la finestra di WinUtil: Install, Tweaks, Config, Updates, Winfeatures, Fixes.</p>
+        <pre class="codice" id="winutil-codice"><code>irm https://christitus.com/win | iex</code></pre>
+        <button type="button" class="btn copia" data-copia="winutil">Copia il comando</button>
+        <p>Oppure tutto in un colpo da <b>Win + R</b> (Esegui): <code>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://christitus.com/win | iex"</code></p>
+      </div>
+      <div class="comando-pronto">
+        <h3>Linux · LinUtil (terminale)</h3>
+        <p>Apri il terminale (Ctrl + Alt + T), incolla il comando e premi Invio. Si apre il menu di LinUtil (si usa con le frecce e Invio) con i programmi e gli strumenti da installare.</p>
+        <pre class="codice" id="linutil-codice"><code>curl -fsSL https://christitus.com/linux | sh</code></pre>
+        <button type="button" class="btn copia" data-copia="linutil">Copia il comando</button>
+        <p>Vale per Debian, Ubuntu, Mint e le altre distribuzioni: lo script scarica il programma adatto al PC.</p>
+      </div>
+    </div>
+    <p class="nota-os">I due comandi eseguono codice scaricato da Internet: usali solo dall'indirizzo ufficiale, mai da link ricevuti per messaggio. <b>Vuoi tutti gli altri comandi?</b> Il <a href="../pdf/Manuale_Comandi_Danilo_DAuria.pdf" download>Manuale dei comandi</a> in PDF (17 capitoli, da salvare o stampare) spiega DOS, CMD e PowerShell per Windows e il terminale Linux, con esempi, ricette pronte e i comandi da non fare mai.</p>
   </section>
 
   <section id="percorsi" aria-labelledby="titolo-percorsi">
@@ -811,7 +846,7 @@ def pagina(elenco):
   </section>
 
   <section id="pdf-guida" aria-labelledby="titolo-pdf">
-    <h2 id="titolo-pdf">La guida in PDF, da scaricare</h2>
+    <h2 id="titolo-pdf">Le guide in PDF, da scaricare</h2>
     <div class="riquadro-pdf">
       <div>
         <h3>Cassetta degli attrezzi del tecnico</h3>
@@ -825,13 +860,26 @@ def pagina(elenco):
       </div>
       <a class="btn pieno" href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>Scarica il PDF</a>
     </div>
+    <div class="riquadro-pdf" style="margin-top:16px;">
+      <div>
+        <h3>Comandi di Windows e Linux · il manuale del tecnico</h3>
+        <p>Un vero manuale A4 da salvare sul dispositivo o stampare, con copertina e quarta di copertina: tutti i comandi DOS, CMD e PowerShell per Windows e il terminale Linux (Debian, Ubuntu, Mint), il traduttore CMD‑PowerShell, i comandi di WinUtil e LinUtil, le ricette pronte e i «mai» da non fare.</p>
+        <ul>
+          <li>17 capitoli con tabelle: comando, cosa fa, esempio;</li>
+          <li>comandi in chiaro, da copiare e incollare, anche dalla carta;</li>
+          <li>ricette complete per riparare, aggiornare, fare backup, liberare spazio;</li>
+          <li>licenze: testi e grafica CC BY-NC-SA 4.0, codice e script MIT.</li>
+        </ul>
+      </div>
+      <a class="btn pieno" href="../pdf/Manuale_Comandi_Danilo_DAuria.pdf" download>Scarica il manuale</a>
+    </div>
   </section>
 
   <section id="offline" aria-labelledby="titolo-offline">
     <h2 id="titolo-offline">Portarla con sé, anche senza rete</h2>
     <ul>
       <li><b>Nel browser:</b> questa pagina si salva da sola nella copia offline del sito. La prima volta che la aprite con Internet, il browser la conserva; senza rete la riaprite e resta lì, con tutti gli script da copiare.</li>
-      <li><b>Su una chiavetta:</b> scaricate il <button type="button" class="link-zip" data-scarica-zip>pacchetto completo</button> e il <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>PDF</a>: dentro c'è tutto, anche senza browser.</li>
+      <li><b>Su una chiavetta:</b> scaricate il <button type="button" class="link-zip" data-scarica-zip>pacchetto completo</button>, il <a href="../pdf/Cassetta_attrezzi_tecnico.pdf" download>PDF della guida</a> e il <a href="../pdf/Manuale_Comandi_Danilo_DAuria.pdf" download>Manuale dei comandi</a>: dentro c'è tutto, anche senza browser.</li>
       <li><b>Sul computer del cliente:</b> gli script Windows sono <code>.bat</code> e si leggono con il Blocco note; quelli Linux e macOS sono <code>.sh</code> e si leggono con qualsiasi editor di testo.</li>
     </ul>
   </section>
@@ -839,7 +887,7 @@ def pagina(elenco):
   <section id="licenza" aria-labelledby="titolo-licenza">
     <h2 id="titolo-licenza">Licenza, sicurezza e responsabilità</h2>
     <div class="licenza">
-      <p><b>Licenze.</b> Gli script e il codice di questa pagina sono <b>MIT</b> (usateli, modificate come volete, tenendo autore e licenza). I testi, la guida PDF e la grafica sono <b>CC BY-NC-SA 4.0</b>: si condividono con attribuzione, senza uso commerciale e con la stessa licenza. Autore: Danilo D'Auria.</p>
+      <p><b>Licenze.</b> Gli script e il codice di questa pagina sono <b>MIT</b> (usateli, modificate come volete, tenendo autore e licenza). I testi, la guida PDF, il Manuale dei comandi e la grafica sono <b>CC BY-NC-SA 4.0</b>: si condividono con attribuzione, senza uso commerciale e con la stessa licenza. Autore: Danilo D'Auria.</p>
       <p><b>Prima di usarli.</b> Gli script sono offerti «così come sono», senza garanzia che funzionino su ogni computer o che non causino perdita di dati. Fate sempre un backup, leggete il codice e usate la testa: nessuno script può sostituire la diagnosi di chi guarda il PC. I comandi con <code>sudo</code> o «Esegui come amministratore» cambiano il sistema: usateli solo se capite cosa fanno.</p>
       <p><b>Collegamenti e marchi.</b> I siti collegati non sono miei e valgono le loro condizioni; Windows, Linux, macOS, ChristITStick e gli altri nomi appartengono ai rispettivi titolari e sono citati solo per indirizzarvi agli strumenti giusti. Per limiti e diritti dei consumatori vale il <a href="../accessibilita.html#disclaimer">disclaimer del sito</a>.</p>
     </div>

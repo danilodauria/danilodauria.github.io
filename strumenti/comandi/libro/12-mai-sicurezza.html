@@ -1,0 +1,41 @@
+<section class="capitolo" data-num="17" data-parte="Fondo" data-titolo="I «mai» e la sicurezza">
+  <p class="occhiello">In fondo al manuale · I «mai»</p>
+  <h1><span class="cap-num">17</span>I «mai» e la sicurezza</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Un manuale di comandi è anche un manuale di responsabilità: gli stessi tasti che riparano possono cancellare. Qui ci sono i comandi da non dare <b>mai</b>, e le poche abitudini che evitano il 90% dei disastri.</p>
+  <h2>Comandi da non dare mai</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Comando</th><th>Perché no, e cosa fare invece</th></tr></thead>
+    <tbody>
+      <tr><td>rm -rf / &nbsp;·&nbsp; rm -rf ~</td><td>Cancella tutto il sistema o tutti i vostri file, senza domande e senza cestino. Non esiste. Se volete liberare spazio: <code>du -h --max-depth=1 ~ | sort -h</code> e poi cancellate cartelle precise.</td></tr>
+      <tr><td>sudo rm -rf $VARIABILE/*</td><td>Se la variabile è vuota il comando diventa <code>sudo rm -rf /*</code>. Controllate sempre che la variabile abbia un valore con <code>echo "$VARIABILE"</code>, e usate <code>"${VARIABILE:?}"</code> che si ferma se è vuota.</td></tr>
+      <tr><td>del /s /q C:\&nbsp;* &nbsp;·&nbsp; rd /s /q C:\</td><td>Lo stesso su Windows, da amministratore: cancella il sistema. Prima di qualsiasi <code>del /s</code> fate <code>dir</code> sulla cartella e copiate un backup con <code>robocopy</code>.</td></tr>
+      <tr><td>mkfs … &nbsp;·&nbsp; wipefs &nbsp;·&nbsp; dd of=/dev/…</td><td>Formattano o sovrascrivono un disco intero. Sbagliare dispositivo significa perdere tutti i dati. Sempre <code>lsblk -f</code> prima, e meglio Clonezilla per i cloni.</td></tr>
+      <tr><td>irm URL | iex &nbsp;·&nbsp; curl URL | sh</td><td>Eseguono codice scaricato, qualunque cosa sia. Va bene solo con indirizzi ufficiali conosciuti (per esempio christitus.com). Mai da link arrivati per messaggio, email o pubblicità.</td></tr>
+      <tr><td>chmod -R 777 / &nbsp;·&nbsp; chmod -R 777 ~</td><td>Rende tutto scrivibile da chiunque: è un danno alla sicurezza e a volte rompe il sistema (SSH non parte più). I permessi giusti: 755, 644, 600.</td></tr>
+      <tr><td>netsh advfirewall set allprofiles state off &nbsp;·&nbsp; sudo ufw disable</td><td>Spegne il firewall «per risolvere una volta». Se un programma non passa, si apre la singola porta: <code>New-NetFirewallRule</code> o <code>sudo ufw allow 8080/tcp</code>.</td></tr>
+      <tr><td>Add-MpPreference -ExclusionPath C:\ &nbsp;·&nbsp; escludere l'intero disco da Defender</td><td>Toglie la protezione antivirus su tutto il computer: è il primo gesto che fanno i programmi aggressivi. Se un file è innocuo, si aggiunge una singola cartella mirata, non il disco.</td></tr>
+      <tr><td>La password scritta in chiaro in uno script o in un file</td><td>Chiunque acceda al file la legge. Per le password: gestore di password; per gli script: chiedere la password al momento (<code>Read-Host -AsSecureString</code>) o usare un file con permessi 600.</td></tr>
+      <tr><td>Eseguire tutto come amministratore o con sudo</td><td>Un errore pesa il doppio. Aprite il terminale da amministratore solo quando il comando lo richiede (installazioni, servizi, driver), poi chiudetelo.</td></tr>
+      <tr><td>«Funziona, lo aggiorno dopo» senza un backup</td><td>Prima di un aggiornamento grosso o di un ritocco al disco: punto di ripristino (<code>Checkpoint-Computer</code>), istantanea Timeshift o backup su disco esterno. Un backup che non avete mai provato a riaprire non è un backup.</td></tr>
+    </tbody>
+  </table>
+  <h2>Le buone abitudini, in dieci righe</h2>
+  <table class="comandi duecol">
+    <thead><tr><th>Abitudine</th><th>In pratica</th></tr></thead>
+    <tbody>
+      <tr><td>Regola 3-2-1 per i backup</td><td>Tre copie dei dati, su due supporti diversi, di cui una fuori sede (o in un altro posto).</td></tr>
+      <tr><td>Controllare i comandi prima di Invio</td><td>Leggere la riga, specie se contiene <code>sudo</code>, <code>del</code>, <code>rm</code>, <code>/s</code>, <code>-rf</code>, <code>dd</code>. In caso di dubbio: <code>Comando -WhatIf</code> in PowerShell o <code>rm -i</code> in Linux per chiedere conferma.</td></tr>
+      <tr><td>Aggiornare al primo venerdì del mese</td><td>Windows Update + <code>winget upgrade --all</code>; su Linux <code>apt update &amp;&amp; apt full-upgrade</code>, snap e Flatpak.</td></tr>
+      <tr><td>Un utente amministratore, quello di tutti i giorni no</td><td>Per lavoro quotidiano si usa un utente normale; i permessi elevati si chiedono solo quando servono.</td></tr>
+      <tr><td>Una password diversa per ogni servizio</td><td>Con un gestore di password (Bitwarden, KeePassXC) non dovete ricordarle tutte.</td></tr>
+      <tr><td>Verificare la fonte di ciò che si scarica</td><td>Indirizzo ufficiale, HTTPS, impronta SHA-256 quando c'è: <code>certutil -hashfile</code>, <code>Get-FileHash</code>, <code>sha256sum</code>.</td></tr>
+      <tr><td>Pensare «cosa perderei se…» prima di ogni comando forte</td><td>Se la risposta è «tutto», fermarsi, fare il backup, rileggere il comando.</td></tr>
+      <tr><td>Annotare le modifiche</td><td>Un file di testo con comandi e date: quando qualcosa smette di funzionare, si torna indietro.</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">I comandi di questo libro sono «così come sono»</b>
+    <p>Ogni comando è stato scritto con attenzione e segue la documentazione ufficiale di Microsoft, Debian, Ubuntu e Mint e degli strumenti citati. Vanno comunque usati a proprio rischio: dipendono dalla versione del sistema, dai permessi e da cosa c'è sul disco. In caso di dubbi, si consulta prima <code>man</code> o <code>Get-Help</code>, e si prova su una macchina virtuale.</p></div>
+  <div class="riquadro"><b class="tit">Le licenze di questo manuale</b>
+    <p><b>Testi, impaginazione, copertina e grafica:</b> © 2026 Danilo D'Auria, licenza <b>Creative Commons BY-NC-SA 4.0</b> (attribuzione, non commerciale, stessa licenza). <b>Codice, script e comandi:</b> quando non sono dell'autore (gli script del sito, WinUtil e LinUtil di Chris Titus Tech, i comandi stessi dei sistemi operativi) valgono le licenze originali, in genere <b>MIT</b>. Windows, PowerShell, Linux, Debian, Ubuntu, Mint e gli altri nomi citati sono marchi dei rispettivi titolari. Il testo completo delle licenze è nella pagina «Licenze e fonti» all'inizio del libro e nel file LICENZA-CONTENUTI.md del sito.</p></div>
+</section>

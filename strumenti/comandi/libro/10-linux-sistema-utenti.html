@@ -1,0 +1,68 @@
+<section class="capitolo" data-num="15" data-parte="Linux" data-titolo="Linux: processi, servizi, sistema, utenti">
+  <p class="occhiello">Linux · Parte II · Debian, Ubuntu, Mint</p>
+  <h1><span class="cap-num">15</span>Linux: processi, servizi, sistema, utenti</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">Cosa sta girando, quali servizi partono da soli, i log, le informazioni sul sistema e gli utenti. Su Debian, Ubuntu e Mint i servizi si gestiscono con <b>systemd</b> (<code>systemctl</code>) e i log si leggono con <b>journalctl</b>.</p>
+  <h2>Processi e memoria</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>top</td><td>Processi in tempo reale, ordinati per uso di processore (si esce con <code>q</code>).</td><td>top</td></tr>
+      <tr><td>htop</td><td>Come top, più bello e comodo: frecce, F9 per terminare, F10 per uscire (se manca: <code>sudo apt install htop</code>).</td><td>htop</td></tr>
+      <tr><td>ps aux</td><td>Foto di tutti i processi con utente, memoria e comando. Con <code>| grep nome</code> si cerca.</td><td>ps aux | grep firefox</td></tr>
+      <tr><td>pgrep nome</td><td>Numero (PID) dei processi con quel nome.</td><td>pgrep -a firefox</td></tr>
+      <tr><td>kill PID</td><td>Chiede a un processo di chiudersi in modo pulito. <code>kill -9 PID</code> lo chiude di forza (ultima risorsa).</td><td>kill 1234</td></tr>
+      <tr><td>pkill nome &nbsp;·&nbsp; killall nome</td><td>Chiude i processi per nome (tutti quelli che corrispondono).</td><td>pkill -f "python3 server.py"</td></tr>
+      <tr><td>free -h</td><td>Memoria RAM e file di swap: occupata e libera.</td><td>free -h</td></tr>
+      <tr><td>uptime</td><td>Da quanto è accesso il computer e il carico medio.</td><td>uptime</td></tr>
+      <tr><td>lsof -p PID</td><td>Quali file tiene aperti un processo (utile per sapere chi blocca una cartella).</td><td>lsof +f -- /mnt/usb</td></tr>
+      <tr><td>nohup comando &amp;</td><td>Avvia un comando in sottofondo perché continui anche dopo la chiusura del terminale. L'output va in <code>nohup.out</code>.</td><td>nohup ./sincronizza.sh &amp;</td></tr>
+    </tbody>
+  </table>
+  <h2>Servizi e log: systemctl e journalctl</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>systemctl status nome</td><td>Stato di un servizio: attivo, errori recenti, ultime righe di log.</td><td>systemctl status ssh</td></tr>
+      <tr><td>sudo systemctl start &nbsp;·&nbsp; stop &nbsp;·&nbsp; restart nome</td><td>Avvia, ferma, riavvia un servizio.</td><td>sudo systemctl restart gitea</td></tr>
+      <tr><td>sudo systemctl enable --now nome</td><td>Fa partire il servizio ad ogni avvio del computer e lo avvia subito.</td><td>sudo systemctl enable --now gitea</td></tr>
+      <tr><td>sudo systemctl disable nome</td><td>Toglie il servizio dall'avvio automatico (non lo ferma subito).</td><td>sudo systemctl disable gitea</td></tr>
+      <tr><td>systemctl list-units --type=service --state=running</td><td>I servizi attivi in questo momento. Per quelli che partono da soli: <code>systemctl list-unit-files --type=service --state=enabled</code>.</td><td>systemctl --failed</td></tr>
+      <tr><td>sudo systemctl daemon-reload</td><td>Fa rileggere a systemd i file dei servizi, dopo averli modificati o aggiunti.</td><td>sudo systemctl daemon-reload</td></tr>
+      <tr><td>journalctl -u nome -n 50</td><td>Le ultime 50 righe di log di un servizio. Con <code>-f</code> le segue in diretta.</td><td>journalctl -u gitea -n 50</td></tr>
+      <tr><td>journalctl -p err -b</td><td>Gli errori di questo avvio. <code>-b -1</code> mostra l'avvio precedente; <code>--since today</code> solo oggi.</td><td>journalctl -p err -b</td></tr>
+      <tr><td>crontab -e &nbsp;·&nbsp; crontab -l</td><td>Modifica o elenca le vostre operazioni pianificate (una per riga, con l'orario in cinque campi).</td><td>crontab -l</td></tr>
+      <tr><td>sudo reboot &nbsp;·&nbsp; sudo poweroff</td><td>Riavvia o spegne. <code>sudo shutdown -h +30</code> spegne tra 30 minuti.</td><td>sudo reboot</td></tr>
+    </tbody>
+  </table>
+  <h2>Sistema e log di sistema</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>cat /etc/os-release</td><td>Nome e versione della distribuzione. <code>lsb_release -a</code> fa lo stesso.</td><td>cat /etc/os-release</td></tr>
+      <tr><td>uname -r</td><td>Versione del kernel in uso (<code>uname -a</code> tutto).</td><td>uname -r</td></tr>
+      <tr><td>hostnamectl</td><td>Nome del computer, chiavetta di avvio, sistema: una scheda completa.</td><td>hostnamectl</td></tr>
+      <tr><td>lscpu &nbsp;·&nbsp; lsusb &nbsp;·&nbsp; lspci</td><td>Processore; dispositivi USB; schede PCI (con <code>| grep -i vga</code> la scheda video).</td><td>lspci | grep -i vga</td></tr>
+      <tr><td>timedatectl</td><td>Ora, fuso orario e sincronizzazione. <code>sudo timedatectl set-timezone Europe/Rome</code> imposta il fuso.</td><td>timedatectl</td></tr>
+      <tr><td>dmesg -T | tail -n 40</td><td>I messaggi del kernel (dischi, USB, rete) con l'ora leggibile. <code>| grep -i error</code> per gli errori.</td><td>dmesg -T | grep -i error</td></tr>
+      <tr><td>tail -n 50 /var/log/syslog</td><td>Le ultime righe del log di sistema (su sistemi con rsyslog).</td><td>tail -n 50 /var/log/syslog</td></tr>
+      <tr><td>last -n 10 &nbsp;·&nbsp; w</td><td>Gli ultimi accessi; chi è collegato adesso.</td><td>last -n 10</td></tr>
+    </tbody>
+  </table>
+  <h2>Utenti e gruppi</h2>
+  <table class="comandi">
+    <thead><tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>whoami &nbsp;·&nbsp; id</td><td>Chi siete; i gruppi a cui appartenete.</td><td>id</td></tr>
+      <tr><td>sudo adduser nome</td><td>Crea un utente e chiede la password (in modo interattivo). Su Debian e Ubuntu c'è questo; altrove <code>sudo useradd -m nome</code>.</td><td>sudo adduser marta</td></tr>
+      <tr><td>sudo passwd nome</td><td>Cambia la password di un utente; <code>passwd</code> da solo cambia la vostra.</td><td>sudo passwd marta</td></tr>
+      <tr><td>sudo usermod -aG sudo nome</td><td>Aggiunge l'utente al gruppo degli amministratori. Su Debian: <code>sudo</code>; su alcune distribuzioni: <code>wheel</code>.</td><td>sudo usermod -aG sudo marta</td></tr>
+      <tr><td>groups nome &nbsp;·&nbsp; getent group nome</td><td>I gruppi di un utente; chi c'è in un gruppo.</td><td>groups marta</td></tr>
+      <tr><td>sudo deluser nome</td><td>Elimina un utente (la home resta; <code>--remove-home</code> la toglie).</td><td>sudo deluser marta</td></tr>
+      <tr><td>su - nome &nbsp;·&nbsp; sudo -i</td><td>Passa a un altro utente (chiede la sua password); <code>sudo -i</code> apre una sessione da amministratore.</td><td>su - marta</td></tr>
+      <tr><td>sudo visudo</td><td>Modifica in sicurezza il file dei permessi di amministrazione (<code>/etc/sudoers</code>). Un errore qui può chiudervi fuori dal comando sudo: usate sempre visudo.</td><td>sudo visudo</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">Creare un utente amministratore in tre passi</b>
+    <p><code>sudo adduser marta</code> (scegliete la password, le altre domande si lasciano vuote con Invio), <code>sudo usermod -aG sudo marta</code>, poi verificate con <code>groups marta</code>: deve comparire <code>sudo</code>. Uscita e rientrata la sessione, l'utente è amministratore. Per togliere i poteri: <code>sudo deluser marta sudo</code>.</p></div>
+</section>

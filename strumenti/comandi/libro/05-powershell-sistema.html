@@ -1,0 +1,80 @@
+<section class="capitolo" data-num="7" data-parte="Windows" data-titolo="PowerShell: sistema, rete, utenti, sicurezza">
+  <p class="occhiello">Windows · Parte I · PowerShell</p>
+  <h1><span class="cap-num">7</span>PowerShell: sistema, rete, utenti, sicurezza</h1>
+  <div class="cap-filo"></div>
+  <p class="lead">I cmdlet per guardare dentro il computer e cambiarlo: dischi, processi, servizi, rete, utenti, aggiornamenti, protezione. Quelli che modificano il sistema vogliono PowerShell come amministratore.</p>
+  <h2>Computer e dischi</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Get-ComputerInfo</td><td>Scheda completa: Windows, processore, memoria, BIOS, rete.</td><td>Get-ComputerInfo | Select-Object WindowsProductName, CsProcessors, CsTotalPhysicalMemory</td></tr>
+      <tr><td>Get-CimInstance Win32_OperatingSystem</td><td>Versione, data di accensione, memoria libera.</td><td>Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, LastBootUpTime</td></tr>
+      <tr><td>Get-CimInstance Win32_LogicalDisk</td><td>Unità con dimensione e spazio libero (in byte).</td><td>Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" | Select-Object DeviceID, Size, FreeSpace</td></tr>
+      <tr><td>Get-Volume &nbsp;·&nbsp; Get-PSDrive</td><td>Volumi con etichetta e spazio libero in GB; unità viste da PowerShell.</td><td>Get-Volume | Where-Object DriveLetter</td></tr>
+      <tr><td>Get-Disk &nbsp;·&nbsp; Get-Partition</td><td>Dischi fisici e partizioni, con stato di salute.</td><td>Get-Disk</td></tr>
+      <tr><td>Get-PhysicalDisk</td><td>Tipo di disco (SSD o HDD) e salute.</td><td>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, Size</td></tr>
+      <tr><td>Repair-Volume -DriveLetter C -Scan</td><td>Controllo del file system senza modifiche (come <code>chkdsk /scan</code>). <code>-SpotFix</code> corregge.</td><td>Repair-Volume -DriveLetter C -Scan</td></tr>
+      <tr><td>Optimize-Volume -DriveLetter C -Defrag</td><td>Ottimizza il disco (su SSD esegue il TRIM).</td><td>Optimize-Volume -DriveLetter C -Defrag</td></tr>
+      <tr><td>Repair-WindowsImage -Online -RestoreHealth</td><td>Ripara l'immagine di Windows (come DISM).</td><td>Repair-WindowsImage -Online -RestoreHealth</td></tr>
+      <tr><td>Get-WindowsOptionalFeature -Online</td><td>Elenca le funzionalità di Windows; <code>Enable-</code> e <code>Disable-WindowsOptionalFeature</code> le accendono e spengono (richiede riavvio).</td><td>Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All</td></tr>
+      <tr><td>Get-TimeZone &nbsp;·&nbsp; Set-TimeZone</td><td>Fuso orario attivo; lo imposta.</td><td>Set-TimeZone -Id "W. Europe Standard Time"</td></tr>
+      <tr><td>Checkpoint-Computer</td><td>Crea un punto di ripristino (Protezione sistema deve essere attiva).</td><td>Checkpoint-Computer -Description "Prima dell'aggiornamento"</td></tr>
+      <tr><td>Restart-Computer &nbsp;·&nbsp; Stop-Computer</td><td>Riavvia o spegne; <code>-Force</code> non chiede conferma ai programmi aperti.</td><td>Restart-Computer -Force</td></tr>
+    </tbody>
+  </table>
+  <h2>Processi, servizi, eventi</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Get-Process (gps, ps)</td><td>Processi attivi con CPU, memoria, numero (Id).</td><td>Get-Process | Sort-Object CPU -Descending | Select-Object -First 8 Name, CPU, Id</td></tr>
+      <tr><td>Stop-Process (spps, kill)</td><td>Chiude un processo per nome o per numero.</td><td>Stop-Process -Name notepad</td></tr>
+      <tr><td>Get-Service (gsv)</td><td>Servizi di Windows con stato (Running, Stopped).</td><td>Get-Service | Where-Object Status -eq Running</td></tr>
+      <tr><td>Start-Service &nbsp;·&nbsp; Stop-Service &nbsp;·&nbsp; Restart-Service</td><td>Avvia, ferma, riavvia un servizio (da amministratore).</td><td>Restart-Service -Name spooler</td></tr>
+      <tr><td>Set-Service -StartupType</td><td>Cambia l'avvio del servizio: <code>Automatic</code>, <code>Manual</code>, <code>Disabled</code>.</td><td>Set-Service -Name gitea -StartupType Automatic</td></tr>
+      <tr><td>Get-ScheduledTask &nbsp;·&nbsp; Start-ScheduledTask</td><td>Operazioni pianificate: elenco, esecuzione, creazione con <code>Register-ScheduledTask</code>.</td><td>Start-ScheduledTask -TaskPath "\GitHubDiCasa\" -TaskName "Controllo novita"</td></tr>
+      <tr><td>Get-WinEvent</td><td>Eventi di Windows con filtri (log, livello, data). <code>Level=2</code> sono gli errori.</td><td>Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 30</td></tr>
+      <tr><td>Get-HotFix</td><td>Aggiornamenti di Windows installati.</td><td>Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10</td></tr>
+      <tr><td>Get-AppxPackage &nbsp;·&nbsp; Remove-AppxPackage</td><td>Programmi dal Microsoft Store; <code>Remove-AppxPackage</code> li toglie per l'utente.</td><td>Get-AppxPackage -Name *xbox* | Select-Object Name, PackageFullName</td></tr>
+      <tr><td>Get-Package</td><td>Programmi installati con un gestore (winget, MSI).</td><td>Get-Package | Where-Object Name -like "*Java*"</td></tr>
+    </tbody>
+  </table>
+  <h2>Rete</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Get-NetIPConfiguration</td><td>Scheda di rete, indirizzo IP, gateway, DNS: in un colpo solo.</td><td>Get-NetIPConfiguration</td></tr>
+      <tr><td>Get-NetAdapter</td><td>Schede di rete con stato (Up, Disconnected) e velocità.</td><td>Get-NetAdapter | Select-Object Name, Status, LinkSpeed</td></tr>
+      <tr><td>Get-NetIPAddress -AddressFamily IPv4</td><td>Indirizzi IPv4 di tutte le schede.</td><td>Get-NetIPAddress -AddressFamily IPv4</td></tr>
+      <tr><td>Get-DnsClientServerAddress</td><td>Server DNS usati da ogni scheda.</td><td>Get-DnsClientServerAddress -AddressFamily IPv4</td></tr>
+      <tr><td>Set-DnsClientServerAddress</td><td>Imposta DNS specifici su una scheda (per tornare automatici: <code>@{}</code>).</td><td>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1, 9.9.9.9</td></tr>
+      <tr><td>Clear-DnsClientCache</td><td>Svuota la cache DNS (come <code>ipconfig /flushdns</code>).</td><td>Clear-DnsClientCache</td></tr>
+      <tr><td>Resolve-DnsName</td><td>Risolve un nome (come <code>nslookup</code>).</td><td>Resolve-DnsName www.google.com</td></tr>
+      <tr><td>Test-NetConnection (tnc)</td><td>Ping più prova TCP: dice se un sito risponde e su quale porta.</td><td>Test-NetConnection github.com -Port 443</td></tr>
+      <tr><td>Test-Connection (ping)</td><td>Ping classicamente, con statistiche.</td><td>Test-Connection 1.1.1.1 -Count 4</td></tr>
+      <tr><td>Get-NetTCPConnection -State Listen</td><td>Porte in ascolto con il processo (PID).</td><td>Get-NetTCPConnection -State Listen | Select-Object LocalPort, OwningProcess</td></tr>
+      <tr><td>New-NetFirewallRule</td><td>Aggiunge una regola al firewall; <code>Get-NetFirewallRule</code> le elenca, <code>Remove-NetFirewallRule</code> le toglie.</td><td>New-NetFirewallRule -DisplayName "Pagine di casa" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private</td></tr>
+      <tr><td>Get-NetFirewallProfile</td><td>Stato del firewall per i tre profili (privato, pubblico, dominio).</td><td>Get-NetFirewallProfile | Select-Object Name, Enabled</td></tr>
+    </tbody>
+  </table>
+  <h2>Utenti, sicurezza, aggiornamenti</h2>
+  <table class="comandi">
+    <thead><tr><th>Cmdlet</th><th>Cosa fa</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Get-LocalUser</td><td>Utenti del computer, con stato dell'account.</td><td>Get-LocalUser | Select-Object Name, Enabled, LastLogon</td></tr>
+      <tr><td>New-LocalUser</td><td>Crea un utente locale (la password si chiede nascosta con <code>Read-Host -AsSecureString</code>).</td><td>New-LocalUser -Name "Danilo" -Password (Read-Host -AsSecureString) -FullName "Danilo D'Auria"</td></tr>
+      <tr><td>Add-LocalGroupMember</td><td>Mette un utente in un gruppo (per esempio <code>Administrators</code>).</td><td>Add-LocalGroupMember -Group "Administrators" -Member "Danilo"</td></tr>
+      <tr><td>Get-LocalGroupMember &nbsp;·&nbsp; Remove-LocalUser</td><td>Membri di un gruppo; elimina un utente.</td><td>Get-LocalGroupMember -Group "Administrators"</td></tr>
+      <tr><td>Get-Acl &nbsp;·&nbsp; Set-Acl</td><td>Permessi di file e cartelle; <code>Set-Acl</code> li imposta.</td><td>Get-Acl C:\cartella | Format-List</td></tr>
+      <tr><td>Get-ExecutionPolicy &nbsp;·&nbsp; Set-ExecutionPolicy</td><td>Politica di esecuzione degli script; si vede anche con <code>-List</code>.</td><td>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</td></tr>
+      <tr><td>Get-MpComputerStatus</td><td>Stato di Microsoft Defender: antivirus, protezione in tempo reale, firme.</td><td>Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureAge</td></tr>
+      <tr><td>Update-MpSignature</td><td>Aggiorna le firme dei virus (da amministratore).</td><td>Update-MpSignature</td></tr>
+      <tr><td>Start-MpScan -ScanType QuickScan</td><td>Avvia una scansione: <code>QuickScan</code> o <code>FullScan</code>.</td><td>Start-MpScan -ScanType QuickScan</td></tr>
+      <tr><td>Get-BitLockerVolume</td><td>Dischi cifrati con BitLocker: stato e percentuale di cifratura.</td><td>Get-BitLockerVolume</td></tr>
+      <tr><td>winget</td><td>Funziona anche in PowerShell: installa e aggiorna i programmi come in CMD.</td><td>winget upgrade --all</td></tr>
+      <tr><td>Install-Module nome -Force</td><td>Aggiunge un modulo (per esempio PSWindowsUpdate). <code>Get-Module -ListAvailable</code> mostra i moduli.</td><td>Install-Module PSWindowsUpdate -Force</td></tr>
+      <tr><td>Update-Help</td><td>Scarica gli aiuti aggiornati dei cmdlet in italiano.</td><td>Update-Help</td></tr>
+    </tbody>
+  </table>
+  <div class="riquadro verde"><b class="tit">Le variabili d'ambiente utili</b>
+    <p><code>$env:USERPROFILE</code> è la vostra cartella (per esempio <code>C:\Users\Danilo</code>), <code>$env:APPDATA</code> è la cartella dei programmi (<code>...\AppData\Roaming</code>), <code>$env:TEMP</code> è la cartella temporanea, <code>$env:COMPUTERNAME</code> è il nome del PC. Si usano dentro i comandi: <code>Set-Location $env:USERPROFILE\Desktop</code>. Per cambiare una variabile in modo permanente: <code>[Environment]::SetEnvironmentVariable("NOME","valore","User")</code>.</p></div>
+</section>

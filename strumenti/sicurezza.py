@@ -165,6 +165,10 @@ def controlla_indirizzi():
         def cammina(valore, dove=""):
             if isinstance(valore, dict):
                 for chiave, sotto in valore.items():
+                    # «versioni» sono numeri di versione (per esempio «1.0.0»), non indirizzi:
+                    # il nome di un progetto come «github-di-casa» non deve farli sembrare link.
+                    if chiave == "versioni":
+                        continue
                     cammina(sotto, dove + "." + str(chiave))
             elif isinstance(valore, list):
                 for n, sotto in enumerate(valore):
