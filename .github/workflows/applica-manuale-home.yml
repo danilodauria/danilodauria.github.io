@@ -32,8 +32,8 @@ jobs:
           python3 strumenti/controllo-script.py
           python3 strumenti/controlla-pagine.py
           cat >> HANDOFF-REGISTRO.md <<'FINE'
-- 2026-12-30 · Buffy (assistente IA) · danilodauria.github.io · pagina iniziale: nel riquadro «Cassetta degli attrezzi» c'è il nuovo link «Scarica il Manuale dei comandi (PDF)» con la frase «C'è anche il Manuale dei comandi in PDF: tutti i comandi di Windows e Linux, con esempi e ricette, da salvare o stampare.»; aggiunte le due frasi a i18n/it.json e tradotte in en, fr, es, de, ro (i18n/fonti/*.tsv, componi.py: 1218 frasi di 1248, errori 0, mancanti invariati a 30 per lingua); regola per i telefoni (sotto 640 px il riquadro va su una colonna); verificati controlla-pagine, controllo-script, sicurezza e prova in Chromium in italiano, inglese e tedesco, a 1280, 768 e 390 px
-FINE
+          - 2026-12-30 · Buffy (assistente IA) · danilodauria.github.io · pagina iniziale: nel riquadro «Cassetta degli attrezzi» c'è il nuovo link «Scarica il Manuale dei comandi (PDF)» con la frase «C'è anche il Manuale dei comandi in PDF: tutti i comandi di Windows e Linux, con esempi e ricette, da salvare o stampare.»; aggiunte le due frasi a i18n/it.json e tradotte in en, fr, es, de, ro (i18n/fonti/*.tsv, componi.py: 1218 frasi di 1248, errori 0, mancanti invariati a 30 per lingua); regola per i telefoni (sotto 640 px il riquadro va su una colonna); verificati controlla-pagine, controllo-script, sicurezza e prova in Chromium in italiano, inglese e tedesco, a 1280, 768 e 390 px
+          FINE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html i18n HANDOFF-REGISTRO.md
