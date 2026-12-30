@@ -1,7 +1,18 @@
 {
-  "aggiornato": "2026-12-29",
-  "controllato": "2026-12-29",
+  "aggiornato": "2026-12-30",
+  "controllato": "2026-12-30",
   "progetti": [
+    {
+      "nome": "github-di-casa",
+      "titolo": "Github Di Casa",
+      "descrizione": "GitHub di casa: il tuo GitHub sul PC, anche senza Internet. Installatore per Windows 10/11 (.exe) e Linux Debian/Ubuntu/Mint (.deb).",
+      "versione": "1.0.0",
+      "sito": "https://danilodauria.github.io/cassetta/",
+      "github": "https://github.com/danilodauria/github-di-casa",
+      "linguaggio": "Shell",
+      "creato": "2026-12-30",
+      "aggiornato": "2026-12-30"
+    },
     {
       "nome": "musica-free",
       "titolo": "Musica Free",
