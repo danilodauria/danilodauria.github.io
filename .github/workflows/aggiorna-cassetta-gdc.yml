@@ -1,0 +1,67 @@
+name: Aggiorna Cassetta degli attrezzi (GitHub di casa)
+on:
+  push:
+    paths:
+      - '.github/workflows/aggiorna-cassetta-gdc.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica il blocco GitHub di casa e rigenera la pagina
+        run: |
+          python3 - <<'PY'
+          p = "strumenti/cassetta/costruisci.py"
+          s = open(p, encoding="utf-8").read()
+          btn = '        <a class="btn scuro" href="#script">Vai agli script</a>\n'
+          nuovo = btn + '        <a class="btn scuro" href="#github-di-casa">GitHub di casa (.exe / .deb)</a>\n'
+          if 'href="#github-di-casa">GitHub di casa' not in s:
+              assert btn in s, "pulsante di partenza non trovato"
+              s = s.replace(btn, nuovo, 1)
+          sezione = (
+              '  <section id="github-di-casa" aria-labelledby="titolo-gdc">\n'
+              '    <h2 id="titolo-gdc">GitHub di casa: il tuo GitHub sul PC, anche senza Internet</h2>\n'
+              '    <p class="sottotitolo">Un programma unico che installa e configura tutto da solo: un sosia di GitHub (Gitea su Windows, Forgejo su Linux) con i tuoi repository, il sito e i progetti in locale su <code>http://localhost:8080</code> e un pulsante che scarica le novità da GitHub. Chiede solo il nome utente GitHub, l\'email e una password per l\'account di casa. Funziona offline: Windows 10/11 a 64 bit, Linux Debian, Ubuntu, Mint e derivate.</p>\n'
+              '    <div class="riquadro-pdf">\n'
+              '      <div>\n'
+              '        <h3>Come si usa</h3>\n'
+              '        <ul>\n'
+              '          <li><b>Windows 10 e 11 (64 bit):</b> scarica l\'eseguibile e fai doppio clic. Chiede i permessi di amministratore, installa Git e Python se mancano, Gitea, il programma di sincronizzazione e i pulsanti sul Desktop.</li>\n'
+              '          <li><b>Linux Debian, Ubuntu, Mint:</b> scarica il pacchetto <code>.deb</code> e installalo con <code>sudo apt install ./GitHubDiCasa-Linux.deb</code>, poi avvia «Installa GitHub di casa» dal menu e inserisci anche la password del computer.</li>\n'
+              '          <li><b>Passo passo, comandi e configurazione:</b> <a href="https://github.com/danilodauria/github-di-casa">github.com/danilodauria/github-di-casa</a>.</li>\n'
+              '        </ul>\n'
+              '        <p>Dopo l\'installazione: GitHub di casa su <code>http://localhost:3000</code>, sito e progetti su <code>http://localhost:8080</code>, controllo automatico delle novità ogni 30 minuti. Windows 7 e 8.1 non possono avere il server Gitea: lì si usa l\'archivio sfogliabile con <code>AGGIORNA-ARCHIVIO.bat</code>.</p>\n'
+              '      </div>\n'
+              '      <div style="display:flex;flex-direction:column;gap:8px;">\n'
+              '        <a class="btn pieno" href="https://github.com/danilodauria/github-di-casa/releases/latest/download/GitHubDiCasa-Windows.exe" download>Scarica per Windows (.exe)</a>\n'
+              '        <a class="btn pieno" href="https://github.com/danilodauria/github-di-casa/releases/latest/download/GitHubDiCasa-Linux.deb" download>Scarica per Linux (.deb)</a>\n'
+              '        <a class="btn scuro" href="https://github.com/danilodauria/github-di-casa#leggi-prima">Guida passo passo</a>\n'
+              '      </div>\n'
+              '    </div>\n'
+              '  </section>\n\n'
+          )
+          inizio = '<main id="contenuto" tabindex="-1">\n\n'
+          fine = '  <section id="percorsi"'
+          if 'id="github-di-casa"' not in s:
+              assert inizio + fine in s, "punto di inserimento non trovato"
+              s = s.replace(inizio + fine, inizio + sezione + fine, 1)
+          open(p, "w", encoding="utf-8", newline="\n").write(s)
+          print("costruisci.py aggiornato")
+          PY
+          python3 strumenti/cassetta/costruisci.py
+      - name: Salva le modifiche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add strumenti/cassetta/costruisci.py cassetta/index.html
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da salvare."
+          else
+            git commit -m "Cassetta degli attrezzi: aggiunge il blocco GitHub di casa con i pulsanti .exe e .deb"
+            git push
+          fi
