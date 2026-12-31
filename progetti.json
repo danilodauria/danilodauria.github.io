@@ -1,7 +1,18 @@
 {
-  "aggiornato": "2026-12-30",
-  "controllato": "2026-12-30",
+  "aggiornato": "2026-12-31",
+  "controllato": "2026-12-31",
   "progetti": [
+    {
+      "nome": "festival-della-canzone",
+      "titolo": "Festival Della Canzone",
+      "descrizione": "Festival della Canzone: il gioco del festival con cantanti avatar, palchi, la tua canzone e la giuria da casa con telecomando QR. PWA offline, .exe Windows, .deb Linux.",
+      "versione": "1.0.0",
+      "sito": "",
+      "github": "https://github.com/danilodauria/festival-della-canzone",
+      "linguaggio": "JavaScript",
+      "creato": "2026-12-31",
+      "aggiornato": "2026-12-31"
+    },
     {
       "nome": "github-di-casa",
       "titolo": "Github Di Casa",

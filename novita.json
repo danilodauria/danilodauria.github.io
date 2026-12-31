@@ -4,6 +4,7 @@
   "catena-doro-tv": "1.9.0",
   "consulente-digitale": "1.5.2",
   "feniceos": "2.2",
+  "festival-della-canzone": "1.0.0",
   "fioridiluce": "1.0.5",
   "github-di-casa": "1.0.0",
   "grande-quiz": "1.1.0",
@@ -17,6 +18,14 @@
   "tutor-digitale": "1.22.1"
  },
  "voci": [
+  {
+   "data": "2026-12-31",
+   "titolo": "Festival Della Canzone",
+   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "nome": true,
+   "link": "https://github.com/danilodauria/festival-della-canzone",
+   "id": "festival-della-canzone@nuovo"
+  },
   {
    "data": "2026-12-30",
    "titolo": "Github Di Casa 1.0.0",
@@ -162,5 +171,5 @@
    "id": "consulente-digitale@1.5.2"
   }
  ],
- "aggiornato": "2026-12-30"
+ "aggiornato": "2026-12-31"
 }
