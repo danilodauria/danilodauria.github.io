@@ -52,6 +52,26 @@
  "feniceos": {
   "versione_foto": "2.2"
  },
+ "festival-della-canzone": {
+  "sezioni": [
+   "albo d'oro, salva/carica il festival, esporta",
+   "cantante",
+   "canzone",
+   "classifica, media olimpica, storico",
+   "esibizione",
+   "gioco offline e telefoni in wi-fi",
+   "giuria con lo smartphone",
+   "palco",
+   "privacy e diritti",
+   "problemi comuni",
+   "proclamazione del vincitore",
+   "programma per windows e linux",
+   "prova giuria, timer, riapri, togli",
+   "schermo intero per tv o proiettore",
+   "telecomando dei giurati"
+  ],
+  "versione_foto": "1.0.0"
+ },
  "grande-quiz": {
   "versione_foto": "1.1.0"
  },

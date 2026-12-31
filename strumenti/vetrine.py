@@ -44,6 +44,7 @@ SCATTI = {
     "portatile": {"url": "https://danilodauria.github.io/portatile/"},
     "catena-doro-tv": {"url": "https://danilodauria.github.io/catena-doro-tv/", "motore": True},
     "nonni-teach": {"salta": True},
+    "festival-della-canzone": {"salta": True},
 }
 # Sezioni del README che non sono argomenti da mostrare a chi visita il sito.
 NON_ARGOMENTI = {"licenze", "installa", "installare", "sviluppo", "desktop", "sicurezza", "stop", "reset", "backup"}
