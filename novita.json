@@ -20,11 +20,11 @@
  "voci": [
   {
    "data": "2026-12-31",
-   "titolo": "Festival Della Canzone",
-   "testo": "Nuovo progetto: un programma libero e gratuito, da provare.",
+   "titolo": "Festival Della Canzone 1.0.0",
+   "testo": "La versione più recente, con le novità descritte su GitHub.",
    "nome": true,
    "link": "https://github.com/danilodauria/festival-della-canzone",
-   "id": "festival-della-canzone@nuovo"
+   "id": "festival-della-canzone@1.0.0"
   },
   {
    "data": "2026-12-30",
